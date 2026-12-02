@@ -90,25 +90,32 @@ These are the questions where I believe the key is ambiguous or sensitive to for
 
 This repository holds everything a re-run needs except the PDFs and the embedding matrices. `scripts/fetch_corpus.py` downloads the PDFs from the URLs in `metadata.csv`, and `scripts/embed_bge_m3.py` rebuilds the matrices from the committed chunk files. The README gives the full build order.
 
-The last two steps of the pipeline make no model calls, so they can be reproduced exactly from the committed passes:
+Each file was produced by the commands below, run from the repository root with the virtual environment active. Every file goes through the same seven steps: three full reader passes, the list of questions on which they disagree, five extra passes on those questions, the vote, the judge, and the range guard. The reader and judge steps call the model and cost money. The other steps make no model calls, so a reader can run them as they stand against the committed passes; their outputs match the committed files byte for byte. Adding `--dry-run` to a judge command prints its routing (119, 117 and 103 questions for the three files) without calling the model. In zsh, write `${=FLAGS}` instead of `$FLAGS`, otherwise the flags are passed as one argument.
+
+### The 0.939 file: `data/runs/test_V3judge_rg/submission.csv`
 
 ```
-python scripts/vote.py --runs test_V3_run1 test_V3_run2 test_V3_run3 --disagree
+FLAGS="--strategy merged_v3 --rerank --k 40 --model claude-haiku-5-5 --effort high --retry-docs 5 --retry-sections 1 \
+  --retry-named 3 --hedge-blank --length-retry --figures 3 --figures-retry-only --figures-strategy figures_v3 --workers 3"
+for i in 1 2 3; do python scripts/generate.py --split test $FLAGS --tag test_V3_run$i; done
+IDS=$(python scripts/vote.py --runs test_V3_run1 test_V3_run2 test_V3_run3 --disagree | tail -1)
+for i in 1 2 3 4 5; do python scripts/generate.py --split test $FLAGS --ids $IDS --tag test_V3_extra$i; done
 python scripts/vote.py --runs test_V3_run{1,2,3} test_V3_extra{1,2,3,4,5} --out test_vote_adaptive_V3
+python scripts/judge.py --split test --base test_V3_run1 test_V3_run2 test_V3_run3 --out-base test_vote_adaptive_V3 \
+  --strategy merged_v3 --rerank --k 40 --tag test_V3judge
 python scripts/range_guard.py --run test_V3judge --out test_V3judge_rg
 ```
 
-The same commands with `V5` or `V5layoutD2` in place of `V3` reproduce the other two files. All six outputs match the committed files byte for byte. A judge command with `--dry-run` added prints the routing of each file (119, 117 and 103 questions) without calling the model.
-
-The commands that produced the 0.936 file from scratch were:
+### The 0.936 file: `data/runs/test_V5layoutD2judge_rg/submission.csv`
 
 ```
-BASE="--strategy merged_v5 --rerank --k 40 --model claude-haiku-5-5 --effort high --retry-docs 5 --retry-sections 1 \
+FLAGS="--strategy merged_v5 --rerank --k 40 --model claude-haiku-5-5 --effort high --retry-docs 5 --retry-sections 1 \
   --retry-named 3 --hedge-blank --length-retry --figures 3 --figures-retry-only --figures-strategy figures_v5 \
-  --rerank-name merged_v5_c200 --twins --max-figs 12 --unit-line --number-format --rules-last --xml-tags --quote-first --examples D2 --workers 3"
-for i in 1 2 3; do python scripts/generate.py --split test $BASE --tag test_V5layoutD2_run$i; done
+  --rerank-name merged_v5_c200 --twins --max-figs 12 \
+  --unit-line --number-format --rules-last --xml-tags --quote-first --examples D2 --workers 3"
+for i in 1 2 3; do python scripts/generate.py --split test $FLAGS --tag test_V5layoutD2_run$i; done
 IDS=$(python scripts/vote.py --runs test_V5layoutD2_run1 test_V5layoutD2_run2 test_V5layoutD2_run3 --disagree | tail -1)
-for i in 1 2 3 4 5; do python scripts/generate.py --split test $BASE --ids $IDS --tag test_V5layoutD2_extra$i; done
+for i in 1 2 3 4 5; do python scripts/generate.py --split test $FLAGS --ids $IDS --tag test_V5layoutD2_extra$i; done
 python scripts/vote.py --runs test_V5layoutD2_run{1,2,3} test_V5layoutD2_extra{1,2,3,4,5} --out test_vote_adaptive_V5layoutD2
 python scripts/judge.py --split test --base test_V5layoutD2_run1 test_V5layoutD2_run2 test_V5layoutD2_run3 \
   --out-base test_vote_adaptive_V5layoutD2 --strategy merged_v5 --rerank --k 40 --rerank-name merged_v5_c200 --twins --max-figs 12 \
@@ -116,7 +123,22 @@ python scripts/judge.py --split test --base test_V5layoutD2_run1 test_V5layoutD2
 python scripts/range_guard.py --run test_V5layoutD2judge --out test_V5layoutD2judge_rg
 ```
 
-In zsh, write `${=BASE}` instead of `$BASE`, otherwise the flags are passed as one argument. The 0.931 file uses the same commands without the six prompt flags from `--unit-line` to `--examples D2`, and with `V5` in the run tags. The 0.939 file uses `--strategy merged_v3 --figures-strategy figures_v3`, drops `--rerank-name`, `--twins` and `--max-figs`, and uses `V3` in the run tags.
+### The 0.931 file: `data/runs/test_V5judge_rg/submission.csv`
+
+```
+FLAGS="--strategy merged_v5 --rerank --k 40 --model claude-haiku-5-5 --effort high --retry-docs 5 --retry-sections 1 \
+  --retry-named 3 --hedge-blank --length-retry --figures 3 --figures-retry-only --figures-strategy figures_v5 \
+  --rerank-name merged_v5_c200 --twins --max-figs 12 --workers 3"
+for i in 1 2 3; do python scripts/generate.py --split test $FLAGS --tag test_V5_run$i; done
+IDS=$(python scripts/vote.py --runs test_V5_run1 test_V5_run2 test_V5_run3 --disagree | tail -1)
+for i in 1 2 3 4 5; do python scripts/generate.py --split test $FLAGS --ids $IDS --tag test_V5_extra$i; done
+python scripts/vote.py --runs test_V5_run{1,2,3} test_V5_extra{1,2,3,4,5} --out test_vote_adaptive_V5
+python scripts/judge.py --split test --base test_V5_run1 test_V5_run2 test_V5_run3 --out-base test_vote_adaptive_V5 \
+  --strategy merged_v5 --rerank --k 40 --rerank-name merged_v5_c200 --twins --max-figs 12 --tag test_V5judge
+python scripts/range_guard.py --run test_V5judge --out test_V5judge_rg
+```
+
+The three files differ in two places only. The 0.939 file uses the v3 figure library (`merged_v3`, `figures_v3`) and the other two use v5 with its wider reranker pool, twin pull and window cap. The 0.936 file adds the six prompt flags from `--unit-line` to `--examples D2` to both the reader and the judge. The `--workers` flag only sets how many questions run in parallel.
 
 Two limits are worth stating plainly. First, the reader and the judge are sampled from a hosted model, so a re-run reproduces the pipeline, not the bytes. Two identical Haiku passes differ on about 35 of 317 answers, and that is why the vote exists. The committed `raw.jsonl` of every pass and `judge.jsonl` of every judge run record what the models saw and what they said. Second, the two older files were made with earlier versions of the same scripts. The only difference in the prompts they built is one example in the rules, which read "53% -> 53" at the time and reads "47% -> 47" here, because 53 turned out to be a practice answer. The judge prompt is identical. The full development history, with every experiment and every intermediate run, is in a private repository (https://github.com/juliuslit/wattbot_2026), and I will open it to the organizers on request.
 

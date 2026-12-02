@@ -46,7 +46,7 @@ Run this check once. It must print 1.000:
 
 ## Reproducing the three submitted files
 
-The last two steps of the pipeline, the vote and the range guard, make no model calls. They can be reproduced exactly from the committed reader and judge outputs:
+The last two steps of the pipeline, the vote and the range guard, make no model calls. They can be reproduced exactly from the committed reader and judge outputs. For the 0.939 file:
 
 ```
 .venv/bin/python scripts/vote.py --runs test_V3_run1 test_V3_run2 test_V3_run3 --disagree
@@ -54,7 +54,23 @@ The last two steps of the pipeline, the vote and the range guard, make no model 
 .venv/bin/python scripts/range_guard.py --run test_V3judge --out test_V3judge_rg
 ```
 
-Replace `V3` with `V5` or `V5layoutD2` for the other two files. The outputs match the committed files byte for byte. The full commands that produced each file, including the reader and judge passes, are in the "How to verify" section of `WRITEUP.md`.
+For the 0.936 file:
+
+```
+.venv/bin/python scripts/vote.py --runs test_V5layoutD2_run1 test_V5layoutD2_run2 test_V5layoutD2_run3 --disagree
+.venv/bin/python scripts/vote.py --runs test_V5layoutD2_run{1,2,3} test_V5layoutD2_extra{1,2,3,4,5} --out test_vote_adaptive_V5layoutD2
+.venv/bin/python scripts/range_guard.py --run test_V5layoutD2judge --out test_V5layoutD2judge_rg
+```
+
+For the 0.931 file:
+
+```
+.venv/bin/python scripts/vote.py --runs test_V5_run1 test_V5_run2 test_V5_run3 --disagree
+.venv/bin/python scripts/vote.py --runs test_V5_run{1,2,3} test_V5_extra{1,2,3,4,5} --out test_vote_adaptive_V5
+.venv/bin/python scripts/range_guard.py --run test_V5judge --out test_V5judge_rg
+```
+
+The outputs match the committed files byte for byte. The full commands that produced each file, including the reader and judge passes, are in the "How to verify" section of `WRITEUP.md`, one block per file.
 
 ## Rebuilding everything from scratch
 
