@@ -1,0 +1,183 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "xia2024",
+ "page": 9,
+ "seconds": 20.8,
+ "usage": {
+  "input": 7829,
+  "output": 4687,
+  "cost": 0.0031264,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "B. Estimating Throughput",
+ "inventory": [
+  {
+   "label": "Fig. 13",
+   "panel": "",
+   "kind": "chart_panel",
+   "caption": "Fig. 13. Projected maximum batch size of Mixtral for different GPUs.",
+   "bbox": [
+    0.088,
+    0.096,
+    0.488,
+    0.266
+   ],
+   "description": "This scatter-and-line chart shows the maximum batch size (samples, unitless) of Mixtral fine-tuning against GPU DRAM capacity in GB for NVIDIA GPUs. Ground Truth triangles for A100-40GB, A40, A100-80GB and H100 are plotted against a red Projection line. The ground truth points sit near 6 to 8 batch size at 40 to 48 GB and about 27 at 80 GB, while the projection reaches 28 at 100 GB and 35 at 120 GB.",
+   "notes": "Shaded region labelled 'Projected GPU capacity' lies beyond 80 GB. Dashed vertical lines mark bsz=28 at 100 GB and bsz=35 at 120 GB. Legend: Ground Truth (red triangle), Projection (red line). Y-axis is Max batch size; x-axis is GPU DRAM capacity with no unit printed.",
+   "charts": [
+    {
+     "chart_type": "scatter with projection line",
+     "x_axis": {
+      "name": "GPU DRAM capacity",
+      "unit": "GB",
+      "range": "0 to 128"
+     },
+     "y_axis": {
+      "name": "Max batch size",
+      "unit": "batch size",
+      "range": "0 to 40"
+     },
+     "categories": [
+      "A100-40GB",
+      "A40",
+      "A100-80GB",
+      "H100"
+     ],
+     "series": [
+      "Ground Truth",
+      "Projection"
+     ],
+     "grid": [
+      {
+       "series": "Ground Truth",
+       "category": "A100-40GB",
+       "value": "6",
+       "unit": "batch size",
+       "source": "estimated"
+      },
+      {
+       "series": "Ground Truth",
+       "category": "A40",
+       "value": "8",
+       "unit": "batch size",
+       "source": "estimated"
+      },
+      {
+       "series": "Ground Truth",
+       "category": "A100-80GB",
+       "value": "27",
+       "unit": "batch size",
+       "source": "estimated"
+      },
+      {
+       "series": "Ground Truth",
+       "category": "H100",
+       "value": "27",
+       "unit": "batch size",
+       "source": "estimated"
+      },
+      {
+       "series": "Projection",
+       "category": "A100-40GB",
+       "value": "7",
+       "unit": "batch size",
+       "source": "estimated"
+      },
+      {
+       "series": "Projection",
+       "category": "A40",
+       "value": "10",
+       "unit": "batch size",
+       "source": "estimated"
+      },
+      {
+       "series": "Projection",
+       "category": "A100-80GB",
+       "value": "21",
+       "unit": "batch size",
+       "source": "estimated"
+      },
+      {
+       "series": "Projection",
+       "category": "H100",
+       "value": "21",
+       "unit": "batch size",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Table IV",
+   "panel": "",
+   "kind": "table",
+   "caption": "TABLE IV Estimated cost of fine-tuning Mixtral on GS with sparse MoE based on our analytical model",
+   "bbox": [
+    0.506,
+    0.096,
+    0.906,
+    0.19
+   ],
+   "description": "This table lists the estimated cost of fine-tuning Mixtral on GS with sparse MoE using the analytical model, per NVIDIA GPU. It compares A40 (48GB), A100 (80GB) and H100 (80GB) on micro-batch size, throughput, hourly cost in dollars per hour and total cost in dollars. The total cost is highest for A40 at 32.7 dollars and lowest for H100 at 17.9 dollars, while H100 has the highest throughput at 4.90.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "GPU",
+       "Mem",
+       "MBS",
+       "Throughput",
+       "Cost ($/hr)",
+       "Cost ($)"
+      ]
+     ],
+     "rows": [
+      [
+       "A40",
+       "48GB",
+       "4",
+       "1.01",
+       "0.79",
+       "32.7"
+      ],
+      [
+       "A100",
+       "80GB",
+       "17",
+       "2.74",
+       "1.67",
+       "25.4"
+      ],
+      [
+       "H100",
+       "80GB",
+       "17",
+       "4.90",
+       "2.1",
+       "17.9"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Fig. 13",
+   "summary": "Fig. 13 plots the maximum batch size of Mixtral (unitless batch size) against GPU DRAM capacity in GB, with Ground Truth triangles and a Projection line. Ground truth values are about 6 for A100-40GB, 8 for A40, and about 27 for both 80 GB GPUs. The projection rises linearly to 28 at 100 GB and 35 at 120 GB, beyond the 80 GB of today's GPUs."
+  },
+  {
+   "label": "Table IV",
+   "summary": "Table IV reports the estimated cost of fine-tuning Mixtral on GS with sparse MoE for A40, A100 and H100. Throughput is given in the unitless column and hourly cost in dollars per hour, while total cost is in dollars. Total cost falls from 32.7 dollars for A40 to 25.4 for A100 and 17.9 for H100."
+  }
+ ]
+}

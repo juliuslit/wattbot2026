@@ -1,0 +1,1021 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "chen2024",
+ "page": 4,
+ "seconds": 50.2,
+ "usage": {
+  "input": 7829,
+  "output": 14019,
+  "cost": 0.0077924,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "3.1 Overview",
+ "inventory": [
+  {
+   "label": "Figure 2",
+   "panel": "2 x NVIDIA H100",
+   "kind": "chart_panel",
+   "caption": "Measured time consumption and MFU of non-attention operators in LLaMA3-70B during one decode iteration. Results with different tensor parallelisms are presented. The dotted lines indicate the projected values using the roofline model.",
+   "bbox": [
+    0.08,
+    0.09,
+    0.34,
+    0.255
+   ],
+   "description": "This panel plots time in seconds on the left axis and MFU in TFlops on the right axis for non-attention operators in LLaMA3-70B during one decode iteration, on 2 x NVIDIA H100 GPUs, against batch size on a log scale from 1 to 2000. Time stays near 0.035 to 0.04 s up to batch size 100 and rises to about 0.23 s at the largest batch size, while MFU reaches about 1050 TFlops at batch size 1000. The dotted roofline projection flattens near 2300 TFlops, and the measured MFU stays well below it.",
+   "notes": "Solid lines are measured values and dotted lines are roofline-model projections. Time uses the left axis in s (0.0 to 0.25); MFU uses the right axis in TFlops (0 to about 2300). Legend: time (blue), MFU (orange-red).",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Batch size",
+      "unit": "",
+      "range": "1 to 2000 (log scale)"
+     },
+     "y_axis": {
+      "name": "Time",
+      "unit": "s",
+      "range": "0.0 to 0.25"
+     },
+     "categories": [
+      "1",
+      "10",
+      "100",
+      "1000"
+     ],
+     "series": [
+      "time",
+      "MFU"
+     ],
+     "grid": [
+      {
+       "series": "time",
+       "category": "1",
+       "value": "0.035",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "10",
+       "value": "0.037",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "100",
+       "value": "0.043",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "1000",
+       "value": "0.12",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "MFU",
+       "category": "1",
+       "value": "0",
+       "unit": "TFlops",
+       "source": "estimated"
+      },
+      {
+       "series": "MFU",
+       "category": "10",
+       "value": "40",
+       "unit": "TFlops",
+       "source": "estimated"
+      },
+      {
+       "series": "MFU",
+       "category": "100",
+       "value": "400",
+       "unit": "TFlops",
+       "source": "estimated"
+      },
+      {
+       "series": "MFU",
+       "category": "1000",
+       "value": "1050",
+       "unit": "TFlops",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 2",
+   "panel": "4 x NVIDIA H100",
+   "kind": "chart_panel",
+   "caption": "Measured time consumption and MFU of non-attention operators in LLaMA3-70B during one decode iteration. Results with different tensor parallelisms are presented. The dotted lines indicate the projected values using the roofline model.",
+   "bbox": [
+    0.38,
+    0.09,
+    0.63,
+    0.255
+   ],
+   "description": "This panel plots time in seconds and MFU in TFlops for non-attention operators in LLaMA3-70B during one decode iteration, on 4 x NVIDIA H100 GPUs, against batch size on a log scale from 1 to 2000. Time is about 0.022 s at batch size 1 and rises to roughly 0.09 s at batch size 1000, while measured MFU reaches about 1600 TFlops at batch size 1000. The dotted roofline projection rises steeply and leaves the top of the plot near batch size 150.",
+   "notes": "Solid lines are measured values and dotted lines are roofline-model projections. Time uses the left axis in s (0.0 to 0.25); MFU uses the right axis in TFlops (0 to about 2300).",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Batch size",
+      "unit": "",
+      "range": "1 to 2000 (log scale)"
+     },
+     "y_axis": {
+      "name": "Time",
+      "unit": "s",
+      "range": "0.0 to 0.25"
+     },
+     "categories": [
+      "1",
+      "10",
+      "100",
+      "1000"
+     ],
+     "series": [
+      "time",
+      "MFU"
+     ],
+     "grid": [
+      {
+       "series": "time",
+       "category": "1",
+       "value": "0.022",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "10",
+       "value": "0.024",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "100",
+       "value": "0.035",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "1000",
+       "value": "0.09",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "MFU",
+       "category": "1",
+       "value": "0",
+       "unit": "TFlops",
+       "source": "estimated"
+      },
+      {
+       "series": "MFU",
+       "category": "10",
+       "value": "30",
+       "unit": "TFlops",
+       "source": "estimated"
+      },
+      {
+       "series": "MFU",
+       "category": "100",
+       "value": "550",
+       "unit": "TFlops",
+       "source": "estimated"
+      },
+      {
+       "series": "MFU",
+       "category": "1000",
+       "value": "1600",
+       "unit": "TFlops",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 2",
+   "panel": "8 x NVIDIA H100",
+   "kind": "chart_panel",
+   "caption": "Measured time consumption and MFU of non-attention operators in LLaMA3-70B during one decode iteration. Results with different tensor parallelisms are presented. The dotted lines indicate the projected values using the roofline model.",
+   "bbox": [
+    0.62,
+    0.09,
+    0.92,
+    0.255
+   ],
+   "description": "This panel plots time in seconds and MFU in TFlops for non-attention operators in LLaMA3-70B during one decode iteration, on 8 x NVIDIA H100 GPUs, against batch size on a log scale from 1 to 2000. Time is about 0.017 s at batch size 1 and rises to roughly 0.07 s at batch size 1000, and the roofline projection of MFU crosses the top of the plot near batch size 80. Measured MFU is about 500 TFlops at batch size 100 and about 1700 TFlops at batch size 1000.",
+   "notes": "Solid lines are measured values and dotted lines are roofline-model projections. Time uses the left axis in s (0.0 to 0.25); MFU uses the right axis in TFlops (0 to about 2300).",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Batch size",
+      "unit": "",
+      "range": "1 to 2000 (log scale)"
+     },
+     "y_axis": {
+      "name": "Time",
+      "unit": "s",
+      "range": "0.0 to 0.25"
+     },
+     "categories": [
+      "1",
+      "10",
+      "100",
+      "1000"
+     ],
+     "series": [
+      "time",
+      "MFU"
+     ],
+     "grid": [
+      {
+       "series": "time",
+       "category": "1",
+       "value": "0.017",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "10",
+       "value": "0.018",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "100",
+       "value": "0.03",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "1000",
+       "value": "0.07",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "MFU",
+       "category": "1",
+       "value": "0",
+       "unit": "TFlops",
+       "source": "estimated"
+      },
+      {
+       "series": "MFU",
+       "category": "10",
+       "value": "40",
+       "unit": "TFlops",
+       "source": "estimated"
+      },
+      {
+       "series": "MFU",
+       "category": "100",
+       "value": "500",
+       "unit": "TFlops",
+       "source": "estimated"
+      },
+      {
+       "series": "MFU",
+       "category": "1000",
+       "value": "1700",
+       "unit": "TFlops",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 3",
+   "panel": "l=4096 @ NVIDIA H100",
+   "kind": "chart_panel",
+   "caption": "Measured time consumption and model bandwidth utilization (MBU) of attention operators in LLaMA3-70B during one decode iteration. Results with different sequence lengths and hardware configurations are presented.",
+   "bbox": [
+    0.51,
+    0.28,
+    0.71,
+    0.56
+   ],
+   "description": "This panel plots time in seconds and model bandwidth utilization in GB/s for attention operators in LLaMA3-70B during one decode iteration, with sequence length 4096 on NVIDIA H100, against batch size from about 4 to 60. Time rises almost linearly from about 0.003 s to about 0.027 s, while MBU climbs quickly to about 2700 GB/s and then plateaus near 2850 to 2900 GB/s. The attention operators stay above 70 percent bandwidth utilization even at small batch sizes.",
+   "notes": "MBU is on the right axis in GB/s (0 to 3000) with a (100%) reference label at the top. Time is on the left axis in s. Legend: time (blue circles), MBU (orange-red crosses).",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Batch size",
+      "unit": "",
+      "range": "0 to 60"
+     },
+     "y_axis": {
+      "name": "Time",
+      "unit": "s",
+      "range": "0.00 to 0.03"
+     },
+     "categories": [
+      "4",
+      "8",
+      "16",
+      "24",
+      "32",
+      "40",
+      "48",
+      "56",
+      "60"
+     ],
+     "series": [
+      "time",
+      "MBU"
+     ],
+     "grid": [
+      {
+       "series": "time",
+       "category": "4",
+       "value": "0.003",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "8",
+       "value": "0.0045",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "16",
+       "value": "0.008",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "24",
+       "value": "0.011",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "32",
+       "value": "0.014",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "40",
+       "value": "0.019",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "48",
+       "value": "0.0215",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "56",
+       "value": "0.025",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "60",
+       "value": "0.027",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "4",
+       "value": "1700",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "8",
+       "value": "2250",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "16",
+       "value": "2550",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "24",
+       "value": "2750",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "32",
+       "value": "2850",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "40",
+       "value": "2700",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "48",
+       "value": "2850",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "56",
+       "value": "2850",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "60",
+       "value": "2900",
+       "unit": "GB/s",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 3",
+   "panel": "l=8192 @ NVIDIA H100",
+   "kind": "chart_panel",
+   "caption": "Measured time consumption and model bandwidth utilization (MBU) of attention operators in LLaMA3-70B during one decode iteration. Results with different sequence lengths and hardware configurations are presented.",
+   "bbox": [
+    0.71,
+    0.28,
+    0.92,
+    0.56
+   ],
+   "description": "This panel plots time in seconds and model bandwidth utilization in GB/s for attention operators in LLaMA3-70B during one decode iteration, with sequence length 8192 on NVIDIA H100, against batch size from about 4 to 30. Time rises nearly linearly from about 0.003 s to about 0.027 s, and MBU reaches about 2600 to 2900 GB/s early and stays flat near 2900 to 2950 GB/s. Bandwidth utilization stays high across the whole batch range shown.",
+   "notes": "MBU is on the right axis in GB/s (0 to 3000) with a (100%) reference label at the top. Time is on the left axis in s. Legend: time (blue circles), MBU (orange-red crosses).",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Batch size",
+      "unit": "",
+      "range": "0 to 30"
+     },
+     "y_axis": {
+      "name": "Time",
+      "unit": "s",
+      "range": "0.00 to 0.03"
+     },
+     "categories": [
+      "4",
+      "8",
+      "12",
+      "16",
+      "20",
+      "24",
+      "28",
+      "30"
+     ],
+     "series": [
+      "time",
+      "MBU"
+     ],
+     "grid": [
+      {
+       "series": "time",
+       "category": "4",
+       "value": "0.003",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "8",
+       "value": "0.008",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "12",
+       "value": "0.012",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "16",
+       "value": "0.015",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "20",
+       "value": "0.018",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "24",
+       "value": "0.022",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "28",
+       "value": "0.0255",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "30",
+       "value": "0.027",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "4",
+       "value": "2300",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "8",
+       "value": "2600",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "12",
+       "value": "2700",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "16",
+       "value": "2800",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "20",
+       "value": "2900",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "24",
+       "value": "2900",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "28",
+       "value": "2900",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "30",
+       "value": "2950",
+       "unit": "GB/s",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 3",
+   "panel": "l=4096 @ NVIDIA H20",
+   "kind": "chart_panel",
+   "caption": "Measured time consumption and model bandwidth utilization (MBU) of attention operators in LLaMA3-70B during one decode iteration. Results with different sequence lengths and hardware configurations are presented.",
+   "bbox": [
+    0.51,
+    0.39,
+    0.71,
+    0.56
+   ],
+   "description": "This panel plots time in seconds and model bandwidth utilization in GB/s for attention operators in LLaMA3-70B during one decode iteration, with sequence length 4096 on NVIDIA H20, against batch size from about 4 to 72. Time rises from about 0.003 s to about 0.030 s, while MBU fluctuates between about 2150 and 2700 GB/s after an initial rise from about 1700 GB/s. The H20 keeps high bandwidth utilization even though it has far lower compute throughput than the H100.",
+   "notes": "MBU is on the right axis in GB/s (0 to 4000) with a (100%) reference label at the top. Time is on the left axis in s. Legend: time (blue circles), MBU (orange-red crosses).",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Batch size",
+      "unit": "",
+      "range": "0 to 72"
+     },
+     "y_axis": {
+      "name": "Time",
+      "unit": "s",
+      "range": "0.00 to 0.03"
+     },
+     "categories": [
+      "4",
+      "8",
+      "16",
+      "24",
+      "32",
+      "40",
+      "48",
+      "56",
+      "64",
+      "72"
+     ],
+     "series": [
+      "time",
+      "MBU"
+     ],
+     "grid": [
+      {
+       "series": "time",
+       "category": "4",
+       "value": "0.003",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "8",
+       "value": "0.005",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "16",
+       "value": "0.008",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "24",
+       "value": "0.012",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "32",
+       "value": "0.0145",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "40",
+       "value": "0.019",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "48",
+       "value": "0.0195",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "56",
+       "value": "0.0225",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "64",
+       "value": "0.027",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "72",
+       "value": "0.030",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "4",
+       "value": "1700",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "8",
+       "value": "2600",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "16",
+       "value": "2300",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "24",
+       "value": "2150",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "32",
+       "value": "2400",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "40",
+       "value": "2300",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "48",
+       "value": "2600",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "56",
+       "value": "2700",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "64",
+       "value": "2600",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "72",
+       "value": "2600",
+       "unit": "GB/s",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 3",
+   "panel": "l=8192 @ NVIDIA H20",
+   "kind": "chart_panel",
+   "caption": "Measured time consumption and model bandwidth utilization (MBU) of attention operators in LLaMA3-70B during one decode iteration. Results with different sequence lengths and hardware configurations are presented.",
+   "bbox": [
+    0.71,
+    0.39,
+    0.92,
+    0.56
+   ],
+   "description": "This panel plots time in seconds and model bandwidth utilization in GB/s for attention operators in LLaMA3-70B during one decode iteration, with sequence length 8192 on NVIDIA H20, against batch size from about 4 to 36. Time rises from about 0.0045 s to about 0.029 s, while MBU varies between about 1900 and 3150 GB/s with no single smooth trend. The H20 MBU reaches its highest value of about 3150 GB/s near batch size 36.",
+   "notes": "MBU is on the right axis in GB/s (0 to 4000) with a (100%) reference label at the top. Time is on the left axis in s. Legend: time (blue circles), MBU (orange-red crosses).",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Batch size",
+      "unit": "",
+      "range": "0 to 36"
+     },
+     "y_axis": {
+      "name": "Time",
+      "unit": "s",
+      "range": "0.00 to 0.03"
+     },
+     "categories": [
+      "4",
+      "8",
+      "12",
+      "16",
+      "20",
+      "24",
+      "28",
+      "32",
+      "36"
+     ],
+     "series": [
+      "time",
+      "MBU"
+     ],
+     "grid": [
+      {
+       "series": "time",
+       "category": "4",
+       "value": "0.0045",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "8",
+       "value": "0.0085",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "12",
+       "value": "0.0135",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "16",
+       "value": "0.014",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "20",
+       "value": "0.0225",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "24",
+       "value": "0.023",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "28",
+       "value": "0.024",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "32",
+       "value": "0.028",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "time",
+       "category": "36",
+       "value": "0.029",
+       "unit": "s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "4",
+       "value": "1900",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "8",
+       "value": "2300",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "12",
+       "value": "1900",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "16",
+       "value": "2600",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "20",
+       "value": "2000",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "24",
+       "value": "2800",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "28",
+       "value": "3000",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "32",
+       "value": "2950",
+       "unit": "GB/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MBU",
+       "category": "36",
+       "value": "3150",
+       "unit": "GB/s",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 2",
+   "summary": "Figure 2 shows measured time in seconds and MFU in TFlops for non-attention operators in LLaMA3-70B during one decode iteration, for 2, 4 and 8 NVIDIA H100 GPUs, against batch size on a log scale. Time stays near 0.02 to 0.04 s at small batch sizes in all three panels and rises to about 0.07 to 0.12 s at batch size 1000, with the 2 x H100 configuration the slowest at the largest batch. Measured MFU reaches about 1050 TFlops at batch size 1000 on 2 x H100 and about 1600 to 1700 TFlops on 4 x and 8 x H100, while the dotted roofline projections rise far above the measured values."
+  },
+  {
+   "label": "Figure 3",
+   "summary": "Figure 3 shows measured time in seconds and model bandwidth utilization (MBU) in GB/s for attention operators in LLaMA3-70B during one decode iteration, for sequence lengths 4096 and 8192 on NVIDIA H100 and H20. On H100 the time rises almost linearly to about 0.027 s and MBU plateaus near 2800 to 2950 GB/s, which is close to the peak bandwidth. On H20 MBU is roughly 1900 to 3150 GB/s and fluctuates more across batch sizes, while time reaches about 0.029 to 0.030 s at the largest batch sizes."
+  }
+ ]
+}

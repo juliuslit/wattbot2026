@@ -1,0 +1,492 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "hankendi2026",
+ "page": 3,
+ "seconds": 26.7,
+ "usage": {
+  "input": 7831,
+  "output": 7082,
+  "cost": 0.0043241,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "2.2 Pareto Frontier Expansion via HW-SW Knob Combination",
+ "inventory": [
+  {
+   "label": "Figure 2",
+   "panel": "Mixtral-8x7B",
+   "kind": "chart_panel",
+   "caption": "Figure 2. Compute vs. communication time breakdown by model and configuration. Mixtral remains compute-bound; Qwen-MoE and OLMoE become communication-bound at higher TP and batch size.",
+   "bbox": [
+    0.515,
+    0.715,
+    0.665,
+    0.895
+   ],
+   "description": "Stacked bar chart of the share of wall time (% Wall Time, 0 to 100) spent in compute, communication (NCCL) and other work for Mixtral-8x7B, split by tensor parallelism and batch size (TP2 BS8, TP2 BS64, TP4 BS8, TP4 BS64). Compute is the largest share, rising from about 73% at TP2 BS8 to about 80% at TP4 BS64, while communication is only about 8% to 17% of wall time. The Mixtral bars show the compute-bound behaviour, with the smallest communication share at TP4 BS64 and the largest at TP2 BS8.",
+   "notes": "Legend: Compute (solid blue), Comm. (NCCL) (light grey hatched), Other (dark grey dotted). Y-axis label is % Wall Time. Values are estimated from bar heights against the 0 to 100 gridlines; each bar totals 100%. Shared caption applies to all three panels.",
+   "charts": [
+    {
+     "chart_type": "stacked bar",
+     "x_axis": {
+      "name": "Configuration (TP, batch size)",
+      "unit": "",
+      "range": "TP2 BS8 to TP4 BS64"
+     },
+     "y_axis": {
+      "name": "% Wall Time",
+      "unit": "%",
+      "range": "0 to 100"
+     },
+     "categories": [
+      "TP2 BS8",
+      "TP2 BS64",
+      "TP4 BS8",
+      "TP4 BS64"
+     ],
+     "series": [
+      "Compute",
+      "Comm. (NCCL)",
+      "Other"
+     ],
+     "grid": [
+      {
+       "series": "Compute",
+       "category": "TP2 BS8",
+       "value": "73",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Compute",
+       "category": "TP2 BS64",
+       "value": "76",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Compute",
+       "category": "TP4 BS8",
+       "value": "75",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Compute",
+       "category": "TP4 BS64",
+       "value": "80",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Comm. (NCCL)",
+       "category": "TP2 BS8",
+       "value": "17",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Comm. (NCCL)",
+       "category": "TP2 BS64",
+       "value": "14",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Comm. (NCCL)",
+       "category": "TP4 BS8",
+       "value": "14",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Comm. (NCCL)",
+       "category": "TP4 BS64",
+       "value": "8",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Other",
+       "category": "TP2 BS8",
+       "value": "10",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Other",
+       "category": "TP2 BS64",
+       "value": "10",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Other",
+       "category": "TP4 BS8",
+       "value": "11",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Other",
+       "category": "TP4 BS64",
+       "value": "12",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "total",
+       "category": "TP2 BS8",
+       "value": "100",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "total",
+       "category": "TP2 BS64",
+       "value": "100",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "total",
+       "category": "TP4 BS8",
+       "value": "100",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "total",
+       "category": "TP4 BS64",
+       "value": "100",
+       "unit": "%",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 2",
+   "panel": "Qwen-MoE",
+   "kind": "chart_panel",
+   "caption": "Figure 2. Compute vs. communication time breakdown by model and configuration. Mixtral remains compute-bound; Qwen-MoE and OLMoE become communication-bound at higher TP and batch size.",
+   "bbox": [
+    0.665,
+    0.715,
+    0.785,
+    0.895
+   ],
+   "description": "Stacked bar chart of the share of wall time (% Wall Time, 0 to 100) spent in compute, communication (NCCL) and other work for Qwen-MoE, split by tensor parallelism and batch size (TP2 BS8, TP2 BS64, TP4 BS8, TP4 BS64). Compute falls from about 68% at TP2 BS8 to about 51% at TP4 BS64, while the NCCL communication share grows from about 22% to about 39%. The largest communication share is at TP4 BS64, and the smallest compute share is also at TP4 BS64.",
+   "notes": "Legend: Compute (solid orange), Comm. (NCCL) (light grey hatched), Other (dark grey dotted). Y-axis label is % Wall Time. Values are estimated from bar heights against the 0 to 100 gridlines; each bar totals 100%. Shared caption applies to all three panels.",
+   "charts": [
+    {
+     "chart_type": "stacked bar",
+     "x_axis": {
+      "name": "Configuration (TP, batch size)",
+      "unit": "",
+      "range": "TP2 BS8 to TP4 BS64"
+     },
+     "y_axis": {
+      "name": "% Wall Time",
+      "unit": "%",
+      "range": "0 to 100"
+     },
+     "categories": [
+      "TP2 BS8",
+      "TP2 BS64",
+      "TP4 BS8",
+      "TP4 BS64"
+     ],
+     "series": [
+      "Compute",
+      "Comm. (NCCL)",
+      "Other"
+     ],
+     "grid": [
+      {
+       "series": "Compute",
+       "category": "TP2 BS8",
+       "value": "68",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Compute",
+       "category": "TP2 BS64",
+       "value": "62",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Compute",
+       "category": "TP4 BS8",
+       "value": "59",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Compute",
+       "category": "TP4 BS64",
+       "value": "51",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Comm. (NCCL)",
+       "category": "TP2 BS8",
+       "value": "22",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Comm. (NCCL)",
+       "category": "TP2 BS64",
+       "value": "28",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Comm. (NCCL)",
+       "category": "TP4 BS8",
+       "value": "31",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Comm. (NCCL)",
+       "category": "TP4 BS64",
+       "value": "39",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Other",
+       "category": "TP2 BS8",
+       "value": "10",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Other",
+       "category": "TP2 BS64",
+       "value": "10",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Other",
+       "category": "TP4 BS8",
+       "value": "10",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Other",
+       "category": "TP4 BS64",
+       "value": "10",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "total",
+       "category": "TP2 BS8",
+       "value": "100",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "total",
+       "category": "TP2 BS64",
+       "value": "100",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "total",
+       "category": "TP4 BS8",
+       "value": "100",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "total",
+       "category": "TP4 BS64",
+       "value": "100",
+       "unit": "%",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 2",
+   "panel": "OLMoE",
+   "kind": "chart_panel",
+   "caption": "Figure 2. Compute vs. communication time breakdown by model and configuration. Mixtral remains compute-bound; Qwen-MoE and OLMoE become communication-bound at higher TP and batch size.",
+   "bbox": [
+    0.785,
+    0.715,
+    0.915,
+    0.895
+   ],
+   "description": "Stacked bar chart of the share of wall time (% Wall Time, 0 to 100) spent in compute, communication (NCCL) and other work for OLMoE, split by tensor parallelism and batch size (TP2 BS8, TP2 BS64, TP4 BS8, TP4 BS64). Compute falls from about 65% at TP2 BS8 to about 53% at TP4 BS64, while the NCCL communication share rises from about 25% to about 37%. OLMoE is the most communication-heavy of the three panels at TP4 BS64, where other work is a constant 10% across configurations.",
+   "notes": "Legend: Compute (solid green), Comm. (NCCL) (light grey hatched), Other (dark grey dotted). Y-axis label is % Wall Time. Values are estimated from bar heights against the 0 to 100 gridlines; each bar totals 100%. Shared caption applies to all three panels.",
+   "charts": [
+    {
+     "chart_type": "stacked bar",
+     "x_axis": {
+      "name": "Configuration (TP, batch size)",
+      "unit": "",
+      "range": "TP2 BS8 to TP4 BS64"
+     },
+     "y_axis": {
+      "name": "% Wall Time",
+      "unit": "%",
+      "range": "0 to 100"
+     },
+     "categories": [
+      "TP2 BS8",
+      "TP2 BS64",
+      "TP4 BS8",
+      "TP4 BS64"
+     ],
+     "series": [
+      "Compute",
+      "Comm. (NCCL)",
+      "Other"
+     ],
+     "grid": [
+      {
+       "series": "Compute",
+       "category": "TP2 BS8",
+       "value": "65",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Compute",
+       "category": "TP2 BS64",
+       "value": "61",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Compute",
+       "category": "TP4 BS8",
+       "value": "57",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Compute",
+       "category": "TP4 BS64",
+       "value": "53",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Comm. (NCCL)",
+       "category": "TP2 BS8",
+       "value": "25",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Comm. (NCCL)",
+       "category": "TP2 BS64",
+       "value": "29",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Comm. (NCCL)",
+       "category": "TP4 BS8",
+       "value": "33",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Comm. (NCCL)",
+       "category": "TP4 BS64",
+       "value": "37",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Other",
+       "category": "TP2 BS8",
+       "value": "10",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Other",
+       "category": "TP2 BS64",
+       "value": "10",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Other",
+       "category": "TP4 BS8",
+       "value": "10",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Other",
+       "category": "TP4 BS64",
+       "value": "10",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "total",
+       "category": "TP2 BS8",
+       "value": "100",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "total",
+       "category": "TP2 BS64",
+       "value": "100",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "total",
+       "category": "TP4 BS8",
+       "value": "100",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "total",
+       "category": "TP4 BS64",
+       "value": "100",
+       "unit": "%",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 2",
+   "summary": "Figure 2 shows stacked bars of the percent of wall time (% Wall Time, 0 to 100) spent in compute, NCCL communication and other work, for TP2 BS8, TP2 BS64, TP4 BS8 and TP4 BS64 configurations. Mixtral-8x7B is compute-dominated, with compute at roughly 73% to 80% of wall time and communication at about 8% to 17%. Qwen-MoE and OLMoE have much larger communication shares, rising to roughly 39% and 37% at TP4 BS64, with compute falling to about 51% and 53%."
+  }
+ ]
+}

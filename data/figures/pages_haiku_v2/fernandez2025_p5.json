@@ -1,0 +1,688 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "fernandez2025",
+ "page": 5,
+ "seconds": 48.5,
+ "usage": {
+  "input": 7829,
+  "output": 12857,
+  "cost": 0.0072114,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "3.3 Effects of Software Optimizations",
+ "inventory": [
+  {
+   "label": "Figure 5",
+   "panel": "A100 80GB PCIe",
+   "kind": "chart_panel",
+   "caption": "Figure 5: Energy consumption comparison across different GPUs for inference with PyTorch and vLLM backends of 1024 samples for 64 output tokens. For each GPU, we compare PyTorch with and without compilation, and vLLM with and without CUDA Graph serialization. The line in black represents the maximum allowable batch size for PyTorch. Relative savings are most apparent in the low batch size regime and that vLLM due to its optimizations can serve a larger batch size.",
+   "bbox": [
+    0.12,
+    0.085,
+    0.346,
+    0.236
+   ],
+   "description": "This log-scale chart plots energy consumption in kWh against batch size for 1024 samples with 64 output tokens on an A100 80GB PCIe GPU, comparing PyTorch with and without compile and vLLM with and without eager mode. The energy falls from about 0.095 kWh at the smallest batch size to about 0.004 kWh at batch size 512, and vLLM eager=False is the lowest series at small batches (about 0.055 kWh). A dashed vertical line marks the maximum allowable batch size for PyTorch, which lies beyond batch size 128 and reaches the vLLM-only region.",
+   "notes": "Log-scale y-axis in kWh; printed ticks are 10^-2 and 10^-1 and x-axis ticks are printed as 2^1, 2^3, 2^5, 2^7, 2^9 (powers of two). Plotted points sit at batch sizes 2^0, 2^3, 2^6, 2^7 and 2^8 and are recorded as categories accordingly. Dashed vertical line marks the maximum allowable batch size for PyTorch.",
+   "charts": [
+    {
+     "chart_type": "scatter (log-scale y) with dashed maximum-batch line",
+     "x_axis": {
+      "name": "Batch size",
+      "unit": "power of 2",
+      "range": "2^0 to 2^9 (printed ticks 2^1, 2^3, 2^5, 2^7, 2^9)"
+     },
+     "y_axis": {
+      "name": "Energy",
+      "unit": "kWh",
+      "range": "about 0.004 to 0.12 (log scale, printed 10^-2 and 10^-1)"
+     },
+     "categories": [
+      "2^0",
+      "2^3",
+      "2^6",
+      "2^7",
+      "2^8"
+     ],
+     "series": [
+      "PyTorch (compile=False)",
+      "PyTorch (compile=True)",
+      "vLLM (eager=False)",
+      "vLLM (eager=True)"
+     ],
+     "grid": [
+      {
+       "series": "PyTorch (compile=False)",
+       "category": "2^0",
+       "value": "0.095",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=False)",
+       "category": "2^3",
+       "value": "0.0207",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=False)",
+       "category": "2^6",
+       "value": "0.0093",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=False)",
+       "category": "2^7",
+       "value": "0.0090",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=False)",
+       "category": "2^8",
+       "value": "0.0089",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=True)",
+       "category": "2^0",
+       "value": "0.068",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=True)",
+       "category": "2^3",
+       "value": "0.0149",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=True)",
+       "category": "2^6",
+       "value": "0.0073",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=True)",
+       "category": "2^7",
+       "value": "0.0069",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=True)",
+       "category": "2^8",
+       "value": "0.0068",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=False)",
+       "category": "2^0",
+       "value": "0.055",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=False)",
+       "category": "2^3",
+       "value": "0.0104",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=False)",
+       "category": "2^6",
+       "value": "0.0046",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=False)",
+       "category": "2^7",
+       "value": "0.0042",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=False)",
+       "category": "2^8",
+       "value": "0.0041",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=True)",
+       "category": "2^0",
+       "value": "0.072",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=True)",
+       "category": "2^3",
+       "value": "0.0130",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=True)",
+       "category": "2^6",
+       "value": "0.0047",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=True)",
+       "category": "2^7",
+       "value": "0.0043",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=True)",
+       "category": "2^8",
+       "value": "0.0041",
+       "unit": "kWh",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 5",
+   "panel": "A6000 Ada",
+   "kind": "chart_panel",
+   "caption": "Figure 5: Energy consumption comparison across different GPUs for inference with PyTorch and vLLM backends of 1024 samples for 64 output tokens. For each GPU, we compare PyTorch with and without compilation, and vLLM with and without CUDA Graph serialization. The line in black represents the maximum allowable batch size for PyTorch. Relative savings are most apparent in the low batch size regime and that vLLM due to its optimizations can serve a larger batch size.",
+   "bbox": [
+    0.389,
+    0.085,
+    0.611,
+    0.236
+   ],
+   "description": "This log-scale chart plots energy consumption in kWh against batch size for 1024 samples with 64 output tokens on an A6000 Ada GPU, comparing PyTorch with and without compile against vLLM with and without eager mode. The energy drops from about 0.094 kWh at batch size 1 to about 0.0075 kWh at batch size 256, and PyTorch with compile=False is the highest series at small batches. The gap between PyTorch and vLLM narrows at large batch sizes, where all series converge near 0.008 kWh.",
+   "notes": "Log-scale y-axis in kWh with printed tick 10^-2 and 10^-1; x-axis printed ticks are 2^0 to 2^8. Some series have no point at certain batch sizes (for example PyTorch at 2^1, 2^2, 2^4 and 2^8, and vLLM eager=True at 2^1, 2^2 and 2^4), so those cells are omitted. Dashed vertical line marks the maximum allowable batch size for PyTorch.",
+   "charts": [
+    {
+     "chart_type": "scatter (log-scale y) with dashed maximum-batch line",
+     "x_axis": {
+      "name": "Batch size",
+      "unit": "power of 2",
+      "range": "2^0 to 2^8"
+     },
+     "y_axis": {
+      "name": "Energy",
+      "unit": "kWh",
+      "range": "about 0.007 to 0.12 (log scale, printed 10^-2 and 10^-1)"
+     },
+     "categories": [
+      "2^0",
+      "2^1",
+      "2^2",
+      "2^3",
+      "2^4",
+      "2^5",
+      "2^6",
+      "2^7",
+      "2^8"
+     ],
+     "series": [
+      "PyTorch (compile=False)",
+      "PyTorch (compile=True)",
+      "vLLM (eager=False)",
+      "vLLM (eager=True)"
+     ],
+     "grid": [
+      {
+       "series": "PyTorch (compile=False)",
+       "category": "2^0",
+       "value": "0.094",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=False)",
+       "category": "2^3",
+       "value": "0.0203",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=False)",
+       "category": "2^5",
+       "value": "0.0136",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=False)",
+       "category": "2^6",
+       "value": "0.0134",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=False)",
+       "category": "2^7",
+       "value": "0.0126",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=True)",
+       "category": "2^0",
+       "value": "0.081",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=True)",
+       "category": "2^3",
+       "value": "0.0186",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=True)",
+       "category": "2^5",
+       "value": "0.0122",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=True)",
+       "category": "2^6",
+       "value": "0.0111",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=True)",
+       "category": "2^7",
+       "value": "0.0108",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=False)",
+       "category": "2^1",
+       "value": "0.050",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=False)",
+       "category": "2^2",
+       "value": "0.028",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=False)",
+       "category": "2^3",
+       "value": "0.0168",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=False)",
+       "category": "2^5",
+       "value": "0.0093",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=False)",
+       "category": "2^6",
+       "value": "0.0081",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=False)",
+       "category": "2^7",
+       "value": "0.0077",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=False)",
+       "category": "2^8",
+       "value": "0.0075",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=True)",
+       "category": "2^0",
+       "value": "0.073",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=True)",
+       "category": "2^3",
+       "value": "0.0170",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=True)",
+       "category": "2^5",
+       "value": "0.0093",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=True)",
+       "category": "2^6",
+       "value": "0.0082",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=True)",
+       "category": "2^7",
+       "value": "0.0077",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=True)",
+       "category": "2^8",
+       "value": "0.0075",
+       "unit": "kWh",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 5",
+   "panel": "A6000",
+   "kind": "chart_panel",
+   "caption": "Figure 5: Energy consumption comparison across different GPUs for inference with PyTorch and vLLM backends of 1024 samples for 64 output tokens. For each GPU, we compare PyTorch with and without compilation, and vLLM with and without CUDA Graph serialization. The line in black represents the maximum allowable batch size for PyTorch. Relative savings are most apparent in the low batch size regime and that vLLM due to its optimizations can serve a larger batch size.",
+   "bbox": [
+    0.657,
+    0.085,
+    0.88,
+    0.236
+   ],
+   "description": "This log-scale chart plots energy consumption in kWh against batch size for 1024 samples with 64 output tokens on an A6000 GPU, comparing PyTorch with and without compile against vLLM with and without eager mode. Energy starts near 0.09 to 0.10 kWh at batch size 1 and falls to about 0.007 kWh at batch size 128 and 256, so the largest value is about 0.100 kWh and the smallest about 0.007 kWh. The four series almost overlap at batch sizes 2 to 8, and vLLM eager=False and eager=True are nearly identical throughout.",
+   "notes": "Log-scale y-axis in kWh with printed tick 10^-2 and 10^-1; x-axis printed ticks are 2^0 to 2^8. Some PyTorch points are missing at some batch sizes (PyTorch compile=False at 2^2 and 2^4 and 2^8; PyTorch compile=True at 2^2, 2^4 and 2^8), so those cells are omitted. Dashed vertical line marks the maximum allowable batch size for PyTorch.",
+   "charts": [
+    {
+     "chart_type": "scatter (log-scale y) with dashed maximum-batch line",
+     "x_axis": {
+      "name": "Batch size",
+      "unit": "power of 2",
+      "range": "2^0 to 2^8"
+     },
+     "y_axis": {
+      "name": "Energy",
+      "unit": "kWh",
+      "range": "about 0.007 to 0.12 (log scale, printed 10^-2 and 10^-1)"
+     },
+     "categories": [
+      "2^0",
+      "2^1",
+      "2^2",
+      "2^3",
+      "2^4",
+      "2^5",
+      "2^6",
+      "2^7",
+      "2^8"
+     ],
+     "series": [
+      "PyTorch (compile=False)",
+      "PyTorch (compile=True)",
+      "vLLM (eager=False)",
+      "vLLM (eager=True)"
+     ],
+     "grid": [
+      {
+       "series": "PyTorch (compile=False)",
+       "category": "2^0",
+       "value": "0.090",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=False)",
+       "category": "2^1",
+       "value": "0.058",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=False)",
+       "category": "2^2",
+       "value": "0.033",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=False)",
+       "category": "2^3",
+       "value": "0.0243",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=False)",
+       "category": "2^5",
+       "value": "0.0147",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=False)",
+       "category": "2^6",
+       "value": "0.0136",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=False)",
+       "category": "2^7",
+       "value": "0.0128",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=True)",
+       "category": "2^0",
+       "value": "0.100",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=True)",
+       "category": "2^1",
+       "value": "0.058",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=True)",
+       "category": "2^3",
+       "value": "0.0240",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=True)",
+       "category": "2^5",
+       "value": "0.0137",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=True)",
+       "category": "2^6",
+       "value": "0.0125",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "PyTorch (compile=True)",
+       "category": "2^7",
+       "value": "0.0112",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=False)",
+       "category": "2^0",
+       "value": "0.089",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=False)",
+       "category": "2^1",
+       "value": "0.058",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=False)",
+       "category": "2^2",
+       "value": "0.032",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=False)",
+       "category": "2^3",
+       "value": "0.0189",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=False)",
+       "category": "2^4",
+       "value": "0.0130",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=False)",
+       "category": "2^5",
+       "value": "0.0097",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=False)",
+       "category": "2^6",
+       "value": "0.0079",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=False)",
+       "category": "2^7",
+       "value": "0.0071",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=False)",
+       "category": "2^8",
+       "value": "0.0070",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=True)",
+       "category": "2^0",
+       "value": "0.088",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=True)",
+       "category": "2^1",
+       "value": "0.058",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=True)",
+       "category": "2^2",
+       "value": "0.033",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=True)",
+       "category": "2^3",
+       "value": "0.0189",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=True)",
+       "category": "2^4",
+       "value": "0.0130",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=True)",
+       "category": "2^5",
+       "value": "0.0097",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=True)",
+       "category": "2^6",
+       "value": "0.0079",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=True)",
+       "category": "2^7",
+       "value": "0.0071",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "vLLM (eager=True)",
+       "category": "2^8",
+       "value": "0.0070",
+       "unit": "kWh",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 5",
+   "summary": "Figure 5 compares energy in kWh per 1024 samples of 64 output tokens across three GPUs (A100 80GB PCIe, A6000 Ada, A6000), each on a log-scale y-axis from roughly 0.004 to 0.12 kWh against batch size. Within every panel, PyTorch with compile=False is highest at small batch sizes, while vLLM with and without eager mode is lowest, and the curves converge at large batch sizes. The A100 panel reaches about 0.095 kWh at its smallest batch and about 0.004 kWh at the largest, and the A6000 panels show similar ranges with values near 0.007 to 0.009 kWh at large batches."
+  }
+ ]
+}

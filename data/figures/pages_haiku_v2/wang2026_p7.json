@@ -1,0 +1,218 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "wang2026",
+ "page": 7,
+ "seconds": 9.9,
+ "usage": {
+  "input": 7829,
+  "output": 2043,
+  "cost": 0.0018044,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "6 System Design",
+ "inventory": [
+  {
+   "label": "Figure 10",
+   "panel": "(a)",
+   "kind": "diagram",
+   "caption": "Figure 10. Page table mapping (a) after NandMmap, and (b) further after SramPrefetch.",
+   "bbox": [
+    0.52,
+    0.09,
+    0.92,
+    0.22
+   ],
+   "description": "Diagram of page table mapping after NandMmap in panel (a), showing a Program, NandMmap, Runtime and Indexing Metadata stack that points logical addresses to physical addresses 0xFF...01 and 0xFF...02 in a Page Table with valid bits. Panel (a) shows the initial state with two valid entries and zero-valid entries below; the figure is about HBF page table mapping in a flash-based KV and weight storage design. Headline: only two of the page table rows are valid (value 1) and the remaining rows are invalid (value 0) with dash physical addresses.",
+   "notes": "Labels 'Logical Address', 'The address of data unit', and 'Page Table' with column headers 'V.' and 'Physical Address'. Ellipsis '...' marks omitted rows.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "(a)",
+     "status": ""
+    },
+    {
+     "name": "Program",
+     "status": ""
+    },
+    {
+     "name": "NandMmap",
+     "status": ""
+    },
+    {
+     "name": "Runtime",
+     "status": ""
+    },
+    {
+     "name": "Indexing Metadata",
+     "status": ""
+    },
+    {
+     "name": "0xFF...01",
+     "status": ""
+    },
+    {
+     "name": "0xFF...02",
+     "status": ""
+    },
+    {
+     "name": "Logical Address",
+     "status": ""
+    },
+    {
+     "name": "Page Table",
+     "status": ""
+    },
+    {
+     "name": "The address of data unit",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Figure 10",
+   "panel": "(b)",
+   "kind": "diagram",
+   "caption": "Figure 10. Page table mapping (a) after NandMmap, and (b) further after SramPrefetch.",
+   "bbox": [
+    0.52,
+    0.09,
+    0.92,
+    0.22
+   ],
+   "description": "Diagram of page table mapping in panel (b), after SramPrefetch, showing the Page Table with physical addresses 0xFF...01 and 0xFF...02 still valid and a new entry 0xAA...11 initialized to HBF address and updated to SRAM address. Panel (b) shows the page table state with valid bits 1, 1, 0 and later 0, 1, 1 for the SRAM-address rows. Headline: the 0xAA...11 entry is the only SRAM-address entry and is marked with value 1 in the middle row.",
+   "notes": "Labels 'Initialized to HBF address' and 'Update to SRAM address' are rotated annotations. Ellipsis '...' marks omitted rows.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "(b)",
+     "status": ""
+    },
+    {
+     "name": "Page Table",
+     "status": ""
+    },
+    {
+     "name": "0xFF...01",
+     "status": ""
+    },
+    {
+     "name": "0xFF...02",
+     "status": ""
+    },
+    {
+     "name": "0xAA...11",
+     "status": ""
+    },
+    {
+     "name": "Initialized to HBF address",
+     "status": ""
+    },
+    {
+     "name": "Update to SRAM address",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Figure 11",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Figure 11. Page table mapping after GroupMmap and GroupArrange.",
+   "bbox": [
+    0.52,
+    0.27,
+    0.92,
+    0.38
+   ],
+   "description": "Diagram of page table mapping after GroupMmap and GroupArrange, showing KV Cache Objects from different requests (Object-1 with #1, #2, #3 and Object-2 with #4, #5) distributed across four Planes and mapped to HBF Addr entries and an HBM address. The page table lists five rows with valid bit 1 for HBF addresses #1, #4, #5, #3, #2 and one invalid row. Headline: page #2 is the only page mapped to HBM address because its plane is overloaded, with five valid entries in total.",
+   "notes": "Text 'Hyper Page' overlaid on plane cells; '#2 maps to an overloaded plane->offload to HBM' is a note under the planes. Legend-like green box labeled GroupMmap and blue box labeled GroupArrange.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "KV Cache Objects from different requests",
+     "status": ""
+    },
+    {
+     "name": "Object-1",
+     "status": ""
+    },
+    {
+     "name": "Object-2",
+     "status": ""
+    },
+    {
+     "name": "Plane Distribution",
+     "status": ""
+    },
+    {
+     "name": "Plane",
+     "status": ""
+    },
+    {
+     "name": "Hyper Page",
+     "status": ""
+    },
+    {
+     "name": "V.",
+     "status": ""
+    },
+    {
+     "name": "Physical Address",
+     "status": ""
+    },
+    {
+     "name": "HBF Addr - #1",
+     "status": "GroupMmap"
+    },
+    {
+     "name": "HBF Addr - #4",
+     "status": "GroupMmap"
+    },
+    {
+     "name": "HBF Addr - #5",
+     "status": "GroupMmap"
+    },
+    {
+     "name": "HBF Addr - #3",
+     "status": "GroupMmap"
+    },
+    {
+     "name": "HBF Addr - #2",
+     "status": "GroupMmap"
+    },
+    {
+     "name": "HBM Addr - #2",
+     "status": "GroupArrange"
+    },
+    {
+     "name": "GroupMmap",
+     "status": ""
+    },
+    {
+     "name": "GroupArrange",
+     "status": ""
+    },
+    {
+     "name": "#2 maps to an overloaded plane->offload to HBM",
+     "status": ""
+    }
+   ]
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 10",
+   "summary": "Figure 10 shows page table mapping in two panels: panel (a) after NandMmap with two valid physical entries 0xFF...01 and 0xFF...02, and panel (b) after SramPrefetch where a new entry 0xAA...11 is added and the HBF address is updated to an SRAM address. Values in the page table are valid bits (1 or 0) and hexadecimal physical addresses, not numeric units. The main difference between the panels is the addition of the SRAM-mapped entry in (b)."
+  },
+  {
+   "label": "Figure 11",
+   "summary": "Figure 11 is a single diagram showing page table mapping after GroupMmap and GroupArrange, with KV cache objects from different requests placed across four planes. Five HBF physical address rows are valid (1) and one row is invalid (0), and HBF page #2 is redirected to an HBM address because its plane is overloaded. Addresses are shown as labels rather than numeric units."
+  }
+ ]
+}

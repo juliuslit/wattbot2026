@@ -1,0 +1,137 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "johnson2026",
+ "page": 8,
+ "seconds": 12.6,
+ "usage": {
+  "input": 7830,
+  "output": 3245,
+  "cost": 0.0024055,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "4.2.3 Quality-Energy Pareto Frontier",
+ "inventory": [
+  {
+   "label": "Table 2",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 2: Proxy-estimated active inference energy per trial in the released matched comparison snapshot",
+   "bbox": [
+    0.11,
+    0.09,
+    0.89,
+    0.225
+   ],
+   "description": "Table 2 reports proxy-estimated active inference energy per trial in joules (J), with cost per query in dollars, overall pass rate in percent, and average output tokens for GPT-4o-mini and DeepSeek-Chat in the released matched comparison snapshot. GPT-4o-mini uses 0.0066 J per trial at a 6.97% overall pass rate with 20.3 average output tokens. DeepSeek-Chat uses 0.1134 J per trial, $0.000088 per query, a 6.87% pass rate and 20.6 output tokens at baseline, roughly 17 times the GPT-4o-mini energy.",
+   "notes": "Note: Energy values are proxy-estimated active inference energy per trial for relative comparison, not full datacenter lifecycle energy. At baseline (r=1.0), both models produce similar output lengths (~20 tokens). Under compression, DeepSeek exhibits strong output expansion (up to 798 tokens at r=0.3).",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Provider/Model",
+       "Energy (J)",
+       "Cost ($/query)",
+       "Overall Pass (%)",
+       "Avg Out Tokens"
+      ]
+     ],
+     "rows": [
+      [
+       "GPT-4o-mini",
+       "0.0066",
+       "$0.000019",
+       "6.97",
+       "20.3"
+      ],
+      [
+       "DeepSeek-Chat",
+       "0.1134",
+       "$0.000088",
+       "6.87",
+       "20.6 (baseline)"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Table 3",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 3: Effect of prompt compression on energy consumption (N=28,421 trials)",
+   "bbox": [
+    0.11,
+    0.54,
+    0.89,
+    0.69
+   ],
+   "description": "Table 3 gives the effect of prompt compression ratio (1.0 baseline, 0.7, 0.5, 0.3) on Pass@1 in percent, quality score, and percent change in energy for DeepSeek and GPT-4o-mini over N=28,421 trials. DeepSeek energy rises by +257% at r=0.7, +753% at r=0.5 and +2,140% at r=0.3 relative to baseline. GPT-4o-mini changes are +2.4%, \u201326% and +22%, and Pass@1 falls from 26.0% at baseline to between 0.1% and 1.5% under compression.",
+   "notes": "Note: The compression-energy relationship is provider-dependent in this reported comparison. DeepSeek shows large increases due to output expansion (798 tokens at r=0.3 vs. 21 at baseline), while GPT-4o-mini shows mixed effects including a reduction at r=0.5.",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Ratio",
+       "n",
+       "Pass@1 (%)",
+       "Quality Score",
+       "\u0394 Energy (DeepSeek)",
+       "\u0394 Energy (GPT)"
+      ]
+     ],
+     "rows": [
+      [
+       "1.0 (baseline)",
+       "4,001",
+       "26.0",
+       "0.62",
+       "N/A",
+       "N/A"
+      ],
+      [
+       "0.7",
+       "3,999",
+       "1.5",
+       "0.51",
+       "+257%",
+       "+2.4%"
+      ],
+      [
+       "0.5",
+       "3,997",
+       "0.1",
+       "0.37",
+       "+753%",
+       "\u201326%"
+      ],
+      [
+       "0.3",
+       "3,996",
+       "0.2",
+       "0.29",
+       "+2,140%",
+       "+22%"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Table 2",
+   "summary": "Table 2 compares GPT-4o-mini and DeepSeek-Chat on proxy-estimated active inference energy per trial in joules, cost per query in dollars, overall pass percentage, and average output tokens. GPT-4o-mini consumes 0.0066 J against 0.1134 J for DeepSeek-Chat at baseline, while their pass rates (6.97% and 6.87%) and output lengths (about 20 tokens) are similar. The note states the energy figures are relative proxies, not full lifecycle energy."
+  },
+  {
+   "label": "Table 3",
+   "summary": "Table 3 shows how prompt compression ratio (1.0, 0.7, 0.5, 0.3) changes Pass@1 in percent, quality score, and percent energy change for DeepSeek and GPT-4o-mini over 28,421 trials. DeepSeek energy increases sharply under compression, reaching +2,140% at r=0.3, whereas GPT-4o-mini shows +2.4%, \u201326% and +22% changes. Pass@1 drops from 26.0% at baseline to 0.1% to 1.5% under compression."
+  }
+ ]
+}

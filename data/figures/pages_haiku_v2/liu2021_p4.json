@@ -1,0 +1,274 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "liu2021",
+ "page": 4,
+ "seconds": 13.8,
+ "usage": {
+  "input": 7827,
+  "output": 2065,
+  "cost": 0.0018152,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "",
+ "inventory": [
+  {
+   "label": "Table I",
+   "panel": "",
+   "kind": "table",
+   "caption": "Accuracy of FQ-BERT and baseline BERT.",
+   "bbox": [
+    0.06,
+    0.125,
+    0.5,
+    0.165
+   ],
+   "description": "Table I reports accuracy in percent on SST-2, MNLI and MNLI-m for baseline BERT and FQ-BERT, along with weight/activation bit-width and compression ratio. BERT uses 32/32 bits and reaches 92.32 on SST-2, 84.19 on MNLI and 83.97 on MNLI-m at a 1\u00d7 ratio. FQ-BERT uses 4/8 bits and reaches 91.51 on SST-2, 81.11 on MNLI and 80.36 on MNLI-m, a 7.94\u00d7 compression ratio.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "",
+       "w/a",
+       "SST-2",
+       "MNLI",
+       "MNLI-m",
+       "Comp. Ratio"
+      ]
+     ],
+     "rows": [
+      [
+       "BERT",
+       "32/32",
+       "92.32",
+       "84.19",
+       "83.97",
+       "1\u00d7"
+      ],
+      [
+       "FQ-BERT",
+       "4/8",
+       "91.51",
+       "81.11",
+       "80.36",
+       "7.94\u00d7"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Table II",
+   "panel": "",
+   "kind": "table",
+   "caption": "Ablation study of quantization for different parts of BERT.",
+   "bbox": [
+    0.06,
+    0.185,
+    0.5,
+    0.292
+   ],
+   "description": "Table II is an ablation study of which BERT parts are quantized (w/a, scale, softmax, layer norm) against accuracy in percent. Accuracy is 92.32 with nothing quantized, falls to 91.63 when w/a is quantized, 91.28 when scale is added, rises to 91.86 when softmax is added, and is 91.51 with all parts quantized. The lowest accuracy is 91.28 and the highest quantized result is 91.86.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "w/a",
+       "scale",
+       "softmax",
+       "layer norm",
+       "accuracy"
+      ]
+     ],
+     "rows": [
+      [
+       "-",
+       "-",
+       "-",
+       "-",
+       "92.32"
+      ],
+      [
+       "\u2713",
+       "-",
+       "-",
+       "-",
+       "91.63"
+      ],
+      [
+       "\u2713",
+       "\u2713",
+       "-",
+       "-",
+       "91.28"
+      ],
+      [
+       "\u2713",
+       "\u2713",
+       "\u2713",
+       "-",
+       "91.86"
+      ],
+      [
+       "\u2713",
+       "\u2713",
+       "\u2713",
+       "\u2713",
+       "91.51"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Table III",
+   "panel": "",
+   "kind": "table",
+   "caption": "Resource consumption and latency for different number of PEs and Multipliers in BIM. The number of PUs is 12.",
+   "bbox": [
+    0.51,
+    0.085,
+    0.945,
+    0.215
+   ],
+   "description": "Table III lists FPGA resource consumption (BRAM18K, DSP48E, FF, LUT) and latency in ms for different numbers of PEs and multipliers in BIM on ZCU102 and ZCU111 with 12 PUs. The ZCU102 full device has 1824 BRAM18K, 2520 DSP48E and 274080 LUT, while configuration (8, 16) uses 838 BRAM18K and 1751 DSP48E with 43.89 ms latency. The ZCU111 configuration (16, 16) has the lowest latency at 23.79 ms and uses 3287 DSP48E, against 4272 DSP48E for the full ZCU111 device.",
+   "notes": "*Some memory are implemented using URAM, which are not reported",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "(N, M)",
+       "BRAM18K",
+       "DSP48E",
+       "FF",
+       "LUT",
+       "Latency(ms)"
+      ]
+     ],
+     "rows": [
+      [
+       "ZCU102",
+       "1824",
+       "2520",
+       "548160",
+       "274080",
+       "-"
+      ],
+      [
+       "(8, 16)",
+       "838",
+       "1751",
+       "124433",
+       "123157",
+       "43.89"
+      ],
+      [
+       "(16, 8)",
+       "877",
+       "1671",
+       "151010",
+       "154192",
+       "45.35"
+      ],
+      [
+       "ZCU111",
+       "2160",
+       "4272",
+       "850560",
+       "425280",
+       "-"
+      ],
+      [
+       "(16, 16)",
+       "679*",
+       "3287",
+       "201469",
+       "189724",
+       "23.79"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Table IV",
+   "panel": "",
+   "kind": "table",
+   "caption": "Performance comparison on CPU, GPU and FPGA.",
+   "bbox": [
+    0.51,
+    0.27,
+    0.945,
+    0.325
+   ],
+   "description": "Table IV compares latency in ms, power in W and fps/W for CPU, GPU, ZCU102 and ZCU111 platforms. The CPU latency is 145.06 ms at 65 W, and the GPU latency is 27.84 ms at 143 W. ZCU111 has the best efficiency at 3.18 fps/W, against 0.11 fps/W for CPU and 0.25 fps/W for GPU.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "",
+       "CPU",
+       "GPU",
+       "ZCU102",
+       "ZCU111"
+      ]
+     ],
+     "rows": [
+      [
+       "Latency(ms)",
+       "145.06",
+       "27.84",
+       "43.89",
+       "23.79"
+      ],
+      [
+       "Power(W)",
+       "65",
+       "143",
+       "9.8",
+       "13.2"
+      ],
+      [
+       "fps/W",
+       "0.11",
+       "0.25",
+       "2.32",
+       "3.18"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Table I",
+   "summary": "Table I compares BERT (32/32 bits) and FQ-BERT (4/8 bits) on SST-2, MNLI and MNLI-m accuracy in percent. FQ-BERT loses about 0.8 to 3.6 points while reaching a 7.94\u00d7 compression ratio."
+  },
+  {
+   "label": "Table II",
+   "summary": "Table II shows accuracy in percent as parts of BERT are progressively quantized (w/a, scale, softmax, layer norm). Accuracy drops from 92.32 to a low of 91.28 and then recovers to 91.86 when softmax is added."
+  },
+  {
+   "label": "Table III",
+   "summary": "Table III gives FPGA resource counts and latency in ms for ZCU102 and ZCU111 under different PE and multiplier configurations. Latency ranges from 43.89 ms on ZCU102 to 23.79 ms on ZCU111, and DSP usage is high on both devices."
+  },
+  {
+   "label": "Table IV",
+   "summary": "Table IV compares CPU, GPU and FPGA platforms by latency in ms, power in W and fps/W. The ZCU111 FPGA is fastest at 23.79 ms and most efficient at 3.18 fps/W, against 145.06 ms and 0.11 fps/W for CPU."
+  }
+ ]
+}

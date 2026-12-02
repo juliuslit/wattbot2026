@@ -1,0 +1,83 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "bakhtiarifard2022",
+ "page": 9,
+ "seconds": 10.4,
+ "usage": {
+  "input": 7835,
+  "output": 2188,
+  "cost": 0.0018775,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "E.2. Multi-objective Optimization Baselines",
+ "inventory": [
+  {
+   "label": "Algorithm 1",
+   "panel": "",
+   "kind": "image",
+   "caption": "Algorithm 1 SEMOA for NAS strategy",
+   "bbox": [
+    0.088,
+    0.09,
+    0.484,
+    0.254
+   ],
+   "description": "This is the pseudocode listing of Algorithm 1, the SEMOA evolutionary procedure for the NAS strategy, with its input (objective f = (f1,...,fm), maximum number of iterations n) and output (set of non-dominated solutions P). The nine numbered steps cover initializing P with random architectures, discarding dominated solutions with ndom, looping over iterations, sampling with LinearRankSample, perturbing and evaluating architectures, and returning P. No numeric values or units appear; the key terms are non-dominated solutions, Pareto front, neural architecture search, and iterations.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Procedure 2",
+   "panel": "",
+   "kind": "image",
+   "caption": "Procedure 2 Perturb(O)",
+   "bbox": [
+    0.088,
+    0.284,
+    0.484,
+    0.482
+   ],
+   "description": "This is the pseudocode listing of Procedure 2, Perturb(O), which modifies a set of architectures O using variation probabilities p_edge for edges and p_node for nodes. The eleven numbered steps loop over the adjacency matrices M_A and their entries, flipping each entry with probability p_edge, then loop over labels L_A and change each label with probability p_node, repeating until M_A has changed. The output is the modified architecture set O*. No numeric values are printed; the key terms are edge flip probability, node label change probability, mutation, and architecture perturbation.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Procedure 3",
+   "panel": "",
+   "kind": "image",
+   "caption": "Procedure 3 LinearRankSample(P, \u03bb)",
+   "bbox": [
+    0.088,
+    0.511,
+    0.484,
+    0.798
+   ],
+   "description": "This is the pseudocode listing of Procedure 3, LinearRankSample(P, \u03bb), which selects \u03bb elements from a candidate set P using hypervolume contributions with reference point r and preference parameter \u03b7+ in [1, 2]. The steps always add the extremes of each objective, compute and sort contributing hypervolume \u0394_r(x, P), and define a discrete rank probability \u03c0_i = (1/|P|)(\u03b7+ \u2212 2(\u03b7+ \u2212 1)(i\u22121)/(|P|\u22121)) for the i-th largest contributor. The remaining \u03bb \u2212 m points are drawn at random from \u03c0. The key terms are linear rank selection, contributing hypervolume, and the reference point.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Algorithm 1",
+   "summary": "Algorithm 1 gives the pseudocode for SEMOA, a multi-objective evolutionary search for neural architecture search (NAS) strategies. It runs n iterations over a population P, using LinearRankSample to pick parents, Perturb to change architectures, and ndom to keep only non-dominated points. It has no numeric results; its inputs are the objective vector f and the iteration budget n."
+  },
+  {
+   "label": "Procedure 2",
+   "summary": "Procedure 2 is the Perturb(O) mutation routine that changes architectures using variation probabilities p_edge for edges and p_node for node labels. It loops over the adjacency matrices and their entries and labels, repeating until the matrix changes. Its probabilities are symbolic, with no numeric values printed."
+  },
+  {
+   "label": "Procedure 3",
+   "summary": "Procedure 3 is LinearRankSample(P, \u03bb), which selects \u03bb candidate solutions by contributing hypervolume with reference point r and preference parameter \u03b7+ in [1, 2]. It always keeps the per-objective extremes, then draws the remaining points with rank-based probabilities \u03c0_i. The procedure contains only symbolic formulas and no numeric measurements."
+  }
+ ]
+}

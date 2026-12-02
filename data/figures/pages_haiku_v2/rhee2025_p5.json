@@ -1,0 +1,678 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "rhee2025",
+ "page": 5,
+ "seconds": 32.8,
+ "usage": {
+  "input": 7830,
+  "output": 9059,
+  "cost": 0.0053125,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "VI. Evaluations",
+ "inventory": [
+  {
+   "label": "TABLE I",
+   "panel": "",
+   "kind": "table",
+   "caption": "TABLE I: Comparison of GPU, HPU specification",
+   "bbox": [
+    0.156,
+    0.058,
+    0.836,
+    0.178
+   ],
+   "description": "Table I compares the specifications of the NVIDIA L40S GPU, H100 NVL GPU, the proposed HPU, and the HPU Prototype. It lists memory bandwidth in GB/s, memory capacity in GB, FP16 TFLOPS, performance per bandwidth, network interface, TDP in watts and form factor. The HPU has the highest memory bandwidth at 4,900 GB/s and 144 GB capacity, while the HPU Prototype has only 460 GB/s, 16 GB and 0.5 FP16 TFLOPS. The L40S has the highest Performance/BW ratio at 419 and the HPU is rated at 120 W TDP.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Description",
+       "L40S",
+       "H100 NVL",
+       "HPU",
+       "HPU Prototype"
+      ]
+     ],
+     "rows": [
+      [
+       "Memory BW (GB/s)",
+       "864",
+       "3,900",
+       "4,900",
+       "460"
+      ],
+      [
+       "Memory Capacity (GB)",
+       "48",
+       "96",
+       "144",
+       "16"
+      ],
+      [
+       "Performance (FP16 TFLOPS)",
+       "362.1",
+       "835.5",
+       "39.3",
+       "0.5"
+      ],
+      [
+       "Performance/BW",
+       "419",
+       "213",
+       "8",
+       "1"
+      ],
+      [
+       "Network",
+       "PCIe 4.0 x8 16GB/s",
+       "NVLink 900GB/s",
+       "PCIe 5.0 x16 64GB/s",
+       "PCIe 4.0 x8 16GB/s"
+      ],
+      [
+       "TDP (Watt)",
+       "350",
+       "400",
+       "120",
+       "150"
+      ],
+      [
+       "Form Factor",
+       "PCIe FHFL",
+       "PCIe FHFL",
+       "PCIe FHHL",
+       "PCIe FHHL"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Fig. 6",
+   "panel": "",
+   "kind": "image",
+   "caption": "Fig. 6: The real-world heterogeneous server system configured with a GPU and 4 HPU prototypes, identical to the system setup shown in Fig. 2.",
+   "bbox": [
+    0.119,
+    0.203,
+    0.447,
+    0.443
+   ],
+   "description": "Fig. 6 is a photograph of the real-world heterogeneous server system with one GPU and four HPU prototype FPGA cards. Yellow labels mark the GPU, the HPU x4 group with HPU0, HPU1 and HPU2 boxed together and HPU3 boxed separately, plus the DRAM and Host CPU regions of the motherboard. No numbers or units are shown in the photograph.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "GPU",
+     "status": ""
+    },
+    {
+     "name": "HPU x4",
+     "status": ""
+    },
+    {
+     "name": "HPU0",
+     "status": ""
+    },
+    {
+     "name": "HPU1",
+     "status": ""
+    },
+    {
+     "name": "HPU2",
+     "status": ""
+    },
+    {
+     "name": "HPU3",
+     "status": ""
+    },
+    {
+     "name": "DRAM",
+     "status": ""
+    },
+    {
+     "name": "Host CPU",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 7",
+   "panel": "(a) LLM inference performance GPU only system vs. GPU-HPU prototype heterogeneous system.",
+   "kind": "chart_panel",
+   "caption": "(a) LLM inference performance GPU only system vs. GPU-HPU prototype heterogeneous system.",
+   "bbox": [
+    0.506,
+    0.208,
+    0.913,
+    0.309
+   ],
+   "description": "Grouped bar chart of LLM inference throughput normalized to the GPU-only L40S baseline, in normalized throughput (no unit printed), for batch sizes 8, 16, 32 and 64. It compares GPU(L40S) alone with GPU+1HPU, GPU+2HPU and GPU+4HPU heterogeneous systems. The GPU+4HPU bar at batch 64 is the largest at 4.1, while batch 8 values stay between 0.8 and 1.0 and several configurations run out of memory (OoM).",
+   "notes": "Y axis labelled Normalized Throughput, scale 0.0 to 5.0. X marks with OoM labels show out-of-memory configurations: GPU(L40S) and GPU+1HPU at Batch 32, and GPU(L40S), GPU+1HPU and GPU+2HPU at Batch 64.",
+   "charts": [
+    {
+     "chart_type": "grouped bar",
+     "x_axis": {
+      "name": "Batch",
+      "unit": "",
+      "range": "Batch 8 to Batch 64"
+     },
+     "y_axis": {
+      "name": "Normalized Throughput",
+      "unit": "",
+      "range": "0.0 to 5.0"
+     },
+     "categories": [
+      "Batch 8",
+      "Batch 16",
+      "Batch 32",
+      "Batch 64"
+     ],
+     "series": [
+      "GPU(L40S)",
+      "GPU+1HPU",
+      "GPU+2HPU",
+      "GPU+4HPU"
+     ],
+     "grid": [
+      {
+       "series": "GPU(L40S)",
+       "category": "Batch 8",
+       "value": "0.8",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "GPU+1HPU",
+       "category": "Batch 8",
+       "value": "0.9",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "GPU+2HPU",
+       "category": "Batch 8",
+       "value": "1.0",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "GPU+4HPU",
+       "category": "Batch 8",
+       "value": "1.0",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "GPU(L40S)",
+       "category": "Batch 16",
+       "value": "1.0",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "GPU+1HPU",
+       "category": "Batch 16",
+       "value": "1.3",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "GPU+2HPU",
+       "category": "Batch 16",
+       "value": "1.7",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "GPU+4HPU",
+       "category": "Batch 16",
+       "value": "1.9",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "GPU(L40S)",
+       "category": "Batch 32",
+       "value": "",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "GPU+1HPU",
+       "category": "Batch 32",
+       "value": "",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "GPU+2HPU",
+       "category": "Batch 32",
+       "value": "2.4",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "GPU+4HPU",
+       "category": "Batch 32",
+       "value": "2.9",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "GPU(L40S)",
+       "category": "Batch 64",
+       "value": "",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "GPU+1HPU",
+       "category": "Batch 64",
+       "value": "",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "GPU+2HPU",
+       "category": "Batch 64",
+       "value": "",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "GPU+4HPU",
+       "category": "Batch 64",
+       "value": "4.1",
+       "unit": "",
+       "source": "printed"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 7",
+   "panel": "(b) Execution time breakdown of generation stage.",
+   "kind": "chart_panel",
+   "caption": "(b) Execution time breakdown of generation stage.",
+   "bbox": [
+    0.506,
+    0.325,
+    0.913,
+    0.44
+   ],
+   "description": "Stacked bar chart of the elapsed time ratio in percent of the generation stage, split into Attention, Linear and Network segments for GPU(L40S) and GPU-HPU configurations at batch sizes 8, 16, 32 and 64. Attention dominates most bars, reaching 78.2 percent for GPU(L40S) at batch 16 and falling to 30.1 percent for GPU+4HPU at batch 8. Network overhead is largest at 15.6 percent for GPU+4HPU at batch 8, while Linear reaches 54.2 percent in the same configuration.",
+   "notes": "Y axis labelled Elapsed time ratio (%), scale 0 to 100. Each bar totals 100 percent; the printed numbers are segment shares in percent.",
+   "charts": [
+    {
+     "chart_type": "stacked bar",
+     "x_axis": {
+      "name": "Configuration grouped by batch",
+      "unit": "",
+      "range": "Batch 8 to Batch 64"
+     },
+     "y_axis": {
+      "name": "Elapsed time ratio",
+      "unit": "%",
+      "range": "0 to 100"
+     },
+     "categories": [
+      "GPU(L40S)",
+      "GPU +1HPU",
+      "GPU +2HPU",
+      "GPU +4HPU",
+      "GPU(L40S)",
+      "GPU +1HPU",
+      "GPU +2HPU",
+      "GPU +4HPU",
+      "GPU +2HPU",
+      "GPU +4HPU",
+      "GPU +4HPU"
+     ],
+     "series": [
+      "Attention",
+      "Linear",
+      "Network"
+     ],
+     "grid": [
+      {
+       "series": "Attention",
+       "category": "GPU(L40S)",
+       "value": "61.2",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "Linear",
+       "category": "GPU(L40S)",
+       "value": "38.8",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "Network",
+       "category": "GPU(L40S)",
+       "value": "0",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "total",
+       "category": "GPU(L40S)",
+       "value": "100",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Attention",
+       "category": "GPU +1HPU",
+       "value": "44.6",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "Linear",
+       "category": "GPU +1HPU",
+       "value": "44.8",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "Network",
+       "category": "GPU +1HPU",
+       "value": "10.6",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "total",
+       "category": "GPU +1HPU",
+       "value": "100",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Attention",
+       "category": "GPU +2HPU",
+       "value": "33.8",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "Linear",
+       "category": "GPU +2HPU",
+       "value": "53.8",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "Network",
+       "category": "GPU +2HPU",
+       "value": "12.4",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "total",
+       "category": "GPU +2HPU",
+       "value": "100",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Attention",
+       "category": "GPU +4HPU",
+       "value": "30.1",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "Linear",
+       "category": "GPU +4HPU",
+       "value": "54.2",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "Network",
+       "category": "GPU +4HPU",
+       "value": "15.6",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "total",
+       "category": "GPU +4HPU",
+       "value": "100",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Attention",
+       "category": "GPU(L40S)",
+       "value": "78.2",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "Linear",
+       "category": "GPU(L40S)",
+       "value": "21.8",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "Network",
+       "category": "GPU(L40S)",
+       "value": "0",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "total",
+       "category": "GPU(L40S)",
+       "value": "100",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Attention",
+       "category": "GPU +1HPU",
+       "value": "59.6",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "Linear",
+       "category": "GPU +1HPU",
+       "value": "33.3",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "Network",
+       "category": "GPU +1HPU",
+       "value": "7.1",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "total",
+       "category": "GPU +1HPU",
+       "value": "100",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Attention",
+       "category": "GPU +2HPU",
+       "value": "44.6",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "Linear",
+       "category": "GPU +2HPU",
+       "value": "45.8",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "Network",
+       "category": "GPU +2HPU",
+       "value": "9.5",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "total",
+       "category": "GPU +2HPU",
+       "value": "100",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Attention",
+       "category": "GPU +4HPU",
+       "value": "39.5",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "Linear",
+       "category": "GPU +4HPU",
+       "value": "50.0",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "Network",
+       "category": "GPU +4HPU",
+       "value": "10.6",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "total",
+       "category": "GPU +4HPU",
+       "value": "100",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Attention",
+       "category": "GPU +2HPU",
+       "value": "58.4",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "Linear",
+       "category": "GPU +2HPU",
+       "value": "33.5",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "Network",
+       "category": "GPU +2HPU",
+       "value": "8.1",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "total",
+       "category": "GPU +2HPU",
+       "value": "100",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Attention",
+       "category": "GPU +4HPU",
+       "value": "49.5",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "Linear",
+       "category": "GPU +4HPU",
+       "value": "41.5",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "Network",
+       "category": "GPU +4HPU",
+       "value": "9.0",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "total",
+       "category": "GPU +4HPU",
+       "value": "100",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Attention",
+       "category": "GPU +4HPU",
+       "value": "56.2",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "Linear",
+       "category": "GPU +4HPU",
+       "value": "33.0",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "Network",
+       "category": "GPU +4HPU",
+       "value": "10.8",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "total",
+       "category": "GPU +4HPU",
+       "value": "100",
+       "unit": "%",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "TABLE I",
+   "summary": "Table I compares GPU and HPU specifications across L40S, H100 NVL, HPU and HPU Prototype columns. Memory bandwidth is given in GB/s, with values from 460 for the prototype to 4,900 for the HPU, and FP16 performance in TFLOPS, from 0.5 to 835.5. The HPU is listed with a TDP of 120 W, while the L40S has the highest Performance/BW ratio at 419."
+  },
+  {
+   "label": "Fig. 6",
+   "summary": "Fig. 6 is a photograph of the real-world server with one GPU and four HPU prototype cards, labelled HPU x4, HPU0 to HPU3, DRAM and Host CPU. It shows no numeric values. It is identical to the system setup referenced in Fig. 2."
+  },
+  {
+   "label": "Fig. 7",
+   "summary": "Panel (a) plots normalized LLM inference throughput in normalized units for GPU(L40S) against GPU+1HPU, GPU+2HPU and GPU+4HPU at batch 8 to 64, where the GPU+4HPU at batch 64 reaches 4.1 and some configurations are out of memory. Panel (b) plots elapsed time ratio in percent for the generation stage, split into Attention, Linear and Network, where Attention share falls as HPU count grows at batch 8 from 61.2 to 30.1 percent. Network shares in panel (b) range from 7.1 to 15.6 percent for the HPU configurations."
+  }
+ ]
+}

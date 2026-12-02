@@ -1,0 +1,601 @@
+# **Mélange: Cost Efficient Large Language Model Serving by Exploiting GPU Heterogeneity** 
+
+**Tyler Griggs**<sup>_∗_</sup> **Xiaoxuan Liu**<sup>_∗_</sup> **Jiaxiang Yu Doyoung Kim** UC Berkeley UC Berkeley National University of Singapore UC Berkeley **Wei-Lin Chiang Alvin Cheung Ion Stoica** UC Berkeley UC Berkeley UC Berkeley 
+
+## **Abstract** 
+
+Large language models (LLMs) are increasingly integrated into many online services, yet they remain cost-prohibitive to deploy due to the requirement of expensive GPU instances. Prior work has addressed the high cost of LLM serving by improving the inference engine, but less attention has been given to selecting the most cost-efficient GPU type(s) for a specific LLM service. There is a large and growing landscape of GPU types and, within these options, higher cost does not always lead to increased performance. Instead, through a comprehensive investigation, we find that three key LLM service characteristics (request size, request rate, SLO) strongly influence GPU cost efficiency, and differing GPU types are most cost efficient for differing LLM service settings. As a result, the most cost-efficient allocation for a given service is typically a _mix_ of heterogeneous GPU types. Based on this analysis, we introduce Mélange, a GPU allocation framework that navigates these diverse LLM service characteristics and heterogeneous GPU option space to automatically and efficiently derive the minimal-cost GPU allocation for a given LLM service. We formulate the GPU allocation task as a cost-aware bin packing problem where GPUs are bins and items are slices of the service workload. Our formulation’s constraints account for a service’s unique characteristics, allowing Mélange to be _flexible_ to support diverse service settings and _heterogeneity-aware_ to adapt the GPU allocation to a specific service. Compared to using only a single GPU type, Mélange reduces deployment costs by up to 77% in conversational settings, 33% in document-based settings, and 51% in a mixed setting. 
+
+## **1 Introduction** 
+
+Large language models (LLMs) [35, 43, 44] are increasingly integrated into many online services, including search engines [37, 24], chatbots [34], and virtual assistants [28, 47, 48]. These services are often hosted by deploying models on cloud resources. However, deploying LLMs is expensive. The substantial size and computational demands of LLMs require the use of costly hardware accelerators, typically GPUs<sup>2</sup> For example, serving Llama2-70b at BF16 precision requires 2 NVIDIA A100-80GB GPUs, which costs over $5 _,_ 200 per month in on-demand rental costs on major cloud platforms. 
+
+Prior work [8, 16, 54, 57, 60] addresses the high cost of LLM serving by focusing on inference throughput, but less attention has been given to selecting the most cost-efficient GPU type(s) for a specific LLM service. The large and growing landscape of hardware accelerators — ranging from NVIDIA GPUs [33] and AMD GPUs [45] to Google TPUs [17], CPUs [23], and others [4] — offers 
+
+> _∗_ Equal contribution 
+
+> 2For brevity, we use “accelerator” and “GPU” interchangeably in this work. 
+
+Preprint. Under review. 
+
+a wide array of choices with varying performance specifications and on-demand cloud costs. Within these hardware options, higher cost does not always lead to increased performance. To investigate this phenomenon further, we examine GPU _cost efficiency_ , defined based on common pricing models [34] as the number of input and output tokens processed per dollar cost ( **T/$** ) of on-demand cloud GPUs. We find that GPU cost efficiency is determined by three key LLM service characteristics: 
+
+1. **Request Size:** An LLM request’s size is made up of its input and output token lengths. For small request sizes, lower-end GPUs generally produce greater T/$ than high-end GPUs. 
+
+2. **Request Rate:** To maximize utilization, provisioned GPU capacity should align with request volume. At low request rates, services can reduce costs by right-sizing from expensive high-end GPUs to cheap low-end GPUs. Further, leveraging a _mix_ of GPU types facilitates finer-grained resource scaling to better match request volume. 
+
+3. **Service-level Objective:** Services typically establish latency SLOs to ensure service quality. Because low-end GPUs generally incur higher latency than high-end GPUs, high-end GPUs are required for stringent SLOs while low-end GPUs can reduce costs in loose-SLO settings. 
+
+Consider a GPU allocation strategy that integrates each of the three observations above: high-cost A100 GPUs handle large requests and meet stringent SLOs, but lower-cost A10G GPUs serve smaller requests ( **1** ) and looser SLOs ( **3** ) at higher T/$. Then, during periods of low service activity, the service right-sizes to the even-cheaper L4 GPU to maintain service availability at lowest cost ( **2** ). Consequently, we find that GPU _heterogeneity_ presents opportunities for increasing GPU cost efficiency, but such opportunities are highly dependent on LLM service characteristics. The key challenge, then, is creating a GPU allocation framework that can navigate the diversity of LLM services (request sizes, request rates, latency SLOs) and GPU types to find the optimal GPU allocation. 
+
+
+
+Figure 1: **Mélange framework.** 
+
+We present _Mélange_<sup>3</sup> (Fig. 1), a GPU allocation framework that derives the minimal-cost GPU allocation for a given LLM service. In Mélange, each GPU type ( `1a` ) passes through a one-time offline profiling step ( `2` ) to measure GPU performance across request sizes and rates. Then, given the profiling results and an LLM service definition ( `1b` ), Mélange’s objective is to choose a GPU allocation for the service workload that minimizes cost. This task is a natural application of the cost-aware bin packing problem, where bins are GPUs and items are slices of the workload. We formulate the problem as an integer linear program (ILP) and efficiently solve with an off-the-shelf solver ( `3` ). Upon solution, Mélange produces the GPU allocation that can serve the LLM service at minimal cost while adhering to the service SLO ( `4` ). 
+
+Mélange’s strength stems from two key properties. First, it is _heterogeneity-aware_ . Our analysis shows that request size, request rate, and SLOs jointly impact cost efficiency, but their impacts differ for each GPU type. Mélange’s profiling and ILP formulation account for each of these dimensions, enabling efficient navigation of heterogeneous GPU types given a service specification. Second, Mélange is _flexible_ . The inputs ( `1a` , `1b` ) can be flexibly modified to include new generations of GPUs or alternative definitions of SLO, ensuring Mélange is effective for diverse services. Further, to the best of our knowledge, Mélange is the first GPU allocation framework that utilizes multiple GPU types for LLM serving. In summary, this paper makes the following contributions: 
+
+- We analyze three key LLM service characteristics and their influence on GPU cost efficiency: request size, request rate, and latency SLO (§ 4). 
+
+> 3Mélange is French for “mixture” 
+
+2 
+
+- We introduce Mélange, an allocation framework that automatically derives the minimal-cost GPU allocation for a given LLM service while satisfying an SLO requirement (§ 5). 
+
+- We evaluate Mélange across four GPU types—NVIDIA L4, A10G, A100, and H100. Mélange reduces costs by 9-77% for short-context tasks (interactive chats), 2-33% for long-context tasks (document-based), and 4-51% in mixed-context workloads (§ 6). 
+
+## **2 Related Work** 
+
+### **2.1 LLM Inference Optimization** 
+
+A significant body of research has focused on optimizing LLM inference efficiency. One stream concentrates on memory optimization, particularly through improved key-value cache reuse [56] and management strategies [19]. Another avenue seeks to minimize latency, such as scheduling optimization [51, 1, 46], speculative decoding [20, 18], kernel optimization [8, 40] and early exiting [41, 59]. Additional optimizations include quantization [10, 21, 49, 50] and sparsification [9, 52]. Instead of altering inference logic, our work assumes a fixed inference engine configuration and concentrates on reducing LLM deployment costs by choosing cost-effective GPU instance types. 
+
+### **2.2 Machine Learning with Cloud Resources** 
+
+Recent studies have explored various strategies for reducing the cost of machine learning (ML) inference or training. Several focus on utilizing spot instances [42, 12, 53, 11], which is complementary to our work. Other work targets deployment on heterogeneous resources [5, 6, 30, 26, 27], but focuses primarily on model training rather than serving. Also, lveraging serverless instances for inference cost reduction has been examined in [2]. Nonetheless, these prior work predominantly concentrate on machine learning prior to the advent of LLMs, which we show to have unique characteristics that significantly impact cost efficiency. More recent studies, such as [25, 15], focus on LLMs, but they propose strategies for reducing costs via optimal migration plans and parallelism with heterogeneous resources. They do not identify key LLM service characteristics that impact cost efficiency and consider them in GPU deployment, which our work highlights. Another line of work [58, 36] explores splitting LLM inference into its two phases (prefill and decode) and performing the two phases on separate nodes, perhaps with different GPU types. Our work shows that, even within a phase, the best GPU type can change based on LLM service specifications. 
+
+## **3 Background** 
+
+### **3.1 LLM Request Size Variance** 
+
+
+
+<!-- Start of picture text -->
+85X<br>(a) LLaMA-7B (b) LLaMA-70B<br><!-- End of picture text -->
+
+Figure 2: Request latency of different input/output lengths on A100-80G. 
+
+Unlike traditional machine learning workloads, LLM tasks exhibit significant variance in _request sizes_ , defined by input and output lengths. For example, ResNet [13] requires a fixed-dimension input (image size) and generates a fixed-dimension output (classification size). Conversely, transformerbased language models are flexible to support variable-length prompts and produce variable-length generation sequences. For instance, Figure 10 illustrates the request size distributions of Chatbot Arena, demonstrating the extensive diversity of request sizes in practical scenarios. As a result, high 
+
+3 
+
+
+
+
+
+
+
+<!-- Start of picture text -->
+(a) Equivalent input and output lengths (b) Input and output lengths vary independently<br><!-- End of picture text -->
+
+Figure 3: Figure (a) depicts A10G and A100’s relative T/$ across request sizes. Figure (b) expands (a) into separate input and output length dimensions. Tile colors indicate which GPU achieves higher T/$, and values represent the percent increase of T/$ relative to the less cost efficient GPU. 
+
+variance in request sizes introduces significant variation in request latency. As illustrated in Figure 2, request latency can increase by 110 _×_ when the input/output length expands from 25 tokens to 2000 tokens for the Llama2-7B model served on an A100 GPU. Consequently, it is crucial to recognize that LLM requests, unlike non-autoregressive models, impose varied loads on GPU resources. 
+
+## **4 GPU Cost Efficiency Analysis** 
+
+In this section, we analyze GPU cost efficiency for LLM services by serving Llama2-7b on NVIDIA A100 [32] and A10G [31] as a representative example. We show that GPU cost efficiency is influenced by three key LLM service characteristics: request size (§ 4.2), latency SLO (§ 4.3), and request rate (§ 4.4). For each characteristic, we demonstrate opportunities to exploit the heterogeneity of GPU types to increase cost efficiency and reduce deployment cost. Each plot is tagged with the request size, request rate, and SLO used to generate the plot. We use vLLM-0.2.7 as the serving engine [19]. 
+
+### **4.1 Definitions** 
+
+**Service-level Objective (SLO).** SLOs are performance targets that define the acceptable quality of service, and a specific SLO varies according to the service’s interactivity needs. As in prior work [19, 58, 51], we use the average _Time Per Output Token (TPOT)_ as our SLO. TPOT is determined by dividing request latency by the number of generated tokens. SLOs are application dependent: in-line code editors (e.g., GitHub Copilot [28]) require tight latency deadlines to suggest real-time code additions, whereas summarization services may permit additional processing time. There are other common definitions of SLO, such as time to first token and request latency, and Mélange is flexible to support these and other alternative definitions of SLO. 
+
+**Cost Efficiency Metric.** We use _tokens per dollar_ (T/$) to measure GPU cost efficiency, calculated by summing input and output tokens and dividing the total by the GPU’s on-demand rental cost for a given time period. Cost models are orthogonal to Mélange; we chose this cost model for its simplicity, but cost efficiency can be computed with alternative formulations without affecting Mélange’s efficacy. In general, we derive T/$ by finding the input and output token rates while at the highest GPU saturation for which TPOT still meets a specified SLO. 
+
+### **4.2 Request Size and Cost Efficiency** 
+
+Unlike many traditional DNNs, LLMs exhibit significant variance in model request sizes (input and output lengths) [36]. In this section, we show that request size variance influences GPU cost efficiency and can even determine which GPU is most cost efficient. 
+
+**Experiment:** We serve Llama2-7b on A10G and A100 GPUs, and derive each GPU’s T/$ at maximum GPU saturation across a range of request sizes ( Fig. 3a). Interestingly, no single GPU consistently delivers the highest tokens per dollar (T/$) across all request sizes. Instead, both GPUs are most cost efficient in separate regions of the request size spectrum. For smaller request sizes, 
+
+4 
+
+
+
+
+
+
+
+<!-- Start of picture text -->
+(a) Absolute batch sizes (b) Dollar-normalized batch sizes<br><!-- End of picture text -->
+
+Figure 4: (a) depicts the absolute batch sizes of A10G and A100 serving Llama2-7b at maximum saturation, (b) reports the same batch sizes divided by GPU cost, plotting with respect to A10G. 
+
+
+
+
+
+
+
+<!-- Start of picture text -->
+(a) Best GPU relative to second best GPU (b) Best GPU relative to worst GPU<br><!-- End of picture text -->
+
+Figure 5: Comparison of L4, A10G, A100, and H100. Tile colors indicates the GPU with greatest T/$. (a) tile values are the T/$ %-increase of the best GPU compared to the second best for that tile. (b) compares the best GPU to the worst GPU. In black boxes, only A100 and H100 are compared. 
+
+A10G exhibits up to 2 _._ 6 _×_ greater T/$ than A100. Conversely, for larger request sizes, A100 achieves up to 1 _._ 5 _×_ the cost efficiency of A10G. 
+
+We extend this exploration to show the separate impacts of input and output lengths on T/$ ( Fig. 3b). Each dimension influences cost efficiency similarly: smaller sizes are best served on A10G, and larger sizes are best served on A100. Note that the difference can be significant, as using a single GPU type to serve requests across the entire request size space misses opportunities to produce up to 72% more output tokens for the same cost. This reveals the opportunity to use a mix of GPU types to serve requests for which they are most cost effective. 
+
+**Source of Cost Efficiency Gains:** To isolate how request size influences relative cost efficiency, we examine request size’s effects on batch size, which serves as a proxy for throughput. Fig. 4 depicts absolute batch sizes and batch sizes normalized by instance cost of each GPU at maximum saturation. 
+
+A10G and A100 have similar cost-normalized batch sizes at 250 input/output tokens, but as the request size increases to 2K input/output tokens, A10G’s absolute batch size decreases by 9 _×_ whereas A100’s only decreases by 6 _×_ due to its superior memory size and bandwidth. As a result, A100’s cost efficiency advantage over A10G increases with the increase in request size. In contrast, reducing the size from 250 to 25 input/output tokens expands A10G’s batch size by 15 _._ 2 _×_ , whereas A100’s growth is 5 _._ 89 _×_ .Because A100’s batch sizes are larger, A100 is more significantly constrained by per-request latency overheads (e.g., due to interference of prefill and decode [14]) As a result, A10G’s cost-normalized batch size exceeds A100’s at short request lengths, leading to greater overall T/$. 
+
+**Other Hardware and Model Size** We extend our analysis to more GPU types and a larger model variant (Llama2-70b). Fig. 5 depicts the relative cost efficiency across four GPU types. Once again, as request sizes increase, we observe a progression of the most cost efficient GPU from lower-end to higher-end GPUs, matching our observations above. Similar trends are observed in the larger Llama2-70B model when comparing H100 and A100 GPUs, as detailed in Fig. 8. 
+
+**Key Takeaways:** There is no universally most cost-efficient GPU for a given LLM. Instead, GPU cost efficiency is highly dependent on request sizes. Lower-end GPUs are more cost-effective for small 
+
+5 
+
+request sizes whereas higher-end GPUs are best for large request sizes. These findings generalize to settings with more GPU types and larger model sizes. 
+
+### **4.3 SLO and Cost Efficiency** 
+
+
+
+Figure 6: T/$ comparison between A10G and A100 across a range of TPOT SLO parameters. 
+
+
+
+Figure 7: Relative increase in T/$ when combining SLO and request size. 
+
+In this section, we examine the impact of TPOT SLOs on GPU cost efficiency and highlight the joint effects of SLO and request size. 
+
+**Experiment:** We serve Llama2-7b on A10G and A100 and measure T/$ by maximally saturating each GPU while keeping TPOT below SLO, repeating this across several TPOT deadlines ( Fig. 6). Under tight SLO constraints ( _<_ 60ms), A100 demonstrates significantly greater T/$ than A10G (2 _×_ ). A10G’s higher processing latency restricts the throughput it can achieve within a tight TPOT deadline, while A100 maintains much higher throughput even at low latency. However, as the SLO gradually loosens (60-160ms), A10G’s higher latency is less problematic, dramatically increasing its T/$ and surpassing that of A100 (by _>_ 40%). Importantly, this example uses a small request size (64 input/output tokens), which was shown in § 4.2 to be best served on A10G. However, a tight SLO degrades A10G’s cost efficiency much more severely than A100’s and pushes the advantage to A100, exemplifying the tight interplay between SLO and request size explored further below. 
+
+**SLO and Request Size Interplay:** Fig. 7 presents relative cost efficiency between A10G and A100 for a broad range of TPOT SLOs and request sizes. At tight SLOs (40-60ms), A100 always has higher T/$ (up to 2 _×_ ). At 80ms, A10G begins showing modest benefit over A100 for small request sizes. Finally, at 100-160ms, A10G demonstrates much greater T/$ advantage over A100 for the same request sizes (up to 1 _._ 5 _×_ ), yet A100 is always more cost efficient for larger requests. As demonstrated, a modification to TPOT SLO shifts the boundary within the request size space between which different GPU types are most cost effective and significantly influences the magnitude of cost efficiency differences between GPUs. As a result, both request size and SLO must be considered in tandem when determining cost efficiency. 
+
+**Key Takeaways:** To meet strict SLOs, expensive GPUs are necessary due to the higher latency of cheaper GPUs. However, as SLO is loosened, lower-end GPUs can be used to cut deployment costs. 
+
+
+
+Figure 8: T/$ comparison between H100x2 and A100x2 serving Llama2-70b. 
+
+
+
+Figure 9: GPU on-demand cost for three GPU provisioning strategies. 
+
+6 
+
+### **4.4 Request Rate and Cost Efficiency** 
+
+In this section, we investigate the relationship between request rate and GPU cost efficiency. 
+
+**Experiment:** Fig. 9 illustrates the cost of serving Llama2-7b at a range of request rates using three strategies: A10G-only, A100-only, or a mix of both. The y-axis is absolute cost instead of T/$ because each provisioning strategy serves the same request rates and thus the same number of tokens; only the cost varies across strategies. 
+
+As request rate increases, A100-only is increasingly more cost effective than A10G-only. This is because the requests are of size [1000 in tokens, 250 out tokens], which § 4.2 shows is more cost effective on A100. However, A10G-only still presents benefits at low request rates (0-1 req/s). Periods of idleness or low activity are common in real-world services [38], and the service should right-size to a cheaper GPU (here, A10G) when a higher-end GPU (here, A100) is drastically underutilized. 
+
+**Mixing GPU Types:** The hybrid approach of serving the model on both A10G and A100 GPUs consistently yields the lowest deployment cost. Because A100s have such large capacity, scaling with only A100s is coarse-grained and often leads to underutilized resources. Instead, A10Gs and A100s can be mixed such that A100s satisfy the bulk of the service demands, while A10Gs handle the remaining load at reduced cost. Fig. 9 highlights a case where using 2 A100s and 1 A10G results in a 24% cost saving over A100-only and 31% over A10G-only. 
+
+**Key Takeaways:** During low activity periods, LLM services should right-size to cheaper low-end GPUs. Provisioning a mix of GPU types enables finer-grained resource scaling, which better aligns the allocated GPU capacity with request load. This increases GPU utilization and consistently achieves lowest serving cost. 
+
+## **5 Mélange: Automating Cost-Efficient GPU Selection** 
+
+Building on the observations in § 4 that request size, request rate, and SLO all jointly determine GPU cost efficiency, we present Mélange, an allocation framework that considers each of these three dimensions in-tandem to derive the minimal-cost GPU allocation that meets an LLM service’s request load while adhering to SLO constraints. Fig. 1 depicts the Mélange framework. Mélange flexibly supports any GPU type ( `1a` ) and LLM service definition ( `1b` ), uses a one-time offline profiling step to measure GPU performance ( `2` ), formulates the task of GPU allocation as a bin packing problem ( `3` ), then computes the minimal-cost GPU allocation ( `4` ). 
+
+### **5.1 Problem Formulation** 
+
+We begin by defining the key terms utilized in our problem formulation and solution. An LLM service **workload** is characterized by its overall request rate along with a distribution of input and output sizes. A distribution of request sizes is used rather than fixed values due to the inherent variability of LLM request sizes. Specifically, a workload is a histogram where each bucket corresponds to a range of request sizes and a bucket’s value is the request rate of requests within the bucket’s size range. The service **cost** is computed by summing the hourly on-demand cloud renatl rates for each of the selected GPUs. We define **SLO** based on average TPOT, however, Mélange can be extended to other definitions of SLO such as time to first token (TTFT). 
+
+**Problem Definition:** Given a workload, GPU costs, and SLO requirements, our objective is to provision GPUs that can minimize deployment cost while adhering to latency SLO constraints. 
+
+### **5.2 Inputs** 
+
+Mélange takes as input the set of available GPU types ( `1a` ) and the LLM service definition ( `1b` ) made up of the workload profile and SLO. Each of these inputs can be modified, such as adding a new hardware accelerator or redefining SLO based on end-to-end request latency, and Mélange’s downstream components still derive the minimal-cost allocation. Due to the large diversity of hardware accelerators and LLM services, Mélange’s extensibility is critical for usability. 
+
+7 
+
+### **5.3 Offline Profiling** 
+
+A one-time offline profiling step ( `2` ) is required to measure the performance of each GPU. For each request size bucket in the workload histogram, we gradually increase the request rate until the GPU is saturated. We record per-request TTFT and TPOT as the request rate is increased, which are sufficient metrics to capture the timing behavior of a request end-to-end [22]. Then, given an SLO, Mélange can quickly find the maximum throughput each GPU achieves across request sizes while adhering to the SLO. Empirically, the one-time profiling is not time-consuming (<1hr). 
+
+### **5.4 Allocation Algorithm** 
+
+The allocation algorithm’s ( `3` ) objective is to map the workload to a minimal-cost set of GPUs that are constrained by adhering to SLO. Our insight is that this task can be formulated as a cost-aware variant of the bin packing problem. Mélange partitions workload buckets into smaller _slices_ for fine-grained packing, then assigns the slices (items) to GPUs (bins). We first define a slice (§ 5.4.1), compute the load of a slice (§ 5.4.2), then create the ILP formulation (§ 5.4.3). 
+
+### **5.4.1 Request Buckets and Slices** 
+
+A workload histogram has two dimensions, input length and output length, and each histogram bucket’s value is the aggregate request rate for requests within the bucket’s size range. We further break each bucket down into slices for finer-grained bin packing. A parameter, _slice factor_ , indicates the number of slices that each bucket is divided into. In a setting with a slice factor of 8 and a bucket with a request rate of 4, the bucket would be segmented into 8 slices each corresponding to a request rate of 0.5 requests/s. The slice factor can be tuned to reach the desired balance between granularity and solution complexity, but we have not found overall performance to be sensitive to slice factor. 
+
+### **5.4.2 Load** 
+
+The solver requires an estimate of the load of each slice to ensure that a GPU’s capacity is not exceeded and SLO is not violated. The load of a slice with request size _s_ and rate _r_ on GPU _G_ is calculated as _MaxT putr_ ( _G,s,SLO_ )<sup>, where</sup><sup>_MaxTput_(</sup><sup>_G, s, SLO_) is the maximum request/s</sup><sup>_G_can achieve for</sup> requests of size _s_ while adhering to _SLO_ . For instance, if _MaxTput_ ( _G, s, SLO_ ) = 10 _reqs/s_ and _r_ = 1, the load is calculated as 1 _/_ 10 = 0 _._ 1 . Each GPU’s maximum capacity is defined as 1. This approximation allows us to calculate the aggregate load of slices with differing sizes and rates. Based on offline profiling, we compute _MaxTput_ ( _G, s, SLO_ ) for each bucket in the workload histogram. 
+
+### **5.4.3 ILP Formulation** 
+
+We formulate the ILP with two decision variables. First, let _A_ be a matrix _{_ 0 _,_ 1 _}_<sup>_N×M_</sup> , where _N_ is the number of slices, and _M_ is the number of GPU types. _Ai,j_ = 1 if slice _i_ is assigned to GPU type _j_ , and 0 otherwise. The second decision variable, _B_ , is a vector Z<sup>_M_</sup> _≥_ 0<sup>of non-negative integers,</sup> where _Bj_ specifies the number of GPUs of type _j_ to be allocated. _L_ is a matrix of size _N × M_ where _Li,j ∈_ [0 _,_ 1] is the fractional load of slice _i_ on GPU type _j_ . _L_ is computed offline by the process described in § 5.4.2. _cj_ denotes the cost of GPU type _j_ . 
+
+Our objective is to minimize the total GPU allocation cost: 
+
+
+
+<!-- Start of picture text -->
+allocation cost: M<br>arg min B ( � Bj · cj ) (1)<br>The ILP constraints are as follows. First, each j =1 M<br>task slice is assigned to exactly one GPU type: ∀i ∈{ 1 , . . . , N }, � Ai,j = 1 (2)<br>j =1<br>Second, for each GPU type, the number of N<br>GPUs designated in vector  B  must satisfy the ∀j ∈{ 1 , . . . , M }, � Ai,j · Li,j ≤ Bj (3)<br>cumulative load prescribed to it in matrix  A : i =1<br>∀i, ∀j, Ai,j ∈{ 0 ,  1 } (4)<br>Lastly, elements of matrix  A  are binary, and<br>∀j ∈{ 1 , . . . , M }, Bj ≥ 0 (5)<br>elements of vector  B  are non-negative:<br><!-- End of picture text -->
+
+The solution is computed using an off-the-shelf solver [29]. Upon solution, the decision variable _B_ holds the minimal-cost GPU allocation ( `4` ) that meets the workload demand and adheres to SLO. 
+
+8 
+
+## **6 Evaluation** 
+
+We assess Mélange’s performance across diverse hardware, request sizes, rates, and SLOs. Mélange consistently achieves significant cost savings (up to 77%) compared to single-GPU-type strategies, and the selected allocations successfully attain TPOT SLO for over 99.5% of requests. 
+
+### **6.1 Experiment Setup** 
+
+**Environment.** We use four NVIDIA GPU types that capture a broad range of prices and specifications, with details in Tab. 1. In increasing price order, we use L4, A10G, A100-80G, and H100. To determine the GPU cost, we select the lowest on-demand price available from major cloud providers (AWS, Azure, and GCP). Since on-demand H100 is not offered by these major providers, we defer to the pricing from RunPod [39] due to its popularity and availability. To ensure fair cost comparisons, we normalize RunPod’s H100 pricing to match the pricing structures of major platforms. We calculate this by comparing RunPod’s H100 cost ($4.69) to RunPod’s A100-80G cost ($2.29), then adjusting relative to the A100’s price on major clouds ($3.67), resulting in a normalized price of (4 _._ 69 _/_ 2 _._ 29) _×_ 3 _._ 67 = $7 _._ 516 for H100. In each experiment, we serve Llama2-7b [44] with vLLM 0.2.7 [19]. 
+
+|Type|L4|A10G (PCIe)|A100-80G (SXM)|H100 (SXM)|
+|---|---|---|---|---|
+|On-demand Price ($/h)|0.7|1.01|3.67|7.516<sup>4</sup>|
+|Instance Provider|GCP|AWS|Azure|RunPod|
+|Instance Name|g2-standard-4|g5.xlarge|NC24ads_A100_v4/N.A.|N.A.|
+|Memory (GB)|24|24|80|80|
+|Memory Bandwidth (GB/s)|300|600|1935|3350|
+|FP16 (TFLOPS)|242|125|312|1979|
+
+
+
+Table 1: Specifications of four NVIDIA GPUs: L4, A10G, A100, and H100. 
+
+**Datasets and SLOs.** We evaluate across three datasets to cover a wide range of application scenarios. For short-context tasks (interactive chats) we use the Chatbot Arena dataset [55], for long-context tasks (document summarization) we use the PubMed dataset [7], and for a mixed-context-length setting we create a synthetic dataset by sampling 80% from Chatbot Arena and 20% from PubMed. The input and output length distributions are shown in Fig. 10. We follow standard LLM inference benchmarks [3] to set reasonable TPOT SLOs, and use 40ms to simulate services where swift responses are essential, and 120ms where longer response times are acceptable. Both selected SLOs surpass the average human reading speed, ensuring the SLOs satisfy practical user experience. 
+
+
+
+<!-- Start of picture text -->
+0.6<br>Dataset Dataset<br>0.125<br>0.5 Mixed (mean=1278.04) Mixed (mean=219.87)<br>Arena (mean=329.43) 0.100 Arena (mean=195.66)<br>0.4<br>Pubmed (mean=4174.13) Pubmed (mean=314.1)<br>0.3 0.075<br>0.2 0.050<br>0.1 0.025<br>0.0 0.000<br>0 2500 5000 7500 10000 12500 0 250 500 750 1000<br>Input Length (tokens) Output Length (tokens)<br>(a) Input length distributions. (b) Output length distributions.<br>Fraction Fraction<br><!-- End of picture text -->
+
+Figure 10: Dataset input and output length distributions. 
+
+**Mélange Configuration.** Bucket size ranges correspond to Figure 5, comprising of 10 input length ranges and 6 output length ranges (60 total buckets). The slice factor is set to 8 for a total of 60 _·_ 8 = 480 slices. 
+
+**Baselines.** We compare Mélange to allocations that use a single GPU type. To derive baseline allocations, we use Mélange’s ILP formulation (§ 5.4.3) but restrict the solver to a single GPU type. 
+
+9 
+
+### **6.2 Cost Savings Analysis** 
+
+We compare the deployment costs of Mélange to the single-GPU-type baselines across datasets and SLOs. Fig. 11 displays costs normalized against the cost of Mélange (purple dotted lines), and the detailed GPU allocations and cost savings are included in App. C. The A10G-only and L4-only baselines are only included for the Arena dataset because the PubMed and Mixed datasets contain large requests that exceed A10G and L4’s GPU memory capacity. L4 and A10G are included in Mélange’s allocation but are limited to serving requests smaller than 12 _,_ 000 tokens. We now discuss each dataset in detail: 
+
+
+
+<!-- Start of picture text -->
+H100 A100 A10G L4 Mélange<br>1.5 2<br>4<br>1.0<br>1<br>2<br>0.5<br>0 0.0 0<br>1 2 4 8 16 32 1 2 4 8 16 32 1 2 4 8 16 32<br>Request Rate (req/s) Request Rate (req/s) Request Rate (req/s)<br>(a) Arena, SLO = 120ms. (b) PubMed, SLO = 120ms. (c) Mixed, SLO = 120ms.<br>3 2<br>1.0<br>2<br>1<br>1 0.5<br>0 0.0 0<br>1 2 4 8 16 32 1 2 4 8 16 32 1 2 4 8 16 32<br>Request Rate (req/s) Request Rate (req/s) Request Rate (req/s)<br>(d) Arena, SLO = 40ms. (e) PubMed, SLO = 40ms. (f) Mixed, SLO = 40ms.<br>Cost (w.r.t Mélange)<br>Cost (w.r.t Mélange)<br><!-- End of picture text -->
+
+Figure 11: Deployment cost across different datasets and SLOs. 
+
+- _Short-context Dataset (Arena)._ In Figs. 11a and 11d, Mélange achieves 15-77% cost reduction (120ms SLO) and 9-68% reduction (40ms SLO). For both SLOs, L4/A10G are more cost efficient than A100/H100 at low request rates because they achieve greater utilization. For example, at 1-2 req/s, H100 is significantly underutilized and incurs exorbitant costs. However, as the rate increases, L4/A10G’s cost advantage reduces as A100/H100 are better utilized. Further, with a 120ms SLO, L4/A10G remain competitive with A100 even at higher request rates due to their T/$ advantage for smaller request sizes (which the Arena dataset is skewed towards). Conversely, with a 40ms SLO, A10G/L4 show much higher relative costs due to their increased latency, requiring more instances to meet the tight deadline. Mélange adapts by allocating more L4/A10G at 120ms SLO and more A100 at 40ms SLO, consistently reducing overall cost. 
+
+- _Long-context Dataset (PubMed)._ In Figs. 11b and 11e, Mélange achieves 15-33% cost reduction (120ms SLO) and 2-22% reduction (40ms SLO). A100 generally achieves higher T/$ for the request sizes in PubMed, evidenced by the 120ms setting where A100-only is consistently cheaper than H100-only. However, when SLO tightens to 40ms, H100 is the clear winner due to H100’s lower inference latency. Again, Mélange adapts to these dynamics by allocating a greater share of A100s at a looser SLO, and more H100s as the SLO is tightened. 
+
+- _Mixed-context Dataset._ In Figs. 11c and 11f, Mélange achieves 13-51% cost reduction (120ms SLO) and 4-51% reduction (40ms SLO). Compared to the PubMed workload, A100-only has much greater cost efficiency in the Mixed workload than H100 due to a greater portion of short-context requests, for which A100 achieves greater T/$. Mélange capitalizes by using more A100 than H100, but it also uses L4/A10Gs for small requests, enabling even further cost reduction. 
+
+**Takeaways.** These results exemplify the core observations from § 4, which show that request size, SLO, and request rate all jointly determine cost efficiency. As any of these LLM service characteristics vary, Mélange flexibly adjusts its GPU allocation and mixes GPU types to exploit their heterogeneity. This consistently delivers the most cost efficient allocation across each evaluated dataset with both strict (40ms) and loose (120ms) SLOs, achieving up to a 77% cost reduction. 
+
+10 
+
+### **6.3 SLO Satisfaction** 
+
+Next, we assess Mélange adherence to TPOT SLOs. We provision cloud GPU instances based on Mélange’s allocation for each dataset and SLO at a rate of 4 req/s. We deploy Llama-2-7b on each GPU and sample requests randomly from the chosen dataset to serve 2K total requests. We record the average TPOT for each request. 
+
+**Load Balancer.** A load balancer (LB) is required to balance requests across GPUs. Our LB design is detailed in Appendix A.2. In short, the LB uses previously-served requests to estimate the output length of a new request, which is then routed to a GPU based on a weighted random selection. 
+
+
+
+Figure 12: Mélange TPOT CDFs. 
+
+Weights are computed based on each GPU’s performance for the request’s estimated size. 
+
+**Results.** Fig. 12 presents CDFs of the observed per-request average TPOTs across experiments. With an SLO of 120ms, over 99.95% of requests met SLO. When the SLO was tightened to 40ms, 99.5% of requests met SLO. These results validate Mélange’s ability to choose GPU allocations that meet workload demand, however, we recognize that services may require even higher SLO adherence, so we investigated the source of SLO violations in our experiment. 
+
+**SLO Violation Investigation.** 84% of our experiment’s SLO violations were due to _a)_ request rate bursts or _b)_ co-location with large requests. We send requests by a Poisson process, which occasionally creates short-lived bursts that overload GPU capacity. Further, we randomly sample request sizes from the chosen dataset. Occasionally, a series of large requests are chosen in sequence and temporarily exceed service capacity. In an online production environment, resource over-provisioning is used to absorb such bursts and other load variations. In Mélange, a desired over-provisioning rate (e.g., 10%) can be achieved by increasing the request rate input to the solver by the same proportion. 
+
+### **6.4 Solver Time** 
+
+We detail the solver execution time in Tab. 2. Across all datasets and request rates, the solver’s execution time remains under 1.2 seconds, which is negligible compared to service lifetime. We observe a modest increase in solver time with higher request volumes due to greater complexity in slice assignment. However, this increase is empirically sub-linear relative to the increase in request rate, and the solver’s execution time remains practical. 
+
+## **7 Limitations and Conclusion** 
+
+**Limitations.** Mélange derives the optimal GPU allocation for a fixed workload distribution and request rate, but does not address other deployment challenges such as GPU unavailability or autoscaling for dynamic request rates and size distributions. Mélange is only intended to make allocation decisions, a key component to be plugged into a broader serving system that handles these deployment challenges. Given the vast number of LLM deployment configurations (quantization and compression, disaggregated prefill, speculative decoding), we have not exhaustively evaluated each setting. We expect, however, that Mélange’s framework is flexible to support each of these settings. 
+
+**Conclusion.** We introduce Mélange, a framework for deriving the minimal-cost GPU allocation for a given LLM service. Mélange is based on our analysis of GPU cost efficiency, which identifies three key service characteristics (request sizes, request rates, and SLOs) as significant influences on cost efficiency. We formulate the GPU allocation task as a cost-aware bin packing problem that accounts for each service characteristic, enabling flexibility and heterogeneity-awareness. In evaluations on a range of GPUs, request sizes, request rates, and latency SLOs, Mélange consistently demonstrates significant reductions in deployment costs (up to 77%) while providing high SLO attainment. 
+
+11 
+
+## **References** 
+
+- [1] Amey Agrawal, Ashish Panwar, Jayashree Mohan, Nipun Kwatra, Bhargav S Gulavani, and Ramachandran Ramjee. Sarathi: Efficient llm inference by piggybacking decodes with chunked prefills. _arXiv preprint arXiv:2308.16369_ , 2023. 
+
+- [2] Ahsan Ali, Riccardo Pinciroli, Feng Yan, and Evgenia Smirni. Optimizing inference serving on serverless platforms. _Proceedings of the VLDB Endowment_ , 15(10), 2022. 
+
+- [3] AnyScale. Anyscale: Llmperf leaderboard. `https://github.com/ray-project/ llmperf-leaderboard` , 2024. [Accessed 13-03-2024]. 
+
+- [4] AWS. Ai accelerator-aws trainium. `https://aws.amazon.com/machine-learning/ trainium/` , 2020. [Accessed 14-03-2024]. 
+
+- [5] Alexander Borzunov, Dmitry Baranchuk, Tim Dettmers, Max Ryabinin, Younes Belkada, Artem Chumachenko, Pavel Samygin, and Colin Raffel. Petals: Collaborative inference and fine-tuning of large models. _arXiv preprint arXiv:2209.01188_ , 2022. 
+
+- [6] Shubham Chaudhary, Ramachandran Ramjee, Muthian Sivathanu, Nipun Kwatra, and Srinidhi Viswanatha. Balancing efficiency and fairness in heterogeneous gpu clusters for deep learning. In _Proceedings of the Fifteenth European Conference on Computer Systems_ , pages 1–16, 2020. 
+
+- [7] Arman Cohan, Franck Dernoncourt, Doo Soon Kim, Trung Bui, Seokhwan Kim, Walter Chang, and Nazli Goharian. A discourse-aware attention model for abstractive summarization of long documents. _Proceedings of the 2018 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 2 (Short Papers)_ , 2018. 
+
+- [8] Tri Dao, Dan Fu, Stefano Ermon, Atri Rudra, and Christopher Ré. Flashattention: Fast and memory-efficient exact attention with io-awareness. _Advances in Neural Information Processing Systems_ , 35:16344–16359, 2022. 
+
+- [9] Elias Frantar and Dan Alistarh. Sparsegpt: Massive language models can be accurately pruned in one-shot, 2023. 
+
+- [10] Elias Frantar, Saleh Ashkboos, Torsten Hoefler, and Dan Alistarh. Gptq: Accurate post-training quantization for generative pre-trained transformers. _arXiv preprint arXiv:2210.17323_ , 2022. 
+
+- [11] Jashwant Raj Gunasekaran, Cyan Subhra Mishra, Prashanth Thinakaran, Bikash Sharma, Mahmut Taylan Kandemir, and Chita R Das. Cocktail: A multidimensional optimization for model serving in cloud. In _19th USENIX Symposium on Networked Systems Design and Implementation (NSDI 22)_ , pages 1041–1057, 2022. 
+
+- [12] Aaron Harlap, Andrew Chung, Alexey Tumanov, Gregory R Ganger, and Phillip B Gibbons. Tributary: spot-dancing for elastic services with latency _{_ SLOs _}_ . In _2018 USENIX Annual Technical Conference (USENIX ATC 18)_ , pages 1–14, 2018. 
+
+- [13] Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. Deep residual learning for image recognition, 2015. 
+
+- [14] Cunchen Hu, Heyang Huang, Liangliang Xu, Xusheng Chen, Jiang Xu, Shuang Chen, Hao Feng, Chenxi Wang, Sa Wang, Yungang Bao, et al. Inference without interference: Disaggregate llm inference for mixed downstream workloads. _arXiv preprint arXiv:2401.11181_ , 2024. 
+
+- [15] Youhe Jiang, Ran Yan, Xiaozhe Yao, Beidi Chen, and Binhang Yuan. Hexgen: Generative inference of foundation model over heterogeneous decentralized environment. _arXiv preprint arXiv:2311.11514_ , 2023. 
+
+- [16] Yunho Jin, Chun-Feng Wu, David Brooks, and Gu-Yeon Wei. S3: Increasing gpu utilization during generative inference for higher throughput. _Advances in Neural Information Processing Systems_ , 36, 2024. 
+
+12 
+
+- [17] Norman P Jouppi, Cliff Young, Nishant Patil, David Patterson, Gaurav Agrawal, Raminder Bajwa, Sarah Bates, Suresh Bhatia, Nan Boden, Al Borchers, et al. In-datacenter performance analysis of a tensor processing unit. In _Proceedings of the 44th annual international symposium on computer architecture_ , pages 1–12, 2017. 
+
+- [18] Sehoon Kim, Karttikeya Mangalam, Suhong Moon, Jitendra Malik, Michael W Mahoney, Amir Gholami, and Kurt Keutzer. Speculative decoding with big little decoder. _Advances in Neural Information Processing Systems_ , 36, 2024. 
+
+- [19] Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody Hao Yu, Joseph Gonzalez, Hao Zhang, and Ion Stoica. Efficient memory management for large language model serving with pagedattention. In _Proceedings of the 29th Symposium on Operating Systems Principles_ , pages 611–626, 2023. 
+
+- [20] Yaniv Leviathan, Matan Kalman, and Yossi Matias. Fast inference from transformers via speculative decoding. In _International Conference on Machine Learning_ , pages 19274–19286. PMLR, 2023. 
+
+- [21] Ji Lin, Jiaming Tang, Haotian Tang, Shang Yang, Xingyu Dang, and Song Han. Awq: Activation-aware weight quantization for llm compression and acceleration. _arXiv preprint arXiv:2306.00978_ , 2023. 
+
+- [22] Jiachen Liu, Zhiyu Wu, Jae-Won Chung, Fan Lai, Myungjin Lee, and Mosharaf Chowdhury. Andes: Defining and enhancing quality-of-experience in llm-based text streaming services. _arXiv preprint arXiv:2404.16283_ , 2024. 
+
+- [23] Liang Luo, Peter West, Pratyush Patel, Arvind Krishnamurthy, and Luis Ceze. Srifty: Swift and thrifty distributed neural network training on the cloud. _Proceedings of Machine Learning and Systems_ , 4:833–847, 2022. 
+
+- [24] Yusuf Mehdi. Reinventing search with a new ai-powered microsoft bing and edge, your copilot for the web, 2023. Accessed: 2024-02-21. 
+
+- [25] Xupeng Miao, Chunan Shi, Jiangfei Duan, Xiaoli Xi, Dahua Lin, Bin Cui, and Zhihao Jia. Spotserve: Serving generative large language models on preemptible instances. _arXiv preprint arXiv:2311.15566_ , 2023. 
+
+- [26] Xupeng Miao, Yining Shi, Zhi Yang, Bin Cui, and Zhihao Jia. Sdpipe: A semi-decentralized framework for heterogeneity-aware pipeline-parallel training. _Proceedings of the VLDB Endowment_ , 16(9):2354–2363, 2023. 
+
+- [27] Xupeng Miao, Yujie Wang, Youhe Jiang, Chunan Shi, Xiaonan Nie, Hailin Zhang, and Bin Cui. Galvatron: Efficient transformer training over multiple gpus using automatic parallelism. _arXiv preprint arXiv:2211.13878_ , 2022. 
+
+- [28] Microsoft. Copilot, 2023. Accessed: 2024-02-21. 
+
+- [29] Stuart Mitchell. PuLP: A linear programming toolkit for python. `https://github.com/ coin-or/pulp` , 2023. Accessed: 2024-02-25. 
+
+- [30] Deepak Narayanan, Keshav Santhanam, Fiodar Kazhamiaka, Amar Phanishayee, and Matei Zaharia. _{_ Heterogeneity-Aware _}_ cluster scheduling policies for deep learning workloads. In _14th USENIX Symposium on Operating Systems Design and Implementation (OSDI 20)_ , pages 481–498, 2020. 
+
+- [31] Nvidia. A10 gpu spec, 2024. Accessed: 2024-03-10. 
+
+- [32] Nvidia. A100 gpu spec, 2024. Accessed: 2024-03-10. 
+
+- [33] Nvidia. Gpus, 2024. Accessed: 2024-03-10. 
+
+- [34] OpenAI. Chatgpt, 2022. Accessed: 2024-02-21. 
+
+- [35] OpenAI. Gpt-4 technical report. _arXiv_ , pages 2303–08774, 2023. 
+
+13 
+
+- [36] Pratyush Patel, Esha Choukse, Chaojie Zhang, Íñigo Goiri, Aashaka Shah, Saeed Maleki, and Ricardo Bianchini. Splitwise: Efficient generative llm inference using phase splitting. _arXiv preprint arXiv:2311.18677_ , 2023. 
+
+- [37] Elizabeth Reid. Supercharging search with generative ai, 2023. Accessed: 2024-02-21. 
+
+- [38] Francisco Romero, Qian Li, Neeraja J Yadwadkar, and Christos Kozyrakis. _{_ INFaaS _}_ : Automated model-less inference serving. In _2021 USENIX Annual Technical Conference (USENIX ATC 21)_ , pages 397–411, 2021. 
+
+- [39] RunPod. Runpod, 2024. Accessed: 2024-02-24. 
+
+- [40] FlashInfer team. Accelerating self-attentions for llm serving with flashinfer, 2024. Accessed: 2024-02-24. 
+
+- [41] Surat Teerapittayanon, Bradley McDanel, and Hsiang-Tsung Kung. Branchynet: Fast inference via early exiting from deep neural networks. In _2016 23rd international conference on pattern recognition (ICPR)_ , pages 2464–2469. IEEE, 2016. 
+
+- [42] John Thorpe, Pengzhan Zhao, Jonathan Eyolfson, Yifan Qiao, Zhihao Jia, Minjia Zhang, Ravi Netravali, and Guoqing Harry Xu. Bamboo: Making preemptible instances resilient for affordable training of large _{_ DNNs _}_ . In _20th USENIX Symposium on Networked Systems Design and Implementation (NSDI 23)_ , pages 497–513, 2023. 
+
+- [43] Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier Martinet, Marie-Anne Lachaux, Timothée Lacroix, Baptiste Rozière, Naman Goyal, Eric Hambro, Faisal Azhar, et al. Llama: Open and efficient foundation language models. _arXiv preprint arXiv:2302.13971_ , 2023. 
+
+- [44] Hugo Touvron, Louis Martin, Kevin Stone, Peter Albert, Amjad Almahairi, Yasmine Babaei, Nikolay Bashlykov, Soumya Batra, Prajjwal Bhargava, Shruti Bhosale, et al. Llama 2: Open foundation and fine-tuned chat models. _arXiv preprint arXiv:2307.09288_ , 2023. 
+
+- [45] Abhi Venigalla. Databricks: Training llms at scale with amd mi250 gpus. `https://www. databricks.com/blog/training-llms-scale-amd-mi250-gpus` , 2023. [Accessed 1403-2024]. 
+
+- [46] Bingyang Wu, Yinmin Zhong, Zili Zhang, Gang Huang, Xuanzhe Liu, and Xin Jin. Fast distributed inference serving for large language models. _arXiv preprint arXiv:2305.05920_ , 2023. 
+
+- [47] Qingyun Wu, Gagan Bansal, Jieyu Zhang, Yiran Wu, Beibin Li, Erkang Zhu, Li Jiang, Xiaoyun Zhang, Shaokun Zhang, Jiale Liu, Ahmed Hassan Awadallah, Ryen W White, Doug Burger, and Chi Wang. Autogen: Enabling next-gen llm applications via multi-agent conversation, 2023. 
+
+- [48] Yiran Wu, Feiran Jia, Shaokun Zhang, Hangyu Li, Erkang Zhu, Yue Wang, Yin Tat Lee, Richard Peng, Qingyun Wu, and Chi Wang. An empirical study on challenging math problem solving with gpt-4. In _ArXiv preprint arXiv:2306.01337_ , 2023. 
+
+- [49] Guangxuan Xiao, Ji Lin, Mickael Seznec, Hao Wu, Julien Demouth, and Song Han. Smoothquant: Accurate and efficient post-training quantization for large language models. In _International Conference on Machine Learning_ , pages 38087–38099. PMLR, 2023. 
+
+- [50] Zhewei Yao, Reza Yazdani Aminabadi, Minjia Zhang, Xiaoxia Wu, Conglong Li, and Yuxiong He. Zeroquant: Efficient and affordable post-training quantization for large-scale transformers. _Advances in Neural Information Processing Systems_ , 35:27168–27183, 2022. 
+
+- [51] Gyeong-In Yu, Joo Seong Jeong, Geon-Woo Kim, Soojeong Kim, and Byung-Gon Chun. Orca: A distributed serving system for _{_ Transformer-Based _}_ generative models. In _16th USENIX Symposium on Operating Systems Design and Implementation (OSDI 22)_ , pages 521–538, 2022. 
+
+- [52] Manzil Zaheer, Guru Guruganesh, Kumar Avinava Dubey, Joshua Ainslie, Chris Alberti, Santiago Ontanon, Philip Pham, Anirudh Ravula, Qifan Wang, Li Yang, et al. Big bird: Transformers for longer sequences. _Advances in neural information processing systems_ , 33:17283–17297, 2020. 
+
+14 
+
+- [53] Chengliang Zhang, Minchen Yu, Wei Wang, and Feng Yan. _{_ MArk _}_ : Exploiting cloud services for _{_ Cost-Effective _}_ , _{_ SLO-Aware _}_ machine learning inference serving. In _2019 USENIX Annual Technical Conference (USENIX ATC 19)_ , pages 1049–1062, 2019. 
+
+- [54] Zhenyu Zhang, Ying Sheng, Tianyi Zhou, Tianlong Chen, Lianmin Zheng, Ruisi Cai, Zhao Song, Yuandong Tian, Christopher Ré, Clark Barrett, et al. H2o: Heavy-hitter oracle for efficient generative inference of large language models. _Advances in Neural Information Processing Systems_ , 36, 2024. 
+
+- [55] Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao Zhuang, Zi Lin, Zhuohan Li, Dacheng Li, Eric. P Xing, Hao Zhang, Joseph E. Gonzalez, and Ion Stoica. Judging llm-as-a-judge with mt-bench and chatbot arena, 2023. 
+
+- [56] Lianmin Zheng, Liangsheng Yin, Zhiqiang Xie, Jeff Huang, Chuyue Sun, Cody Hao Yu, Shiyi Cao, Christos Kozyrakis, Ion Stoica, Joseph E Gonzalez, et al. Efficiently programming large language models using sglang. _arXiv preprint arXiv:2312.07104_ , 2023. 
+
+- [57] Zangwei Zheng, Xiaozhe Ren, Fuzhao Xue, Yang Luo, Xin Jiang, and Yang You. Response length perception and sequence scheduling: An llm-empowered llm inference pipeline. _Advances in Neural Information Processing Systems_ , 36, 2024. 
+
+- [58] Yinmin Zhong, Shengyu Liu, Junda Chen, Jianbo Hu, Yibo Zhu, Xuanzhe Liu, Xin Jin, and Hao Zhang. Distserve: Disaggregating prefill and decoding for goodput-optimized large language model serving. _arXiv preprint arXiv:2401.09670_ , 2024. 
+
+- [59] Wangchunshu Zhou, Canwen Xu, Tao Ge, Julian McAuley, Ke Xu, and Furu Wei. Bert loses patience: Fast and robust inference with early exit. _Advances in Neural Information Processing Systems_ , 33:18330–18341, 2020. 
+
+- [60] Banghua Zhu, Ying Sheng, Lianmin Zheng, Clark Barrett, Michael Jordan, and Jiantao Jiao. Towards optimal caching and model selection for large model inference. _Advances in Neural Information Processing Systems_ , 36, 2024. 
+
+## **A Experiment Setup** 
+
+### **A.1 Dataset** 
+
+We test Mélange’s performance on three different datasets listed below: 
+
+- **Short context** : This scenario simulates real-time conversational dynamics by employing the Chatbot Arena dataset ( `lmsys/lmsys-chat-1m` ) [55], which is derived from real-world chatbot conversations. The dataset is skewed towards shorter context ( _<_ 2000 tokens) because much of the data was generated in conversation with models that did not yet have a larger context window. 
+
+- **Long context:** This scenario represents tasks with extensive input, such as summarization. We utilize the PubMed dataset ( `ccdv/pubmed-summarization` ) [7], comprising 133 thousand scientific papers from PubMed.com, a popular dataset for large-scale text summarization studies. 
+
+- **Mixed long/short context:** This scenario captures settings with a combination of long and short context, such as an assistant that engages in succinct dialogue and responds to large document-based queries. To model this, we create a synthetic dataset by sampling 80% of requests from the Arena dataset and 20% of requests from the PubMed dataset. 
+
+### **A.2 Load Balancer** 
+
+The load balancer (LB) policy used in our evaluations in § 6.3 is as follows. For each input length bucket range (§ 5.4.1), the LB tracks the average of all previously-seen output lengths. Upon receiving a new request, the LB uses this average as an estimate for the new request’s output length, allowing the LB to identify the specific request size bucket the request belongs in. The LB then makes a weighted random selection of a GPU backend to forward the request to. A GPU’s weights are computed based 
+
+15 
+
+on the proportion of the GPU’s maximum throughput for request sizes of the new request’s bucket to the aggregate throughput of all GPUs. This is a simple policy we use to demonstrate the efficacy of Mélange, and leave it as future work to develop load balancers for serving LLMs on heterogeneous GPUs. 
+
+## **B Solver Time** 
+
+We present the solver execution time from each experiment in Table 2. 
+
+|Request Rate|Arena, SLO=120ms|Arena, SLO=40ms|PubMed, SLO=120ms|PubMed, SLO=40ms|Mix, SLO=120ms|Mix, SLO=40ms|
+|---|---|---|---|---|---|---|
+|1|0.137|0.177|0.232|0.295|0.168|0.336|
+|2|0.194|0.265|0.234|0.334|0.253|0.381|
+|4|0.192|0.346|0.287|0.381|0.297|0.459|
+|8|0.248|0.433|0.269|0.384|0.321|0.545|
+|16|0.299|0.448|0.389|0.509|0.439|0.537|
+|32|0.316|0.494|0.791|0.96|0.912|1.14|
+
+
+
+Table 2: Solver execution time. 
+
+## **C Instance Allocations** 
+
+We present the instance allocations for each experiment in the tables below. 
+
+16 
+
+|Rate (req/s)|Solver|L4|A10G|A100|H100|Norm. Cost<br>($/hr)|Savings|
+|---|---|---|---|---|---|---|---|
+|1|Mélange<br>H100-only<br>A100-only<br>A10G-only|1|1<br>2|1|1|1.71<br>7.516<br>3.67<br>2.02|N/A<br>77.25%<br>53.41%<br>15.35%|
+||L4-only|3||||2.1|18.57%|
+|2|Mélange<br>H100-only|2|1||1|2.41<br>7.516|N/A<br>67.94%|
+||A100-only|||1||3.67|34.33%|
+||A10G-only||3|||3.03|20.46%|
+||L4-only|5||||3.5|31.14%|
+|4|Mélange<br>H100-only<br>A100-only|1||1<br>2|1|4.37<br>7.516<br>7.34|N/A<br>41.86%<br>40.46%|
+||A10G-only||6|||6.06|27.89%|
+||L4-only|9||||6.3|30.63%|
+|8|Mélange<br>H100-only|1|3|1|2|7.4<br>15.032|N/A<br>50.77%|
+||A100-only|||3||11.01|32.79%|
+||A10G-only||11|||11.1|33.39%|
+||L4-only|17||||11.9|37.82%|
+|16|Mélange|2|2|3||14.43|N/A|
+||H100-only||||4|30.064|52.00%|
+||A100-only|||6||22.02|34.47%|
+||A10G-only||20|||20.2|28.56%|
+||L4-only|33||||23.1|37.53%|
+|32|Mélange<br>H100-only|2|6|5|8|25.81<br>60.128|N/A<br>57.07%|
+||A100-only|||9||33.03|21.86%|
+||A10G-only||39|||39.39|34.48%|
+||L4-only|65||||45.5|43.27%|
+
+
+
+Table 3: Instance allocations for the short-context Arena dataset, SLO=120ms. 
+
+17 
+
+|Rate (req/s)|Solver|L4|A10G|A100|H100|Norm. Cost<br>($/hr)|Savings|
+|---|---|---|---|---|---|---|---|
+|1|Mélange<br>H100-only<br>A100-Only|||1<br>4|1<br>2|11.186<br>15.032<br>14.68|N/A<br>25.59%<br>23.80%|
+|2|Mélange<br>H100-only<br>A100-Only||3|1<br>7|2<br>4|21.732<br>30.064<br>25.69|N/A<br>27.71%<br>15.41%|
+|4|Mélange<br>H100-only<br>A100-Only||3|4<br>14|3<br>8|40.258<br>60.128<br>51.38|N/A<br>33.05%<br>21.65%|
+|8|Mélange<br>H100-only<br>A100-Only|||7<br>27|7<br>14|78.302<br>105.224<br>99.09|N/A<br>25.59%<br>20.98%|
+|16|Mélange<br>H100-only<br>A100-Only|||12<br>53|15<br>28|156.78<br>210.448<br>194.51|N/A<br>25.50%<br>19.40%|
+|32|Mélange<br>H100-only|1|1|20|32<br>55|315.622<br>413.38|N/A<br>23.65%|
+||A100-Only|||106||389.02|18.87%|
+
+
+
+Table 4: Instance allocations for the long-context PubMed dataset, SLO=120ms. 
+
+|Rate (req/s)|Solver|L4|A10G|A100|H100|Norm. Cost<br>($/hr)|Savings|
+|---|---|---|---|---|---|---|---|
+|1|Mélange<br>H100-only<br>A100-Only|||1<br>1|1|3.67<br>7.516<br>3.67|N/A<br>51.17%<br>0%|
+|2|Mélange<br>H100-only<br>A100-Only|1||1<br>2|1|4.37<br>7.516<br>7.34|N/A<br>41.86%<br>40.46%|
+|4|Mélange<br>H100-only<br>A100-Only||2|3|1<br>2|9.536<br>15.032<br>11.01|N/A<br>36.56%<br>13.39%|
+|8|Mélange<br>H100-only<br>A100-Only|1|2|1<br>5|1<br>3|13.906<br>22.548<br>18.35|N/A<br>38.33%<br>24.22%|
+|16|Mélange<br>H100-only<br>A100-Only|1|2|3<br>10|2<br>6|28.762<br>45.096<br>36.7|N/A<br>36.22%<br>21.63%|
+|32|Mélange<br>H100-only<br>A100-Only|1|5|6<br>20|4<br>12|57.834<br>90.192<br>73.4|N/A<br>35.88%<br>21.21%|
+
+
+
+Table 5: Instance allocations for the mixed context dataset, SLO=120ms. 
+
+18 
+
+|Rate|Solver|L4|A10G|A100|H100|Norm. Cost<br>($/hr)|Savings|
+|---|---|---|---|---|---|---|---|
+|1|Mélange<br>H100-only<br>A100-only<br>A10G-only<br>L4-only|2<br>5|1<br>3|1|1|2.41<br>7.516<br>3.67<br>3.03<br>3.5|N/A<br>67.94%<br>34.33%<br>20.46%<br>31.14%|
+|2|Mélange<br>H100-only|||1|1|3.67<br>7.516|N/A<br>51.17%|
+||A100-only|||1||3.67|0.00%|
+||A10G-only||5|||5.05|27.33%|
+||L4-only|9||||6.3|41.75%|
+|4|Mélange<br>H100-only<br>A100-only|1|1|1<br>2|1|5.38<br>7.516<br>7.34|N/A<br>28.42%<br>26.70%|
+||A10G-only||10|||10.1|46.73%|
+||L4-only|17||||11.9|54.79%|
+|8|Mélange<br>H100-only|1|1|2|3|9.05<br>15.032|N/A<br>39.80%|
+||A100-only|||3||11.01|17.80%|
+||A10G-only||16|||16.16|44.00%|
+||L4-only|34||||23.8|61.97%|
+|16|Mélange<br>H100-only||6|3|4|17.07<br>30.064|N/A<br>43.22%|
+||A100-only|||6||22.02|22.48%|
+||A10G-only||40|||40.4|57.75%|
+||L4-only|68||||47.6|64.14%|
+|32|Mélange<br>H100-only<br>A100-only||8|6<br>9|7|30.1<br>52.612<br>33.03|N/A<br>42.79%<br>8.87%|
+||A10G-only||80|||80.8|62.75%|
+||L4-only|135||||94.5|68.15%|
+
+
+
+Table 6: Instance allocations for the short-context Arena dataset, SLO=40ms. 
+
+19 
+
+|Rate (req/s)|Solver|L4|A10G|A100|H100|Norm. Cost<br>($/hr)|Savings|
+|---|---|---|---|---|---|---|---|
+|1|Mélange<br>H100-only<br>A100-Only|||4<br>4|2|14.68<br>15.032<br>14.68|N/A<br>2.34%<br>0.00%|
+|2|Mélange<br>H100-only<br>A100-Only|||1<br>9|3<br>4|26.218<br>30.064<br>33.03|N/A<br>12.79%<br>20.62%|
+|4|Mélange<br>H100-only<br>A100-Only|||3<br>17|5<br>7|48.59<br>52.612<br>62.39|N/A<br>7.64%<br>22.12%|
+|8|Mélange<br>H100-only<br>A100-Only|||3<br>34|12<br>14|101.202<br>105.224<br>124.78|N/A<br>3.82%<br>18.90%|
+|16|Mélange<br>H100-only<br>A100-Only|||11<br>67|21<br>28|198.206<br>210.448<br>245.89|N/A<br>5.82%<br>19.39%|
+|32|Mélange<br>H100-only<br>A100-Only|||24<br>133|40<br>56|388.72<br>420.896<br>488.11|N/A<br>7.64%<br>20.36%|
+
+
+
+Table 7: Instance allocations for the long-context PubMed dataset, SLO=40ms. 
+
+|Rate (req/s)|Solver|L4|A10G|A100|H100|Norm. Cost<br>($/hr)|Savings|
+|---|---|---|---|---|---|---|---|
+|1|Mélange<br>H100-only<br>A100-only|||1<br>1|1|3.67<br>7.516<br>3.67|N/A<br>51.17%<br>0.00%|
+|2|Mélange<br>H100-only<br>A100-only|1|1|1<br>2|1|5.38<br>7.516<br>7.34|N/A<br>28.42%<br>26.70%|
+|4|Mélange<br>H100-only<br>A100-only||3|3|1<br>2|10.546<br>15.032<br>11.01|N/A<br>29.84%<br>4.21%|
+|8|Mélange<br>H100-only<br>A100-only|1|3|2<br>6|1<br>4|18.586<br>30.064<br>22.02|N/A<br>38.18%<br>15.59%|
+|16|Mélange<br>H100-only<br>A100-only|2|7|2<br>12|3<br>7|38.358<br>52.612<br>44.04|N/A<br>27.09%<br>12.90%|
+|32|Mélange<br>H100-only<br>A100-only||15|6<br>24|5<br>13|74.75<br>97.708<br>88.08|N/A<br>23.50%<br>15.13%|
+
+
+
+Table 8: Instance allocations for the mixed long/short context dataset, SLO=40ms. 
+
+20 
+

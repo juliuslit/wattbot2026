@@ -1,0 +1,440 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "li2025a",
+ "page": 3,
+ "seconds": 21.3,
+ "usage": {
+  "input": 7829,
+  "output": 5297,
+  "cost": 0.0034314000000000002,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "2.4 The Parallelism Setup and Model Configurations",
+ "inventory": [
+  {
+   "label": "Table 2",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 2: Parallel strategies and throughput for different growth stages. For NVIDIA A800 GPUs, the peak theoretical FLOPs per second is 312 teraFLOPs/sec. Gradient accumulation is applied for the large global batch size.",
+   "bbox": [
+    0.13,
+    0.065,
+    0.87,
+    0.205
+   ],
+   "description": "This table lists the parallel strategies and training throughput for the FLM-101B growth stages on NVIDIA A800 GPUs, giving the parameter count in billions, tensor, pipeline and data parallel sizes, number of GPUs, batch size, teraFLOP/s per GPU and FLOPs utilization in percent. The 16B stage reaches 162 teraFLOP/s per GPU at 51.90% utilization, the 51B stage 160 teraFLOP/s at 51.30%, and the 101B stage 165 teraFLOP/s at 52.88%, the highest utilization. All three stages use 192 GPUs, with batch sizes of 2304, 2304 and 2160.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Params (billion)",
+       "Tensor Parallel Size",
+       "Pipeline Parallel Size",
+       "Data Parallel Size",
+       "Number of GPUs",
+       "Batch Size",
+       "teraFLOP/s per GPU",
+       "FLOPs Utilization"
+      ]
+     ],
+     "rows": [
+      [
+       "16",
+       "2",
+       "1",
+       "96",
+       "192",
+       "2304",
+       "162",
+       "51.90%"
+      ],
+      [
+       "51",
+       "4",
+       "2",
+       "24",
+       "192",
+       "2304",
+       "160",
+       "51.30%"
+      ],
+      [
+       "101",
+       "4",
+       "4",
+       "12",
+       "192",
+       "2160",
+       "165",
+       "52.88%"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Figure 2",
+   "panel": "",
+   "kind": "chart_panel",
+   "caption": "Figure 2: Training loss for FLM-101B models.",
+   "bbox": [
+    0.52,
+    0.225,
+    0.91,
+    0.405
+   ],
+   "description": "This line chart shows training loss (unitless) for the FLM-101B model against processed tokens in billions, with the 16B, 51B and 101B growth stages drawn in blue, green and orange. Loss falls steeply in the 16B stage from about 2.7 at 25 billion tokens to about 2.0 near 245 billion tokens. The 51B stage ends near 287 billion tokens at about 1.95, and the 101B stage ends near 341 billion tokens at about 1.9.",
+   "notes": "Stage brackets are labelled 16B stage, 51B stage and 101B stage above the curves; the 16B stage covers roughly 20 to 245 billion tokens, the 51B stage roughly 245 to 287, and the 101B stage roughly 287 to 341. Values are estimated from the geometry against the axis ticks.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Processed Tokens (Billions)",
+      "unit": "billion tokens",
+      "range": "about 20 to 350"
+     },
+     "y_axis": {
+      "name": "Training Loss",
+      "unit": "loss",
+      "range": "about 1.9 to 2.9"
+     },
+     "categories": [
+      "25",
+      "50",
+      "75",
+      "100",
+      "125",
+      "150",
+      "175",
+      "200",
+      "225",
+      "250",
+      "275",
+      "300",
+      "325",
+      "350"
+     ],
+     "series": [
+      "16B stage",
+      "51B stage",
+      "101B stage"
+     ],
+     "grid": [
+      {
+       "series": "16B stage",
+       "category": "25",
+       "value": "2.70",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "16B stage",
+       "category": "50",
+       "value": "2.50",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "16B stage",
+       "category": "75",
+       "value": "2.38",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "16B stage",
+       "category": "100",
+       "value": "2.26",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "16B stage",
+       "category": "125",
+       "value": "2.20",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "16B stage",
+       "category": "150",
+       "value": "2.15",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "16B stage",
+       "category": "175",
+       "value": "2.12",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "16B stage",
+       "category": "200",
+       "value": "2.08",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "16B stage",
+       "category": "225",
+       "value": "2.05",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "16B stage",
+       "category": "250",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "16B stage",
+       "category": "275",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "16B stage",
+       "category": "300",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "16B stage",
+       "category": "325",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "16B stage",
+       "category": "350",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "51B stage",
+       "category": "25",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "51B stage",
+       "category": "50",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "51B stage",
+       "category": "75",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "51B stage",
+       "category": "100",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "51B stage",
+       "category": "125",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "51B stage",
+       "category": "150",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "51B stage",
+       "category": "175",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "51B stage",
+       "category": "200",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "51B stage",
+       "category": "225",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "51B stage",
+       "category": "250",
+       "value": "2.02",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "51B stage",
+       "category": "275",
+       "value": "1.95",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "51B stage",
+       "category": "300",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "51B stage",
+       "category": "325",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "51B stage",
+       "category": "350",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "101B stage",
+       "category": "25",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "101B stage",
+       "category": "50",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "101B stage",
+       "category": "75",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "101B stage",
+       "category": "100",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "101B stage",
+       "category": "125",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "101B stage",
+       "category": "150",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "101B stage",
+       "category": "175",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "101B stage",
+       "category": "200",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "101B stage",
+       "category": "225",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "101B stage",
+       "category": "250",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "101B stage",
+       "category": "275",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "101B stage",
+       "category": "300",
+       "value": "1.93",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "101B stage",
+       "category": "325",
+       "value": "1.89",
+       "unit": "loss",
+       "source": "estimated"
+      },
+      {
+       "series": "101B stage",
+       "category": "350",
+       "value": "",
+       "unit": "loss",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Table 2",
+   "summary": "Table 2 gives the parallel strategy (tensor, pipeline and data parallel sizes), GPU count, batch size, teraFLOP/s per GPU and FLOPs utilization in percent for the 16B, 51B and 101B FLM-101B stages. Throughput is 162, 160 and 165 teraFLOP/s per GPU, with utilization of 51.90%, 51.30% and 52.88%. The 101B stage has the highest utilization, and all stages use 192 GPUs except that the batch size is smaller for 101B."
+  },
+  {
+   "label": "Figure 2",
+   "summary": "Figure 2 plots training loss (unitless) against processed tokens in billions for the three FLM-101B growth stages, with the 16B, 51B and 101B stages in separate colours. Loss drops steeply during the 16B stage from about 2.7 to about 2.0, then declines more slowly. The 51B and 101B stages continue from about 2.0 down to roughly 1.9 at the end of training."
+  }
+ ]
+}

@@ -1,0 +1,211 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "arputharaj2025",
+ "page": 3,
+ "seconds": 7.0,
+ "usage": {
+  "input": 7832,
+  "output": 1564,
+  "cost": 0.0015652,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "IV. Prospective Carbon Savings via Slack Time",
+ "inventory": [
+  {
+   "label": "TABLE I",
+   "panel": "",
+   "kind": "table",
+   "caption": "TABLE I: List of Symbols",
+   "bbox": [
+    0.505,
+    0.055,
+    0.92,
+    0.635
+   ],
+   "description": "Table I, List of Symbols, defines the notation used for federated learning carbon-aware scheduling, including carbon intensity CI in kgCO2e/kWh, carbon cost, carbon budget k in kgCO2e, slack time t_sl in hours, fine-tuning duration, and selection frequency. It lists symbols such as K, C, D_c, F_c(\u03b8), A^(t), a_c^(t), \u03c4, \u03b7, \u0394_c^(t), P_c, E_c, g_c^(t), and \u03c1_H, \u03c1_T, \u03c1_TS. Rows define each symbol in words, with no numeric results reported in the table itself. Headline entries include slack time as the number of extra slots beyond T and the fairness parameter \u03b1 in (0,1].",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Symbol",
+       "Description"
+      ]
+     ],
+     "rows": [
+      [
+       "K",
+       "Total number of clients"
+      ],
+      [
+       "C",
+       "Set of clients, C := {1,\u2026,K}"
+      ],
+      [
+       "D_c",
+       "Local dataset of client c"
+      ],
+      [
+       "\u2113(\u03b8; z)",
+       "Loss of model \u03b8 on data sample z"
+      ],
+      [
+       "F_c(\u03b8)",
+       "Local objective of client c, F_c(\u03b8) := 1/|D_c| \u03a3_{z\u2208D_c} \u2113(\u03b8; z)"
+      ],
+      [
+       "F(\u03b8)",
+       "Global objective, F(\u03b8) := 1/K \u03a3_{c\u2208C} F_c(\u03b8)"
+      ],
+      [
+       "T",
+       "Number of communication rounds"
+      ],
+      [
+       "A^(t)",
+       "Subset of clients selected at round/slot t"
+      ],
+      [
+       "a_c^(t)",
+       "Binary indicator: 1 if client c selected at slot t, else 0"
+      ],
+      [
+       "\u03c4",
+       "Number of local steps"
+      ],
+      [
+       "\u03b7",
+       "Learning rate"
+      ],
+      [
+       "B_c^(t,l)",
+       "Mini-batch sampled by client c at round t, local step l"
+      ],
+      [
+       "\u2207F_c(\u00b7, B)",
+       "Unbiased mini-batch gradient estimator for client c"
+      ],
+      [
+       "F*",
+       "Minimum value of the global objective F"
+      ],
+      [
+       "\u03b8_c^(t,l)",
+       "Local model of client c at round t, local step l"
+      ],
+      [
+       "\u0394_c^(t)",
+       "Local update from client c at round t, \u0394_c^(t) = \u03b8^(t) \u2212 \u03b8_c^(t,\u03c4)"
+      ],
+      [
+       "\u0394_FedAvg^(t)",
+       "FedAvg update at round t (Eq. (3))"
+      ],
+      [
+       "\u0394_U-FedAvg^(t)",
+       "Unbiased FedAvg update at round t (Eq. (7))"
+      ],
+      [
+       "P_c",
+       "Power draw of client c"
+      ],
+      [
+       "E_c",
+       "Energy consumed per time slot by client c"
+      ],
+      [
+       "CI_c^(t)",
+       "Carbon intensity at client c during slot t"
+      ],
+      [
+       "g_c^(t)",
+       "Carbon cost of selecting c at t, g_c^(t) = E_c \u00b7 CI_c^(t)"
+      ],
+      [
+       "g_max",
+       "Maximum carbon cost across all clients and time slots"
+      ],
+      [
+       "k",
+       "Global carbon budget"
+      ],
+      [
+       "t_sl",
+       "Slack time (number of extra time slots beyond T)"
+      ],
+      [
+       "T_c",
+       "Set of T time slots for client c within window of length T+t_sl"
+      ],
+      [
+       "\u0394_CO2e(c)",
+       "Relative CO2e savings for client c (Eq. (4))"
+      ],
+      [
+       "\u0394_CO2e(N)",
+       "Relative CO2e savings for N clients with slack vs without slack"
+      ],
+      [
+       "N",
+       "Number of clients selected (varies between 1 and K)"
+      ],
+      [
+       "S_N^fixed",
+       "Set of N clients selected without using slack time"
+      ],
+      [
+       "S_N^slack",
+       "Set of N clients selected when slack is allowed"
+      ],
+      [
+       "\u03b1",
+       "Fairness parameter in \u03b1-fair carbon allocation, \u03b1 \u2208 (0,1]"
+      ],
+      [
+       "\u03c0_c",
+       "Selection frequency of client c \u03c0_c := 1/T \u03a3_{t=1}^T a_c^(t)"
+      ],
+      [
+       "\u03c0",
+       "Vector of selection frequencies \u03c0 := (\u03c0_1,\u2026,\u03c0_K)"
+      ],
+      [
+       "\u03c1_H",
+       "Selection heterogeneity measure, \u03c1_H := 1/K \u03a3_{c=1}^K (1\u2212\u03c0_c)/\u03c0_c"
+      ],
+      [
+       "\u03c1_T",
+       "Temporal correlation measure in client selection"
+      ],
+      [
+       "\u03c1_TS",
+       "Temporal-spatial correlation measure (second-largest eigenvalue of transition matrix)"
+      ],
+      [
+       "t_ft",
+       "Fine-tuning duration (number of rounds)"
+      ],
+      [
+       "s",
+       "Fine-tuning end time"
+      ],
+      [
+       "F(s)",
+       "Fine-tuning window, F(s) = {T+s\u2212t_ft+1,\u2026,T+s}"
+      ],
+      [
+       "A",
+       "Scheduling matrix A := (a_c^(t))_{c,t}"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  }
+ ],
+ "figure_summaries": []
+}

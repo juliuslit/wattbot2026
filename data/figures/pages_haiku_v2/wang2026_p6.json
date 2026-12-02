@@ -1,0 +1,262 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "wang2026",
+ "page": 6,
+ "seconds": 9.4,
+ "usage": {
+  "input": 7829,
+  "output": 2127,
+  "cost": 0.0018464,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "5.2 KV Cache in HBF",
+ "inventory": [
+  {
+   "label": "Figure 7",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Figure 7. Data layout for weights in HBF.",
+   "bbox": [
+    0.09,
+    0.09,
+    0.48,
+    0.2
+   ],
+   "description": "Diagram of the data layout for static weights in HBF, showing operators Op A, Op B and Op C executed in order with weight blocks A0, A1, A2, B0, B1, B2 (B0 B1), C0, C1, C2 split across planes. Static data is split into 3 pages and placed round robin across planes of all channels. Weight blocks are shown in colour-coded rows per plane.",
+   "notes": "Labels: Execution Order; Static data split into 3 pages; Plane; Round Robin Layout; All planes of all channels.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Execution Order",
+     "status": ""
+    },
+    {
+     "name": "Op A",
+     "status": ""
+    },
+    {
+     "name": "Op B",
+     "status": ""
+    },
+    {
+     "name": "Op C",
+     "status": ""
+    },
+    {
+     "name": "A0",
+     "status": ""
+    },
+    {
+     "name": "A1",
+     "status": ""
+    },
+    {
+     "name": "A2",
+     "status": ""
+    },
+    {
+     "name": "B0",
+     "status": ""
+    },
+    {
+     "name": "B1",
+     "status": ""
+    },
+    {
+     "name": "C0",
+     "status": ""
+    },
+    {
+     "name": "C1",
+     "status": ""
+    },
+    {
+     "name": "C2",
+     "status": ""
+    },
+    {
+     "name": "Static data split into 3 pages",
+     "status": ""
+    },
+    {
+     "name": "Round Robin Layout",
+     "status": ""
+    },
+    {
+     "name": "All planes of all channels",
+     "status": ""
+    },
+    {
+     "name": "Plane",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Figure 8",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Figure 8. Data layout of KV cache in HBF and optimizations for achieving peak bandwidth.",
+   "bbox": [
+    0.08,
+    0.2,
+    0.5,
+    0.46
+   ],
+   "description": "Diagram of KV cache data layout in HBF with numbered steps: writing nonresident KV cache to HBF, offloading excess blocks to HBM, loading KV cache to GPU via hyper pages, writing new KV cache to HBM, and writing back to HBF. Blocks are colour-coded as reused KV blocks in HBF (#1 to #5 style), KV blocks to be written (#6 to #10), new generated blocks (#11 to #14) and non-active request blocks.",
+   "notes": "Legend: #1 Reused KV Blocks in HBF; #6 KV Blocks to be written, #6 means the 6th KV Blocks of all KV cache; #11 New generated KV Blocks; grey boxes are KV Blocks of non-active requests in current step. Numbered markers 1 to 5 denote steps.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "#1",
+     "status": "Reused KV Blocks in HBF"
+    },
+    {
+     "name": "#6",
+     "status": "KV Blocks to be written"
+    },
+    {
+     "name": "#11",
+     "status": "New generated KV Blocks"
+    },
+    {
+     "name": "KV Blocks of non-active requests in current step",
+     "status": ""
+    },
+    {
+     "name": "Nonresident KV Blocks (Outside HBF)",
+     "status": ""
+    },
+    {
+     "name": "Already in HBF",
+     "status": ""
+    },
+    {
+     "name": "1 Write KV Cache to HBF",
+     "status": ""
+    },
+    {
+     "name": "2 Offloading",
+     "status": ""
+    },
+    {
+     "name": "HBM",
+     "status": ""
+    },
+    {
+     "name": "HBF",
+     "status": ""
+    },
+    {
+     "name": "#12",
+     "status": "New generated KV Blocks"
+    },
+    {
+     "name": "#13",
+     "status": "New generated KV Blocks"
+    },
+    {
+     "name": "#14",
+     "status": "New generated KV Blocks"
+    },
+    {
+     "name": "#7",
+     "status": "KV Blocks to be written"
+    },
+    {
+     "name": "#10",
+     "status": "KV Blocks to be written"
+    },
+    {
+     "name": "#8",
+     "status": "KV Blocks to be written"
+    },
+    {
+     "name": "#9",
+     "status": "KV Blocks to be written"
+    },
+    {
+     "name": "#5",
+     "status": "Reused KV Blocks in HBF"
+    },
+    {
+     "name": "#2",
+     "status": "Reused KV Blocks in HBF"
+    },
+    {
+     "name": "#3",
+     "status": "Reused KV Blocks in HBF"
+    },
+    {
+     "name": "#4",
+     "status": "Reused KV Blocks in HBF"
+    },
+    {
+     "name": "3 Load KV Cache to GPU",
+     "status": ""
+    },
+    {
+     "name": "Hyper Page",
+     "status": ""
+    },
+    {
+     "name": "4 Write KV Cache to HBM",
+     "status": ""
+    },
+    {
+     "name": "GPU",
+     "status": ""
+    },
+    {
+     "name": "5 Write Back to HBF",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Figure 9",
+   "panel": "",
+   "kind": "chart_panel",
+   "caption": "Figure 9. Maximum plane load across different block sizes.",
+   "bbox": [
+    0.55,
+    0.09,
+    0.9,
+    0.2
+   ],
+   "description": "Bar chart of maximum plane load (Maximum Plane Load, unitless count) against KV Block Size in KB for 4, 16, 64, 256, 512 and 1,024 KB, with a dashed Average Load line near 53. The bars fall from about 82 at 4 KB to about 68 at 1,024 KB, and each bar is labelled with its percentage above average, from +53.9% at 4 KB down to +28.6% at 1,024 KB.",
+   "notes": "Percent labels above bars give the excess of maximum plane load over average load. Y axis ticks 0, 50, 100. Y range about 0 to 120.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Real Load",
+     "status": ""
+    },
+    {
+     "name": "Average Load",
+     "status": ""
+    }
+   ]
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 7",
+   "summary": "Figure 7 is a diagram of how static weights are laid out in HBF, with operators Op A, Op B and Op C split into pages and placed round robin across planes of all channels. It has no numeric values."
+  },
+  {
+   "label": "Figure 8",
+   "summary": "Figure 8 is a diagram of KV cache layout in HBF and HBM with five numbered steps for writing, offloading, loading to GPU and writing back. Legend colours distinguish reused blocks, blocks to be written, new blocks and non-active request blocks. It has no numeric values beyond block indices."
+  },
+  {
+   "label": "Figure 9",
+   "summary": "Figure 9 is a bar chart of maximum plane load (unitless) against KV block size from 4 KB to 1,024 KB under random plane mapping. Bars decline from about 82 at 4 KB to about 68 at 1,024 KB, above an average load line near 53. Percentage labels show the excess over average falling from +53.9% to +28.6%."
+  }
+ ]
+}

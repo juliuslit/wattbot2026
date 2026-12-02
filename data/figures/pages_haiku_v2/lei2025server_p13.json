@@ -1,0 +1,608 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "lei2025server",
+ "page": 13,
+ "seconds": 29.1,
+ "usage": {
+  "input": 7830,
+  "output": 8438,
+  "cost": 0.005002,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "4.2. Important features for modeling servers with existing technologies",
+ "inventory": [
+  {
+   "label": "Fig. 4",
+   "panel": "(a) Power",
+   "kind": "chart_panel",
+   "caption": "Fig. 4. Comparison of observations vs. predictions by XGBoost-based server models: (a) power consumption (P_L, W), (b) maximum throughput (Th_max, ssj_ops/s), and (c) performance-to-power ratio (Perf_L, ssj_ops/W).",
+   "bbox": [
+    0.12,
+    0.1,
+    0.36,
+    0.36
+   ],
+   "description": "Scatter plot of observed versus predicted server power consumption in watts for XGBoost-based server models, with a dashed identity line and points coloured by training, validation and testing datasets. Observations and predictions both run from about 0 to about 4000 W, and the points lie close to the diagonal across the whole range. The largest observed power is about 4000 W, and the densest cluster lies below 1000 W.",
+   "notes": "Axis labels: x 'Observations', y 'Predictions'; ticks 0, 1000, 2000, 3000, 4000 (x) and 0, 1000, 2000, 3000 (y). Legend title 'Dataset' with classes training, validation, testing. Dashed line marks perfect prediction. No numeric values printed on points, so grid is empty.",
+   "charts": [
+    {
+     "chart_type": "scatter",
+     "x_axis": {
+      "name": "Observations",
+      "unit": "W",
+      "range": "0 to 4000"
+     },
+     "y_axis": {
+      "name": "Predictions",
+      "unit": "W",
+      "range": "0 to 3500"
+     },
+     "categories": [],
+     "series": [
+      "training",
+      "validation",
+      "testing"
+     ],
+     "grid": []
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 4",
+   "panel": "(b) Performance-to-power ratio",
+   "kind": "chart_panel",
+   "caption": "Fig. 4. Comparison of observations vs. predictions by XGBoost-based server models: (a) power consumption (P_L, W), (b) maximum throughput (Th_max, ssj_ops/s), and (c) performance-to-power ratio (Perf_L, ssj_ops/W).",
+   "bbox": [
+    0.37,
+    0.1,
+    0.58,
+    0.36
+   ],
+   "description": "Scatter plot of observed versus predicted performance-to-power ratio in ssj_ops per watt for XGBoost-based server models, with training, validation and testing points around a dashed identity line. Both axes run from 0 to about 45000 ssj_ops/W. The points follow the diagonal closely, with the widest scatter in the middle range near 20000 to 35000 and a few testing points above 35000.",
+   "notes": "Axis labels: x 'Observations', y 'Predictions' (shared with panel a style); ticks 0, 10000, 20000, 30000, 40000 on both axes. Legend 'Dataset' with training, validation, testing. Panel order on the figure (a Power, b Performance-to-power ratio, c Maximum throughput) differs from the caption order. No printed values on points, so grid is empty.",
+   "charts": [
+    {
+     "chart_type": "scatter",
+     "x_axis": {
+      "name": "Observations",
+      "unit": "ssj_ops/W",
+      "range": "0 to 45000"
+     },
+     "y_axis": {
+      "name": "Predictions",
+      "unit": "ssj_ops/W",
+      "range": "0 to 45000"
+     },
+     "categories": [],
+     "series": [
+      "training",
+      "validation",
+      "testing"
+     ],
+     "grid": []
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 4",
+   "panel": "(c) Maximum throughput",
+   "kind": "chart_panel",
+   "caption": "Fig. 4. Comparison of observations vs. predictions by XGBoost-based server models: (a) power consumption (P_L, W), (b) maximum throughput (Th_max, ssj_ops/s), and (c) performance-to-power ratio (Perf_L, ssj_ops/W).",
+   "bbox": [
+    0.59,
+    0.1,
+    0.88,
+    0.36
+   ],
+   "description": "Scatter plot of observed versus predicted maximum throughput in ssj_ops for XGBoost-based server models, with training, validation and testing points near a dashed identity line. Both axes span 0 to about 5.5e+07 ssj_ops. The points lie almost exactly on the diagonal, and the single largest point sits near 5.5e+07 ssj_ops.",
+   "notes": "Axis tick labels printed in scientific notation: 0e+00, 2e+07, 4e+07 on both axes. Legend 'Dataset' with training, validation, testing. Dashed line marks perfect prediction. No printed values on points, so grid is empty.",
+   "charts": [
+    {
+     "chart_type": "scatter",
+     "x_axis": {
+      "name": "Observations",
+      "unit": "ssj_ops",
+      "range": "0e+00 to about 5.5e+07"
+     },
+     "y_axis": {
+      "name": "Predictions",
+      "unit": "ssj_ops",
+      "range": "0e+00 to about 5.5e+07"
+     },
+     "categories": [],
+     "series": [
+      "training",
+      "validation",
+      "testing"
+     ],
+     "grid": []
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 5",
+   "panel": "(a) Power",
+   "kind": "chart_panel",
+   "caption": "Fig. 5. Permutation feature importance for predicting: (a) power consumption (P_L, W), (b) maximum throughput (Th_max, ssj_ops/s), and (c) performance-to-power ratio (Perf_L, ssj_ops/W) (Note: Refer to Table 1 for the nomenclature).",
+   "bbox": [
+    0.12,
+    0.6,
+    0.38,
+    0.8
+   ],
+   "description": "Horizontal bar chart of permutation feature importance, measured as the decrease in R2 when a feature is shuffled, for XGBoost models predicting server power consumption in W. The features L, MMC and CC rank highest, with L near 0.30 and MMC near 0.26, while CS-L3 and HAD are near 0.11. Scores fall to about 0.003 for CS-L1I, the lowest-ranked feature.",
+   "notes": "Scale note: x-axis 'Feature importance score (decrease in R2)' with ticks 0.0, 0.1, 0.2, 0.3. y-axis 'Model features'. Magenta markers with error bars on each bar. Values are estimated from bar lengths against the gridlines.",
+   "charts": [
+    {
+     "chart_type": "horizontal bar",
+     "x_axis": {
+      "name": "Feature importance score (decrease in R2)",
+      "unit": "R2 decrease",
+      "range": "0.0 to 0.3"
+     },
+     "y_axis": {
+      "name": "Model features",
+      "unit": "",
+      "range": "L to CS-L1I"
+     },
+     "categories": [
+      "L",
+      "MMC",
+      "CC",
+      "CS-L3",
+      "HAD",
+      "CPC",
+      "CF",
+      "CS-L2",
+      "MMS",
+      "CS-L1D",
+      "DDT",
+      "DDC",
+      "TPC",
+      "DDS",
+      "CS-L1I"
+     ],
+     "series": [
+      "importance score"
+     ],
+     "grid": [
+      {
+       "series": "importance score",
+       "category": "L",
+       "value": "0.30",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "MMC",
+       "value": "0.26",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "CC",
+       "value": "0.21",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "CS-L3",
+       "value": "0.11",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "HAD",
+       "value": "0.11",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "CPC",
+       "value": "0.09",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "CF",
+       "value": "0.06",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "CS-L2",
+       "value": "0.04",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "MMS",
+       "value": "0.033",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "CS-L1D",
+       "value": "0.03",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "DDT",
+       "value": "0.028",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "DDC",
+       "value": "0.02",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "TPC",
+       "value": "0.015",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "DDS",
+       "value": "0.01",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "CS-L1I",
+       "value": "0.003",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 5",
+   "panel": "(b) Performance-to-power ratio",
+   "kind": "chart_panel",
+   "caption": "Fig. 5. Permutation feature importance for predicting: (a) power consumption (P_L, W), (b) maximum throughput (Th_max, ssj_ops/s), and (c) performance-to-power ratio (Perf_L, ssj_ops/W) (Note: Refer to Table 1 for the nomenclature).",
+   "bbox": [
+    0.38,
+    0.6,
+    0.63,
+    0.8
+   ],
+   "description": "Horizontal bar chart of permutation feature importance, measured as the decrease in R2, for XGBoost models predicting the performance-to-power ratio in ssj_ops/W. HAD, L, CS-L3 and CPC form the top group, each near 0.33 to 0.35, far above the rest. MMS is next at about 0.095, and CS-L1I and DDS are the lowest at about 0.01 and 0.005.",
+   "notes": "Scale note: x-axis 'Feature importance score (decrease in R2)' with ticks 0.0, 0.1, 0.2, 0.3. y-axis 'Model features'. Magenta markers with error bars on each bar. Values are estimated from bar lengths against the gridlines.",
+   "charts": [
+    {
+     "chart_type": "horizontal bar",
+     "x_axis": {
+      "name": "Feature importance score (decrease in R2)",
+      "unit": "R2 decrease",
+      "range": "0.0 to 0.35"
+     },
+     "y_axis": {
+      "name": "Model features",
+      "unit": "",
+      "range": "HAD to DDS"
+     },
+     "categories": [
+      "HAD",
+      "L",
+      "CS-L3",
+      "CPC",
+      "MMS",
+      "DDC",
+      "DDT",
+      "MMC",
+      "CF",
+      "CS-L2",
+      "CC",
+      "TPC",
+      "CS-L1D",
+      "CS-L1I",
+      "DDS"
+     ],
+     "series": [
+      "importance score"
+     ],
+     "grid": [
+      {
+       "series": "importance score",
+       "category": "HAD",
+       "value": "0.35",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "L",
+       "value": "0.34",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "CS-L3",
+       "value": "0.34",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "CPC",
+       "value": "0.33",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "MMS",
+       "value": "0.095",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "DDC",
+       "value": "0.07",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "DDT",
+       "value": "0.065",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "MMC",
+       "value": "0.06",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "CF",
+       "value": "0.055",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "CS-L2",
+       "value": "0.047",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "CC",
+       "value": "0.03",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "TPC",
+       "value": "0.028",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "CS-L1D",
+       "value": "0.02",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "CS-L1I",
+       "value": "0.01",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "DDS",
+       "value": "0.005",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 5",
+   "panel": "(c) Maximum throughput",
+   "kind": "chart_panel",
+   "caption": "Fig. 5. Permutation feature importance for predicting: (a) power consumption (P_L, W), (b) maximum throughput (Th_max, ssj_ops/s), and (c) performance-to-power ratio (Perf_L, ssj_ops/W) (Note: Refer to Table 1 for the nomenclature).",
+   "bbox": [
+    0.63,
+    0.6,
+    0.88,
+    0.8
+   ],
+   "description": "Horizontal bar chart of permutation feature importance, measured as the decrease in R2, for XGBoost models predicting maximum throughput in ssj_ops. CPC is highest at about 0.51, followed by CS-L3 at about 0.48, while MMC is about 0.25 and CC about 0.18. Most features fall below 0.06, and DDS is lowest at about 0.004.",
+   "notes": "Scale note: x-axis 'Feature importance score (decrease in R2)' with ticks 0.0 to 0.5 in steps of 0.1. y-axis 'Model features'. Magenta markers with error bars on each bar. Values are estimated from bar lengths against the gridlines.",
+   "charts": [
+    {
+     "chart_type": "horizontal bar",
+     "x_axis": {
+      "name": "Feature importance score (decrease in R2)",
+      "unit": "R2 decrease",
+      "range": "0.0 to 0.5"
+     },
+     "y_axis": {
+      "name": "Model features",
+      "unit": "",
+      "range": "CPC to DDS"
+     },
+     "categories": [
+      "CPC",
+      "CS-L3",
+      "MMC",
+      "CC",
+      "HAD",
+      "CF",
+      "DDT",
+      "MMS",
+      "CS-L2",
+      "CS-L1I",
+      "CS-L1D",
+      "TPC",
+      "DDC",
+      "DDS"
+     ],
+     "series": [
+      "importance score"
+     ],
+     "grid": [
+      {
+       "series": "importance score",
+       "category": "CPC",
+       "value": "0.51",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "CS-L3",
+       "value": "0.48",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "MMC",
+       "value": "0.25",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "CC",
+       "value": "0.18",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "HAD",
+       "value": "0.165",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "CF",
+       "value": "0.08",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "DDT",
+       "value": "0.06",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "MMS",
+       "value": "0.05",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "CS-L2",
+       "value": "0.04",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "CS-L1I",
+       "value": "0.02",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "CS-L1D",
+       "value": "0.012",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "TPC",
+       "value": "0.01",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "DDC",
+       "value": "0.008",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      },
+      {
+       "series": "importance score",
+       "category": "DDS",
+       "value": "0.004",
+       "unit": "R2 decrease",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Fig. 4",
+   "summary": "Three scatter panels compare observed and predicted values for XGBoost-based server models, coloured by training, validation and testing datasets, with a dashed identity line. Panel (a) shows power in W up to about 4000 W, panel (b) shows performance-to-power ratio in ssj_ops/W up to about 45000, and panel (c) shows maximum throughput in ssj_ops up to about 5.5e+07. All three panels cluster tightly along the diagonal, with the widest scatter in the performance-to-power ratio panel."
+  },
+  {
+   "label": "Fig. 5",
+   "summary": "Three horizontal bar panels rank permutation feature importance, measured as the decrease in R2 when a feature is shuffled, for power in W, performance-to-power ratio in ssj_ops/W, and maximum throughput in ssj_ops. Power is led by L (about 0.30) and MMC (about 0.26), performance-to-power ratio by HAD, L, CS-L3 and CPC (about 0.33 to 0.35), and maximum throughput by CPC (about 0.51) and CS-L3 (about 0.48). Each panel drops to near zero for the lowest-ranked features such as CS-L1I, DDS and CS-L1D."
+  }
+ ]
+}

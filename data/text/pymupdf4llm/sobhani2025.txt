@@ -1,0 +1,533 @@
+1 
+
+# On the Sustainability of AI Inferences in the Edge 
+
+Ghazal Sobhani, Md. Monzurul Amin Ifath, Tushar Sharma, Israat Haque Dalhousie University 
+
+**_Abstract_ —The proliferation of the Internet of Things (IoT) and its cutting-edge AI-enabled applications (e.g., autonomous vehicles and smart industries) combine two paradigms: data-driven systems and their deployment on the edge. Usually, edge devices perform inferences to support latency-critical applications. In addition to the performance of these resource-constrained edge devices, their energy usage is a critical factor in adopting and deploying edge applications. Examples of such devices include Raspberry Pi (RPi), Intel Neural Compute Stick (INCS), NVIDIA Jetson nano (NJn), and Google Coral USB (GCU). Despite their adoption in edge deployment for AI inferences, there is no study on their performance and energy usage for informed decision-making on the device and model selection to meet the demands of applications. This study fills the gap by rigorously characterizing the performance of traditional, neural networks, and large language models on the above-edge devices. Specifically, we analyze trade-offs among model F1 score, inference time, inference power, and memory usage. Hardware and framework optimization, along with external parameter tuning of AI models, can balance between model performance and resource usage to realize practical edge AI deployments.** 
+
+**_Index Terms_ —EdgeAI, Performance Optimization, Power Consumption, LiteRT** 
+
+## I. INTRODUCTION 
+
+Edge Artificial Intelligence (AI) represents a paradigm shift from traditional cloud-based AI, which centralizes computation in data centers, towards processing on edge devices such as IoT sensors, edge servers, and industrial equipment. This proximity to the data source facilitates real-time decisionmaking and inference directly on the edge devices. Edge AI is gaining prominence due to several factors, including reduced latency, enhanced privacy and security, improved bandwidth efficiency, and the decentralization of computation [1], [2]. By processing data locally, Edge AI significantly reduces latency, which is critical for applications such as autonomous vehicles, robotics, and industrial automation. Edge AI enhances privacy and security by keeping sensitive data on-premises, minimizing the need to transmit data to external servers. This ondevice computation reduces bandwidth usage by minimizing large-scale data transfers. Additionally, distributing processing across edge devices improves system resilience and responsiveness through decentralized computation. 
+
+Recent advancements in hardware platforms, such as _System on Chips_ (SOCS), _Field Programmable Gate Arrays_ (FPGAS), and _AI accelerators_ , have made it feasible to run inference workloads on resource-constrained devices [3], [4]. However, the widespread deployment of such devices, from Raspberry Pi to Neural Compute Stick and Google Coral, has raised concerns about the energy efficiency and sustainability of AI inference. With billions of AI-enabled edge devices projected to be deployed globally, the aggregate energy footprint of 
+
+model inference is becoming a pressing concern. Green AI [5] has emerged as a critical approach within artificial intelligence, emphasizing energy efficiency and sustainability. 
+
+Understanding the power consumption of ML and DL models is crucial for optimizing their deployment in edge computing environments. By quantifying the power requirements of ML and DL models, developers can make informed decisions about model selection, optimization techniques, and hardware configurations. This knowledge is instrumental in developing energy-aware algorithms and strategies that minimize energy consumption without compromising model accuracy or performance. Ultimately, an awareness of energy consumption paves the way for designing sustainable edge computing systems, reducing operational costs and environmental impact. Furthermore, by prioritizing energy efficiency throughout the development and deployment process, organizations can contribute to a future of sustainable AI solutions that align with both their sustainability goals and regulatory requirements. 
+
+Current research on Edge AI often focuses on specific models or hardware, with limited attention to comprehensive performance and power measurement. There has been a few attempts in assessing the performance or the power usage of hardware devices. For example, Rafal _et al._ [6] compared deep learning models (e.g., CNN-based models) on platforms like NVIDIA Jetson Nano and Intel Neural Stick, focusing mainly on inference speed. Similarly, Zhang _et al._ [1] analyzed machine learning frameworks to draw insights related to computing resources. Georgiou _et al._ [5] compared various identical implementations written in PyTorch and TensorFlow to measure their power consumption for large models. However, none of these measurements provided a comprehensive evaluation of performance and resource tradeoffs across diverse models and edge devices for informed decision making in Edge AI deployments. 
+
+This work fills that gap by conducting an in depth investigation of performance and resource tradeoff across various AI models and hardware targets. Various edge hardware supports distinct AI frameworks (e.g., LiteRT for Rasberry Pi, TensorRT for Jetson, OpenVINO for Intel, and EdgeTPU for Coral); this diversity creates fragmentation in deployment and measurement strategies. These inconsistencies present a challenge in establishing a standardized, fair, and reproducible evaluation methodology for edge AI. This paper addresses these gaps by proposing a unified inference assessment scheme by answering the following research questions. 
+
+- **RQ1.** _Does domain-specific hardware and software design boost edge AI?_ 
+
+- **RQ2.** _What are the trade-offs between performance and resource usage in edge AI deployments?_ 
+
+2 
+
+**RQ3.** _Which parameters can further be tuned for better power consumption in deep and large models?_ 
+
+We extensively evaluated the proposed measurement scheme over four widely used edge devices: Raspberry Pi, Intel Neural Compute Stick, NVIDIA Jetson Nano, and Google Coral. This study spans various AI model categories, including machine learning (ML), deep learning (DL), and large language models (LLMs). Additionally, we evaluated the impact of machine learning frameworks and various model parameters on the performance and resource usage of chosen models. 
+
+We summarize our contributions (C) and observations (O) below. 
+
+- **C1:** We propose a unified _measurement approach_ that integrates _hardware-based power profiling_ and _softwarebased performance monitoring_ , enabling consistent, reproducible evaluation across edge platforms. 
+
+- **C2:** We offer a holistic view of edge device capabilities by conducting extensive performance evaluation of learning models, lightweight ML frameworks, and model parameters. 
+
+- **C3:** We provide detailed guidelines for executing these models on edge devices, including best practices for optimizing model execution across different hardware configurations. 
+
+- **C4:** Our scripts, data, and experiment configurations are available in our replication package<sup>1</sup> . 
+
+- **O1:** Our results show that specifically designed edge devices can efficiently support different AI models (traditional to moderate) that can be further improved with optimized lighter AI frameworks. General purpose edge devices ( _e.g.,_ Raspberry Pi) and frameworks ( _e.g.,_ LiteRT) may offer better compatibility but may suffer from the performance and high resource usage. 
+
+- **O2:** Carefully selecting edge device and framework is not enough to balance between performance and resource usage. Inference parameter tuning plays a critical role in edge AI deployments. 
+
+- **O3:** The proposed measurement scheme and evaluation findings will guide users to choose right combination of AI models, edge devices, frameworks, and parameters for successful edge AI deployments. 
+
+## II. BACKGROUND 
+
+Integrating AI into edge computing environments, known as Edge AI, has revolutionized data processing. Traditionally, ML has empowered systems to learn and adapt from data without explicit programming to support applications such as predictive maintenance, anomaly detection, personalized healthcare, and industrial automation [2], [8]. Natural language processing is also witnessing a paradigm shift with the potential deployment of Large Language Models (LLMs) on edge devices [9]. This shift promises immediate language comprehension and generation, fostering applications in virtual assistants, language translation, and sentiment analysis. Deploying these models directly on edge devices facilitates real-time decisionmaking and analysis at the data source. However, deploying AI 
+
+> 1To be released in GitHub [7] upon paper acceptance. 
+
+models on edge devices presents unique challenges, such as limited computational resources, energy constraints, and the need for lightweight model architectures [9]. The following elaborates on the AI landscape, their conversions to lighter models, and resource measurement aspects on the edge. 
+
+**Landscape of AI Models:** AI models include classical machine learning models, neural networks, and large language models. Classical ML models, such as decision trees and support vector machines, are efficient and have a lowresource footprint, making them suitable for real-time tasks like predictive maintenance [2]. Neural networks, particularly convolutional and recurrent neural network-based models, excel in complex pattern recognition for applications such as image recognition; however, these models require optimizations ( _e.g.,_ pruning) for edge deployment [2], [10]. LLMs, such as GPT, Llama, and Claude, offer advanced natural language processing capabilities but introduce challenges due to their large size and resource demands [11]. Emerging techniques such as model distillation and federated learning [12] aim to enable the deployment of AI models in resource-constrained environments. 
+
+**Lightweight Model Conversions:** To support these diverse AI models on constrained edge hardware, converting fullscale models into lightweight counterparts is essential. Techniques such as model pruning, quantization, and knowledge distillation help achieve compact models that maintain satisfactory accuracy levels [2]. Quantization reduces memory usage and enhances computational efficiency by converting model weights to lower precision for faster inference times with acceptable accuracy levels [9]. Additionally, techniques such as model pruning and knowledge distillation complement quantization by further streamlining models, making them ideal for real-time applications on edge devices [2], [6]. Frameworks such as LiteRT [13], PyTorch Mobile [14], and ONNX Runtime [15] further empower the deployment of these models on edge devices. These frameworks enable tasks such as image classification, object detection, and speech recognition to be performed locally, eliminating the need for constant communication with centralized servers [1]. 
+
+**Performance Measurement:** The method of deploying and executing AI model to generate model’s output on unseen data is referred as _inference_ . To ensure the effectiveness of AI models deployed on edge devices, it is crucial to measure performance metrics such as inference speed, accuracy, memory utilization, and power consumption. _Inference speed_ indicates how quickly a model can process data, which is essential for real-time applications such as image recognition and natural language processing [2], [10]. _Accuracy_ assesses the model’s ability to make correct predictions, ensuring reliability in critical tasks. _Power consumption_ measures the total power consumed to fulfill an inference request by a model. 
+
+Software tools such as Perf [16] and NVIDIA-SMI [17], along with hardware devices, USB power meters, provide valuable insights into the energy and power consumption of edge devices. Performance can be measured using benchmarking tools provided by frameworks such as LiteRT and PyTorch Mobile [1]. These tools facilitate performance profiling by allowing developers to monitor resource usage and optimize 
+
+3 
+
+models accordingly. By systematically evaluating these metrics, we can fine-tune model architectures and deployment strategies, ensuring efficient execution and responsiveness in edge applications. 
+
+**Why do we need edge AI measurements?** The shift of inference workloads from cloud to edge devices has accelerated dramatically in recent years due to meet Quality of Service (QoS) of applications like autonomous vehicles, surveillance, and industrial automation. AI-enabled edge applications are common due to their effectiveness and access to adequate data. As edge inference continues to scale, encompassing traditional machine learning, lightweight neural networks, and even large language models, the cumulative energy footprint of these distributed computations is becoming substantial. For instance, recent study from Google indicates a substantial shift in AI-related energy consumption, with 60% stemming from inference [18]. Despite this growing reliance, the landscape remains fragmented, characterized by diverse model architectures and deployment platforms but lacking standardized tools to measure power use in resource-constrained edge environments. Thus, this work focuses on 1) performing indepth performance and power consumption benchmarking of edge devices with a wide range of AI/ML models and 2) developing a measurement scheme for informed decision-making in selecting and deploying learning-based edge applications with required QoS. 
+
+## III. RELATED WORK 
+
+AI on edge devices have become pivotal for real-time AI applications; however, the resource-constrained characteristics of edge devices pose significant challenges. Several studies have evaluated the performance of ML models on various hardware platforms. Rafal _et al._ [6] assessed MobileNet, EfficientNet, VGG, and ResNet on platforms like NVIDIA Jetson Nano and Intel Neural Stick, showing that Google’s hardware excels in inference times for newer architectures. Similarly, Zhang _et al._ [1] compared ML frameworks TensorFlow, PyTorch, Caffe2, and MXNet, concluding that TensorFlow is ideal for large models on CPU-based systems, while PyTorch and MXNet offer better memory and energy efficiency. 
+
+Optimizing model deployment for edge devices is crucial for energy and runtime efficiency. Georgiou _et al._ [5] highlighted TensorFlow’s advantage in recommender systems but noted PyTorch’s superior runtime and energy efficiency in NLP tasks. Techniques like quantization play a key role in model deployment, as demonstrated by Rahman _et al._ [9], e.g., MobileBERT fine-tuned with TensorFlow Lite allows for efficient deployment on constrained hardware without significant accuracy loss. Frameworks such as TensorFlow Lite and Microsoft’s EdgeML further enhance TinyML applications for IoT devices. 
+
+However, DL models on edge devices present several challenges. Qi _et al._ [10] discussed key optimization methods, including parallelization, quantization, and pruning, to balance model performance and resource limitations. Additionally, Ghosh _et al._ [19] proposed hybrid approaches combining edge and cloud computing for IoT data analytics, significantly 
+
+reducing data transmission while maintaining task accuracy. May _et al._ [20] jointly tuned model partitioning and hardwarelevel parameters under QoS constraints for edge-cloud inference optimization, using a two-phase design with offline profiling and online scheduling. Evaluated on models like VGG16 and ViT over Raspberry Pi and Coral (compiled with LiteRT), this method significantly reduced energy usage while meeting latency targets. 
+
+Recent work has begun to explore LLM inference on edge accelerators. Arya _et al._ [21] systematically benchmarked latest LLMs ranging from 2.7B to 32.8B parameters on Nvidia Jetson Orin, evaluating the effects of batch size, sequence length, quantization, and custom power modes. Their findings revealed trade-offs between throughput, latency, and energy under varying workloads, e.g., higher batch size improves throughput but also increases memory usage due to KV caching. Overall, these studies underscore the growing need for optimized ML models and frameworks tailored for edge computing. 
+
+**Comparison with Existing Work:** The above evaluations fall short in their comprehension and systematic measurement scheme, which is the focus of this work. Specifically, we assess a range of AI models, including large language models, enabling the deployment of a variety of edge applications. These models are deployed and tested across various edge devices for inference time, memory consumption, and power usage to offer deeper insights into the trade-offs involved in model optimization in edge deployment. We develop a systematic measurement scheme using hardware and software tools for fine-granular and dependable power and resource measurements. Table I provides a detailed comparison with related studies to showcase the gaps between the proposed and existing schemes. 
+
+## IV. METHODOLOGY 
+
+This section details our measurement methodology by addressing the research questions outlined in Section I. Figure 1 illustrates the overall workflow for assessing AI inference in edge devices, encompassing two key phases: (i) selecting suitable AI frameworks and devices and (ii) developing a comprehensive performance and energy measurement scheme. 
+
+## _A. Selecting AI Framework for Edge Platforms (RQ1)_ 
+
+The framework selection consists of 1 AI model selection to meet the edge application demands, 2 edge platform selection, 3 appropriate light AI framework selection, 4 devicespecific optimizations, and 5 model training. We elaborate each step below. 
+
+_1) Model Selection:_ We choose a set of models widely deployed in edge applications, e.g., image processing and classification, which are prevalent in AI applications on edge devices. Traditional ML and large language models are also used in real-time sensor data analysis and voice-activated systems, respectively. We ensure that the chosen models are compatible with the chosen devices and frameworks by aligning each category with relevant edge computing scenarios. This strategy thoroughly evaluates performance factors, such 
+
+4 
+
+TABLE I: A summary of the related work. 
+
+|**Related Work**|**Contributions and gaps**|**Our contributions**|
+|---|---|---|
+|Rafal _et al._ [6]|Focuses primarily on CNN models for vision tasks,<br>limiting model diversity.|Expanded model diversity by including a wider range of models,<br>including large language models (LLMs), for broader applications.|
+|Zhang _et al._ [1]|Limited performance metrics, primarily focusing on<br>latency and memory usage.|Conducted a comprehensive evaluation with additional metrics such<br>as inference time, memory consumption, and power usage for deeper<br>insights.|
+|Georgiou _et al._ [5]|Discusses energy efficiency but lacks detailed power<br>consumption measurements across various models.|Performed detailed power consumption measurements, providing prac-<br>tical guidelines for power-efficient deployment on edge devices across<br>multiple model types.|
+|Rahman _et al._ [9]|Covers quantization techniques but lacks broader<br>model comparisons and application contexts.|Evaluated quantization across multiple models, emphasizing optimiza-<br>tion strategies, deployment efficiency, and practical applications for<br>TinyML.|
+|Qi _et al._ [10]|Highlights optimization techniques but does not ex-<br>plore practical implementations or their impact on<br>performance.|Explored practical implementations of optimization techniques, ana-<br>lyzing their effects on performance and resource limitations for edge<br>devices.|
+|Ghosh _et al._ [19]|Proposes hybrid approaches but lacks evaluation<br>metrics for performance across edge and cloud sys-<br>tems.|Evaluated performance metrics for hybrid approaches, assessing ac-<br>curacy and efficiency in real-world applications, particularly for IoT<br>data analytics.|
+|May _et al._ [20]|Explores energy-aware NN partitioning across edge<br>and cloud, but requires runtime coordination.|Focused on on-device inference and systematic energy evaluation<br>without runtime dependencies.|
+|Arya _et al._ [21]|Analyzes LLM inference on a single Jetson device<br>but omits non-LLM models and cross-platform anal-<br>ysis.|Benchmarked diverse model types across multiple edge platforms<br>under consistent power and performance evaluation.|
+
+
+
+
+
+<!-- Start of picture text -->
+User<br>Engineer<br>Send Inference Request<br>Select Model Select Edge Device Monitor Performance<br>         Deploy on<br>Optimized Framework Execute Inference<br>Measure Power<br>          Train Model<br>Performance & Power<br>AI Framework & Device Selection        Measurement<br>Model Weight in H5 Format Inference Output<br>Performance & Power Metrics<br><!-- End of picture text -->
+
+Fig. 1: The workflow of AI inference assessment in edge devices. 
+
+as accuracy, inference speed, memory utilization, and power consumption across various edge devices. 
+
+- _Traditional ML Models:_ These models rely on predefined mathematical formulations and are efficient in both computation and memory, making them suitable for lightweight edge applications. Decision Trees, Linear Regressions, Support Vector Machines (SVM), and k- Nearest Neighbors (KNN) are effective in environments like analyzing real-time sensor data [2]. 
+
+- _Neural Network Models:_ Neural networks consist of layers of interconnected nodes that learn complex representations from data. They are well-suited for highdimensional tasks such as image or speech processing. Artificial Neural Networks (ANN), Convolutional Neural Networks (CNN), Region-based CNNs (R-CNN), ResNet-50, and MobileSSD are extensively utilized for 
+
+   - image and video data processing. Some example applications include gesture recognition, autonomous driving, and video analysis [2]. 
+
+- _Large Language Models:_ LLMs are deep learning architectures pre-trained on massive corpora to understand and generate natural language. We select TinyBERT and Phi-2-orange models that are designed for tasks such as voice assistance and text analysis, demonstrating the capability of edge computing to handle diverse NLP applications [9]. 
+
+_2) Device Selection:_ We have chosen a diverse set of edge devices to accommodate the above mentioned AI models. Our list includes Raspberry Pi, Jetson Nano, Intel Neural Compute Stick, and Google Coral USB. The affordability and adaptability of the Raspberry Pi, the GPU capabilities of the Jetson Nano, and the inference acceleration provided by the Intel Neural Compute Stick and Google Coral USB together offer a well-rounded range of platforms for our experiments in edge computing. We elaborate on these devices below. 
+
+- _Raspberry Pi (RPi):_ The RPi is well-regarded for its flexibility and cost-efficiency in edge computing scenarios [9]. Its small form factor, low power usage, and General Purpose Input/Output (GPIO) ports facilitate easy integration with various sensors and peripherals. This makes it particularly suitable for IoT applications and educational projects [22]. We use a Raspberry Pi 4 Model B with 4GB LPDDR4 RAM and a 1.5 GHz quadcore ARM Cortex-A57 CPU, running 64-bit Raspberry Pi OS. 
+
+- _Intel Neural Compute Stick (INCS):_ The Intel Neural Compute Stick is a compact USB device designed to enhance the performance of deep neural network inference on edge devices. Featuring the Intel Movidius Myriad X Vision Processing Unit (VPU) [23], it delivers high-performance inference while maintaining low power consumption. This makes it ideal for real-time tasks 
+
+5 
+
+such as image and speech recognition in edge computing environments [24]. We utilize Intel Neural Compute Stick 2 in our setup and connect it to RPi via USB 3.0. 
+
+- _Google Coral USB (GCU) Accelerator:_ It is also a compact, plug-and-play device designed to accelerate machine learning inference on edge devices. Powered by the Edge-Tensor Processing Unit (Edge-TPU), it enables fast and efficient execution of AI models, particularly for computer vision tasks. With low power consumption and compatibility with TensorFlow Lite models, the Coral USB is ideal for applications such as image classification, object detection, and real-time analytics in IoT and smart devices [25]. Likewise INCS, we use the Coral USB Accelerator interfaced with RPi over USB. 
+
+- _NVIDIA Jetson Nano (NJn):_ The NVIDIA Jetson Nano Developer Kit is equipped with a 128-core Maxwell GPU and a quadcore ARM Cortex-A57 CPU, along with 4GB LPDDR4 RAM, offering substantial computing power for edge AI applications [2]. It supports major AI frameworks, including TensorFlow and PyTorch, making it appropriate for applications ranging from autonomous robotics to advanced surveillance systems [26]. 
+
+- _3) Framework Selection:_ After selecting the AI models and 
+
+- edge devices, we explore candidate AI frameworks LiteRT [13] (formerly knowns as TensorFlow Lite), PyTorch Mobile [14], and MXNet [27] as potential edge computing platforms owing to their broad acceptance in academic and industrial settings [1]. MXNet is recognized for its scalability and efficiency, particularly in distributed training and inference across multiple GPUs. While its strengths are evident in large-scale training tasks and scenarios requiring significant parallelism, these features may be less relevant for edge deployment. PyTorch Mobile offers seamless integration with PyTorch, featuring dynamic computation graphs that provide flexibility for edge applications. Despite its advantages, we have chosen LiteRT as the primary platform for our assessment for the following reasons. 
+
+- _Reliable and Established Deployment_ : TensorFlow and TensorFlow Lite are known for their reliable and stable deployment capabilities, widely utilized in both research and industry settings. 
+
+- _Efficient Training and Inference:_ TensorFlow supports and optimizes training a wide range of AI models, including the ones we chose. Also, TensorFlow Lite is designed for efficient inference through advanced optimizations such as quantization and GPU acceleration [28]. 
+
+- _Extensive Platform Compatibility_ : TensorFlow Lite supports various platforms, including ARM-based devices, Android, iOS, and microcontrollers, making it adaptable for multiple hardware environments. 
+
+- _Comprehensive Deployment Utilities_ : TensorFlow Lite offers straightforward model conversion and deployment processes via tools such as the TensorFlow Lite Converter, facilitating an efficient transition from model training to deployment [1], [10]. 
+
+- _4) Device-specific optimizations:_ Different edge devices 
+
+- utilize distinct, target-specific optimizations for lighter frame- 
+
+works. For instance, the NVIDIA Jetson platform employs _TensorRT_ [29], a specialized SDK from NVIDIA designed to enhance deep learning model inference on NVIDIA GPUs. _TensorRT_ leverages various advanced techniques, including precision calibration ( _e.g.,_ FP16 and INT8 quantization), layer fusion, and kernel auto-tuning, to accelerate model inference. These optimizations lead to substantial improvements in both performance and efficiency while reducing latency. 
+
+In contrast, the Intel Neural Compute Stick relies on the Intermediate Representation (IR) format [30], which is a key feature of the Intel OpenVINO toolkit. The _IR_ format comprises an XML file that outlines the network architecture and a binary file that holds the model weights. _IR_ models are optimized for Intel hardware using techniques such as weight pruning, quantization, and operator fusion. These enhancements facilitate efficient inference on devices like the Neural Compute Stick. By employing hardware-specific optimizations like _TensorRT_ for NVIDIA Jetson and the _IR_ format for Intel devices, we ensure that our AI models are executed with maximum efficiency and effectiveness on the respective target hardware. 
+
+Similarly, the Google Coral USB Accelerator employs the _EdgeTPU_ , a custom-designed ASIC from Google that accelerates TensorFlow Lite models optimized for edge AI applications. The EdgeTPU performs efficient on-device inference by using quantization, which reduces the computational load without compromising accuracy. This approach is particularly well-suited for tasks like image classification and object detection in real-time environments. The Google Coral USB’s ability to handle quantized TensorFlow Lite models makes it an excellent choice for low-latency, high-throughput edge applications, where both performance and power efficiency are critical. 
+
+|**Model**|**Training Information**||
+|---|---|---|
+|**KNN, SVM, DT, Linear**<br>**Classifier**|- Training Framework: <br>- Dataset: MNIST<br>- Training Info: Lightw<br>low-power edge device|TensorFlow<br>eight models optimized for<br>s.|
+|**ANN, CNN, FFNN, R-**<br>**CNN**|- Training Framework: <br>- Dataset: MNIST<br>- Training Info: Quanti<br>enhanced inference spe|TensorFlow Keras<br>zation and pruning applied for<br>ed.|
+|**ResNet-50, MobileSSD**|- Training Framework: <br>- Dataset: ImageNet<br>- Training Info: Mixed <br>performance.|TensorFlow Keras<br> precision (FP16) for improved|
+|**TinyBERT**|- Training Framework: <br>- Dataset: GLUE<br>- Training Info: Model <br>edge inference.|TensorFlow Keras<br> distillation for efficient|
+|**Phi-2-Orange**|- Training Framework: <br>- Dataset: OpenAssista<br>- Training Info: Optimi<br>powerful edge devices.|TensorFlow Keras<br>nt<br>zed for performance on|
+
+
+
+TABLE II: Models, training tools, datasets, and training information for edge devices. 
+
+_5) Model Training:_ The training procedures differ based on the model categories detailed below. Note that, vision and NLP are the key applications in edge AI, which motivated us to choose representative datasets for both applications. 
+
+- _KNN, SVM, DT, Linear Classifiers, ANN, CNN, FFNN, and R-CNN:_ These models are trained using well- 
+
+6 
+
+established datasets such as _MNIST_ [31] over TensorFlow. The training workflow includes feature extraction, data normalization, and hyperparameter tuning to achieve optimal accuracy. These models are utilized for multi-class classification tasks. 
+
+- _ResNet-50 and MobileSSD:_ For these models, the training involves data augmentation techniques, regularization methods like dropout, and optimization approaches such as learning rate adjustment. Training is conducted on the _ImageNet_ [32] dataset using TensorFlow. The models are trained to perform multi-class classification. 
+
+- _TinyBERT and Phi-2-Orange:_ For large language models, TinyBERT is trained with the _GLUE_ [33] dataset, which is specifically designed for question-answering tasks. The training involves fine-tuning a pre-trained BERT model by adding additional layers tailored to _GLUE_ tasks. This process includes fine-tuning hyperparameters such as learning rate and batch size to optimize the model’s performance in question answering. The Phi-2-Orange model is trained on the _OpenAssistant_ dataset OASST1 [34], which is used for intent classification in conversational contexts. The training involves processing labeled prompts that represent various user intents ( _e.g.,_ information requests, questions, complaints). The model is fine-tuned through transfer learning techniques to improve classification accuracy on this dataset. 
+
+The training process of the above models is summarized in Table II. All trained models are saved in the H5 file format to retain their weights and architecture in the TensorFlow Lite formats. This standard deployment strategy also ensures fair and consistent assessments of inference in the edge. 
+
+_B. Selecting Tools to Develop a Measurement Scheme (RQ2RQ3)_ 
+
+This section elaborates on the specific selection of tools and techniques for uniform and fair performance and resource usage measurements. We also outline a measurement scheme for edge AI. 
+
+**Tools Selection:** It is essential to select tools that are usable across different edge devices and frameworks. Alongside, the selected tools should not require any modifications in the applications. Thus, we carefully choose tools for consistent and fair measurements. We collect the inference results of TensorFlow Lite, _OpenVINO_ , or _TensorRT_ for a chosen model to derive the accuracy and the F1 score using ground truths, as these frameworks do not offer any tools to directly measure performance metrics. 
+
+In the case of time measurements, we use the Python time<sup>2</sup> module due to its simplicity, precision, and inclusion in Python’s standard library. Specifically, we log the start and finish time using time.strftime() of the inference to later process the logged information to calculate the time. We use the psutil<sup>3</sup> library to measure the memory utilization (total RAM usage) of the inference. It is a standard Python 
+
+> 2https://docs.python.org/3/library/time.html 
+
+> 3https://pypi.org/project/psutil/ 
+
+library that offers interfaces to measure memory usage at different granularity, e.g., at the process or system level. 
+
+The power consumption measurement is the most challenging task due to the lack of software tools for various edge devices. As indicated in Table III, no single software solution ensures compatibility with all platforms. Thus, we adopt a hardware-based approach using _USB power meter_ [35] due to its accuracy and ability to capture real-time power measurements across various edge devices. Using this power meter, we record fine-grained, time-stamped power readings throughout the inference process, enabling accurate profiling of system power consumption. 
+
+**Measurement Scheme:** To ensure consistent and fair performance and power measurements across edge devices, we design a measurement scheme that isolates the inference phase. All devices are powered using their respective official adapters and measurements are conducted under stable thermal conditions with active cooling when necessary. To ensure accurate power profiling, we remove interference from background processes, capturing only the power consumed during model inference. 
+
+The process begins with an initialization phase that captures the baseline power consumption in an idle state. This baseline is later subtracted to isolate the inference-specific power consumption. Following initialization, the measurement scheme triggers inference execution while logging time, memory usage, and prediction outputs. Concurrently, a USB power meter collects power samples at fixed intervals, which are recorded via device APIs. These logs are subsequently processed to compute metrics such as inference time, memory utilization, and power consumption. The detailed implementation of the proposed scheme is presented in the next section. 
+
+|**Device**|**Tool Type**|**Tool Name**|
+|---|---|---|
+||Software|PiJuice API|
+|**RPi**|Software|PowerAPI|
+||Hardware|USB Power Meter|
+||Hardware|INA219/INA226 Power Monitor|
+||Software|Intel® Power Gadget|
+|**INCS**|Software|psutil|
+||Hardware|USB Power Meter|
+||Software|tegrastats|
+|**NJn**|Software|Jetson Power Monitor|
+||Hardware|USB Power Meter|
+||Software|PowerAPI|
+|**GCU**|Software|psutil|
+||Hardware|USB Power Meter|
+
+
+
+TABLE III: Energy consumption measurement tools for RPi, INCS, NJn, and GCU. 
+
+## V. IMPLEMENTATION AND DEPLOYMENT 
+
+This section details the deployment workflow and measurement setup for evaluating AI models on edge devices. We describe the standardized procedure used to deploy models, execute inferences, and collect performance and energy metrics across all platforms. 
+
+7 
+
+## _A. Device Setup_ 
+
+We follow a standardized setup process tailored for five distinct hardware configurations: (i) Raspberry Pi (RPi), (ii) Raspberry Pi with Intel Neural Compute Stick (RPi+INCS), (iii) Raspberry Pi with Google Coral USB Accelerator (RPi+GCU), (iv) NVIDIA Jetson Nano using LiteRT (NJn-LiteRT), and (v) NVIDIA Jetson Nano with TensorRT optimizations (NJnTensorRT). The standard process prepares each edge device variant for inference execution and measurement in a fair and consistent manner. 
+
+We begin by flashing the latest RPi operating system (64bit) to run the LiteRT [13] model inference. After configuring system dependencies, we install Python packages such as tflite-runtime, psutil, and python3-pip within a dedicated virtual environment to isolate our environment and maintain reproducibility. This serves as the baseline device for lightweight model inference with any RPi device. In the case of RPI + INCS, we additionally install OpenVINO [30] to enable accelerated inference using Intel’s Myriad X Vision Processing Unit. We install tflite-runtime along with the libedgetpu1-std driver, which enables communication with the EdgeTPU hardware for RPI+GCU. We also use the edgetpu-compiler to convert LiteRT models into an EdgeTPU-compatible format, allowing efficient inference acceleration. This tool-chain ensures that Coral executes quantized models optimized for its architecture. 
+
+We consider two setups for Nvidia Jetson Nano with LiteRT (NJN-LITERT) and TensorRT (NJN-TENSORRT). In the former case, we load the NJn with the standard LiteRT runtime with packages such as python-pip3, tfliteruntime, and psutil. This baseline setup offers inference performance without TensorRT optimizations, which is the case in the NJN-TENSORRT. It leverages NVIDIA’s TensorRT SDK for layer fusion, quantization, and GPU-accelerated inference to maximize speed and efficiency. In all configurations, trained models are first saved in H5 format [36] and then converted to .tflite. Platform-specific conversions are applied to ensure compatibility and performance. 
+
+## _B. Inference Measurement_ 
+
+We developed a Python-based measurement script following the measurement steps depicted in Section IV-B. Thus, we deploy this script (see Figure 2) in each of the edge devices, where the measurement process consists of five sequential steps: (i) record the baseline power consumption in a nearidle state over a 3-second interval, corresponding to the first 48 power samples collected by the USB meter, (ii) load the test dataset, (iii) load the model, (iv) execute inference, and (v) log performance metrics. 
+
+The LiteRT interpreter is used for inference on RPi and GCU; GCU also uses the EdgeTPU runtime to offload inference operations to its dedicated ASIC. On INCS, OpenVINO’s Inference Engine executes the IR-optimized models. In NJn, inference is conducted by utilizing LiteRT (default) or TensorRT (optimized) models. This uniform process across all devices ensures fair comparisons in evaluating inference per- 
+
+# Step 1: Initialize Measurement log_phase("Initialization") # Ensure minimal background processes and record baseline power draw # Sample power at 16 Hz to compute baseline idle_samples = sample_usb_power(sample_rate=16) baseline_power = mean(idle_samples) print(f"Baseline power recorded: {baseline_power:.2f} W") power_monitor.start() # Step 2: Load Dataset log_phase("Load dataset") data = load_image(input_shape) # Step 3: Load Model log_phase("Load model") interpreter = tf.lite.Interpreter(model_path=model_path) interpreter.allocate_tensors() # Step 4: Inference Execution log_phase("Inference") interpreter.set_tensor(input_details[0]['index'], data) interpreter.invoke() results = interpreter.get_tensor(output_details[0]['index']) # Step 5: Finalize Measure log_phase("Finalize") power_monitor.stop() report = generate_report(metrics=[ "accuracy", "F1-score", "inference_time", "total_time", "memory_utilization", "power_consumption"]) 
+
+Fig. 2: Unified inference measurement script for edge AI evaluation. 
+
+formance and resource consumption, maintaining consistency in measurement and reproducibility of results. 
+
+We publicly release our entire measurement scheme and associated scripts as an open source repository to support reproducibility and facilitate broader adoption [7]. The repository includes all model preparation pipelines, device-specific deployment scripts, and the unified measurement script used across devices. Users can adapt the scripts for their own inference tasks on edge platforms while ensuring consistent measurement of performance and energy metrics. 
+
+## _C. Evaluation Metrics_ 
+
+We consider the following evaluation metrics to evaluate the proposed measurement scheme, where each test is run multiple times to get the average and 95% confidence interval. **F1-score:** The F1-score, defined as the harmonic mean of precision and recall, offers a balanced measure of a model’s classification performance. A high F1-score indicates strong performance in correctly identifying relevant instances while minimizing false positives and false negatives. F1-score is reported as percentages (%). 
+
+**Inference Time:** Inference time measures the duration taken by a model to complete an inference task. Inference time is typically measured by recording timestamps before and after each operation and calculating the time differences (in seconds). 
+
+8 
+
+**Memory Utilization:** Memory utilization refers to the total memory consumed during inference, which includes memory consumption by the attached devices ( _e.g.,_ GPU memory on the NVIDIA Jetson Nano) and the host machine ( _i.e.,_ system RAM utilized by the CPU). In our evaluation, memory utilization is reported in MegaBytes (MB). 
+
+**Power Consumption:** Inference power consumption refers to the total power (in watts) consumed per input sample during the inference phase. We use a USB power meter to log power readings at fixed intervals (16 Hz sampling) throughout the inference process. The total power is then computed by summing the recorded values over the entire inference duration. 
+
+## VI. EVALUATION RESULTS 
+
+This section presents the evaluation results by answering the following research questions. 
+
+- **RQ1.** _Does domain-specific hardware and software design boost edge AI?_ 
+
+- **RQ2.** _What are the trade-offs between performance and resource usage in edge AI deployments?_ 
+
+- **RQ3.** _Which parameters can further be tuned for better power consumption in deep and large models?_ 
+
+_A. Does domain-specific hardware and software design boost edge AI? (RQ1)_ 
+
+This research question seeks to investigate the performance and resource utilization trends of different edge devices and identify their similarities and differences. Specifically, we assess the impact of various hardware platforms and their lightweight frameworks on performance and resource usage in edge AI, aiming to provide insights into the suitability of particular hardware and frameworks for edge applications. 
+
+**Traditional ML Models:** Figure 3 presents the results for the traditional machine learning models. From the performance ( _i.e., F1-score_ ) perspective, expectedly, all the devices perform almost equally well. NVIDIA Jetson Nano and Google Coral surpass Raspberry Pi and Intel Neural Compute Stick setups in terms of _inference time_ due to their advanced hardware capabilities, such as a GPU that accelerates parallel computations and the EdgeTPU that is optimized for inference. From the lens of _inference power_ consumption, Raspberry Pi shows better efficiency than other devices, which is a single-board ARM processor-based embedded system usually require low power. Finally, these edge devices exhibit a similar memory usage trend while Nvidia Jetson Nano is a slightly higher consumer. 
+
+We observe two groups of ML models: SVM and KNN outperform DT and regression in _F1-score_ as expected. However, the trend completely reverts in the case of _inference time_ as SVM and KNN involve intensive mathematical operations. Although inference power is typically expected to mirror inference time, we notice some mismatches, particularly for CPU-bound models, due to device-specific characteristics such as fixed power overheads ( _i.e.,_ baseline power draw unrelated to workload) and limited dynamic scaling ( _i.e.,_ inability to adjust power use in response to computational demand). This 
+
+suggests that energy readings may not always scale linearly with runtime, especially for lightweight tasks. Simpler models like DT and regression do not gain significant benefits from hardware acceleration, allowing the Raspberry Pi to perform relatively well. 
+
+**Neural Network Models:** The performance of these models is presented in Figure 4, where the trend is similar as in traditional models. For instance, all devices have a similar F1score. In the case of inference time, Google Coral and Jetson Nano show better inference time and memory utilization than the other devices, whereas Raspberry Pi consumes the lowest energy as expected. 
+
+These performance variances stem from the unique hardware optimizations of each device. The Jetson Nano’s GPU and Google Coral USB’s TPU excel at parallel processing, which is essential for tasks such as CNN inference, providing an edge over the Raspberry Pi’s general-purpose CPU. However, the Raspberry Pi’s CPU, while efficient in terms of power consumption, is less capable of handling intensive tasks, making it more suitable for lighter models like ANN and FFNN. The Movidius Myriad X VPU in Intel Neural Compute Stick, designed to accelerate inference on CPU-based systems like the Raspberry Pi, provides substantial improvements but still falls short of the Jetson Nano’s GPU and Google Coral’s TPU performance for complex models like R-CNN. 
+
+**Deep Learning Models:** Figure 5 presents the performance of deep learning models evaluated across different hardware platforms. All devices perform almost equally in the case of _F1-score_ . Nvidia Jetson Nano with TensorRT achieves the fastest inference and lowest memory usage, with competitive energy efficiency. Intel Neural Compute Stick and Google Coral are the next two devices in terms of inference time and power, while Raspberry Pi is the slowest and consumes the highest memory. In terms of models, ResNet-50 and MobileSSD, both being resource-intensive, showcase performance disparities, especially in inference time and memory utilization. 
+
+**Large Language Models:** Figure 6 presents the performance characteristics of the considered devices when experimented with Large Language Models (LLMs). All the devices exhibit similar F1-score patterns. However, Jetson Nano (with TensorRT optimization) is the fastest devices in terms of inference time. In addition, Jetson Nano exhibits the lowest memory utilization among the considered devices. Respberry Pi is the slowest device taking multi-fold time compared the the fastest device in terms of inference time. It also consumes the highest memory to perform the task at hand. Although this performance trend is expected, the performance of the chosen LLMs show some interesting insights. TinyBERT outperforms Phi-2 orange, especially in inference time and memory demand, making it a suitable choice for resource-constrained edge devices. This disparity stems from TinyBERT’s architecture, which is derived through model distillation to optimize for efficiency while retaining task performance [37]. 
+
+_1) How Do Light AI Frameworks Impact the Characteristics of AI Models?:_ The assessment of different models across various devices highlights how LiteRT, Intermediate 
+
+9 
+
+
+
+<!-- Start of picture text -->
+KNN SVM DT Linear<br>88.9 88.92 88.94 88.95 88.97 0.33 0.14 2.87 2.81 35 33<br>0.21 0.4 3 2.8 28<br>86.35 86.4 86.42 86.42 86.45 0.12 0.36 2.71 2.83 3.94 3.93 24 29 53 44<br>96.12 96.15 96.73 96.7 96.78 1.46 1.8 0.160.12 0.21 0.180.12 0.37 0.180.12 0.23 2.32 3.81 2.5 3.976 2.87 4.14 4.26 4.43 3450 45 52 3852 68 65<br>96.45 96.52 96.6 96.58 96.62 0.73 0.9 0.78 2.13 2.16 2.93 3.75 3.55 28 33 30 35 33<br>RPi RPi RPi NJn NJn RPi RPi RPi NJn NJn RPi RPi RPi NJn NJn RPi RPi RPi NJn NJn<br>+ + (LiteRT)(TensorRT) + + (LiteRT)(TensorRT) + + (LiteRT)(TensorRT) + + (LiteRT)(TensorRT)<br>INCS GCU INCS GCU INCS GCU INCS GCU<br>(a) F1-score (b) Inference time (c) Inference power (d) Memory utilization<br>Fig. 3: Evaluation results of traditional machine learning models across edge devices.<br>ANN CNN FFNN R-CN N<br>96.41 98.5 98.35 98.25 98.38 5.48 5.79 5.61 2 38<br>2.1 211<br>5.3 18 0<br>98.7496.9 96.8598.63 96.9398.65 96.9898.1 97.1198.17 0.371.7 0.43 0.960.35 0.411.1 0.980.38 4.782.96 3.35 3.734.47 3.954.67 3.884.59 98 93 10090 9 4 15592<br>0.7 0.79 0.72 0.82 0.76 3.4 3.89 117 134 108 103 97<br>87.45 88.62 88.65 88.43 88.57 0.32 0.38 0.25 0.31 0.29 2.1 2.13 3.2 3.2 3.18 56 58 54 57 55<br>RPi RPi RPi NJn NJn RPi RPi RPi NJn NJn RPi RPi RPi NJn NJn RPi RPi RPi NJn NJn<br>+ + (LiteRT)(TensorRT) + + (LiteRT)(TensorRT) + + (LiteRT)(TensorRT) + + (LiteRT)(TensorRT)<br>INCS GCU INCS GCU INCS GCU INCS GCU<br>(a) F1-score (b) Inference time (c) Inference power (d) Memory utilization<br>Fig. 4: Evaluation results of neural network models across edge devices.<br>Resnet-50 MobileSSD<br>142.5<br>92.68 94.11 93.8 94.0 94.32 1.86 20.21 20.31 20.46 21.33 123.48 148.0 158.0 158.0<br>18.18<br>1.42<br>1.15<br>334.0<br>93.22 95.02 94.91 95.11 94.5 2.62 1.61 1.1 1.24 0.84 14.91 12.65 13.87 15.82 16.31 296.67 270.0 283.0 242.0<br>0.8 0.69<br>RPi RPi RPi NJn NJn RPi RPi RPi NJn NJn RPi RPi RPi NJn NJn RPi RPi RPi NJn NJn<br>+ + (LiteRT)(TensorRT) + + (LiteRT)(TensorRT) + + (LiteRT)(TensorRT) + + (LiteRT)(TensorRT)<br>INCS GCU INCS GCU INCS GCU INCS GCU<br>(a) F1-score (b) Inference time (c) Inference power (d) Memory utilization<br>Fig. 5: Evaluation results of deep learning models across edge devices.<br>F1 Score (%)<br>Inference Time (s)<br>Inference Power (W)<br>Memory Utilization (MB)<br>F1 Score (%)<br>Inference Time (s)<br>Inference Power (W)<br>Memory Utilization (MB)<br>F1 Score (%)<br>Inference Time (s)<br>Inference Power (W)<br>Memory Utilization (MB)<br><!-- End of picture text -->
+
+Representation (IR), TensorRT, and EdgeTPU frameworks offer distinct optimization strategies and performance outcomes. **LiteRT** is specifically optimized for edge devices, employing techniques such as quantization and operator fusion to enhance processing speed and efficiency [13]. However, its optimizations might not fully exploit the advanced capabilities of more powerful hardware like the NVIDIA Jetson Nano. **TensorRT** is tailored for NVIDIA GPUs [29] and features sophisticated optimizations, including layer fusion and precision calibration. These advanced techniques significantly boost inference speed, accuracy, and overall efficiency, particularly on NVIDIA Jetson Nano devices. For instance, deep learning 
+
+models such as Resnet-50 and MobileSSD see substantial performance improvements when deployed on the NVIDIA Jetson Nano with TensorRT. 
+
+**Intermediate Representation (IR)** , utilized with OpenVINO, provides a versatile hardware abstraction layer that supports customized optimizations [30]. While IR can deliver improvements in performance, it often results in less pronounced gains compared to TensorRT. On the other hand, Google Coral USB EdgeTPU, used with frameworks like LiteRT, offers specialized hardware acceleration for edge devices, significantly improving inference speed and power consumption. For example, when deployed with the Raspberry 
+
+10 
+
+
+
+<!-- Start of picture text -->
+TinyBERT phi-2-orange<br>83.9 85.9 85.9 85.9 85.0<br>93.12<br>32.76 75.52<br>62.4 43.2 65.3 5376.0<br>4720.0 4618.24 5043.2<br>3819.52<br>14.56<br>85.5 87.6 87.4 87.9 86.6 8.28 9.64<br>6.0 46.5 55.5 48.7 52.2 52.05<br>9.86<br>6.97 5.87 6.29 4.08 332.24 257.2 273.0 280.0 280.0<br>RPi RPi RPi NJn NJn RPi RPi RPi NJn NJn RPi RPi RPi NJn NJn RPi RPi RPi NJn NJn<br>+ + (LiteRT)(TensorRT) + + (LiteRT)(TensorRT) + + (LiteRT)(TensorRT) + + (LiteRT)(TensorRT)<br>INCS GCU INCS GCU INCS GCU INCS GCU<br>(a) F1-score (b) Inference time (c) Inference power (d) Memory utilization<br>F1 Score (%)<br>Inference Time (s)<br>Inference Power (W)<br>Memory Utilization (MB)<br><!-- End of picture text -->
+
+Fig. 6: Evaluation results of large language models across edge devices. 
+
+Pi, models like TinyBERT experience noticeable performance improvements in both inference time and power consumption compared to configurations using the Intel Neural Compute Stick (see Figure 6). 
+
+**Summary:** All devices offer similar F1-score while their performance varies in other metrics. Jetson Nano and Google Coral are the fastest devices irrespective of the chosen models, where the inference time is proportional to the complexity of the model architectures. This trend reverts in the case of inference power; however, the difference is not significant, which infer that specifically designed edge devices are good fit for complex models to balance between performance and power consumption. A hardwareagnostic framework can offer consistency and flexibility in implementation while preserving optimal performance. However, resource-constrained devices (e.g., RPi) without such frameworks can leverage IR and EdgeTPU to improve performance, where the choice between these two depends on AI models. 
+
+## _B. What are the trade-offs between performance and resource usage? (RQ2)_ 
+
+Table IV presents a comparative analysis of performance across different edge devices for all models. Traditional models such as KNN, SVM, DT, and Linear Regression are suitable for deployment on a Raspberry Pi when performance requirements are modest; however, Jetson Nano is preferable for more demanding applications. Jetson Nano excels with neural network models due to its specialized design, and TensorRT optimizations further enhance its capabilities. Consequently, models such as ResNet-50 and MobileSSD achieve superior performance, particularly in terms of F1-score and inference time, on Jetson Nano. 
+
+The Google Coral EdgeTPU provides a notable performance enhancement for large language models like TinyBERT and phi-2-orange on the Raspberry Pi, offering improved inference speed and power consumption compared to the Intel Neural Compute Stick. This highlights the role of EdgeTPU in balancing performance with resource consumption in lowerend devices. TinyBERT, in particular, benefits significantly from EdgeTPU, showing better overall efficiency than with 
+
+the Neural Compute Stick. Conversely, while TinyBERT and phi-2-orange exhibit optimal results on the Jetson Nano, their performance on the Raspberry Pi with EdgeTPU and other hardware varies, suggesting that choosing the right optimization and hardware depends on the specific application requirements. 
+
+In summary, while F1-scores remain consistent across devices, there is noticeable variation in inference time, inference power, and memory efficiency. Jetson Nano offers the best overall performance, benefiting from GPU acceleration and TensorRT. Raspberry Pi is energy-efficient but lags in speed and memory handling. Coral and Intel NCS provide balanced performance, with Coral excelling in speed and NCS in power consumption for specific models. For large language models, Jetson Nano supports longer inputs efficiently, whereas Raspberry Pi and NCS handle only shorter sequences. TinyBERT outperforms phi-2-orange in power and memory efficiency, making it preferable for constrained deployments. 
+
+## _C. Which parameters can further be tuned for better energy usage in deep and large models? (RQ3)_ 
+
+The above evaluation results confirm the suitability of edge AI for various applications like autonomous vehicles. These applications may require a certain response time and inference accuracy. Hardware- and framework-level optimizations (e.g., parallelization, pruning, and quantization) play a significant role in meeting these requirements. In addition, tuning external parameters during inference can further enhance performance and optimize resource utilization. This section examines how deep and large models can benefit from such parameter tuning in edge deployments. Note that, traditional and simpler neural network models are excluded, as they already have low resource demands. We also excluded Jetson Nano with LiteRT as TensorRT offers the best performance. 
+
+_1) Parameter tuning for deep neural networks:_ One of the primary application domains for the selected deep neural network models is image processing. Accordingly, our evaluations are based on representative image data (see Section IV-A). In such applications, two key inference parameters, image resolution (input size) and the number of images processed per task (i.e., batch size), can significantly affect both model performance and resource consumption. 
+
+11 
+
+TABLE IV: Performance comparison across hardware targets. Symbols represent hardware targets: _⋄_ (Raspberry Pi), _⊙_ (Neural Stick), ∆ (Google Coral), _⋆_ (Jetson Nano), and _∼_ (Tie). A tie ( _∼_ ) indicates that two or more hardware targets show comparable performance. 
+
+|**Model**|**F1 Score (**_↑_**)**|**Inference Time (**_↓_**)**|**Inference Power (**_↓_**)**|**Memory Utilization (**_↓_**)**|
+|---|---|---|---|---|
+|KNN|_⋆_|∆|_⋄_|_⋄_|
+|SVM|_⋆_|∆|_⋄_|_⋄_|
+|DT|_∼_|_∼_|_⋄_|_∼_|
+|Linear Regression|_∼_|∆|_⋄_|_⋄_|
+|ANN|∆|_⋆_|_⋄_|_⋄_|
+|CNN|∆|_⋆_|_⋄_|_⋄_|
+|FFNN|_⋆_|_⋆_|_⋄_|_⋆_|
+|R-CNN|_⋆_|_⋆_|_⋄_|_⋆_|
+|ResNet-50|_⋆_|∆|_⊙_|_⋆_|
+|MobileSSD|_⋆_|∆|_⊙_|_⋄_|
+|TinyBERT|_⋆_|_⋆_|_⋄_|_⋆_|
+|phi-2-orange|_⋆_|_⋆_|_⋄_|_⋄_|
+
+
+
+**Input Size Impact:** In vision tasks, input size (image resolution) directly affects the amount of computation required during inference. Larger images encode more features but increase the number of operations in convolutional layers, leading to longer inference times and higher energy use. The extent of this impact varies depending on the model architecture and the hardware used for deployment. We examine this trade-off using two input sizes: 224x224 (standard resolution utilized in ResNet-50) / 300x300 (standard resolution utilized in MobileSSD) and 512x512 (higher detail). 
+
+Figure 7 illustrates how increasing image size impacts the performance of ResNet-50. Jetson Nano maintains inference time and low power with rising resolution while maintaining superior F1-score due to its GPU and TensorRT optimizations. In contrast, Raspberry Pi exhibits drastic increases in both inference time and power consumption. Coral and INCS show moderate increases in resource usage, but their limited hardware capabilities lead to a twofold rise in power consumption at higher resolution. These findings are aligned with Qi _et al._ [10], who show that input size optimization is crucial for real-time deployment of CNNs in edge AI. 
+
+For MobileSSD (Figure 8), which is optimized for real-time object detection, performance improves at higher resolutions, benefiting from enhanced object localization due to increased input detail. Jetson Nano continues to lead in inference speed and power efficiency, while Raspberry Pi exhibits high inference time. Comparing the two deep learning models on Jetson Nano, ResNet-50 achieves higher F1-score and faster inference than MobileSSD, while remaining competitive in power consumption. These results highlight the importance of selecting both task-specific models and appropriate hardware for edge AI deployments. 
+
+**Batch Size Impact:** Batch size determines how many input samples are processed in parallel during inference. While large batch sizes improve throughput, they can lead to memory saturation and increased latency on memory-constrained devices. On the contrary, smaller batch sizes may result in underutilization. We observe that both ResNet-50 and MobileSSD share similar batch size trends across devices, allowing us to report a unified summary. 
+
+- Raspberry Pi: Batch size 1 is the only viable option due to severe memory constraints; higher values result in paging and degraded performance. 
+
+- Intel NCS: Batch sizes between 4 and 8 yield improved throughput and power efficiency without memory overload. 
+
+- Google Coral TPU: Performs best with batch sizes in the 8–16 range, balancing inference time and power consumption. 
+
+- Jetson Nano: Supports batch sizes of 16-32 effectively, leading to up to 20% lower per-sample inference time while keeping power consumption reasonable. 
+
+This consistency across both models suggests that optimal batch size tuning is primarily governed by device memory bandwidth and processing capabilities rather than specific model architecture. Thus, identifying device-specific batch ranges enables generalized tuning strategies for deep neural network models on edge hardware. 
+
+_2) Parameter tuning for large language models:_ To support natural language applications on the edge, such as voice assistants, on-device translation, or real-time summarization, large language models (LLMs) must be adapted to operate efficiently under constrained resource budgets. Unlike deep neural networks used in vision tasks, LLMs process tokenized text sequences, making the number of tokens and token window size the dominant inference parameters [38]. Optimizing these parameters is essential to control inference time, memory usage, and power consumption while maintaining acceptable performance in edge environment [21]. 
+
+**Input Token Length Impact:** Input token length refers to the number of tokens fed into the model during each inference request. Longer inputs can improve contextual understanding but increase the computational load and memory footprint. As shown in Table V, Raspberry Pi and Intel NCS exhibit stable performance with 500-1000 tokens. Beyond this range, inference becomes increasingly costly. Jetson Nano demonstrates the highest tolerance, processing up to 2048 tokens efficiently with acceptable power overhead. Among the tested models, TinyBERT generally shows more stable performance than phi2-orange, consuming less memory and power. 
+
+**Token Window Size Impact:** Token window length affects the model’s ability to retain context during generation. Larger windows improve language coherence but amplify inference time and power consumption. Table VI demonstrates that both models achieve reasonable performance with a 512-token window on Raspberry Pi and a 1024-token window on NCS. 
+
+12 
+
+
+
+<!-- Start of picture text -->
+224×224 512×512<br>94.33 96.1 97.0 97.78 15.8<br>570<br>512<br>0.9 430<br>398<br>92.68 95.02 96.18 97.2 0.34 15.5<br>0.26 256 312 290 320<br>0.18 0.07 0.05 0.025 0.12 2.8 1.2 1.5 0.8 1.2 0.6<br>RPi RPi RPi NJn RPi RPi RPi NJn RPi RPi RPi NJn RPi RPi RPi NJn<br>+ + (TensorRT) + + (TensorRT) + + (TensorRT) + + (TensorRT)<br>INCS GCU INCS GCU INCS GCU INCS GCU<br>(a) F1-score (b) Inference time (c) Inference power (d) Memory utilization<br>Fig. 7: The impact of input size on ResNet-50 performance across edge devices.<br>300×300 512×512<br>93.1 95.05 95.55 97.0 15.7 440<br>1.2 410 390<br>350<br>92.01 93.4 94.0 96.0 0.48 15.4<br>0.25 0.12 0.37 0.08 0.19 0.04 3.0 1.5 1.8 0.9 1.2 0.7 178 220 198 260<br>RPi RPi RPi NJn RPi RPi RPi NJn RPi RPi RPi NJn RPi RPi RPi NJn<br>+ + (TensorRT) + + (TensorRT) + + (TensorRT) + + (TensorRT)<br>INCS GCU INCS GCU INCS GCU INCS GCU<br>(a) F1-score (b) Inference time (c) Inference power (d) Memory utilization<br>F1-score (%)<br>Inference Time (s)<br>Inference Power (W)<br>Memory Utilization (MB)<br>F1-score (%)<br>Inference Time (s)<br>Inference Power (W)<br>Memory Utilization (MB)<br><!-- End of picture text -->
+
+Fig. 8: The impact of input size on MobileSSD performance across edge devices. 
+
+Jetson Nano can handle up to 2048 tokens with efficient memory and time trade-offs. Similar to input token length, TinyBERT proves more resource-friendly across devices. 
+
+**Summary:** Efficient deployment of deep and language models on edge devices requires careful tuning of inference parameters. For vision tasks, larger input sizes improve F1score but significantly raise inference time and power consumption, particularly on memory-constrained platforms like Raspberry Pi. Jetson Nano maintains stable performance even at higher resolutions due to GPU acceleration. Similarly, optimal batch sizes vary by device, Jetson Nano performs best with 16-32, Coral TPU with 8-16, and Intel NCS with 4-8. 
+
+For LLMs, inference efficiency is highly sensitive to input token length and window size. While Jetson Nano handles longer contexts (up to 2048 tokens), Raspberry Pi and NCS are limited to shorter sequences (500-1000 tokens). Across all configurations, TinyBERT consistently outperforms Phi-2-orange in memory and power consumption, making it preferable for constrained deployments. These insights underscore the importance of model-aware and hardware-specific parameter tuning to ensure responsive and sustainable edge inference. 
+
+VII. THREAT TO VALIDITY AND DISCUSSION 
+
+Throughout this study, we encountered several challenges that required innovative problem-solving and adaptation. 
+
+**Construct validity:** It refers to how well the experiment actually measures what it intends to measure. In our context, establishing a consistent method for measuring energy consumption proved to be a significant hurdle. We needed a solution that would provide reliable measurements across all devices in our study while ensuring accuracy, ease of use, and repeatability. There are software tools and libraries available for traditional computing system to measure consumed power. However, the absence of a software that works in our specific experimental edge environment added complexity to the process. Additionally, with the adopted USB power meter device, we faced challenges due to the lack of documentation, which required extensive experimentation and troubleshooting to properly interface with these devices and interpret the data they provide. However, we mitigated these challenges by adopting a widely used USB power meter and developed scripts to sync the execution of the experiments with our energy computation logic. In addition, we adopted established experimental practices such as conducting multiple runs per configuration and incorporating cooling intervals between successive tests to ensure accurate and consistent energy measurements. 
+
+**External validity:** It refers to the extent to which the results of the study can be generalized beyond the specific experimen- 
+
+13 
+
+TABLE V: Impact of input token length on LLM performance. Metrics are reported along with their confidence interval in square brackets. 
+
+|**Device**|**Model**|**Optimal Input Size (tokens)**|**F1-score (%)**|**Inference Time (s)**|**Inference Power (W)**|**Memory Utilization (MB)**|
+|---|---|---|---|---|---|---|
+|Rbrr|TinyBERT|500-1000|85.50 [84.12, 86.88]|9.86 [9.35, 10.37]|46.5 [34.05, 51.45]|332.24|
+|aspey|phi-2-orange|500-1000|83.90 [82.78, 84.83]|32.76 [29.48, 36]|62.4 [48.96, 75.84]|5,250|
+|RbrrPi+Stik|TinyBERT|1024|87.60 [86.32, 88.88]|6.97 [6.46, 7.48]|43.2 [29.76, 56.64]|257.2|
+|aspey   c|phi-2-orange|1024|85.90 [84.77, 86.98]|14.56 [11.64, 17.47]|55.5 [42.45, 58.65]|4,620|
+|NVIDIA Jetson Nano|TinyBERT<br>phi-2-orange|2048<br>2048|87.90 [86.70, 89.10]<br>85.90 [84.75, 87.06]|6.29 [5.78, 6.8]<br>9.64 [8.37, 10.92]|52.2 [40.05, 64.35]<br>93.12 [79.52, 106.72]|280<br>4,930|
+
+
+
+TABLE VI: Impact of token window size on LLM performance. Metrics are reported along with their confidence interval in square brackets. 
+
+|**Device**|**Model**<br>**To**|**ken Window Size**|**F1-score (%)**|**Inference Time (s)**|**Inference Power (W)**|**Memory Utilization (MB)**|
+|---|---|---|---|---|---|---|
+|Raspberry|TinyBERT<br>phi-2-orange|512<br>512|85.10 [83.66, 86.54]<br>83.40 [82.22, 84.58]|9.42 [8.90, 9.94]<br>30.24 [27.96, 32.52]|45.3 [32.78, 49.82]<br>60.8 [46.78, 74.82]|320.14<br>5,100|
+|RasberrPi+Stick|TinyBERT|1024|87.00 [85.64, 88.36]|6.32 [5.84, 6.80]|41.0 [27.72, 54.28]|249.8|
+|py|phi-2-orange|1024|85.50 [84.32, 86.68]|13.26 [10.90, 15.62]|53.1 [40.22, 56.98]|4,550|
+|NVIDIA Jetson Nano|TinyBERT<br>phi-2-orange|2048<br>2048|87.50 [86.20, 88.80]<br>85.70 [84.55, 86.85]|5.95 [5.45, 6.45]<br>9.10 [7.98, 10.22]|51.0 [38.55, 63.45]<br>91.2 [77.45, 104.95]|275<br>4,890|
+
+
+
+tal context. To mitigate this threat, we selected a heterogeneous set of resource-constrained edge devices representing a wide spectrum of computational capabilities. Additionally, we evaluated a diverse suite of downstream tasks spanning traditional ML, deep learning, and natural language processing workloads to enhance the applicability and generalizability of our findings across real-world edge AI scenarios. 
+
+**Platform and model validity:** In addition to these challenges, we also encountered difficulties due to the resource constraints of the devices involved. Deploying deep learning and machine learning models posed a significant hurdle, as the devices had limited resources. Finding a suitable implementation for each model and optimizing the transformation process became imperative. Moreover, learning different methods of transforming and executing models on devices such as the Nvidia Jetson and Neural Stick demanded a considerable amount of time and effort. The search for a suitable large language model that could be effectively executed on these devices added to the complexity. Overcoming these challenges required careful consideration of resource allocation, optimization techniques, and exploration of various model implementations. 
+
+**Discussion on Future Work:** This section presents possible extensions of current work in the following avenues. 
+
+_Automated measurement tool for edge AI:_ We have developed a five-phase measurement scheme that can be extended and reused for measurement in edge AI. However, we manually provide relevant input to the tool for collecting and processing the outcomes. It would be beneficial to have a fully automated measurement tool that would get user intent (e.g., applications, QoS metrics) to automatically select right set of devices and models along with optimal parameter settings to have an end-to-end automated measurement system. We plan to extend our current work to develop such a system. 
+
+_Automated parameter tuning:_ The evaluation results indicate that the optimal settings for different parameters vary widely depending on the specific edge devices and models. For example, lower-powered devices require smaller input sizes 
+
+with modest batch sizes to balance energy consumption with latency, whereas more capable devices can efficiently process larger inputs and support larger batch sizes. Thus, it would be beneficial to have an automated parameter tuning system of the likes of May _et al._ [20]. However, this system relies on a heuristic for parameter tuning on a single device that may not work across a diverse set of devices and models with varying performance demand. Thus, we will develop a learning-based system for automated parameter tuning. We will also test this system with representative workloads for edge AI applications. 
+
+## VIII. CONCLUSION 
+
+This paper rigorously evaluated the performance of various machine learning, deep learning, and large language models on different edge devices using frameworks such as LiteRT, TensorRT. Furthermore, we developed a measurement scheme for consistent and fair measurement across these models and devices. Our results indicate that the choice of hardware and model architecture significantly impacts performance metrics such as inference time, F1 score, and power consumption. The Nvidia Jetson Nano, particularly with TensorRT optimizations, emerged as the most efficient platform for edge AI applications, offering superior performance in terms of both speed and power consumption. This makes it an excellent choice for deploying complex deep learning models in edge environments. Future work could investigate the integration of other hardware accelerators and the potential for further optimization of model architectures to enhance edge AI performance. 
+
+## REFERENCES 
+
+- [1] X. Zhang, Y. Wang, and W. Shi, “pcamp: Performance comparison of machine learning packages on the edges,” 07 2018. 
+
+- [2] F. Wang, M. Zhang, X. Wang, X. Ma, and J. Liu, “Deep learning for edge computing applications: A state-of-the-art survey,” _IEEE Access_ , vol. 8, pp. 58 322–58 336, 2020. 
+
+- [3] Y. Mao, X. Yu, K. Huang, Y.-J. A. Zhang, and J. Zhang, “Green edge ai: A contemporary survey,” _Proceedings of the IEEE_ , 2024. 
+
+- [4] M. Huang, A. Shen, K. Li, H. Peng, B. Li, Y. Su, and H. Yu, “Edgellm: A highly efficient cpu-fpga heterogeneous edge accelerator for large language models,” _IEEE Transactions on Circuits and Systems I: Regular Papers_ , 2025. 
+
+14 
+
+- [5] S. Georgiou, M. Kechagia, T. Sharma, F. Sarro, and Y. Zou, “Green ai: do deep learning frameworks have different costs?” in _Proceedings of the 44th International Conference on Software Engineering_ , ser. ICSE ’22. New York, NY, USA: Association for Computing Machinery, 2022, p. 1082–1094. [Online]. Available: https://doi.org/10.1145/3510003.3510221 
+
+- [6] T. Rafal, W. Grzegorz, G. Piotr, C. Nikodem, and L. Sebastian, “Edge devices inference performance comparison,” _Journal of Computing Science and Engineering_ , vol. 17, no. 2, p. 51–59, Jun. 2023. [Online]. Available: http://dx.doi.org/10.5626/JCSE.2023.17.2.51 
+
+- [7] Edgeai sustainability code repository. Accessed: 2025-07-15. [Online]. Available: https://github.com/PINetDalhousie/EdgeAI-Sustainability 
+
+- [8] N. N. Alajlan and D. M. Ibrahim, “Tinyml: Enabling of inference deep learning models on ultra-low-power iot edge devices for ai applications,” _Micromachines_ , vol. 13, no. 6, 2022. [Online]. Available: https://www.mdpi.com/2072-666X/13/6/851 
+
+- [9] M. W. U. Rahman, “Optimizing large language models for edge devices: A comparative study on reputation analysis,” 2023. [Online]. Available: http://hdl.handle.net/10150/670250 
+
+- [10] X. Qi and C. Liu, “Enabling deep learning on iot edge: Approaches and evaluation,” in _2018 IEEE/ACM Symposium on Edge Computing (SEC)_ , 2018, pp. 367–372. 
+
+- [11] S. Minaee, T. Mikolov, N. Nikzad, M. Chenaghlu, R. Socher, X. Amatriain, and J. Gao, “Large language models: A survey,” 2024. [Online]. Available: https://arxiv.org/abs/2402.06196 
+
+- [12] Q. Xia, W. Ye, Z. Tao, J. Wu, and Q. Li, “A survey of federated learning for edge computing: Research problems and solutions,” _High-Confidence Computing_ , vol. 1, no. 1, p. 100008, 2021. [Online]. Available: https://www.sciencedirect.com/science/article/pii/S266729522100009X 
+
+   - [33] A. Wang, A. Singh, J. Michael, F. Hill, O. Levy, and S. R. Bowman, “Glue: A multi-task benchmark and analysis platform for natural language understanding,” 2019. 
+
+   - [34] A. Köpf, Y. Kilcher, D. von Rütte, S. Anagnostidis, Z.-R. Tam, K. Stevens, A. Barhoum, N. M. Duc, O. Stanley, R. Nagyfi, S. ES, S. Suri, D. Glushkov, A. Dantuluri, A. Maguire, C. Schuhmann, H. Nguyen, and A. Mattick, “Openassistant conversations – democratizing large language model alignment,” 2023. 
+
+   - [35] Usb power meter, usb tester 4-24v 0-6.5a usb voltmeter ammeter. Accessed: 2025-07-17. [Online]. Available: https://tinyurl.com/ypk2txm8 
+
+   - [36] TensorFlow, “Save and load models | tensorflow core,” https://www. tensorflow.org/tutorials/keras/save_and_load, 2025. 
+
+   - [37] X. Jiao, Y. Yin, L. Shang, X. Jiang, X. Chen, L. Li, F. Wang, and Q. Liu, “TinyBERT: Distilling BERT for natural language understanding,” in _Findings of the Association for Computational Linguistics: EMNLP 2020_ . Online: Association for Computational Linguistics, Nov. 2020, pp. 4163–4174. [Online]. Available: https: //aclanthology.org/2020.findings-emnlp.372/ 
+
+   - [38] K. T. Chitty-Venkata, S. Raskar, B. Kale, F. Ferdaus, A. Tanikanti, K. Raffenetti, V. Taylor, M. Emani, and V. Vishwanath, “Llm-inferencebench: Inference benchmarking of large language models on ai accelerators,” in _SC24-W: Workshops of the International Conference for High Performance Computing, Networking, Storage and Analysis_ . IEEE, 2024, pp. 1362–1379. 
+
+- [13] google, “Litert overview | google ai edge | google ai for developers,” https://www.tensorflow.org/lite, 2025. 
+
+- [14] Welcome to the executorch documentation — executorch 0.6 documentation. Accessed: 2025-07-15. [Online]. Available: https: //docs.pytorch.org/executorch/stable/index.html 
+
+- [15] Onnx runtime | home. Accessed: 2025-07-15. [Online]. Available: https://onnxruntime.ai/ 
+
+- [16] Edgeai sustainability code repository. Accessed: 2025-07-15. [Online]. Available: https://perfwiki.github.io/main/ 
+
+- [17] Nvidia-smi documentation. Accessed: 2025-07-15. [Online]. Available: https://docs.nvidia.com/deploy/nvidia-smi/index.html 
+
+- [18] D. Patterson, J. Gonzalez, U. Hölzle, Q. Le, C. Liang, L.-M. Munguia, D. Rothchild, D. R. So, M. Texier, and J. Dean, “The carbon footprint of machine learning training will plateau, then shrink,” _Computer_ , vol. 55, no. 7, pp. 18–28, 2022. 
+
+- [19] A. M. Ghosh and K. Grolinger, “Deep learning: Edge-cloud data analytics for iot,” in _2019 IEEE Canadian Conference of Electrical and Computer Engineering (CCECE)_ , 2019, pp. 1–7. 
+
+- [20] D. May, A. Tundo, S. Ilager, and I. Brandic, “Dynasplit: A hardwaresoftware co-design framework for energy-aware inference on edge,” _arXiv preprint arXiv:2410.23881_ , 2024. 
+
+- [21] M. Arya and Y. Simmhan, “Understanding the performance and power of llm inferencing on edge accelerators,” _arXiv preprint arXiv:2506.09554_ , 2025. 
+
+- [22] “Raspberry Pi,” https://www.raspberrypi.com/documentation/computers/ getting-started.html, 2024. 
+
+- [23] Intel, “Enhanced visual intelligence at the network edge,” https://www.intel.com/content/dam/www/public/us/en/documents/ product-briefs/myriad-x-product-brief.pdf, 2025. 
+
+- [24] “Intel Neural Compute Stick 2,” https://www.intel.com/content/www/us/ en/developer/articles/tool/neural-compute-stick.html, 2024. 
+
+- [25] coral, “USB Accelerator,” https://coral.ai/products/accelerator/, 2024. 
+
+- [26] “NVIDIA Jetson Nano,” https://www.nvidia.com/en-us/ autonomous-machines/embedded-systems/jetson-nano/ product-development/, 2024. 
+
+- [27] Apache mxnet | a flexible and efficient library for deep learning. Accessed: 2025-07-15. [Online]. Available: https://mxnet.apache.org/ versions/1.9.1/ 
+
+- [28] Quantization aware training | tensorflow model optimization. Accessed: 2025-07-15. [Online]. Available: https://www.tensorflow.org/model_ optimization/guide/quantization/training?utm_source=chatgpt.com 
+
+- [29] Nvidia, “NVIDIA TensorRT,” https://developer.nvidia.com/tensorrt# section-what-is-nvidia-tensorrt, 2024. 
+
+- [30] Intel, “Openvino ir format,” https://docs.openvino.ai/2023.3/openvino_ir. html, 2025. 
+
+- [31] “mnist,” https://www.tensorflow.org/datasets/catalog/mnist, 2024. 
+
+- [32] “imagenet,” https://www.tensorflow.org/datasets/catalog/imagenet2012, 2024. 
+

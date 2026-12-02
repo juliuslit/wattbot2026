@@ -1,0 +1,617 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "yang2023",
+ "page": 4,
+ "seconds": 34.6,
+ "usage": {
+  "input": 7829,
+  "output": 9032,
+  "cost": 0.0052989,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "4.2 DNN Training",
+ "inventory": [
+  {
+   "label": "Table 1",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 1: Comparison of carbon intensity forecast model performances.",
+   "bbox": [
+    0.35,
+    0.18,
+    0.65,
+    0.29
+   ],
+   "description": "Table 1 compares five carbon intensity forecast models by MAPE in percent, the mean absolute percentage error used in time series forecasting. Support Vector Regression has the lowest MAPE at 0.94 percent, followed by Linear Regression at 1.57 and Random Forest at 1.76. GradientBoosting (2.23) and AdaBoost (2.51) have the highest errors, so the spread is about 1.6 percentage points from best to worst.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Model",
+       "MAPE %"
+      ]
+     ],
+     "rows": [
+      [
+       "Support Vector Regression",
+       "0.94"
+      ],
+      [
+       "Linear Regression",
+       "1.57"
+      ],
+      [
+       "GradientBoosting",
+       "2.23"
+      ],
+      [
+       "AdaBoost",
+       "2.51"
+      ],
+      [
+       "Random Forest",
+       "1.76"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Figure 1",
+   "panel": "Carbon intensity",
+   "kind": "chart_panel",
+   "caption": "Figure 1: The power limit is dynamically adjusted to accommodate for fluctuations in carbon intensity during training. The default power limit for the A40 GPU is 300W. Training with default GPU configuration results in higher energy consumption and subsequently higher carbon emissions.",
+   "bbox": [
+    0.24,
+    0.43,
+    0.76,
+    0.5
+   ],
+   "description": "This panel plots observed carbon intensity in gCO2/kWh against the support vector regression forecast over 92 thirty-minute time steps for ResNet50 training on one NVIDIA A40 GPU. Both curves sit between about 580 and 660 gCO2/kWh and track each other closely, with a peak near 650 around steps 30 and 78. The largest drop occurs after step 80, where observed intensity falls to about 580 and below by step 90.",
+   "notes": "Legend: Observed (green), Support Vector Regression (orange). Y axis ticks 550, 600, 650. Values are estimated from the plotted lines against the gridlines.",
+   "charts": [
+    {
+     "chart_type": "line chart",
+     "x_axis": {
+      "name": "Time Steps",
+      "unit": "30-min steps",
+      "range": "0 to 92"
+     },
+     "y_axis": {
+      "name": "Carbon Intensity (gCO2/kWh)",
+      "unit": "gCO2/kWh",
+      "range": "about 530 to 680 (ticks 550 to 650)"
+     },
+     "categories": [
+      "0",
+      "10",
+      "20",
+      "30",
+      "40",
+      "50",
+      "60",
+      "70",
+      "80",
+      "90"
+     ],
+     "series": [
+      "Observed",
+      "Support Vector Regression"
+     ],
+     "grid": [
+      {
+       "series": "Observed",
+       "category": "0",
+       "value": "610",
+       "unit": "gCO2/kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Observed",
+       "category": "10",
+       "value": "612",
+       "unit": "gCO2/kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Observed",
+       "category": "20",
+       "value": "625",
+       "unit": "gCO2/kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Observed",
+       "category": "30",
+       "value": "650",
+       "unit": "gCO2/kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Observed",
+       "category": "40",
+       "value": "635",
+       "unit": "gCO2/kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Observed",
+       "category": "50",
+       "value": "610",
+       "unit": "gCO2/kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Observed",
+       "category": "60",
+       "value": "610",
+       "unit": "gCO2/kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Observed",
+       "category": "70",
+       "value": "615",
+       "unit": "gCO2/kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Observed",
+       "category": "80",
+       "value": "640",
+       "unit": "gCO2/kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Observed",
+       "category": "90",
+       "value": "580",
+       "unit": "gCO2/kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Support Vector Regression",
+       "category": "0",
+       "value": "610",
+       "unit": "gCO2/kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Support Vector Regression",
+       "category": "10",
+       "value": "613",
+       "unit": "gCO2/kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Support Vector Regression",
+       "category": "20",
+       "value": "620",
+       "unit": "gCO2/kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Support Vector Regression",
+       "category": "30",
+       "value": "645",
+       "unit": "gCO2/kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Support Vector Regression",
+       "category": "40",
+       "value": "640",
+       "unit": "gCO2/kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Support Vector Regression",
+       "category": "50",
+       "value": "612",
+       "unit": "gCO2/kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Support Vector Regression",
+       "category": "60",
+       "value": "615",
+       "unit": "gCO2/kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Support Vector Regression",
+       "category": "70",
+       "value": "620",
+       "unit": "gCO2/kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Support Vector Regression",
+       "category": "80",
+       "value": "650",
+       "unit": "gCO2/kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Support Vector Regression",
+       "category": "90",
+       "value": "585",
+       "unit": "gCO2/kWh",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 1",
+   "panel": "Power limit",
+   "kind": "chart_panel",
+   "caption": "Figure 1: The power limit is dynamically adjusted to accommodate for fluctuations in carbon intensity during training. The default power limit for the A40 GPU is 300W. Training with default GPU configuration results in higher energy consumption and subsequently higher carbon emissions.",
+   "bbox": [
+    0.24,
+    0.5,
+    0.76,
+    0.64
+   ],
+   "description": "This panel shows the GPU power limit in watts over 92 thirty-minute time steps for Normal Training at the default 300 W and Carbon-Aware Training on one NVIDIA A40 GPU. Normal Training stays at 300 W throughout, while Carbon-Aware Training drops to about 195 to 220 W during high-intensity periods. The lowest carbon-aware limit is about 195 W, and the shaded area between the two curves shows the reduced power budget.",
+   "notes": "Legend: Normal Training (pink shading), Carbon-Aware Training (blue shading). Y axis ticks 100, 200, 300. Caption: the default power limit for the A40 GPU is 300W. Values are estimated from the plotted lines against the gridlines.",
+   "charts": [
+    {
+     "chart_type": "line chart with shaded area",
+     "x_axis": {
+      "name": "Time Steps",
+      "unit": "30-min steps",
+      "range": "0 to 92"
+     },
+     "y_axis": {
+      "name": "Power Limit (W)",
+      "unit": "W",
+      "range": "about 100 to 320 (ticks 100 to 300)"
+     },
+     "categories": [
+      "0",
+      "10",
+      "20",
+      "30",
+      "40",
+      "50",
+      "60",
+      "70",
+      "80",
+      "90"
+     ],
+     "series": [
+      "Normal Training",
+      "Carbon-Aware Training"
+     ],
+     "grid": [
+      {
+       "series": "Normal Training",
+       "category": "0",
+       "value": "300",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Normal Training",
+       "category": "10",
+       "value": "300",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Normal Training",
+       "category": "20",
+       "value": "300",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Normal Training",
+       "category": "30",
+       "value": "300",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Normal Training",
+       "category": "40",
+       "value": "300",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Normal Training",
+       "category": "50",
+       "value": "300",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Normal Training",
+       "category": "60",
+       "value": "300",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Normal Training",
+       "category": "70",
+       "value": "300",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Normal Training",
+       "category": "80",
+       "value": "300",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Normal Training",
+       "category": "90",
+       "value": "300",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Carbon-Aware Training",
+       "category": "0",
+       "value": "300",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Carbon-Aware Training",
+       "category": "10",
+       "value": "300",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Carbon-Aware Training",
+       "category": "20",
+       "value": "220",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Carbon-Aware Training",
+       "category": "30",
+       "value": "195",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Carbon-Aware Training",
+       "category": "40",
+       "value": "220",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Carbon-Aware Training",
+       "category": "50",
+       "value": "300",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Carbon-Aware Training",
+       "category": "60",
+       "value": "220",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Carbon-Aware Training",
+       "category": "70",
+       "value": "300",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Carbon-Aware Training",
+       "category": "80",
+       "value": "195",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Carbon-Aware Training",
+       "category": "90",
+       "value": "300",
+       "unit": "W",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 2",
+   "panel": "",
+   "kind": "chart_panel",
+   "caption": "Figure 2: In comparison to Normal Training, Carbon-Aware Training reduces carbon emissions during the entire training process and achieves the same accuracy with marginally longer training time.",
+   "bbox": [
+    0.24,
+    0.665,
+    0.75,
+    0.88
+   ],
+   "description": "This line chart compares total carbon emission in gCO2 against training time in hours for Carbon-Aware Training and Normal Training of ResNet50 on one NVIDIA A40 GPU. Normal Training reaches about 5350 gCO2 at about 31 hours, while Carbon-Aware Training reaches about 4750 gCO2 at about 32 hours. The annotations report a 13.6 percent reduction in carbon emission and a 2.5 percent increase in training time.",
+   "notes": "Annotations printed on chart: Reduced carbon emission by 13.6% (green box) and Training time increased by 2.5% (red box). Dashed red and green lines mark the end points of Normal Training and Carbon-Aware Training. No data is plotted beyond about 32 hours, so the 35 hour cells are empty. Values are estimated from the plotted lines against the gridlines.",
+   "charts": [
+    {
+     "chart_type": "line chart",
+     "x_axis": {
+      "name": "Training Time",
+      "unit": "hours",
+      "range": "0 to 35"
+     },
+     "y_axis": {
+      "name": "Total Carbon Emission (gCO2)",
+      "unit": "gCO2",
+      "range": "0 to about 5800 (ticks 0 to 5000)"
+     },
+     "categories": [
+      "0",
+      "5",
+      "10",
+      "15",
+      "20",
+      "25",
+      "30",
+      "35"
+     ],
+     "series": [
+      "Carbon-Aware Training",
+      "Normal Training"
+     ],
+     "grid": [
+      {
+       "series": "Carbon-Aware Training",
+       "category": "0",
+       "value": "0",
+       "unit": "gCO2",
+       "source": "estimated"
+      },
+      {
+       "series": "Carbon-Aware Training",
+       "category": "5",
+       "value": "800",
+       "unit": "gCO2",
+       "source": "estimated"
+      },
+      {
+       "series": "Carbon-Aware Training",
+       "category": "10",
+       "value": "1600",
+       "unit": "gCO2",
+       "source": "estimated"
+      },
+      {
+       "series": "Carbon-Aware Training",
+       "category": "15",
+       "value": "2200",
+       "unit": "gCO2",
+       "source": "estimated"
+      },
+      {
+       "series": "Carbon-Aware Training",
+       "category": "20",
+       "value": "3000",
+       "unit": "gCO2",
+       "source": "estimated"
+      },
+      {
+       "series": "Carbon-Aware Training",
+       "category": "25",
+       "value": "3700",
+       "unit": "gCO2",
+       "source": "estimated"
+      },
+      {
+       "series": "Carbon-Aware Training",
+       "category": "30",
+       "value": "4400",
+       "unit": "gCO2",
+       "source": "estimated"
+      },
+      {
+       "series": "Carbon-Aware Training",
+       "category": "35",
+       "value": "",
+       "unit": "gCO2",
+       "source": "estimated"
+      },
+      {
+       "series": "Normal Training",
+       "category": "0",
+       "value": "0",
+       "unit": "gCO2",
+       "source": "estimated"
+      },
+      {
+       "series": "Normal Training",
+       "category": "5",
+       "value": "840",
+       "unit": "gCO2",
+       "source": "estimated"
+      },
+      {
+       "series": "Normal Training",
+       "category": "10",
+       "value": "1700",
+       "unit": "gCO2",
+       "source": "estimated"
+      },
+      {
+       "series": "Normal Training",
+       "category": "15",
+       "value": "2560",
+       "unit": "gCO2",
+       "source": "estimated"
+      },
+      {
+       "series": "Normal Training",
+       "category": "20",
+       "value": "3420",
+       "unit": "gCO2",
+       "source": "estimated"
+      },
+      {
+       "series": "Normal Training",
+       "category": "25",
+       "value": "4280",
+       "unit": "gCO2",
+       "source": "estimated"
+      },
+      {
+       "series": "Normal Training",
+       "category": "30",
+       "value": "5140",
+       "unit": "gCO2",
+       "source": "estimated"
+      },
+      {
+       "series": "Normal Training",
+       "category": "35",
+       "value": "",
+       "unit": "gCO2",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Table 1",
+   "summary": "Table 1 lists the MAPE in percent of five carbon intensity forecast models. Support Vector Regression is best at 0.94 percent, followed by Linear Regression at 1.57 and Random Forest at 1.76 percent, while GradientBoosting (2.23) and AdaBoost (2.51) are the least accurate. The lowest error is shown in bold because that model was selected."
+  },
+  {
+   "label": "Figure 1",
+   "summary": "Figure 1 has two panels over 92 thirty-minute time steps: the top panel plots carbon intensity in gCO2/kWh for observed values and the support vector regression forecast, which track closely between about 580 and 660 gCO2/kWh. The bottom panel plots GPU power limit in W, where Normal Training stays at 300 W while Carbon-Aware Training drops to about 195 to 220 W when carbon intensity is high. The power reductions line up with the intensity peaks in the top panel."
+  },
+  {
+   "label": "Figure 2",
+   "summary": "Figure 2 plots total carbon emission in gCO2 against training time in hours for Carbon-Aware Training and Normal Training on one A40 GPU. Normal Training reaches about 5350 gCO2 at about 31 hours, and Carbon-Aware Training reaches about 4750 gCO2 at about 32 hours. The chart annotations report a 13.6 percent reduction in carbon emission and a 2.5 percent increase in training time."
+  }
+ ]
+}

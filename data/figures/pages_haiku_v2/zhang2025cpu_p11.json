@@ -1,0 +1,114 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "zhang2025cpu",
+ "page": 11,
+ "seconds": 12.0,
+ "usage": {
+  "input": 7833,
+  "output": 2512,
+  "cost": 0.0020393,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "9 Conclusion",
+ "inventory": [
+  {
+   "label": "Figure 10",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Figure 10: Transition from Version 2 (Top, graph + tensor parallelism) to Version 3 (Bottom), where workloads are distributed across multiple hardware devices (CPU + GPU). Despite expectations of improved performance, Version 3 experiences a significant drop to 6 tk/s, likely due to memory synchronization overheads between CPU and GPU.",
+   "bbox": [
+    0.116,
+    0.093,
+    0.488,
+    0.471
+   ],
+   "description": "Figure 10 is a schematic diagram of the transition from Version 2 (graph and tensor parallelism) to Version 3 (workloads split across CPU and GPU) for on-device LLM inference. It shows the Q, K and V stages, which are all labelled CPU in Version 2 at about 15 tk/s, while in Version 3 the Q stage is labelled GPU and K and V remain on CPU at about 6 tk/s. The headline numbers are 15 tk/s for the top configuration and 6 tk/s for the bottom one, a drop of roughly 60 percent. The throughput unit is tokens per second (tk/s), and no year, dataset or device model is printed on the figure.",
+   "notes": "Top panel is Version 2 (graph + tensor parallelism) annotated ~15 tk/s; bottom panel is Version 3 annotated ~6 tk/s. The ellipses (...) mark continued output. The hollow arrow between the two panels marks the transition. No legend is printed.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "START",
+     "status": ""
+    },
+    {
+     "name": "Q",
+     "status": ""
+    },
+    {
+     "name": "CPU",
+     "status": ""
+    },
+    {
+     "name": "K",
+     "status": ""
+    },
+    {
+     "name": "CPU",
+     "status": ""
+    },
+    {
+     "name": "V",
+     "status": ""
+    },
+    {
+     "name": "CPU",
+     "status": ""
+    },
+    {
+     "name": "~15 tk/s",
+     "status": ""
+    },
+    {
+     "name": "...",
+     "status": ""
+    },
+    {
+     "name": "START",
+     "status": ""
+    },
+    {
+     "name": "Q",
+     "status": ""
+    },
+    {
+     "name": "GPU",
+     "status": ""
+    },
+    {
+     "name": "K",
+     "status": ""
+    },
+    {
+     "name": "CPU",
+     "status": ""
+    },
+    {
+     "name": "V",
+     "status": ""
+    },
+    {
+     "name": "CPU",
+     "status": ""
+    },
+    {
+     "name": "~6 tk/s",
+     "status": ""
+    },
+    {
+     "name": "...",
+     "status": ""
+    }
+   ]
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 10",
+   "summary": "Figure 10 contrasts two execution graphs for the Q, K and V stages of LLM inference: Version 2 runs all three on CPU at about 15 tk/s, while Version 3 moves Q to GPU and keeps K and V on CPU, dropping to about 6 tk/s. Throughput is given in tokens per second (tk/s). The drop of roughly 60 percent is attributed in the caption to memory synchronization overheads between CPU and GPU."
+  }
+ ]
+}

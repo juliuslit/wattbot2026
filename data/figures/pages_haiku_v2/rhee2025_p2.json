@@ -1,0 +1,428 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "rhee2025",
+ "page": 2,
+ "seconds": 35.0,
+ "usage": {
+  "input": 7830,
+  "output": 9012,
+  "cost": 0.005289,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "III. GPU PROFILING",
+ "inventory": [
+  {
+   "label": "Fig. 1",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Fig. 1: LLM inference characteristics. (a) A single Transformer layer architecture of Llama 2. In multi-batch scenarios, computations are composed of GEMM-based linear layers and GEMV-based attention layers. (b) Roofline of the A100 GPU and the trend of GEMM and GEMV characteristics as batch size increases. (c) GPU utilization from the perspective of MFU (Model FLOPS Utilization) and MBU (Model Bandwidth Utilization).",
+   "bbox": [
+    0.1,
+    0.07,
+    0.36,
+    0.28
+   ],
+   "description": "Block diagram of one Llama 2 Transformer layer, stacked from top to bottom: FF3 GEMM, SwiGLU, FF1 GEMM, FF2 GEMM, LayerNorm, Zout GEMM, SV GEMV, Softmax, QK^T GEMV, QKV GEMM and LayerNorm, with residual additions. Blocks are colour-coded as Linear (GEMM), Element-wise and Attention (GEMV), and the stack is grouped into Compute Intensive, Memory Intensive and Compute Intensive regions. The diagram shows that the GEMV attention blocks (SV GEMV, Softmax, QK^T GEMV) are the memory-intensive part, while the GEMM linear layers are compute-intensive. No numeric values are printed on the diagram.",
+   "notes": "Legend titled Operation Types: Linear, Element-wise, Attention. Region labels Compute Intensive, Memory Intensive and Compute Intensive are printed at the left of the stack.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "FF3 GEMM",
+     "status": "Linear"
+    },
+    {
+     "name": "SwiGLU",
+     "status": "Element-wise"
+    },
+    {
+     "name": "FF1 GEMM",
+     "status": "Linear"
+    },
+    {
+     "name": "FF2 GEMM",
+     "status": "Linear"
+    },
+    {
+     "name": "LayerNorm",
+     "status": "Element-wise"
+    },
+    {
+     "name": "Zout GEMM",
+     "status": "Linear"
+    },
+    {
+     "name": "SV GEMV",
+     "status": "Attention"
+    },
+    {
+     "name": "Softmax",
+     "status": "Attention"
+    },
+    {
+     "name": "QK^T GEMV",
+     "status": "Attention"
+    },
+    {
+     "name": "QKV GEMM",
+     "status": "Linear"
+    },
+    {
+     "name": "LayerNorm",
+     "status": "Element-wise"
+    },
+    {
+     "name": "Compute Intensive",
+     "status": ""
+    },
+    {
+     "name": "Memory Intensive",
+     "status": ""
+    },
+    {
+     "name": "Compute Intensive",
+     "status": ""
+    },
+    {
+     "name": "Operation Types",
+     "status": ""
+    },
+    {
+     "name": "Linear",
+     "status": ""
+    },
+    {
+     "name": "Element-wise",
+     "status": ""
+    },
+    {
+     "name": "Attention",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 1",
+   "panel": "(b)",
+   "kind": "chart_panel",
+   "caption": "Fig. 1: LLM inference characteristics. (a) A single Transformer layer architecture of Llama 2. In multi-batch scenarios, computations are composed of GEMM-based linear layers and GEMV-based attention layers. (b) Roofline of the A100 GPU and the trend of GEMM and GEMV characteristics as batch size increases. (c) GPU utilization from the perspective of MFU (Model FLOPS Utilization) and MBU (Model Bandwidth Utilization).",
+   "bbox": [
+    0.37,
+    0.08,
+    0.63,
+    0.29
+   ],
+   "description": "Roofline plot in TOPS (log scale) against Operational Intensity of the A100 GPU, comparing GEMM and GEMV at batch sizes 1 to 512 for Llama 7B. GEMM ideal and GEMM measured rise with batch size along the memory-bound slope and saturate near 312 TOPS at batch size 203, while GEMV stays at operational intensity 1 and about 1 TOPS. The performance-to-bandwidth ratio of about 203 marks the boundary between the Memory Bound and Compute Bound regions.",
+   "notes": "*batch size. Annotations: OI(GEMV) = 1 (red arrow), OI(GEMM) = Batch size, b16* marks batch 16, 203 printed at the boundary on the x-axis, 312 printed as the peak performance line.",
+   "charts": [
+    {
+     "chart_type": "roofline scatter with lines, log-log axes",
+     "x_axis": {
+      "name": "Operational Intensity",
+      "unit": "",
+      "range": "0.1 to 1000"
+     },
+     "y_axis": {
+      "name": "Performance [TOPS]",
+      "unit": "TOPS",
+      "range": "0.1 to 1000"
+     },
+     "categories": [
+      "b1",
+      "b16*",
+      "b203",
+      "b512"
+     ],
+     "series": [
+      "GEMM (ideal)",
+      "GEMM (measured)",
+      "GEMV (ideal)",
+      "GEMV (measured)"
+     ],
+     "grid": [
+      {
+       "series": "GEMM (ideal)",
+       "category": "b1",
+       "value": "1.5",
+       "unit": "TOPS",
+       "source": "estimated"
+      },
+      {
+       "series": "GEMM (ideal)",
+       "category": "b16*",
+       "value": "25",
+       "unit": "TOPS",
+       "source": "estimated"
+      },
+      {
+       "series": "GEMM (ideal)",
+       "category": "b203",
+       "value": "312",
+       "unit": "TOPS",
+       "source": "printed"
+      },
+      {
+       "series": "GEMM (ideal)",
+       "category": "b512",
+       "value": "312",
+       "unit": "TOPS",
+       "source": "printed"
+      },
+      {
+       "series": "GEMM (measured)",
+       "category": "b1",
+       "value": "1.3",
+       "unit": "TOPS",
+       "source": "estimated"
+      },
+      {
+       "series": "GEMM (measured)",
+       "category": "b16*",
+       "value": "19",
+       "unit": "TOPS",
+       "source": "estimated"
+      },
+      {
+       "series": "GEMM (measured)",
+       "category": "b203",
+       "value": "250",
+       "unit": "TOPS",
+       "source": "estimated"
+      },
+      {
+       "series": "GEMM (measured)",
+       "category": "b512",
+       "value": "250",
+       "unit": "TOPS",
+       "source": "estimated"
+      },
+      {
+       "series": "GEMV (ideal)",
+       "category": "b1",
+       "value": "1",
+       "unit": "TOPS",
+       "source": "estimated"
+      },
+      {
+       "series": "GEMV (ideal)",
+       "category": "b16*",
+       "value": "1",
+       "unit": "TOPS",
+       "source": "estimated"
+      },
+      {
+       "series": "GEMV (ideal)",
+       "category": "b203",
+       "value": "1",
+       "unit": "TOPS",
+       "source": "estimated"
+      },
+      {
+       "series": "GEMV (ideal)",
+       "category": "b512",
+       "value": "1",
+       "unit": "TOPS",
+       "source": "estimated"
+      },
+      {
+       "series": "GEMV (measured)",
+       "category": "b1",
+       "value": "1",
+       "unit": "TOPS",
+       "source": "estimated"
+      },
+      {
+       "series": "GEMV (measured)",
+       "category": "b16*",
+       "value": "1",
+       "unit": "TOPS",
+       "source": "estimated"
+      },
+      {
+       "series": "GEMV (measured)",
+       "category": "b203",
+       "value": "1",
+       "unit": "TOPS",
+       "source": "estimated"
+      },
+      {
+       "series": "GEMV (measured)",
+       "category": "b512",
+       "value": "1",
+       "unit": "TOPS",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 1",
+   "panel": "(c)",
+   "kind": "chart_panel",
+   "caption": "Fig. 1: LLM inference characteristics. (a) A single Transformer layer architecture of Llama 2. In multi-batch scenarios, computations are composed of GEMM-based linear layers and GEMV-based attention layers. (b) Roofline of the A100 GPU and the trend of GEMM and GEMV characteristics as batch size increases. (c) GPU utilization from the perspective of MFU (Model FLOPS Utilization) and MBU (Model Bandwidth Utilization).",
+   "bbox": [
+    0.64,
+    0.08,
+    0.9,
+    0.29
+   ],
+   "description": "Scatter plot of Model BW Utilization (MBU) against Model FLOPS Utilization (MFU) as fractions from 0 to 1 for GEMM and GEMV at batch sizes 1 to 512 on an A100 GPU. GEMV points stay at MFU near 0 with high MBU that falls as batch size grows, while GEMM measured points move from MFU about 0.05 toward 0.64 with MBU falling from about 0.77 to 0.31. The highest MBU is about 0.9 for ideal GEMM and GEMV, and b203 sits at MFU about 0.53 and MBU about 0.54 in the Optimal Use region near the top right.",
+   "notes": "*batch size=n. Quadrant labels: Memory Bound, Optimal Use, Underutilized, Compute Bound. Points labelled b1, b128*, b203, b512.",
+   "charts": [
+    {
+     "chart_type": "scatter with dashed connecting lines",
+     "x_axis": {
+      "name": "Model FLOPS Utilization (MFU)",
+      "unit": "fraction",
+      "range": "0 to 1.0"
+     },
+     "y_axis": {
+      "name": "Model BW Utilization (MBU)",
+      "unit": "fraction",
+      "range": "0.0 to 1.0"
+     },
+     "categories": [
+      "b1",
+      "b128*",
+      "b203",
+      "b512"
+     ],
+     "series": [
+      "GEMM (Ideal)",
+      "GEMM (measured)",
+      "GEMV (ideal)",
+      "GEMV (measured)"
+     ],
+     "grid": [
+      {
+       "series": "GEMM (Ideal)",
+       "category": "b1",
+       "value": "0.90",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "GEMM (Ideal)",
+       "category": "b128*",
+       "value": "0.90",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "GEMM (Ideal)",
+       "category": "b203",
+       "value": "0.90",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "GEMM (Ideal)",
+       "category": "b512",
+       "value": "0.40",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "GEMM (measured)",
+       "category": "b1",
+       "value": "0.77",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "GEMM (measured)",
+       "category": "b128*",
+       "value": "0.59",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "GEMM (measured)",
+       "category": "b203",
+       "value": "0.54",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "GEMM (measured)",
+       "category": "b512",
+       "value": "0.31",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "GEMV (ideal)",
+       "category": "b1",
+       "value": "0.90",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "GEMV (ideal)",
+       "category": "b128*",
+       "value": "0.90",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "GEMV (ideal)",
+       "category": "b203",
+       "value": "0.90",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "GEMV (ideal)",
+       "category": "b512",
+       "value": "0.90",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "GEMV (measured)",
+       "category": "b1",
+       "value": "0.45",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "GEMV (measured)",
+       "category": "b128*",
+       "value": "0.70",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "GEMV (measured)",
+       "category": "b203",
+       "value": "0.79",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "GEMV (measured)",
+       "category": "b512",
+       "value": "0.82",
+       "unit": "fraction",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Fig. 1",
+   "summary": "Panel (a) is a diagram of one Llama 2 Transformer layer that colour-codes GEMM linear blocks and GEMV attention blocks. Panel (b) is a log-log A100 roofline in TOPS, where GEMM ideal and measured performance rise with batch size toward the 312 TOPS peak, reaching the Compute Bound regime near batch 203, while GEMV stays near 1 TOPS at operational intensity 1. Panel (c) plots MBU against MFU as fractions from 0 to 1, showing GEMV with low MFU and high MBU and GEMM moving toward higher MFU as MBU falls with batch size."
+  }
+ ]
+}

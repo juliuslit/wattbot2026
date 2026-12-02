@@ -1,0 +1,204 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "fu2024",
+ "page": 13,
+ "seconds": 9.2,
+ "usage": {
+  "input": 7829,
+  "output": 2050,
+  "cost": 0.0018079,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "A The kernels in a transformer layer",
+ "inventory": [
+  {
+   "label": "Figure 12",
+   "panel": "(a) with flash-attention",
+   "kind": "diagram",
+   "caption": "Figure 12: The kernels in a transformer layer.",
+   "bbox": [
+    0.176,
+    0.102,
+    0.465,
+    0.218
+   ],
+   "description": "This diagram shows the kernels in one transformer layer with flash-attention, drawn as a flow of boxes from input to output. It shows the attention kernels (norm_atten, Q_proj, K_proj, V_proj, fuse_atten, out_proj, all reduce, add_atten) and the MLP kernels (norm_mlp, up_proj, gate_proj, act_mlp, down_proj, all reduce, add_mlp). The figure has no numeric values; its headline feature is that the attention score and softmax steps are fused into a single fuse_atten kernel.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "add_atten",
+     "status": ""
+    },
+    {
+     "name": "all reduce",
+     "status": ""
+    },
+    {
+     "name": "norm_mlp",
+     "status": ""
+    },
+    {
+     "name": "fuse_atten",
+     "status": ""
+    },
+    {
+     "name": "out_proj",
+     "status": ""
+    },
+    {
+     "name": "up_proj",
+     "status": ""
+    },
+    {
+     "name": "gate_proj",
+     "status": ""
+    },
+    {
+     "name": "V_proj",
+     "status": ""
+    },
+    {
+     "name": "K_proj",
+     "status": ""
+    },
+    {
+     "name": "Q_proj",
+     "status": ""
+    },
+    {
+     "name": "act_mlp",
+     "status": ""
+    },
+    {
+     "name": "down_proj",
+     "status": ""
+    },
+    {
+     "name": "norm_atten",
+     "status": ""
+    },
+    {
+     "name": "add_mlp",
+     "status": ""
+    },
+    {
+     "name": "all reduce",
+     "status": ""
+    },
+    {
+     "name": "input",
+     "status": ""
+    },
+    {
+     "name": "output",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Figure 12",
+   "panel": "(b) without flash-attention",
+   "kind": "diagram",
+   "caption": "Figure 12: The kernels in a transformer layer.",
+   "bbox": [
+    0.474,
+    0.102,
+    0.818,
+    0.218
+   ],
+   "description": "This diagram shows the kernels in one transformer layer without flash-attention, drawn as a flow of boxes from input to output. Unlike panel (a), the attention path is split into separate matmul_QK, softmax and matmul_SV kernels, with out_proj after them. The MLP side (norm_mlp, up_proj, gate_proj, act_mlp, down_proj, all reduce, add_mlp) matches the flash-attention layout, and the figure contains no numeric values.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "out_proj",
+     "status": ""
+    },
+    {
+     "name": "all reduce",
+     "status": ""
+    },
+    {
+     "name": "add_atten",
+     "status": ""
+    },
+    {
+     "name": "norm_mlp",
+     "status": ""
+    },
+    {
+     "name": "matmul_SV",
+     "status": ""
+    },
+    {
+     "name": "softmax",
+     "status": ""
+    },
+    {
+     "name": "matmul_QK",
+     "status": ""
+    },
+    {
+     "name": "up_proj",
+     "status": ""
+    },
+    {
+     "name": "gate_proj",
+     "status": ""
+    },
+    {
+     "name": "V_proj",
+     "status": ""
+    },
+    {
+     "name": "K_proj",
+     "status": ""
+    },
+    {
+     "name": "Q_proj",
+     "status": ""
+    },
+    {
+     "name": "act_mlp",
+     "status": ""
+    },
+    {
+     "name": "down_proj",
+     "status": ""
+    },
+    {
+     "name": "norm_atten",
+     "status": ""
+    },
+    {
+     "name": "add_mlp",
+     "status": ""
+    },
+    {
+     "name": "all reduce",
+     "status": ""
+    },
+    {
+     "name": "input",
+     "status": ""
+    },
+    {
+     "name": "output",
+     "status": ""
+    }
+   ]
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 12",
+   "summary": "Figure 12 is a pair of kernel-flow diagrams for one transformer layer, with panel (a) using flash-attention and panel (b) without it. Both panels share the same MLP path (norm_mlp, up_proj, gate_proj, act_mlp, down_proj, all reduce, add_mlp), while panel (a) collapses the attention into a single fuse_atten kernel and panel (b) separates it into matmul_QK, softmax and matmul_SV. The diagrams carry no numeric values; the comparison is structural, in kernel count and layout."
+  }
+ ]
+}

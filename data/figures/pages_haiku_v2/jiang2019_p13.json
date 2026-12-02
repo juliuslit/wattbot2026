@@ -1,0 +1,725 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "jiang2019",
+ "page": 13,
+ "seconds": 34.6,
+ "usage": {
+  "input": 6600,
+  "output": 9727,
+  "cost": 0.0055235,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "Energy Disaggregation and Appliance On/Off Detection",
+ "inventory": [
+  {
+   "label": "Table 3",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 3. The appliance-level mean absolute error (MAE) in unit of watt and signal aggregate error (SAE). Best results are shown in bold.",
+   "bbox": [
+    0.095,
+    0.115,
+    0.905,
+    0.35
+   ],
+   "description": "Table 3 reports the appliance-level mean absolute error (MAE) in watts and the signal aggregate error (SAE) for four disaggregation methods (Always-zero or Always-mean baseline, CNN [32], RNN, WaveNet) on the Kettle, Microwave, Dishwasher and Washing Machine appliances, plus an Overall column. WaveNet has the lowest MAE on Kettle (4.726 W), Microwave (3.686 W), Dishwasher (10.296 W) and Overall (5.446\u00b12.860 W), while Always-zero is worst on Overall (10.378\u00b16.359 W). For SAE, WaveNet is best overall at 0.337\u00b10.191, the Dishwasher SAE minimum is 0.192 and the Washing Machine minimum is 0.208 for RNN.",
+   "notes": "Best results are shown in bold, per the caption. The citation marker [32] is printed in purple on the CNN rows. Values are watts for MAE and the SAE is unitless. Overall entries are mean\u00b1standard deviation.",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Metrics",
+       "Methods",
+       "Kettle",
+       "Microwave",
+       "Dishwasher",
+       "Washing M.",
+       "Overall"
+      ]
+     ],
+     "rows": [
+      [
+       "MAE",
+       "Always-zero",
+       "10.157",
+       "4.386",
+       "20.784",
+       "6.189",
+       "10.378\u00b16.359"
+      ],
+      [
+       "",
+       "CNN [32]",
+       "5.454",
+       "4.002",
+       "21.014",
+       "4.970",
+       "8.860\u00b17.036"
+      ],
+      [
+       "",
+       "RNN",
+       "4.839",
+       "3.696",
+       "15.261",
+       "3.602",
+       "6.849\u00b14.880"
+      ],
+      [
+       "",
+       "WaveNet",
+       "4.726",
+       "3.686",
+       "10.296",
+       "3.080",
+       "5.446\u00b12.860"
+      ],
+      [
+       "SAE",
+       "Always-mean",
+       "1.347",
+       "0.713",
+       "1.121",
+       "2.121",
+       "1.325\u00b10.512"
+      ],
+      [
+       "",
+       "CNN [32]",
+       "0.258",
+       "0.797",
+       "0.976",
+       "0.440",
+       "0.617\u00b10.283"
+      ],
+      [
+       "",
+       "RNN",
+       "0.249",
+       "0.644",
+       "0.377",
+       "0.208",
+       "0.369\u00b10.170"
+      ],
+      [
+       "",
+       "WaveNet",
+       "0.224",
+       "0.666",
+       "0.192",
+       "0.267",
+       "0.337\u00b10.191"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Fig. 5",
+   "panel": "Kettle: Mains and Ground truth",
+   "kind": "chart_panel",
+   "caption": "Fig. 5. Excerpts of disaggregation results with respect to the CNN, RNN and WaveNet model achieved the best MAE.",
+   "bbox": [
+    0.099,
+    0.458,
+    0.303,
+    0.555
+   ],
+   "description": "This panel plots the Kettle power in watts over time, showing the aggregate Mains signal in black and the Kettle ground truth in blue. The kettle ground truth shows short spikes of about 3000 W, while the mains reaches about 5000 W at the end of the excerpt. Between kettle events the mains baseline stays near a few hundred watts.",
+   "notes": "Y axis in watts, range 0 to 5000. No x-axis tick labels are printed, so the time series cannot be transcribed cell by cell.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Time",
+      "unit": "",
+      "range": ""
+     },
+     "y_axis": {
+      "name": "Power",
+      "unit": "W",
+      "range": "0 to 5000"
+     },
+     "categories": [],
+     "series": [
+      "Mains",
+      "Ground truth"
+     ],
+     "grid": []
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 5",
+   "panel": "Kettle: Ground truth vs WaveNet",
+   "kind": "chart_panel",
+   "caption": "Fig. 5. Excerpts of disaggregation results with respect to the CNN, RNN and WaveNet model achieved the best MAE.",
+   "bbox": [
+    0.308,
+    0.458,
+    0.499,
+    0.555
+   ],
+   "description": "This panel compares the Kettle ground truth (blue) with the WaveNet prediction (orange) in watts over time. Both show four spikes near 3000 W, and WaveNet's peaks are close to about 2700 W. The baseline between spikes is near 0 W.",
+   "notes": "Y axis in watts, range 0 to 3000 as the kettle spikes end at 3000. No x-axis tick labels are printed, so the grid is not transcribed.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Time",
+      "unit": "",
+      "range": ""
+     },
+     "y_axis": {
+      "name": "Power",
+      "unit": "W",
+      "range": "0 to 5000"
+     },
+     "categories": [],
+     "series": [
+      "Ground truth",
+      "WaveNet"
+     ],
+     "grid": []
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 5",
+   "panel": "Kettle: Ground truth vs CNN",
+   "kind": "chart_panel",
+   "caption": "Fig. 5. Excerpts of disaggregation results with respect to the CNN, RNN and WaveNet model achieved the best MAE.",
+   "bbox": [
+    0.504,
+    0.458,
+    0.696,
+    0.555
+   ],
+   "description": "This panel compares the Kettle ground truth (blue) with the CNN prediction (orange) in watts over time. The CNN spikes reach roughly 2300 to 2500 W against a ground truth of about 3000 W. The baseline between spikes is near 0 W.",
+   "notes": "Y axis in watts, range 0 to 5000. No x-axis tick labels are printed, so the grid is not transcribed.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Time",
+      "unit": "",
+      "range": ""
+     },
+     "y_axis": {
+      "name": "Power",
+      "unit": "W",
+      "range": "0 to 5000"
+     },
+     "categories": [],
+     "series": [
+      "Ground truth",
+      "CNN"
+     ],
+     "grid": []
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 5",
+   "panel": "Kettle: Ground truth vs RNN",
+   "kind": "chart_panel",
+   "caption": "Fig. 5. Excerpts of disaggregation results with respect to the CNN, RNN and WaveNet model achieved the best MAE.",
+   "bbox": [
+    0.701,
+    0.458,
+    0.893,
+    0.555
+   ],
+   "description": "This panel compares the Kettle ground truth (blue) with the RNN prediction (orange) in watts over time. The RNN spikes are near 2700 W against ground truth of about 3000 W, and four kettle events are visible. The baseline between spikes is near 0 W.",
+   "notes": "Y axis in watts, range 0 to 5000. No x-axis tick labels are printed, so the grid is not transcribed.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Time",
+      "unit": "",
+      "range": ""
+     },
+     "y_axis": {
+      "name": "Power",
+      "unit": "W",
+      "range": "0 to 5000"
+     },
+     "categories": [],
+     "series": [
+      "Ground truth",
+      "RNN"
+     ],
+     "grid": []
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 5",
+   "panel": "Microwave: Mains and Ground truth",
+   "kind": "chart_panel",
+   "caption": "Fig. 5. Excerpts of disaggregation results with respect to the CNN, RNN and WaveNet model achieved the best MAE.",
+   "bbox": [
+    0.099,
+    0.558,
+    0.303,
+    0.658
+   ],
+   "description": "This panel plots Microwave power in watts over time, with the Mains aggregate in black and the Microwave ground truth in blue. The microwave ground truth is a single block of about 1300 W, while the mains peaks near 1800 W during that block. Mains baseline levels rise from about 150 W to about 450 W and then about 200 W.",
+   "notes": "Y axis in watts, range 0 to 3000. No x-axis tick labels are printed, so the grid is not transcribed.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Time",
+      "unit": "",
+      "range": ""
+     },
+     "y_axis": {
+      "name": "Power",
+      "unit": "W",
+      "range": "0 to 3000"
+     },
+     "categories": [],
+     "series": [
+      "Mains",
+      "Ground truth"
+     ],
+     "grid": []
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 5",
+   "panel": "Microwave: Ground truth vs WaveNet",
+   "kind": "chart_panel",
+   "caption": "Fig. 5. Excerpts of disaggregation results with respect to the CNN, RNN and WaveNet model achieved the best MAE.",
+   "bbox": [
+    0.308,
+    0.558,
+    0.499,
+    0.658
+   ],
+   "description": "This panel compares the Microwave ground truth (blue) with the WaveNet prediction (orange) in watts over time. WaveNet forms a single block near 1300 W with a short overshoot to about 1600 W. Outside the block the power is near 0 W.",
+   "notes": "Y axis in watts, range 0 to 3000. No x-axis tick labels are printed, so the grid is not transcribed.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Time",
+      "unit": "",
+      "range": ""
+     },
+     "y_axis": {
+      "name": "Power",
+      "unit": "W",
+      "range": "0 to 3000"
+     },
+     "categories": [],
+     "series": [
+      "Ground truth",
+      "WaveNet"
+     ],
+     "grid": []
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 5",
+   "panel": "Microwave: Ground truth vs CNN",
+   "kind": "chart_panel",
+   "caption": "Fig. 5. Excerpts of disaggregation results with respect to the CNN, RNN and WaveNet model achieved the best MAE.",
+   "bbox": [
+    0.504,
+    0.558,
+    0.696,
+    0.658
+   ],
+   "description": "This panel compares the Microwave ground truth (blue) with the CNN prediction (orange) in watts over time. The CNN output is nearly invisible in this panel, which means it closely overlaps the ground truth block of about 1300 W. Outside that block the power is near 0 W.",
+   "notes": "Y axis in watts, range 0 to 3000. No x-axis tick labels are printed, so the grid is not transcribed.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Time",
+      "unit": "",
+      "range": ""
+     },
+     "y_axis": {
+      "name": "Power",
+      "unit": "W",
+      "range": "0 to 3000"
+     },
+     "categories": [],
+     "series": [
+      "Ground truth",
+      "CNN"
+     ],
+     "grid": []
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 5",
+   "panel": "Microwave: Ground truth vs RNN",
+   "kind": "chart_panel",
+   "caption": "Fig. 5. Excerpts of disaggregation results with respect to the CNN, RNN and WaveNet model achieved the best MAE.",
+   "bbox": [
+    0.701,
+    0.558,
+    0.893,
+    0.658
+   ],
+   "description": "This panel compares the Microwave ground truth (blue) with the RNN prediction (orange) in watts over time. The RNN block is near 1300 W, with its trailing part sitting slightly lower at about 1150 W. Outside the block the power is near 0 W.",
+   "notes": "Y axis in watts, range 0 to 3000. No x-axis tick labels are printed, so the grid is not transcribed.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Time",
+      "unit": "",
+      "range": ""
+     },
+     "y_axis": {
+      "name": "Power",
+      "unit": "W",
+      "range": "0 to 3000"
+     },
+     "categories": [],
+     "series": [
+      "Ground truth",
+      "RNN"
+     ],
+     "grid": []
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 5",
+   "panel": "Dishwasher: Mains and Ground truth",
+   "kind": "chart_panel",
+   "caption": "Fig. 5. Excerpts of disaggregation results with respect to the CNN, RNN and WaveNet model achieved the best MAE.",
+   "bbox": [
+    0.099,
+    0.659,
+    0.303,
+    0.759
+   ],
+   "description": "This panel plots Dishwasher power in watts over time, with the Mains aggregate in black and the Dishwasher ground truth in blue. The ground truth shows two cycles of about 2200 W, while the mains reaches about 2800 W during the first cycle and about 3600 W at the end. Mains baseline between cycles is about 500 W.",
+   "notes": "Y axis in watts, range 0 to 5000. No x-axis tick labels are printed, so the grid is not transcribed.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Time",
+      "unit": "",
+      "range": ""
+     },
+     "y_axis": {
+      "name": "Power",
+      "unit": "W",
+      "range": "0 to 5000"
+     },
+     "categories": [],
+     "series": [
+      "Mains",
+      "Ground truth"
+     ],
+     "grid": []
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 5",
+   "panel": "Dishwasher: Ground truth vs WaveNet",
+   "kind": "chart_panel",
+   "caption": "Fig. 5. Excerpts of disaggregation results with respect to the CNN, RNN and WaveNet model achieved the best MAE.",
+   "bbox": [
+    0.308,
+    0.659,
+    0.499,
+    0.759
+   ],
+   "description": "This panel compares the Dishwasher ground truth (blue) with the WaveNet prediction (orange) in watts over time. Both show two cycles near 2200 W with close tracking, and WaveNet's second cycle sits slightly lower near 2100 W. The off periods are near 0 W.",
+   "notes": "Y axis in watts, range 0 to 5000. No x-axis tick labels are printed, so the grid is not transcribed.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Time",
+      "unit": "",
+      "range": ""
+     },
+     "y_axis": {
+      "name": "Power",
+      "unit": "W",
+      "range": "0 to 5000"
+     },
+     "categories": [],
+     "series": [
+      "Ground truth",
+      "WaveNet"
+     ],
+     "grid": []
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 5",
+   "panel": "Dishwasher: Ground truth vs CNN",
+   "kind": "chart_panel",
+   "caption": "Fig. 5. Excerpts of disaggregation results with respect to the CNN, RNN and WaveNet model achieved the best MAE.",
+   "bbox": [
+    0.504,
+    0.659,
+    0.696,
+    0.759
+   ],
+   "description": "This panel compares the Dishwasher ground truth (blue) with the CNN prediction (orange) in watts over time. The CNN first cycle dips to about 1900 W while the ground truth is near 2200 W, and the second cycle has a CNN peak near 2300 W followed by a sharp drop to about 900 W. The CNN misses the shape of the second cycle.",
+   "notes": "Y axis in watts, range 0 to 5000. No x-axis tick labels are printed, so the grid is not transcribed.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Time",
+      "unit": "",
+      "range": ""
+     },
+     "y_axis": {
+      "name": "Power",
+      "unit": "W",
+      "range": "0 to 5000"
+     },
+     "categories": [],
+     "series": [
+      "Ground truth",
+      "CNN"
+     ],
+     "grid": []
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 5",
+   "panel": "Dishwasher: Ground truth vs RNN",
+   "kind": "chart_panel",
+   "caption": "Fig. 5. Excerpts of disaggregation results with respect to the CNN, RNN and WaveNet model achieved the best MAE.",
+   "bbox": [
+    0.701,
+    0.659,
+    0.893,
+    0.759
+   ],
+   "description": "This panel compares the Dishwasher ground truth (blue) with the RNN prediction (orange) in watts over time. The RNN follows both cycles closely, with peaks near 2200 W and a slight dip to about 2100 W in the second cycle. Off periods are near 0 W.",
+   "notes": "Y axis in watts, range 0 to 5000. No x-axis tick labels are printed, so the grid is not transcribed.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Time",
+      "unit": "",
+      "range": ""
+     },
+     "y_axis": {
+      "name": "Power",
+      "unit": "W",
+      "range": "0 to 5000"
+     },
+     "categories": [],
+     "series": [
+      "Ground truth",
+      "RNN"
+     ],
+     "grid": []
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 5",
+   "panel": "Washing machine: Mains and Ground truth",
+   "kind": "chart_panel",
+   "caption": "Fig. 5. Excerpts of disaggregation results with respect to the CNN, RNN and WaveNet model achieved the best MAE.",
+   "bbox": [
+    0.099,
+    0.76,
+    0.303,
+    0.86
+   ],
+   "description": "This panel plots Washing machine power in watts over time, with the Mains aggregate in black and the Washing machine ground truth in blue. The ground truth shows two cycles of about 2200 W, while the noisy mains reaches peaks near 4000 W. Ground truth background between cycles is about 100 to 200 W.",
+   "notes": "Y axis in watts, range 0 to 5000. No x-axis tick labels are printed, so the grid is not transcribed.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Time",
+      "unit": "",
+      "range": ""
+     },
+     "y_axis": {
+      "name": "Power",
+      "unit": "W",
+      "range": "0 to 5000"
+     },
+     "categories": [],
+     "series": [
+      "Mains",
+      "Ground truth"
+     ],
+     "grid": []
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 5",
+   "panel": "Washing machine: Ground truth vs WaveNet",
+   "kind": "chart_panel",
+   "caption": "Fig. 5. Excerpts of disaggregation results with respect to the CNN, RNN and WaveNet model achieved the best MAE.",
+   "bbox": [
+    0.308,
+    0.76,
+    0.499,
+    0.86
+   ],
+   "description": "This panel compares the Washing machine ground truth (blue) with the WaveNet prediction (orange) in watts over time. Both show two cycles near 2200 W and WaveNet tracks the timing closely, with a slightly lower second cycle near 2100 W. Background noise is about 100 to 200 W.",
+   "notes": "Y axis in watts, range 0 to 5000. No x-axis tick labels are printed, so the grid is not transcribed.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Time",
+      "unit": "",
+      "range": ""
+     },
+     "y_axis": {
+      "name": "Power",
+      "unit": "W",
+      "range": "0 to 5000"
+     },
+     "categories": [],
+     "series": [
+      "Ground truth",
+      "WaveNet"
+     ],
+     "grid": []
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 5",
+   "panel": "Washing machine: Ground truth vs CNN",
+   "kind": "chart_panel",
+   "caption": "Fig. 5. Excerpts of disaggregation results with respect to the CNN, RNN and WaveNet model achieved the best MAE.",
+   "bbox": [
+    0.504,
+    0.76,
+    0.696,
+    0.86
+   ],
+   "description": "This panel compares the Washing machine ground truth (blue) with the CNN prediction (orange) in watts over time. The CNN follows the two cycles near 2200 W but its second cycle shows a dip to about 1800 W and a spike near 2400 W. Background noise is about 100 to 200 W.",
+   "notes": "Y axis in watts, range 0 to 5000. No x-axis tick labels are printed, so the grid is not transcribed.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Time",
+      "unit": "",
+      "range": ""
+     },
+     "y_axis": {
+      "name": "Power",
+      "unit": "W",
+      "range": "0 to 5000"
+     },
+     "categories": [],
+     "series": [
+      "Ground truth",
+      "CNN"
+     ],
+     "grid": []
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 5",
+   "panel": "Washing machine: Ground truth vs RNN",
+   "kind": "chart_panel",
+   "caption": "Fig. 5. Excerpts of disaggregation results with respect to the CNN, RNN and WaveNet model achieved the best MAE.",
+   "bbox": [
+    0.701,
+    0.76,
+    0.893,
+    0.86
+   ],
+   "description": "This panel compares the Washing machine ground truth (blue) with the RNN prediction (orange) in watts over time. The RNN tracks both cycles near 2200 W, with its second cycle slightly lower near 2000 W. Background noise is about 100 to 200 W, with a small bump near 300 W.",
+   "notes": "Y axis in watts, range 0 to 5000. No x-axis tick labels are printed, so the grid is not transcribed.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Time",
+      "unit": "",
+      "range": ""
+     },
+     "y_axis": {
+      "name": "Power",
+      "unit": "W",
+      "range": "0 to 5000"
+     },
+     "categories": [],
+     "series": [
+      "Ground truth",
+      "RNN"
+     ],
+     "grid": []
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Table 3",
+   "summary": "Table 3 gives appliance-level MAE in watts and SAE for Always-zero or Always-mean, CNN, RNN and WaveNet on Kettle, Microwave, Dishwasher and Washing Machine. WaveNet has the lowest MAE on Kettle, Microwave, Dishwasher and Overall (5.446\u00b12.860 W), and the lowest SAE overall (0.337\u00b10.191). Baseline errors are much larger, with Always-zero overall MAE at 10.378\u00b16.359 W."
+  },
+  {
+   "label": "Fig. 5",
+   "summary": "Fig. 5 shows 16 power traces in watts (y-axis 0 to 5000 or 0 to 3000) for Kettle, Microwave, Dishwasher and Washing machine, each as Mains or ground truth and then the CNN, RNN and WaveNet predictions. The Kettle and Microwave panels show the sharpest spikes, with about 3000 W and about 1300 W respectively, and the models agree closely on the Kettle spikes. The CNN panels for Dishwasher and Washing machine are noisier and show larger deviations, such as a sharp drop to about 900 W for the Dishwasher second cycle, while WaveNet and RNN track the ground truth more closely."
+  }
+ ]
+}

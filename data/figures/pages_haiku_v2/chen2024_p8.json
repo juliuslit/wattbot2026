@@ -1,0 +1,282 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "chen2024",
+ "page": 8,
+ "seconds": 13.7,
+ "usage": {
+  "input": 7829,
+  "output": 3168,
+  "cost": 0.0023669,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "4.3 Execution Pipelining",
+ "inventory": [
+  {
+   "label": "Figure 7",
+   "panel": "(a) Without resource utilization overlapping",
+   "kind": "diagram",
+   "caption": "Figure 7: Illustration of resource utilization overlapping by splitting the attention computation.",
+   "bbox": [
+    0.088,
+    0.16,
+    0.468,
+    0.242
+   ],
+   "description": "Timeline diagram showing model workers and attention workers for one decoding step without resource utilization overlapping, in the Lamina attention-splitting scheme. Model workers run Q-Proj, K-Proj and V-Proj, then send QKV to the attention workers, which run a single Attn block, and then return Attn Out to Out-Proj on the model workers. Attention workers sit idle while the model workers compute, and the sequence is strictly serial, so there are no headline numerical values; time is shown only qualitatively.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Model Workers",
+     "status": ""
+    },
+    {
+     "name": "Attention Workers",
+     "status": ""
+    },
+    {
+     "name": "Q-Proj",
+     "status": ""
+    },
+    {
+     "name": "K-Proj",
+     "status": ""
+    },
+    {
+     "name": "V-Proj",
+     "status": ""
+    },
+    {
+     "name": "QKV",
+     "status": ""
+    },
+    {
+     "name": "Attn",
+     "status": ""
+    },
+    {
+     "name": "Attn Out",
+     "status": ""
+    },
+    {
+     "name": "Out-Proj",
+     "status": ""
+    },
+    {
+     "name": "(a) Without resource utilization overlapping.",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Figure 7",
+   "panel": "(b) With resource utilization overlapping",
+   "kind": "diagram",
+   "caption": "Figure 7: Illustration of resource utilization overlapping by splitting the attention computation.",
+   "bbox": [
+    0.1,
+    0.258,
+    0.468,
+    0.38
+   ],
+   "description": "Timeline diagram showing model workers and attention workers with resource utilization overlapping, where the attention work is split into Prev Attn and New Attn and Combine stages. Model workers run Q-Proj, K-Proj and V-Proj, sending Q to the attention workers after Q-Proj and KV after V-Proj, while Prev Attn runs during the model computation. The attention workers therefore overlap with the model workers, shortening the end-to-end latency compared with panel (a); no numerical values are printed.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Model Workers",
+     "status": ""
+    },
+    {
+     "name": "Attention Workers",
+     "status": ""
+    },
+    {
+     "name": "Q-Proj",
+     "status": ""
+    },
+    {
+     "name": "K-Proj",
+     "status": ""
+    },
+    {
+     "name": "V-Proj",
+     "status": ""
+    },
+    {
+     "name": "Q",
+     "status": ""
+    },
+    {
+     "name": "KV",
+     "status": ""
+    },
+    {
+     "name": "Prev Attn",
+     "status": ""
+    },
+    {
+     "name": "New Attn & Combine",
+     "status": ""
+    },
+    {
+     "name": "Attn Out",
+     "status": ""
+    },
+    {
+     "name": "Out-Proj",
+     "status": ""
+    },
+    {
+     "name": "(b) With resource utilization overlapping.",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Figure 8",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Figure 8: Illustration of rotational staggered pipelining.",
+   "bbox": [
+    0.087,
+    0.705,
+    0.471,
+    0.828
+   ],
+   "description": "Timeline diagram of rotational staggered pipelining with three model replicas (Model 1, Model 2, Model 3) and a shared Attention row, showing batches labeled A through D with numbers 1 to 6 in time order. Each model block is a batch slice, and the attention row shows short attention operators for batches A2, B2, C2, D2, A4, B4, C4, D4, A6, B6, C6 and D6 placed between model slices. The diagram is qualitative with no printed time values, and it shows the staggered schedule that keeps both model and attention devices busy.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Model 1",
+     "status": ""
+    },
+    {
+     "name": "Model 2",
+     "status": ""
+    },
+    {
+     "name": "Model 3",
+     "status": ""
+    },
+    {
+     "name": "Attention",
+     "status": ""
+    },
+    {
+     "name": "A1",
+     "status": ""
+    },
+    {
+     "name": "D1",
+     "status": ""
+    },
+    {
+     "name": "C3",
+     "status": ""
+    },
+    {
+     "name": "B5",
+     "status": ""
+    },
+    {
+     "name": "B1",
+     "status": ""
+    },
+    {
+     "name": "A3",
+     "status": ""
+    },
+    {
+     "name": "D3",
+     "status": ""
+    },
+    {
+     "name": "C5",
+     "status": ""
+    },
+    {
+     "name": "C1",
+     "status": ""
+    },
+    {
+     "name": "B3",
+     "status": ""
+    },
+    {
+     "name": "A5",
+     "status": ""
+    },
+    {
+     "name": "D5",
+     "status": ""
+    },
+    {
+     "name": "A2",
+     "status": ""
+    },
+    {
+     "name": "B2",
+     "status": ""
+    },
+    {
+     "name": "C2",
+     "status": ""
+    },
+    {
+     "name": "D2",
+     "status": ""
+    },
+    {
+     "name": "A4",
+     "status": ""
+    },
+    {
+     "name": "B4",
+     "status": ""
+    },
+    {
+     "name": "C4",
+     "status": ""
+    },
+    {
+     "name": "D4",
+     "status": ""
+    },
+    {
+     "name": "A6",
+     "status": ""
+    },
+    {
+     "name": "B6",
+     "status": ""
+    },
+    {
+     "name": "C6",
+     "status": ""
+    },
+    {
+     "name": "D6",
+     "status": ""
+    }
+   ]
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 7",
+   "summary": "Figure 7 has two timeline diagrams of model workers and attention workers, with no numeric axes or units. Panel (a) shows the serial execution without resource utilization overlapping, where attention runs only after QKV is sent and Attn Out returns. Panel (b) shows the split attention with Prev Attn and New Attn and Combine overlapping with model computation, which shortens the end-to-end latency."
+  },
+  {
+   "label": "Figure 8",
+   "summary": "Figure 8 is a single timeline diagram with no numeric units, showing Model 1, Model 2, Model 3 and an Attention row over time. Batches A through D are staggered across three model replicas, so the attention row interleaves short operators for batches A2 to D6. The schedule keeps the model and attention devices continuously busy without bubbles."
+  }
+ ]
+}

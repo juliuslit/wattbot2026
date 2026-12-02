@@ -1,0 +1,448 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "tokens2watthours2026",
+ "page": 5,
+ "seconds": 23.8,
+ "usage": {
+  "input": 7832,
+  "output": 6280,
+  "cost": 0.0039232,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "4.2. Scaling with Model Size",
+ "inventory": [
+  {
+   "label": "Table 2",
+   "panel": "",
+   "kind": "table",
+   "caption": "Calibrated model parameters used in the analytical estimator.",
+   "bbox": [
+    0.118,
+    0.081,
+    0.863,
+    0.227
+   ],
+   "description": "Table 2 lists the calibrated model parameters used in the analytical energy estimator, with columns for parameter symbol, value and description. The parameters include the baseline parameter-access factor \u03b30 = 0.10 at reference model size N0 = 24B, the parameter-reuse degradation exponent \u03b2 = 0.8, the attention scaling factor s_attn(N) = 1 + 1.5(N/N0)^0.9 for KV-cache read overhead, and the global HBM memory-inefficiency factor \u03b7(N) = 1 + 0.8(N/N0)^0.8. The largest coefficient in the table is 1.5 in the attention term, and the smallest parameter value is 0.10 for \u03b30.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Parameter",
+       "Value",
+       "Description"
+      ]
+     ],
+     "rows": [
+      [
+       "\u03b30",
+       "0.10",
+       "Baseline parameter-access factor at reference model size N0"
+      ],
+      [
+       "N0",
+       "24B",
+       "Reference model size for scaling relationships"
+      ],
+      [
+       "\u03b2",
+       "0.8",
+       "Exponent controlling degradation of parameter reuse with model size"
+      ],
+      [
+       "s_attn(N)",
+       "1 + 1.5 (N/N0)^0.9",
+       "Attention scaling factor capturing KV-cache read overhead"
+      ],
+      [
+       "\u03b7(N)",
+       "1 + 0.8 (N/N0)^0.8",
+       "Global memory-inefficiency factor for HBM traffic"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Figure 1",
+   "panel": "",
+   "kind": "chart_panel",
+   "caption": "Energy breakdown as a function of generated output length T_out for a 32B-parameter model with T_in = 100 input tokens. Compute and KV-cache write costs scale almost linearly with T_out, while attention-related KV-cache reads exhibit quadratic growth and become increasingly significant at larger output lengths.",
+   "bbox": [
+    0.511,
+    0.355,
+    0.863,
+    0.576
+   ],
+   "description": "Figure 1 plots energy in Wh on a logarithmic axis against the number of output tokens from 0 to 20000 for a 32B-parameter model with 100 input tokens, titled Energy Scaling with Output Sequence Length. It compares Total Energy, Compute, Params (memory), KV Cache and Attention, and the total energy rises from about 0.004 Wh at 0 output tokens to about 30 Wh at 20000 tokens. Compute grows roughly linearly from about 0.08 Wh to 0.55 Wh, while the attention term reaches about 28 Wh at 20000 tokens and dominates the total at long outputs; the KV cache stays near 0.0035 Wh and parameter memory is flat at about 0.001 Wh.",
+   "notes": "Values are estimated from the plotted curves against the log-scale gridlines; the y-axis is logarithmic. Energy is in Wh and the x-axis is labelled Number of Output Tokens.",
+   "charts": [
+    {
+     "chart_type": "line chart with markers on log y-axis",
+     "x_axis": {
+      "name": "Number of Output Tokens",
+      "unit": "tokens",
+      "range": "0 to 20000"
+     },
+     "y_axis": {
+      "name": "Energy (Wh)",
+      "unit": "Wh",
+      "range": "10^-6 to 10^1"
+     },
+     "categories": [
+      "0",
+      "2500",
+      "5000",
+      "7500",
+      "10000",
+      "12500",
+      "15000",
+      "17500",
+      "20000"
+     ],
+     "series": [
+      "Total Energy",
+      "Compute",
+      "Params (memory)",
+      "KV Cache",
+      "Attention"
+     ],
+     "grid": [
+      {
+       "series": "Total Energy",
+       "category": "0",
+       "value": "0.004",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Total Energy",
+       "category": "2500",
+       "value": "0.55",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Total Energy",
+       "category": "5000",
+       "value": "2.5",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Total Energy",
+       "category": "7500",
+       "value": "4.8",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Total Energy",
+       "category": "10000",
+       "value": "9",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Total Energy",
+       "category": "12500",
+       "value": "12",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Total Energy",
+       "category": "15000",
+       "value": "16",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Total Energy",
+       "category": "17500",
+       "value": "22",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Total Energy",
+       "category": "20000",
+       "value": "30",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Compute",
+       "category": "0",
+       "value": "0.003",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Compute",
+       "category": "2500",
+       "value": "0.08",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Compute",
+       "category": "5000",
+       "value": "0.15",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Compute",
+       "category": "7500",
+       "value": "0.2",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Compute",
+       "category": "10000",
+       "value": "0.28",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Compute",
+       "category": "12500",
+       "value": "0.33",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Compute",
+       "category": "15000",
+       "value": "0.4",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Compute",
+       "category": "17500",
+       "value": "0.47",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Compute",
+       "category": "20000",
+       "value": "0.55",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Params (memory)",
+       "category": "0",
+       "value": "0.001",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Params (memory)",
+       "category": "2500",
+       "value": "0.001",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Params (memory)",
+       "category": "5000",
+       "value": "0.001",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Params (memory)",
+       "category": "7500",
+       "value": "0.001",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Params (memory)",
+       "category": "10000",
+       "value": "0.001",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Params (memory)",
+       "category": "12500",
+       "value": "0.001",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Params (memory)",
+       "category": "15000",
+       "value": "0.001",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Params (memory)",
+       "category": "17500",
+       "value": "0.001",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Params (memory)",
+       "category": "20000",
+       "value": "0.001",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "KV Cache",
+       "category": "0",
+       "value": "0.000001",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "KV Cache",
+       "category": "2500",
+       "value": "0.0003",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "KV Cache",
+       "category": "5000",
+       "value": "0.001",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "KV Cache",
+       "category": "7500",
+       "value": "0.0013",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "KV Cache",
+       "category": "10000",
+       "value": "0.0018",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "KV Cache",
+       "category": "12500",
+       "value": "0.0022",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "KV Cache",
+       "category": "15000",
+       "value": "0.0027",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "KV Cache",
+       "category": "17500",
+       "value": "0.003",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "KV Cache",
+       "category": "20000",
+       "value": "0.0035",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Attention",
+       "category": "0",
+       "value": "0.0005",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Attention",
+       "category": "2500",
+       "value": "0.45",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Attention",
+       "category": "5000",
+       "value": "2.2",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Attention",
+       "category": "7500",
+       "value": "4.3",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Attention",
+       "category": "10000",
+       "value": "8.5",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Attention",
+       "category": "12500",
+       "value": "11.5",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Attention",
+       "category": "15000",
+       "value": "15",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Attention",
+       "category": "17500",
+       "value": "20",
+       "unit": "Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Attention",
+       "category": "20000",
+       "value": "28",
+       "unit": "Wh",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Table 2",
+   "summary": "Table 2 gives the calibrated parameters of the analytical estimator: \u03b30 = 0.10, N0 = 24B, \u03b2 = 0.8, and the attention and HBM factors s_attn(N) = 1 + 1.5(N/N0)^0.9 and \u03b7(N) = 1 + 0.8(N/N0)^0.8. The values are dimensionless, except N0, which is a model size in billions of parameters. Its description column explains the role of each factor in the energy model."
+  },
+  {
+   "label": "Figure 1",
+   "summary": "Figure 1 shows energy in Wh on a log scale against output tokens from 0 to 20000 for a 32B model with 100 input tokens. Total energy and attention energy rise steeply from about 0.004 Wh to about 30 Wh, with attention dominating at long outputs. Compute grows roughly linearly from about 0.08 to 0.55 Wh, KV-cache energy stays below 0.004 Wh, and parameter memory is flat at about 0.001 Wh."
+  }
+ ]
+}

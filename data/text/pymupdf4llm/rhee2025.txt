@@ -1,0 +1,267 @@
+# HPU: High-Bandwidth Processing Unit for Scalable, Cost-effective LLM Inference via GPU Co-processing 
+
+Myunghyun Rhee, Joonseop Sim, Taeyoung Ahn, Seungyong Lee, Daegun Yoon, Euiseok Kim, Kyoung Park, Youngpyo Joo, Hoshik Kim 
+
+_Memory Systems Research, SK hynix Inc._ 
+
+_{_ myunghyun.rhee, joonseop.sim, taeyoung.ahn, seungyong.lee, daegun.yoon, 
+
+euiseok.kim, kyoung.park, youngpyo.joo, hoshik.kim _}_ @sk.com 
+
+**_Abstract_ —The attention layer, a core component of Transformer-based LLMs, brings out inefficiencies in current GPU systems due to its low operational intensity and the substantial memory requirements of KV caches. We propose a High-bandwidth Processing Unit (HPU), a memoryintensive co-processor that enhances GPU resource utilization during large-batched LLM inference. By offloading memory-bound operations, the HPU allows the GPU to focus on compute-intensive tasks, increasing overall efficiency. Also, the HPU, as an add-on card, scales out to accommodate surging memory demands driven by large batch sizes and extended sequence lengths. In this paper, we show the HPU prototype implemented with PCIe-based FPGA cards mounted on a GPU system. Our novel GPU-HPU heterogeneous system demonstrates up to 4.1** _×_ **performance gains and 4.6** _×_ **energy efficiency improvements over a GPUonly system, providing scalability without increasing the number of GPUs.** 
+
+### **_Index Terms_ —Large-language-model (LLM), Inference Acceleration, GPU Utilization, Heterogeneous System** 
+
+## I. INTRODUCTION 
+
+The rapid advancements in large language models (LLMs), such as GPT [1] and Llama [2], have redefined natural language processing (NLP) by achieving exceptional performance across diverse applications. These models leverage the Transformer architecture, which surpasses earlier approaches like RNNs [3] and LSTMs [4] by capturing long-range dependencies and enabling efficient parallel processing [5]. Despite their transformative capabilities, LLMs also pose significant computational challenges, particularly during inference, where the attention layers dominate both memory and compute workloads. 
+
+A key component of Transformer models is the attention layer, which computes the importance of tokens relative to one another in an input sequence. However, this layer exhibits low operational intensity (Ops/Byte) due to the significant data access required to compute attention scores, especially as sequence lengths and batch sizes increase [6]. Unlike compute-intensive fully connected (FC) layers, attention layers are memory-bound, relying heavily on General Matrix-Vector Multiplication (GEMV) operations [7]. This mismatch leads to _under-utilization of GPU computation resources_ , constrained by memory bandwidth limitations [8]. 
+
+A major contributor to these inefficiencies is the key-value (KV) cache, a critical component for optimizing autoregressive token generation. The KV cache stores intermediate outputs from the query (Q), key (K), and value (V) matrices. During inference, the KV cache eliminates the need to recompute these matrices for previously processed tokens, instead reusing the stored values to calculate attention scores for new tokens. This approach significantly reduces computational complexity, lowering it from quadratic (due to repeated matrix multiplications) to linear with respect to sequence length. 
+
+However, the KV caching mechanism comes with substantial tradeoffs. As model sizes grow, so do the dimensions of the K and V 
+
+matrices, resulting in exponential increases in memory capacity and bandwidth requirements. These demands scale further with batch size and sequence length [6], leading to severe inefficiencies in memory-bound operations. In large-batch or long-sequence inference scenarios, the bandwidth saturation and high memory footprint of the KV cache often become the primary bottlenecks, substantially increasing computational costs and limiting throughput. 
+
+To address these challenges, we propose the High-Bandwidth Processing Unit (HPU), a memory-intensive yet lightweight co-processor designed to complement GPUs during LLM inference. The HPU offloads the memory-bound attention computations, allowing GPUs to focus on compute-intensive tasks and thereby maximizing overall resource utilization. Additionally, designed as an add-on card type form factor, the HPU provides a scalable and cost-effective solution to meet the growing KV cache demands without requiring additional GPUs. This design not only alleviates GPU memory bandwidth bottlenecks but also enables scalable LLM inference for larger batch sizes and longer sequence lengths without increasing the number of GPUs. 
+
+In our evaluation, we show that HPU provides a practical and cost-effective solution for scaling LLM inference by handling the KV cache demands combined with its specialized attention layer acceleration. Our proposed GPU-HPU heterogeneous system achieves up to 4.1 _×_ throughput and 4.6 _×_ energy efficiency improvements compared to GPU-only systems. 
+
+The main contributions of this paper are as follows: 
+
+- We propose the High-Bandwidth Processing Unit (HPU): a memory-intensive yet lightweight co-processor for LLM serving along with GPUs. 
+
+- We propose a novel GPU-HPU heterogeneous system architecture that maximizes system throughput and GPU resource utilization by offloading the _attention_ layers with low operational intensity to HPU. 
+
+- We implemented the HPU prototype as a PCIe card and endto-end GPU-HPU heterogeneous system for LLM inference. To the best of our knowledge, HPU is the first real-world prototype of an HBM-based attention accelerator to complement GPUs. 
+
+- HPUs effectively scale and handle substantial memory capacity and bandwidth requirements of KV cache in batched inference requests by providing _attention_ acceleration cards, thus satisfying both scalability and energy-efficiency. 
+
+## II. RELATED WORK 
+
+Efforts to enhance GPU utilization for running LLM applications include strategies such as optimizing memory usage [9] or dynamically adjusting batch size [10]. They introduced ways to alleviate memory constraints by sharing key/value data across multiple queries 
+
+
+
+<!-- Start of picture text -->
+1000 1.0<br>FF3 GEMM 312 b203 b203<br>b512 0.8 Memory Optimal<br>100 Bound Use<br>Compute SwiGLU b16*<br>Intensive FF1 GEMM FF2 GEMM 0.6 b128* b203<br>10 OI(GEMM)<br>LayerNorm = Batch size 0.4 b1 b512<br>b512<br>Zout GEMM 1 0.2 Underutilized Compute<br>Linear OI(GEMV) Memory Compute Bound<br>SV GEMV = 1 Bound Bound<br>IntensiveMemory Softmax Element-wise 0.1 203 0.0<br>QK T GEMV Attention 0.1 1 10 100 1000 0.0 0.2 0.4 0.6 0.8 1.0<br>Compute QKV GEMM Operation Types *batch size Operational Intensity *batch size=n Model FLOPS Utilization (MFU)<br>Intensive LayerNorm GEMM (ideal) GEMM (measured) GEMM  (Ideal) GEMM  (measured)<br>GEMV (ideal) GEMV (measured) GEMV  (ideal) GEMV  (measured)<br>(a) (b) (c)<br>Performance [TOPS]<br>Model BW Utilization (MBU)<br><!-- End of picture text -->
+
+Fig. 1: LLM inference characteristics. (a) A single Transformer layer architecture of Llama 2. In multi-batch scenarios, computations are composed of GEMM-based linear layers and GEMV-based attention layers. (b) Roofline of the A100 GPU and the trend of GEMM and GEMV characteristics as batch size increases. (c) GPU utilization from the perspective of MFU (Model FLOPS Utilization) and MBU (Model Bandwidth Utilization). 
+
+or to improve GPU resource efficiency by overlapping the summarization and generation stages. Despite these advancements, their operational intensities remain low, around 8-10, falling significantly short of the high FLOPS capabilities (tens to hundreds) of modern GPU systems [11], [12]. 
+
+Several studies improved the efficiency of GPUs by configuring heterogeneous systems. The work in [7], [13], [14] used HBMbased Processing in Memory (PIM) architecture that exploits high internal bandwidth to process memory-intensive attention layers while GPU/NPU is in charge of compute-intensive fully-connected layers. PIM technology is suitable for processing applications that have extremely low operational intensity of 1 Ops/Byte or less by fully utilizing the in-memory bandwidth. However, for applications with larger than a few Ops/byte, the PIM device has spatial and cost constraints in implementing additional logic. The work in [15] used the HBM’s base die to process operations with operational intensities of 1 _−_ 10. However, since it should share the memory space between the GPU and the computational functions in a base die, unnecessary data copying due to differences in data placement between the two and a complex MMU function to share virtual addresses are substantial challenges. 
+
+Our HPU has advantages over the mentioned state-of-the-art works in the following aspects: 1) spatial flexibility sufficient to design a few OPS/Byte level computational functions with add-on type FPGA cards (possibly SoC in the future), 2) outstanding system scalability in operating large batched LLM inference, and 3) implementing the real system for valid performance evaluation (details in Section VI). 
+
+## III. GPU PROFILING 
+
+To evaluate the impact of batch size on GPU utilization, we profiled GPU kernels while running Llama 7B [16]. The structure of a single Transformer block is shown in Fig. 1(a). For our analysis, we selected the QK GEMV block within the attention layer and the third FC layer as representative kernels for GEMV and GEMM, respectively. We used an A100 PCIe GPU, which offers 1.55TB/s of memory bandwidth, 40GB of memory capacity, and 312 TFLOPS 
+
+(FP16, no sparsity) of computing performance. The performance-tobandwidth ratio of the A100 GPU is approximately 203, meaning that applications with a similar operational intensity (OI) are expected to perform optimally. We increased the batch size progressively from 1 to 512 and profiled the CUDA kernels using NVIDIA NsightSystems [17] and NsightCompute [18]. 
+
+Fig. 1(b) presents the profiling results using a Roofline analysis. The GEMV operation, which dominates the attention layer, shows no change in OI as batch size increases, meaning that it remains memory-bound. However, the GEMM operation, which makes up the majority of the linear computations, exhibits that OI increases as the batch size changes. The theoretical prediction (GEMM ideal) aligned well with the measured results (GEMM measured), demonstrating that increasing the batch size effectively improves GPU performance. Notably, we observed that performance saturation occurs at batch size 203, where the performance characteristics of the A100 GPU shift from memory-bound to compute-bound. 
+
+Fig. 1(c) shows the comparison of Model FLOPS Utilization (MFU) [19] and Model Bandwidth Utilization (MBU) [20] between GEMV and GEMM operations. Memory-bound operations typically embody high MBU but low MFU, while compute-bound operations show the opposite. When both MBU and MFU are high, it indicates an ideal scenario where all GPU resources are maximally utilized. In GEMV operations, memory-bound behavior dominates, keeping MFU consistently low across all batch sizes. However, as batch size increases, GEMV’s MBU improves, nearing its theoretical maximum of 90%. As discussed earlier, at the 203 batch, where the workload’s OI aligns with the A100 GPU’s performance/bandwidth ratio, both MBU and MFU are efficiently balanced. When the batch size exceeds 256, GEMM fully transitioned into a compute-bound regime, where MFU continued to increase while MBU declined, indicating inefficient memory usage. 
+
+To summarize the key findings obtained from the profiling results to optimize GPU utilization, (1) memory-bound operations should be minimized, and (2) the application’s operational intensity should match the GPU’s performance-to-bandwidth ratio. In the context of 
+
+
+
+<!-- Start of picture text -->
+Processing Unit<br>Q·K Find Max Softmax S·V<br>HPU HPU<br>       PyTorch Tensor Operations GEMMUnit Comp.Unit UnitSM GEMMUnit<br>HPU HPU<br>CUDA lib.<br>Distributed lib. Attention lib.<br>SW DMA<br>Stack CUDA Driver HPU Driver Query HBM Key Value Result<br>Buf Load Buf Buf Buf<br>HBM HBM ...<br>GPU Parser Interconnect w/ Interleaving<br>Processing Unit<br>PCIe HBM HBM HBM HBM<br>GPU-HPU HBM HBM Controller Controller Controller Controller Controller<br>Heterogeneous CPU<br>System HPU Host I/F HBM HBM HBM HBM<br>Buf<br>HPU<br>Buf Buf Buf<br>HPU HPU<br><!-- End of picture text -->
+
+(a) GPU-HPU heterogeneous system with SW stack. 
+
+(b) Proposed HPU architecture. 
+
+Fig. 2: Overview of the proposed HPU solution. 
+
+LLM inference, attention layers remain memory-bound regardless of batch size, making it difficult to use GPU resources efficiently. On the other hand, GEMM operations, which see an increase in OI as batch size grows, require sufficiently large batch sizes to match the GPU’s characteristics for optimal performance. 
+
+## IV. PROPOSED ARCHITECTURE 
+
+## _A. High-Bandwidth Processing Unit (HPU)_ 
+
+We propose the High-Bandwidth Processing Unit (HPU), to address the challenges of LLM inference as outlined in Section II. The HPU is a cost-effective, lightweight attention accelerator designed to handle the generation-stage attention layer operations in LLM inference. Rather than executing the full end-to-end LLM inference pipeline, the HPU is designed to offload specific memoryintensive operations, optimizing overall system efficiency. As shown in Fig. 2(b), the HPU is equipped with four stacks of HBM3e 12-Hi memory for high bandwidth, providing a total bandwidth of 4.9TB/s and 144GB of capacity, with a pin speed of 9.6 Gbps [21]. This configuration surpasses the memory bandwidth offered by the latest H100 NVL GPU, emphasizing the HPU’s specialization in memory performance. In contrast, its compute resources are limited only for executing scaled-dot-product attention. The HPU processing units feature a narrow GEMM engine, optimized for Grouped-Query Attention (GQA) [9] delivering 39.3 TFLOPS (FP16), which is 8 times higher than its bandwidth. This design allows the HPU to accelerate GQA without performance degradation for the number of heads per each group up to 8. Additionally, the HPU includes a softmax unit, enabling it to compute attention results based on the query, key, and value tensors provided by the GPU. A detailed HW architecture description is elaborated in Section V-A 
+
+
+
+<!-- Start of picture text -->
+Layer #1 Layer #2<br>GPU only GPU Attention FFN Attention FFN<br>① Perf. Improvement by<br>HPU’s High BW<br>GPU QKV Projection FFN FFN<br>GPU-HPU CPU Tensor Copy<br>HPU Attention Attention<br>② Perf. Improvement by<br>Sub-batch Pipeline<br>GPU FFN FFN FFN FFN<br>+ Sub-batch PipelineGPU-HPU HPUCPU Attention Attention Attention Attention<br>③ Perf. Improvement by<br>Multi-HPUs<br>GPU FFN FFN FFN FFN<br>+ Sub-batch Pipeline+ Multi-HPUsGPU-HPU HPUCPU ④ Total Perf. Improvement by<br>Pipelined Multi-HPUs<br><!-- End of picture text -->
+
+Fig. 3: GPU-HPU pipelined timing diagram. 
+
+By offloading the memory-bound attention layer to the HPU, the system can maintain high utilization for both compute and memory resources. It significantly improves overall throughput (detailed in Section VI-C), while HPU’s additional memory capacity allows larger batch sizes and longer sequence lengths. It allows the HPU to enhance the scalability of LLM inference systems, enabling efficient use of existing GPU infrastructure without requiring substantial hardware changes (detailed in Section VI-B and VI-D). 
+
+As each device handles only a part of the LLM inference, requiring frequent data transfers between devices, the network capability of the HPU is critical. However, since the transferred data consists only of generated query, key, and vector tensors, the data size remains negligible compared to weight parameters or KV cache. Our calculations and experimental results indicate that the PCIe network bandwidth between GPU and HPU is not the bottleneck point to handle these transfers, as we will discuss further in Section VI-C. 
+
+## _B. GPU-HPU Heterogeneous System_ 
+
+The HPU is designed specifically to accelerate the part of LLM inference, meaning it must collaborate with the GPU to perform the complete end-to-end inference process. This design is particularly beneficial in scenarios with large batch sizes and linear parts become more compute-intensive, which increases GPU utilization. Fig. 2(a) shows the GPU-HPU heterogeneous system and SW stack. 
+
+## _C. Parallelism_ 
+
+To maximize the performance and efficiency, we devised parallelization techniques in the HPU design. The parallelism in HPU can be classified into two types: (1) parallelism between the GPU and HPU, and (2) parallelism across multiple HPUs. Both are necessary to fully leverage the system’s capabilities and ensure high throughput and resource utilization. 
+
+
+
+<!-- Start of picture text -->
+CPU HPU CPU<br>●●●●●●●●●●●●●●●●●●●●● ParserHPU 1 B0  H0 B0  H1 … B3  H7 B4  H0 B4  H1 … B7  H7 HPU Result Buffer●●●●●● Concat or Split Copy (1) PCIe QDMA CHead0Q K V CHead1Q K V ... Head255C Q K V Grouped 256 heads input to maximize HPU util.<br>B0  H8 B0  H9 B3  H15 B4  H8 B4  H9 B7  H15 Command<br>value cmd key value cmd key value cmd key value cmd key ParserParserHPU 2HPU 3 B0  H16 B0  H17 …… B3  H23 B4  H16 B4 H17…… B7  H23 HPU Result BufferHPU Result Buffer●●●●●●●●●●●● Input Parser Accel.HBM K V C Q K V C Q Parsing Inputs<br>value cmd cmdkey value cmd cmdkey value cmd cmdkey value cmd cmdkey ParserHPU 4 B0  H24 B0  H25 … B3  H31 B4  H24 B4  H25 … B7  H31 HPU Result Buffer●●●●●● Q·K dot-product Head0 Head1 Fully Pipelined Execution<br>valuevaluecmdkeykey valuevaluecmdkeykey valuevaluecmdkeykey valuevaluecmdkeykey Cache Key xk in current layer *Parameter--- Batch 8Sequence length 1# of heads 32 OperationAttention(2) Find Max C: Command Head0 Head1<br>Softmax Q: Query Head0 Head1<br>K: Key cache<br>CPU (a) Head-based HPU parallelism. CPU S· V dot-product V: Value cacheR: Result Head0 Head1<br>●●●●●●●●●●●●●●●●●●●●● ParserHPU 1 B0 H0 B0 H1 … B0 H31 B1 H0 B1 H1 … B1 H31 HPU Result Buffer Result(3) PCIe QDMA R R ... R<br>B2 H0 B2 H1 B2 H31 B3 H0 B3 H1 B3 H31 Output<br>valuevalue cmdcmd ckeykey m d valuevalue cmdcmd ckeykey m d valuevalue cmdcmd ckeykey m d valuevalue cmdcmd ckeykey m d ParserParserHPU 2HPU 3 B4 H0B6 H0 B4 H1B6 H1 …… B3 H31B6 H31 B5 H0B7 H0 B5 H1B7 H1 …… B5 H31B7 H31 HPU Result BufferHPU Result Buffer Fig. 5: HPU Prototype execution pipeline.<br>valuekey valuekey valuekey valuekey ParserHPU 4 … … HPU Result Buffer results in a multi-HPU setup.<br>valuecmdkey valuecmdkey valuecmdkey valuecmdkey to Whenavoid communicationapplying the parallelismbottleneckstechniquesbetweentechniquesbetween oftheFig.GPU3,Fig.GPU3,3, andoptimizationmultiplemultiple<br>(b) Batch-based parallelism. HPUs is critical. Efficient data partitioning and routing strategies<br>●●● ●●● ●●● ●●●<br>●●● ●●● ●●● ●●●<br>●●● ●●● ●●● ●●●<br>●●● ●●● ●●● ●●●<br>Head Parallel<br>64 cmd<br>Batch Parallel<br>64 cmd<br><!-- End of picture text -->
+
+Whenavoid applying the parallelismbottleneckstechniquesbetweentechniquesbetween oftheFig.GPU3,Fig.GPU3,3, optimizationmultiple to avoid communicationapplying bottleneckstechniquesbetweenbetween theFig.GPU3,GPU3, andoptimizationmultiplemultiple HPUs is critical. Efficient data partitioning and routing strategies need to be employed to ensure that the relatively small query, key, and value tensors are transferred to the HPUs without significant overhead. Our experiments have shown that PCIe bandwidth overhead is not significant (detailed in Section VI-C), though more advanced interconnects like NVLink could enhance scalability and reduce latency in larger deployments. 
+
+Fig. 4: Parallelism and data placement policy to optimize performance in multi-HPU environments. 
+
+For GPU-HPU parallelism, the key is to organize the computation into a pipeline that allows both devices to work concurrently, avoiding idle times on either side. Since the HPU is specialized for attention layer operations and the GPU handles the rest of the inference, the workload needs to be split in a way that both devices can be fully utilized. This is done by dividing the batch into sub-batches and processing them in a staggered fashion. While the HPU processes the attention for one sub-batch, the GPU performs feed-forward computations for another sub-batch. This pipelining technique is similar to the approach used in GPU-only systems for model parallelism. Fig. 3 shows an overall diagram of parallel processing for the GPU-HPU heterogeneous system. 
+
+## V. HPU PROTOTYPING 
+
+We implemented the HPU prototype and GPU-HPU heterogeneous system using AMD Alveo U55C cards and a L40S GPU. This section provides a detailed description of the HW and SW configurations of the HPU prototype. 
+
+## _A. Prototype HW Implementation_ 
+
+The architecture of the prototype HW is identical to Fig. 2(b), but due to FPGA resource constraints, the prototype is optimized for Multi-Head Attention (MHA). To fully exploit the HBM2 x2 @460GB/s bandwidth of the U55C card, we implemented GEMV units capable of delivering up to 460 GFLOPS. However, we also support Grouped Query Attention (GQA), and if the GEMV unit can be expanded, GQA optimal performance can be implemented. 
+
+One of the challenges in this approach is that the computation times for the attention layer operations on the HPU and the linear operations on the GPU may not always be balanced. If the HPU finishes its work significantly faster than the GPU, it may remain underutilized, and vice versa. To mitigate this, the system must be tuned by adjusting the batch size and sequence length so that the execution times for attention and linear layer operations are as closely matched as possible. This balance maximizes the overall throughput of the system, ensuring both devices are operating at peak efficiency. 
+
+The HPU prototype performs scaled dot-product attention at the attention heads level, supporting 128 dimensions with FP16 floating point arithmetic. For the attention layer computation, the system receives commands, along with query, key, and value tensors generated by the GPU, via PCIe QDMA. The command includes the input sequence length for token generation and the base address of the KV cache. The received command and query are stored in internal buffers, while the key and value tensors are stored in HBM before the attention layer operation is executed. 
+
+We also enabled a parallelism manner between HPUs that can efficiently distribute the workloads across multiple HPUs as shown in Fig. 3. This is particularly beneficial when dealing with very large models or when serving multiple inference requests concurrently. In a multi-HPU setup, each HPU can handle different portions of the attention workload, either by splitting the input across attention heads or distributing a subset batch of the entire batch across multiple devices. Multi-HPU parallel processing enables the system to meet surging inference demands, increase throughput, and ensure scalability. As shown in Fig. 4, we also employ two types of partitioning policies, head-based parallelism and batch-based parallelism. They respectively parallelize the head and batch-wise workloads with the stages of issuing parallel computation, transferring data, and gathering 
+
+Due to the nature of DMA, PCIe QDMA suffers from significant throughput degradation when transferring small data sizes, which can result in a performance bottleneck for the HPU. To address this issue, we optimized throughput by grouping 256 head inputs into a single chunk and transmitting them in bulk through PCIe QDMA. Upon receiving the chunk, the HPU’s internal parser logic distributes the command and query to the attention accelerator while the key and value tensors are split and stored in HBM, with addresses calculated 
+
+TABLE I: Comparison of GPU, HPU specification 
+
+|**Description**|**L40S**|**H100 NVL**|**HPU**|**HPU Prototype**|
+|---|---|---|---|---|
+|Memory BW (GB/s)|864|3,900|4,900|460|
+|Memory Capacity (GB)|48|96|144|16|
+|Performance (FP16 TFLOPS)|362.1|835.5|39.3|0.5|
+|Performance/BW|419|213|8|1|
+|Network|PCIe 4.0 x8 16GB/s|NVLink 900GB/s|PCIe 5.0 x16 64GB/s|PCIe 4.0 x8 16GB/s|
+|TDP (Watt)|350|400|120|150|
+|Form Factor|PCIe FHFL|PCIe FHFL|PCIe FHHL|PCIe FHHL|
+
+
+
+
+
+<!-- Start of picture text -->
+HPU3<br>HPU0<br>GPU HPU1<br>HPU2 HPU x4<br>DRAM Host CPU<br><!-- End of picture text -->
+
+Fig. 6: The real-world heterogeneous server system configured with a GPU and 4 HPU prototypes, identical to the system setup shown in Fig. 2. 
+
+
+
+<!-- Start of picture text -->
+5.0<br>4.1<br>4.0 GPU(L40S) GPU+1HPU GPU+2HPU GPU+4HPU<br>2.9<br>3.0 2.4<br>2.01.0 0.8 0.9 1.0 1.0 1.0 1.3 1.7 1.9 OoM OoM<br>0.0<br>Batch 8 Batch 16 Batch 32 Batch 64<br>(a) LLM inference performance GPU only system vs. GPU-HPU proto-<br>type heterogeneous system.<br>100 10.6 12.4 15.6 21.8 7.1 9.5 10.6 8.1 9.0 10.8<br>8060 38.8 44.8 53.8 54.2 33.3 45.8 50.0 33.5 41.5 33.0<br>40 78.2<br>20 61.2 44.6 33.8 30.1 59.6 44.6 39.5 58.4 49.5 56.2<br>0<br>GPU(L40S) GPU GPU GPU GPU(L40S) GPU GPU GPU GPU GPU GPU<br>Attention +1HPU +2HPU +4HPU +1HPU +2HPU +4HPU +2HPU +4HPU +4HPU<br>Linear<br>Network Batch 8 Batch 16 Batch 32 Batch 64<br>(b) Execution time breakdown of generation stage.<br>Elapsed time ratio (%)<br>Normalized  Thorughput<br><!-- End of picture text -->
+
+Fig. 7: LLM inference throughput and execution time breakdown. 
+
+from the KV cache address and sequence length provided in the command (See Fig. 5 (1)). 
+
+To maximize HBM access efficiency, the KV cache is interleaved in 64B blocks using a hardware interleaver and stored in HBM. The attention accelerator accesses these blocks in parallel through multiport access, thereby enhancing memory utilization. Intermediate results between computational blocks are transferred through internal buffers to reduce latency. However, as the size of these intermediate results grows with the sequence length, supporting sequences longer than several tens of thousands of tokens requires offloading these buffers to reserved regions in HBM. Although this may introduce additional latency, the impact is expected to be minimal, as the longer sequence lengths naturally increase the overall token generation time. 
+
+As shown in Fig. 5, the HPU pipeline spans from PCIe QDMA input to each computational block, effectively masking network overhead and achieving high throughput during computations. In the case of an input sequence length of 2K, the attention accelerator achieved a high memory utilization of 73%. As the input sequence length increases, the continuous read operations from the KV cache are expected to increase, further improving memory utilization. 
+
+## _B. Prototype SW Implementation_ 
+
+We modified the PyTorch-based Llama 2 code and implemented the HPU SW in C++ to offload the scaled dot-product attention computation to the FPGA-based HPU prototype. This SW manages the KV cache and orchestrates the movement of commands and data between the GPU and HPU. 
+
+During the summarization stage, the HPU SW moves the key and value caches into the HPU prototype. These caches are placed contiguously in HBM based on sequence length and organized by the head dimension. This structure is designed to maximize read 
+
+bandwidth, thereby optimizing HPU performance. In the generation stage, query, key, and value tensors are grouped by head dimension and packaged into a descriptor before being transmitted to the HPU. A descriptor encapsulates metadata such as the KV cache address and sequence length along with the query, key, and value tensors. Due to FPGA board constraints, data cannot be transferred directly between the GPU and HPU prototype, necessitating routing through the CPU. However, as described earlier, optimizing the CPU-HPU pipeline mitigates most of the network overhead. 
+
+The HPU supports scaling to multiple units, allowing for different KV cache-loading policies. In our implementation, we supported both head-parallel and batch-parallel processing (Fig. 4). While both methods result in similar compute performance within the HPU prototype, the process of merging results differs. Head-parallel processing slices vectors across multiple HPU prototypes, which introduce merging overhead on the host side, as results must be combined per batch. In contrast, batch-parallel processing allows contiguous merging of results, resulting in superior performance. Based on this, we applied the batch-parallel method for the experiments presented in this paper. 
+
+## VI. EVALUATIONS 
+
+## _A. Experimental Setup_ 
+
+To demonstrate the validity of the HPU architecture, we performed detailed performance and power measurements in a real-world experimental setup. The GPUs used in the experiments were the NVIDIA L40S and H100 NVL, while the HPU prototype was implemented using an AMD U55C FPGA board. The L40S was employed for both GPU-only and GPU-HPU heterogeneous system experiments, whereas the H100 NVL was used exclusively for GPU-only. As 
+
+
+
+<!-- Start of picture text -->
+100%80% GG PU(L40S) onlPU+HPU y Theoreticalmaximum 100%80% GG PUPU+HPU(H100) only Theoreticalmaximum 5.004.00 GPU(L40S) only GPU(H100) only 4.58<br>60% 60% GPU(L40S)+HPU 3.38<br>Max MFU in Training<br>40% 40% 3.00<br>20% 20% 2.00 2.26 2.38 1.98<br>2.00<br>0% 0%<br>16 32 64 128 256 512 16 32 64 128 256 512 1.00 1.12 1.00<br>Batch size Batch size<br>(a) MFU of L40S. (b) MFU of H100 NVL. 0.00 Batch 8 Batch 16 Batch 8 Batch 16 Batch 32 Batch 16 Batch 32 Batch 64<br>GPU+1HPU GPU+2HPU GPU+4HPU<br>Normalized Energy Efficiency<br>Model FLOPS Utilization (%) Model FLOPS Utilization (%)<br><!-- End of picture text -->
+
+Fig. 8: Comparison of MFU trends with increasing batch size for GPU-only and GPU-HPU systems during Llama 2 7B inference. 
+
+Fig. 9: Energy efficiency of GPU system and GPU-HPU heterogeneous system. 
+
+shown in Fig. 6, our experimental server could host a L40S and up to 4 HPU prototypes, denoted as ’HPU prototype x4’ or ’4HPU’. Due to the substantial difference in hardware specifications between the H100 NVL and the HPU prototype, it was not feasible to balance them for a heterogeneous system configuration; thus, we set aside the H100 NVL + HPU prototype system from experiments. However, once the target HPU is fully developed, the H100 NVL is expected to be suitable for collaborative operations. The hardware specifications for the devices used are detailed in Table I. 
+
+The AI model used for the experiments was Llama 2 7B, with synthetic data designed to optimize throughput measurement. The batch size varied from 1 to 64, and the sequence length was configured as input 1K, output 1K, total 2K. End-to-end execution time was measured across all systems, and throughput was calculated based on these measurements. Power consumption was monitored using APC Rack Automatic Transfer Switch (AP4423A), and the power values were derived from the difference between the system’s power consumption during LLM inference and its idle state. 
+
+## _D. GPU Utilization_ 
+
+To understand the impact on MFU, we experimented with scaling batch sizes while leaving only compute-bound operations (i.e., linear operations) on the GPU. Additionally, we projected MFU for the end-to-end scenario of each configuration. The experiment scaled batch sizes from 16 to 512, measuring the utilization of both the L40S and H100 NVL. Fig. 8 presents the results, showing that the GPU-only system, regardless of GPU type, exhibited very low MFU, around 1%, indicating inefficient use of GPU computing resources. In contrast, the GPU-HPU heterogeneous systems showed increasing MFU as the batch size scaled, reaching a maximum of 44% for the L40S + HPU prototype and up to 39% for the H100 NVL with high-performance HPUs. This represents a relatively high value in comparison to the theoretical maximum and closely aligns with the upper bounds typically achievable in LLM training [22], [23]. This implies that a heterogeneous system can improve GPU computational resource utilization by up to 40 _×_ . 
+
+## _B. Scalability_ 
+
+The scalability of the GPU-HPU prototype heterogeneous system was evaluated against a GPU-only system, focusing on batch size limitations and throughput. As shown in Fig. 7(a), for the Llama 2 7B model with a context length of 2K (input and output 1K each), the GPU-only system was limited to a batch size of 16 due to memory capacity constraints, and attempts to increase the batch size to 32 or more resulted in Out of Memory (OoM) errors. The HPU prototype, with 16GB of memory per unit, could store KV cache and perform attention layer operations for up to 16 batches per unit. By offloading the KV cache and the attention to the HPU prototype, we demonstrated that the system can handle larger batch sizes without increasing the number of GPUs. 
+
+## _C. Throughput & Time Breakdown_ 
+
+The key performance metric for LLM inference throughput is the number of generated tokens per second. To simplify the analysis, we normalized the tokens/s measurements based on the GPU-only system with 16 batches. When four HPU prototypes were used, increasing the batch size from 16 to 32 and 64 resulted in throughput improvements of 1.9 _×_ , 2.9 _×_ , and 4.1 _×_ , respectively. However, with smaller batch sizes, such as 8, the offloading overhead and insufficient HPU utilization led to minimal performance gains, indicating that the GPU-HPU system is optimized for large-batch processing. Fig. 7(b) shows the time distribution of generation stage operations during inference, with network overhead from tensor transfers remaining low, around 10%, even as the batch size increases. This confirms that, as discussed in Section IV-C, the pipelined operations effectively hide network overhead. 
+
+## _E. Energy Efficiency_ 
+
+We measured the power consumption of each system to compare their energy efficiency. Fig. 9 shows the normalized energy efficiency in terms of tokens/s/W, which is calculated by dividing throughput by average power consumption. The L40S + HPU prototype system showed up to a 4.58 _×_ improvement in energy efficiency compared to the L40S GPU alone. This indicates that leveraging the HPU prototype in a heterogeneous system is significantly more energyeffective than using a standalone L40S GPU for inference. Furthermore, the L40S + HPU prototype system demonstrated up to a 1.92 _×_ energy efficiency improvement over the H100 NVL-only system, highlighting that a mid-range GPU paired with HPU prototypes can outperform a high-end GPU in terms of inference energy efficiency. 
+
+## VII. CONCLUSION 
+
+In this work, we propose the High-Bandwidth Processing Unit (HPU) and GPU-HPU heterogeneous system, an energy-efficient and scalable solution for LLM inference. The HPU enhances system throughput, energy efficiency, and GPU utilization by offloading memory-bound tasks from GPUs. We developed a real FPGA-based HPU prototype with HBM. To the best of our knowledge, the HPU is the first HBM-based co-processor prototype in a heterogeneous system for LLM inference. Experimental results show that the GPU-HPU heterogeneous system improves throughput and energy efficiency by up to 4.1 _×_ and 4.6 _×_ , respectively. Also, the mid-range GPU-HPU prototype system achieves a 1.92 _×_ throughput/power gain compared to a high-end GPU system. 
+
+REFERENCES 
+
+- [1] Gpt4. https://openai.com/index/gpt-4/, Accessed: 2024-11-09. 
+
+- [2] Llama3.2. https://www.llama.com/, Accessed: 2024-11-09. 
+
+- [3] Stephen Grossberg. Recurrent neural networks. _Scholarpedia_ , 8(2):1888, 2013. 
+
+- [4] Alex Graves. Long short-term memory. _Supervised sequence labelling with recurrent neural networks_ , pages 37–45, 2012. 
+
+- [5] A Vaswani. Attention is all you need. _Advances in Neural Information Processing Systems_ , 2017. 
+
+- [6] Zhuoran Shen, Mingyuan Zhang, Haiyu Zhao, Shuai Yi, and Hongsheng Li. Efficient attention: Attention with linear complexities. In _Proceedings of the IEEE/CVF winter conference on applications of computer vision_ , pages 3531–3539, 2021. 
+
+- [7] Jaehyun Park, Jaewan Choi, Kwanhee Kyung, Michael Jaemin Kim, Yongsuk Kwon, Nam Sung Kim, and Jung Ho Ahn. Attacc! unleashing the power of pim for batched transformer-based generative model inference. In _Proceedings of the 29th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 2_ , pages 103–119, 2024. 
+
+Douglas Eck, Jeff Dean, Slav Petrov, and Noah Fiedel. Palm: scaling language modeling with pathways. _J. Mach. Learn. Res._ , 24(1), March 2024. 
+
+   - [20] Llm inference performance engineering: Best practices. https://www.databricks.com/blog/llm-inference-performanceengineering-best-practices, Accessed: 2024-10-29. 
+
+   - [21] Sk hynix begins volume production of the world’s first 12-layer hbm3e. https://news.skhynix.com/sk-hynix-begins-volume-productionof-the-world-first-12-layer-hbm3e/, Accessed: 2024-10-29. 
+
+   - [22] Mpt training benchmarks. https://github.com/mosaicml/llmfoundry/tree/main/scripts/train/benchmarking, Accessed: 2024-10-29. 
+
+   - [23] 100,000 h100 clusters: Power, network topology, ethernet vs infiniband, reliability, failures, checkpointing. https://www.semianalysis.com/p/100000-h100-clusters-power-network, Accessed: 2024-10-29. 
+
+- [8] Jiaao He and Jidong Zhai. Fastdecode: High-throughput gpu-efficient llm serving using heterogeneous pipelines. _arXiv preprint arXiv:2403.11421_ , 2024. 
+
+- [9] Joshua Ainslie, James Lee-Thorp, Michiel de Jong, Yury Zemlyanskiy, Federico Lebr´on, and Sumit Sanghai. Gqa: Training generalized multiquery transformer models from multi-head checkpoints. _arXiv preprint arXiv:2305.13245_ , 2023. 
+
+- [10] Gyeong-In Yu, Joo Seong Jeong, Geon-Woo Kim, Soojeong Kim, and Byung-Gon Chun. Orca: A distributed serving system for _{_ TransformerBased _}_ generative models. In _16th USENIX Symposium on Operating Systems Design and Implementation (OSDI 22)_ , pages 521–538, 2022. 
+
+- [11] Nvidia a100. https://www.nvidia.com/en-us/data-center/a100/, Accessed: 2024-10-21. 
+
+- [12] Nvidia h100. https://www.nvidia.com/en-us/data-center/h100/, Accessed: 2024-10-21. 
+
+- [13] Jaewan Choi, Jaehyun Park, Kwanhee Kyung, Nam Sung Kim, and Jung Ho Ahn. Unleashing the potential of pim: Accelerating large batched inference of transformer-based generative models. _IEEE Computer Architecture Letters_ , 2023. 
+
+- [14] Guseul Heo, Sangyeop Lee, Jaehong Cho, Hyunmin Choi, Sanghyeon Lee, Hyungkyu Ham, Gwangsun Kim, Divya Mahajan, and Jongse Park. Neupims: Npu-pim heterogeneous acceleration for batched llm inferencing. In _Proceedings of the 29th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 3_ , pages 722–737, 2024. 
+
+- [15] Sungmin Yun, Kwanhee Kyung, Juhwan Cho, Jaewan Choi, Jongmin Kim, Byeongho Kim, Sukhan Lee, Kyomin Sohn, and Jung Ho Ahn. Duplex: A device for large language models with mixture of experts, grouped query attention, and continuous batching. _arXiv preprint arXiv:2409.01141_ , 2024. 
+
+- [16] Hugo Touvron, Louis Martin, Kevin Stone, Peter Albert, Amjad Almahairi, Yasmine Babaei, Nikolay Bashlykov, Soumya Batra, Prajjwal Bhargava, Shruti Bhosale, et al. Llama 2: Open foundation and finetuned chat models. _arXiv preprint arXiv:2307.09288_ , 2023. 
+
+- [17] Nvidia nsight systems. https://developer.nvidia.com/nsight-systems, Accessed: 2024-10-29. 
+
+- [18] Nvidia nsight compute. https://developer.nvidia.com/nsight-compute, Accessed: 2024-10-29. 
+
+- [19] Aakanksha Chowdhery, Sharan Narang, Jacob Devlin, Maarten Bosma, Gaurav Mishra, Adam Roberts, Paul Barham, Hyung Won Chung, Charles Sutton, Sebastian Gehrmann, Parker Schuh, Kensen Shi, Sashank Tsvyashchenko, Joshua Maynez, Abhishek Rao, Parker Barnes, Yi Tay, Noam Shazeer, Vinodkumar Prabhakaran, Emily Reif, Nan Du, Ben Hutchinson, Reiner Pope, James Bradbury, Jacob Austin, Michael Isard, Guy Gur-Ari, Pengcheng Yin, Toju Duke, Anselm Levskaya, Sanjay Ghemawat, Sunipa Dev, Henryk Michalewski, Xavier Garcia, Vedant Misra, Kevin Robinson, Liam Fedus, Denny Zhou, Daphne Ippolito, David Luan, Hyeontaek Lim, Barret Zoph, Alexander Spiridonov, Ryan Sepassi, David Dohan, Shivani Agrawal, Mark Omernick, Andrew M. Dai, Thanumalayan Sankaranarayana Pillai, Marie Pellat, Aitor Lewkowycz, Erica Moreira, Rewon Child, Oleksandr Polozov, Katherine Lee, Zongwei Zhou, Xuezhi Wang, Brennan Saeta, Mark Diaz, Orhan Firat, Michele Catasta, Jason Wei, Kathy Meier-Hellstern, 
+

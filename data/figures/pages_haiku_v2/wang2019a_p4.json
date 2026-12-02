@@ -1,0 +1,659 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "wang2019a",
+ "page": 4,
+ "seconds": 32.0,
+ "usage": {
+  "input": 7830,
+  "output": 8824,
+  "cost": 0.005195,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "C. Support for The Accelerations of 2D and 3D DCNNs",
+ "inventory": [
+  {
+   "label": "TABLE I",
+   "panel": "",
+   "kind": "table",
+   "caption": "Definition of the parameters.",
+   "bbox": [
+    0.079,
+    0.066,
+    0.471,
+    0.141
+   ],
+   "description": "Table I defines the parameters used in the 2D and 3D DCNN mapping, giving for each symbol its meaning. It lists the input activation I(i_h,i_w,i_d,i_c) from the i_c-th input channel and the weight W(k_h,k_w,k_d,i_c,o_c) from the i_c-th channel of the o_c-th filter. The weight row is printed twice with the same description, and no numeric values or units appear in the table.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Parameter",
+       "Description"
+      ]
+     ],
+     "rows": [
+      [
+       "I(i_h,i_w,i_d,i_c)",
+       "input activation from the i_c^th input channel"
+      ],
+      [
+       "W(k_h,k_w,k_d,i_c,o_c)",
+       "weight from the i_c^th channel of the o_c^th filter"
+      ],
+      [
+       "W(k_h,k_w,k_d,i_c,o_c)",
+       "weight from the i_c^th channel of the o_c^th filter"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "TABLE II",
+   "panel": "",
+   "kind": "table",
+   "caption": "Configurations of the computation engine.",
+   "bbox": [
+    0.532,
+    0.066,
+    0.882,
+    0.126
+   ],
+   "description": "Table II gives the computation engine configuration for the 2D DCNNs and 3D DCNNs benchmarks, with parameters Tm, Tn, Tz, Tr, Tc and data width. For 2D DCNNs Tn is 64 and Tz is 1, while for 3D DCNNs Tn is 16 and Tz is 4. Both benchmarks use Tm 2, Tr 4, Tc 4 and a data width of 16 bits.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Benchmarks",
+       "T_m",
+       "T_n",
+       "T_z",
+       "T_r",
+       "T_c",
+       "data width"
+      ]
+     ],
+     "rows": [
+      [
+       "2D DCNNs",
+       "2",
+       "64",
+       "1",
+       "4",
+       "4",
+       "16"
+      ],
+      [
+       "3D DCNNs",
+       "2",
+       "16",
+       "4",
+       "4",
+       "4",
+       "16"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "TABLE III",
+   "panel": "",
+   "kind": "table",
+   "caption": "Resource utilization of Xilinx VC709.",
+   "bbox": [
+    0.524,
+    0.13,
+    0.891,
+    0.19
+   ],
+   "description": "Table III reports resource utilization of the Xilinx VC709 FPGA for the accelerator, covering DSP48Es, BRAMs, Flip-Flops and LUTs. The utilization is 2304 DSP48Es, 712 BRAMs, 566182 Flip-Flops and 292292 LUTs, which are 64.00%, 48.44%, 65.34% and 67.48% of the device. LUTs and DSP48Es are the most heavily used resources in the text, and BRAMs are the least used.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Resource",
+       "DSP48Es",
+       "BRAMs",
+       "Flip-Flops",
+       "LUTs"
+      ]
+     ],
+     "rows": [
+      [
+       "Utilization",
+       "2304",
+       "712",
+       "566182",
+       "292292"
+      ],
+      [
+       "percentage(%)",
+       "64.00",
+       "48.44",
+       "65.34",
+       "67.48"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Fig. 6",
+   "panel": "(a)",
+   "kind": "chart_panel",
+   "caption": "Fig. 6. Results for 2D and 3D DCNNs: (a) the PE utilization; (b) throughput.",
+   "bbox": [
+    0.506,
+    0.205,
+    0.716,
+    0.334
+   ],
+   "description": "This chart panel shows PE utilization in percent for 2D and 3D DCNN benchmarks on the accelerator, with four layers per model. The compared models are DCGAN, GP-GAN, 3D-GAN and V-NET. The fourth layers of DCGAN and GP-GAN fall to about 36%, while most other bars lie between 85% and 97%.",
+   "notes": "Legend: Layer1, Layer2, Layer3, Layer4 (bar colours blue, orange, grey, yellow).",
+   "charts": [
+    {
+     "chart_type": "clustered bar chart",
+     "x_axis": {
+      "name": "DCNN model",
+      "unit": "",
+      "range": "DCGAN, GP-GAN, 3D-GAN, V-NET"
+     },
+     "y_axis": {
+      "name": "PE utilization",
+      "unit": "%",
+      "range": "0% to 100%"
+     },
+     "categories": [
+      "DCGAN",
+      "GP-GAN",
+      "3D-GAN",
+      "V-NET"
+     ],
+     "series": [
+      "Layer1",
+      "Layer2",
+      "Layer3",
+      "Layer4"
+     ],
+     "grid": [
+      {
+       "series": "Layer1",
+       "category": "DCGAN",
+       "value": "90",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Layer2",
+       "category": "DCGAN",
+       "value": "88",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Layer3",
+       "category": "DCGAN",
+       "value": "86",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Layer4",
+       "category": "DCGAN",
+       "value": "36",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Layer1",
+       "category": "GP-GAN",
+       "value": "88",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Layer2",
+       "category": "GP-GAN",
+       "value": "85",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Layer3",
+       "category": "GP-GAN",
+       "value": "81",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Layer4",
+       "category": "GP-GAN",
+       "value": "36",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Layer1",
+       "category": "3D-GAN",
+       "value": "90",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Layer2",
+       "category": "3D-GAN",
+       "value": "89",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Layer3",
+       "category": "3D-GAN",
+       "value": "97",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Layer4",
+       "category": "3D-GAN",
+       "value": "77",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Layer1",
+       "category": "V-NET",
+       "value": "90",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Layer2",
+       "category": "V-NET",
+       "value": "89",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Layer3",
+       "category": "V-NET",
+       "value": "90",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Layer4",
+       "category": "V-NET",
+       "value": "90",
+       "unit": "%",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 6",
+   "panel": "(b)",
+   "kind": "chart_panel",
+   "caption": "Fig. 6. Results for 2D and 3D DCNNs: (a) the PE utilization; (b) throughput.",
+   "bbox": [
+    0.718,
+    0.205,
+    0.926,
+    0.334
+   ],
+   "description": "This chart panel shows throughput in GOPS for the 2D and 3D DCNN benchmarks DCGAN, GP-GAN, 3D-GAN and V-NET. The 3D DCNNs 3D-GAN and V-NET reach the highest throughput, about 3500 and 3400 GOPS. DCGAN and GP-GAN are lower, at about 1750 and 1650 GOPS.",
+   "notes": "Y-axis label GOPS; axis ticks 0 to 4000 in steps of 500.",
+   "charts": [
+    {
+     "chart_type": "bar chart",
+     "x_axis": {
+      "name": "DCNN model",
+      "unit": "",
+      "range": "DCGAN, GP-GAN, 3D-GAN, V-NET"
+     },
+     "y_axis": {
+      "name": "throughput",
+      "unit": "GOPS",
+      "range": "0 to 4000"
+     },
+     "categories": [
+      "DCGAN",
+      "GP-GAN",
+      "3D-GAN",
+      "V-NET"
+     ],
+     "series": [
+      "Throughput"
+     ],
+     "grid": [
+      {
+       "series": "Throughput",
+       "category": "DCGAN",
+       "value": "1750",
+       "unit": "GOPS",
+       "source": "estimated"
+      },
+      {
+       "series": "Throughput",
+       "category": "GP-GAN",
+       "value": "1650",
+       "unit": "GOPS",
+       "source": "estimated"
+      },
+      {
+       "series": "Throughput",
+       "category": "3D-GAN",
+       "value": "3550",
+       "unit": "GOPS",
+       "source": "estimated"
+      },
+      {
+       "series": "Throughput",
+       "category": "V-NET",
+       "value": "3400",
+       "unit": "GOPS",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 7",
+   "panel": "(a)",
+   "kind": "chart_panel",
+   "caption": "Fig. 7. Comparisons of CPU, GPU and FPGA solutions: (a) relative performance; (b) relative energy efficiency.",
+   "bbox": [
+    0.506,
+    0.341,
+    0.716,
+    0.473
+   ],
+   "description": "This chart panel compares relative performance of CPU, GPU and FPGA solutions in multiples of the CPU baseline for DCGAN, GP-GAN, 3D-GAN and V-Net. The FPGA reaches 22.6X, 23.7X, 63.3X and 56.9X, and the GPU reaches 50.4X, 46.4X, 54.9X and 52.6X. The CPU is the 1X baseline in every model, and the largest FPGA gain is 63.3X on 3D-GAN.",
+   "notes": "Labels 1X mark the CPU baseline bars.",
+   "charts": [
+    {
+     "chart_type": "clustered bar chart",
+     "x_axis": {
+      "name": "DCNN model",
+      "unit": "",
+      "range": "DCGAN, GP-GAN, 3D-GAN, V-Net"
+     },
+     "y_axis": {
+      "name": "relative performance",
+      "unit": "X",
+      "range": "0 to 70"
+     },
+     "categories": [
+      "DCGAN",
+      "GP-GAN",
+      "3D-GAN",
+      "V-Net"
+     ],
+     "series": [
+      "CPU",
+      "GPU",
+      "FPGA"
+     ],
+     "grid": [
+      {
+       "series": "CPU",
+       "category": "DCGAN",
+       "value": "1",
+       "unit": "X",
+       "source": "printed"
+      },
+      {
+       "series": "GPU",
+       "category": "DCGAN",
+       "value": "50.4",
+       "unit": "X",
+       "source": "printed"
+      },
+      {
+       "series": "FPGA",
+       "category": "DCGAN",
+       "value": "22.6",
+       "unit": "X",
+       "source": "printed"
+      },
+      {
+       "series": "CPU",
+       "category": "GP-GAN",
+       "value": "1",
+       "unit": "X",
+       "source": "printed"
+      },
+      {
+       "series": "GPU",
+       "category": "GP-GAN",
+       "value": "46.4",
+       "unit": "X",
+       "source": "printed"
+      },
+      {
+       "series": "FPGA",
+       "category": "GP-GAN",
+       "value": "23.7",
+       "unit": "X",
+       "source": "printed"
+      },
+      {
+       "series": "CPU",
+       "category": "3D-GAN",
+       "value": "1",
+       "unit": "X",
+       "source": "printed"
+      },
+      {
+       "series": "GPU",
+       "category": "3D-GAN",
+       "value": "54.9",
+       "unit": "X",
+       "source": "printed"
+      },
+      {
+       "series": "FPGA",
+       "category": "3D-GAN",
+       "value": "63.3",
+       "unit": "X",
+       "source": "printed"
+      },
+      {
+       "series": "CPU",
+       "category": "V-Net",
+       "value": "1",
+       "unit": "X",
+       "source": "printed"
+      },
+      {
+       "series": "GPU",
+       "category": "V-Net",
+       "value": "52.6",
+       "unit": "X",
+       "source": "printed"
+      },
+      {
+       "series": "FPGA",
+       "category": "V-Net",
+       "value": "56.9",
+       "unit": "X",
+       "source": "printed"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 7",
+   "panel": "(b)",
+   "kind": "chart_panel",
+   "caption": "Fig. 7. Comparisons of CPU, GPU and FPGA solutions: (a) relative performance; (b) relative energy efficiency.",
+   "bbox": [
+    0.718,
+    0.341,
+    0.926,
+    0.473
+   ],
+   "description": "This chart panel compares relative energy efficiency of CPU, GPU and FPGA solutions in multiples of the CPU baseline for DCGAN, GP-GAN, 3D-GAN and V-Net. The FPGA reaches 104.7X, 109.2X, 291.4X and 261.8X, and the GPU reaches 32.3X, 29.6X, 35.1X and 33.6X. The FPGA gain over the CPU is largest on 3D-GAN at 291.4X.",
+   "notes": "Labels 1X mark the CPU baseline bars.",
+   "charts": [
+    {
+     "chart_type": "clustered bar chart",
+     "x_axis": {
+      "name": "DCNN model",
+      "unit": "",
+      "range": "DCGAN, GP-GAN, 3D-GAN, V-Net"
+     },
+     "y_axis": {
+      "name": "relative energy efficiency",
+      "unit": "X",
+      "range": "0 to 350"
+     },
+     "categories": [
+      "DCGAN",
+      "GP-GAN",
+      "3D-GAN",
+      "V-Net"
+     ],
+     "series": [
+      "CPU",
+      "GPU",
+      "FPGA"
+     ],
+     "grid": [
+      {
+       "series": "CPU",
+       "category": "DCGAN",
+       "value": "1",
+       "unit": "X",
+       "source": "printed"
+      },
+      {
+       "series": "GPU",
+       "category": "DCGAN",
+       "value": "32.3",
+       "unit": "X",
+       "source": "printed"
+      },
+      {
+       "series": "FPGA",
+       "category": "DCGAN",
+       "value": "104.7",
+       "unit": "X",
+       "source": "printed"
+      },
+      {
+       "series": "CPU",
+       "category": "GP-GAN",
+       "value": "1",
+       "unit": "X",
+       "source": "printed"
+      },
+      {
+       "series": "GPU",
+       "category": "GP-GAN",
+       "value": "29.6",
+       "unit": "X",
+       "source": "printed"
+      },
+      {
+       "series": "FPGA",
+       "category": "GP-GAN",
+       "value": "109.2",
+       "unit": "X",
+       "source": "printed"
+      },
+      {
+       "series": "CPU",
+       "category": "3D-GAN",
+       "value": "1",
+       "unit": "X",
+       "source": "printed"
+      },
+      {
+       "series": "GPU",
+       "category": "3D-GAN",
+       "value": "35.1",
+       "unit": "X",
+       "source": "printed"
+      },
+      {
+       "series": "FPGA",
+       "category": "3D-GAN",
+       "value": "291.4",
+       "unit": "X",
+       "source": "printed"
+      },
+      {
+       "series": "CPU",
+       "category": "V-Net",
+       "value": "1",
+       "unit": "X",
+       "source": "printed"
+      },
+      {
+       "series": "GPU",
+       "category": "V-Net",
+       "value": "33.6",
+       "unit": "X",
+       "source": "printed"
+      },
+      {
+       "series": "FPGA",
+       "category": "V-Net",
+       "value": "261.8",
+       "unit": "X",
+       "source": "printed"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "TABLE I",
+   "summary": "Table I defines the symbols used for input activations and weights in the 2D and 3D DCNN mapping. It has three rows with no numeric values, and the weight symbol W(k_h,k_w,k_d,i_c,o_c) is described twice with the same wording. The table contains no units."
+  },
+  {
+   "label": "TABLE II",
+   "summary": "Table II lists the computation engine parameters Tm, Tn, Tz, Tr, Tc and data width for 2D DCNNs and 3D DCNNs. The 2D setting uses Tn 64 and Tz 1, and the 3D setting uses Tn 16 and Tz 4, with a 16-bit data width for both. Tm is 2 and Tr and Tc are 4 in both settings."
+  },
+  {
+   "label": "TABLE III",
+   "summary": "Table III gives resource utilization on the Xilinx VC709 as absolute counts and percentages. The accelerator uses 2304 DSP48Es (64.00%), 712 BRAMs (48.44%), 566182 Flip-Flops (65.34%) and 292292 LUTs (67.48%). LUTs and Flip-Flops are the most heavily used resources by count, while BRAMs are the least used by percentage."
+  },
+  {
+   "label": "Fig. 6",
+   "summary": "Panel (a) plots PE utilization in percent for four layers of DCGAN, GP-GAN, 3D-GAN and V-NET. Most bars lie between 80% and 97%, but the fourth layers of DCGAN and GP-GAN drop to about 36%. Panel (b) plots throughput in GOPS, with 3D-GAN near 3550 GOPS and V-NET near 3400 GOPS, roughly double DCGAN and GP-GAN at about 1650 to 1750 GOPS."
+  },
+  {
+   "label": "Fig. 7",
+   "summary": "Panel (a) compares relative performance in multiples of the CPU baseline (1X), where the GPU reaches about 46X to 55X and the FPGA reaches 22.6X to 63.3X. Panel (b) compares relative energy efficiency in the same 1X units, where the GPU reaches about 30X to 35X and the FPGA reaches 104.7X to 291.4X. Across both panels the FPGA gain is largest on 3D-GAN."
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "samsi2024",
+ "page": 4,
+ "seconds": 8.0,
+ "usage": {
+  "input": 7830,
+  "output": 1789,
+  "cost": 0.0016775,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "IV. RESULTS",
+ "inventory": [
+  {
+   "label": "TABLE II",
+   "panel": "",
+   "kind": "table",
+   "caption": "TABLE II: Baseline configurations for LLaMA 7B, 13B, and 65B: This table lists the bare minimum hardware required for different models and the maximum batch size possible given the bare minimum hardware for a max response length of 256. These limits are imposed by a combination of GPU memory, model size, response length and the number of GPUs. While the 65B model can sharded across 6 V100 GPUs, we use 8 since the model architecture makes it better suited for balanced sharding across 8 GPUs.",
+   "bbox": [
+    0.506,
+    0.058,
+    0.919,
+    0.283
+   ],
+   "description": "This table gives the bare minimum GPU count and maximum batch size for LLaMA 7B, 13B and 65B on two GPU types, the V100 32GB and the A100 80GB, for a max response length of 256. The batch size is counted in prompts, not in energy or time units. The 7B model needs 1 V100 or 1 A100 with a maximum batch size of 64, and the 13B model needs 2 V100s or 1 A100 with the same batch size of 64. The 65B model needs 8 V100s with batch size 64 or 4 A100s with the largest batch size in the table, 128.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Model Size",
+       "V100 32GB",
+       "",
+       "A100 80GB",
+       ""
+      ],
+      [
+       "",
+       "Count",
+       "Max. Batch size",
+       "Count",
+       "Max. Batch size"
+      ]
+     ],
+     "rows": [
+      [
+       "7B",
+       "1",
+       "64",
+       "1",
+       "64"
+      ],
+      [
+       "13B",
+       "2",
+       "64",
+       "1",
+       "64"
+      ],
+      [
+       "65B",
+       "8",
+       "64",
+       "4",
+       "128"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "TABLE II",
+   "summary": "Table II lists the minimum GPU count and the maximum batch size for LLaMA 7B, 13B and 65B on V100 32GB and A100 80GB GPUs, at a max response length of 256. Batch sizes are given as counts of prompts, and GPU counts as numbers of devices. The 7B and 13B models fit at batch size 64 on both GPU types, with the 13B model needing two V100s but only one A100, while the 65B model needs 8 V100s or 4 A100s and reaches batch size 128 only on the A100."
+  }
+ ]
+}

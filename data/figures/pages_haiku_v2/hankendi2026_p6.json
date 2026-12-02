@@ -1,0 +1,218 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "hankendi2026",
+ "page": 6,
+ "seconds": 13.0,
+ "usage": {
+  "input": 7831,
+  "output": 3101,
+  "cost": 0.0023336,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "3.2 Prediction Model",
+ "inventory": [
+  {
+   "label": "Figure 6",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Figure 6. PALS runtime design. Telemetry from inference execution is aggregated and fed to a controller that predicts feasible operating points and issues hardware- and software-level actuation decisions.",
+   "bbox": [
+    0.088,
+    0.093,
+    0.912,
+    0.276
+   ],
+   "description": "Block diagram of the PALS runtime design in five layers: Actuation Layer, Inference Layer, Telemetry Layer, Control Layer with Prediction Models, and External Inputs. Arrows labelled optimal config, set power cap, set batch size and enforce constraints send decisions from the Control Layer down to the GPU Power Cap (NVML) and Batcher Hooks (vLLM), while metrics and sampled metrics flow up from the inference engine and telemetry to the controller, and a dashed feedback loop returns from Continuous Batching. No numeric values are printed on the diagram; the 100-400W power cap range appears only in the running text.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "ACTUATION LAYER",
+     "status": ""
+    },
+    {
+     "name": "GPU Power Cap (NVML)",
+     "status": ""
+    },
+    {
+     "name": "Batcher Hooks (vLLM)",
+     "status": ""
+    },
+    {
+     "name": "INFERENCE LAYER",
+     "status": ""
+    },
+    {
+     "name": "KV-cache Execution",
+     "status": ""
+    },
+    {
+     "name": "Continuous Batching",
+     "status": ""
+    },
+    {
+     "name": "vLLM Engine",
+     "status": ""
+    },
+    {
+     "name": "TELEMETRY LAYER",
+     "status": ""
+    },
+    {
+     "name": "GPU Power",
+     "status": ""
+    },
+    {
+     "name": "Measured Throughput",
+     "status": ""
+    },
+    {
+     "name": "NVML Interface",
+     "status": ""
+    },
+    {
+     "name": "IPMI Interface",
+     "status": ""
+    },
+    {
+     "name": "CONTROL LAYER",
+     "status": ""
+    },
+    {
+     "name": "Decision Policy",
+     "status": ""
+    },
+    {
+     "name": "Feedback Controller",
+     "status": ""
+    },
+    {
+     "name": "PREDICTION MODELS",
+     "status": ""
+    },
+    {
+     "name": "Random Forest",
+     "status": ""
+    },
+    {
+     "name": "Lookup Tables",
+     "status": ""
+    },
+    {
+     "name": "EXTERNAL INPUTS",
+     "status": ""
+    },
+    {
+     "name": "Performance Targets",
+     "status": ""
+    },
+    {
+     "name": "Demand Response Signals",
+     "status": ""
+    },
+    {
+     "name": "optimal config",
+     "status": ""
+    },
+    {
+     "name": "set power cap",
+     "status": ""
+    },
+    {
+     "name": "metrics",
+     "status": ""
+    },
+    {
+     "name": "sampled metrics",
+     "status": ""
+    },
+    {
+     "name": "enforce constraints",
+     "status": ""
+    },
+    {
+     "name": "set batch size",
+     "status": ""
+    },
+    {
+     "name": "feedback loop",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Table 1",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 1. HW and SW control knobs.",
+   "bbox": [
+    0.565,
+    0.295,
+    0.912,
+    0.423
+   ],
+   "description": "Table of the five tunable HW and SW control knobs used in the parameter sweeps, with category, adjustment type (runtime or static) and values tested. Power Cap (HW, runtime) is tested at 150 to 400 W, Batch Size (SW, runtime) at 1 to 64, and the static software knobs are TP (1, 2, 4), EP (1, 4, 8) and DP (1, 2, 3 nodes). Power cap has the widest set of values with six settings, while TP, EP and DP each have three.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Knob",
+       "Cat.",
+       "Adj.",
+       "Values tested"
+      ]
+     ],
+     "rows": [
+      [
+       "Power Cap",
+       "HW",
+       "Runtime",
+       "150,200,250,300,350,400 W"
+      ],
+      [
+       "Batch Size",
+       "SW",
+       "Runtime",
+       "1,4,8,16,32,64"
+      ],
+      [
+       "TP",
+       "SW",
+       "Static",
+       "1, 2, 4"
+      ],
+      [
+       "EP",
+       "SW",
+       "Static",
+       "1, 4, 8"
+      ],
+      [
+       "DP",
+       "SW",
+       "Static",
+       "1, 2, 3 nodes"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 6",
+   "summary": "Figure 6 is a single block diagram of the PALS runtime design with no numeric values printed on it. It shows how telemetry from the inference engine and telemetry layer flows up to the control layer, which uses prediction models to choose operating points and sends optimal config, power cap and batch size commands back down to the actuation layer. A feedback loop from Continuous Batching closes the control path."
+  },
+  {
+   "label": "Table 1",
+   "summary": "Table 1 lists five tunable knobs with their category (HW or SW), adjustment type (runtime or static) and values tested. Power cap is swept over 150 to 400 W in six steps, and batch size over 1 to 64 in six steps, while TP, EP and DP are swept over small counts of 1 to 8 parallel units or 1 to 3 nodes. The table has no computed quantities; all values are settings rather than measured results."
+  }
+ ]
+}

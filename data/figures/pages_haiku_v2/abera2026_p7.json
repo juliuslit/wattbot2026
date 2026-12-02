@@ -1,0 +1,92 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "abera2026",
+ "page": 7,
+ "seconds": 12.3,
+ "usage": {
+  "input": 7829,
+  "output": 2368,
+  "cost": 0.0019669,
+  "stop": "end_turn"
+ },
+ "section_heading": "D. Per-Job DVFS with Class-Aware Constraints",
+ "inventory": [
+  {
+   "label": "Algorithm 1",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Algorithm 1 Capacity-Proportional Deterministic Dispatch",
+   "bbox": [
+    0.079,
+    0.066,
+    0.487,
+    0.274
+   ],
+   "description": "This boxed pseudocode, Algorithm 1 titled Capacity-Proportional Deterministic Dispatch, lists eight numbered steps for dispatching window jobs to active pools. Inputs are the active pools with capacities C_p and the window job list of (arrival time, token length) pairs sorted by arrival time, and the output is a job-to-pool mapping f. The steps compute capacity shares s_p = C_p / sum C_q, derive balanced round counts n_p approximately s_p J_w that sum to J_w, build a deterministic weighted schedule S by interleaving each pool n_p times, and assign f(j) = S[j] for every job. No numeric results are shown; the key quantities are pool capacity, job count J_w and per-pool round count.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Table III",
+   "panel": "",
+   "kind": "table",
+   "caption": "TABLE III: Job classification by input/output token thresholds (DistilBERT-based predictor).",
+   "bbox": [
+    0.506,
+    0.841,
+    0.906,
+    0.934
+   ],
+   "description": "Table III lists the job classes used by the DistilBERT-based predictor, with Short, Medium and Long query types, class codes S, M and L, and token-length thresholds for context and generated tokens. Context token length thresholds are below 256 for Short, below 1024 for Medium and below 8192 for Long. Generated token length thresholds are below 100 for Short, below 350 for Medium and at least 350 for Long.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Query Type",
+       "Class",
+       "Context Token Length",
+       "Generated Token Length"
+      ]
+     ],
+     "rows": [
+      [
+       "Short",
+       "S",
+       "< 256",
+       "< 100"
+      ],
+      [
+       "Medium",
+       "M",
+       "< 1024",
+       "< 350"
+      ],
+      [
+       "Long",
+       "L",
+       "< 8192",
+       "\u2265 350"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Algorithm 1",
+   "summary": "Algorithm 1 gives the eight-step Capacity-Proportional Deterministic Dispatch procedure that maps window jobs to active pools. It uses pool capacities C_p to compute shares and per-pool round counts that sum to the number of jobs J_w. The algorithm reports no numeric values, only the structure of the mapping."
+  },
+  {
+   "label": "Table III",
+   "summary": "Table III gives token-length thresholds, in tokens, for the Short, Medium and Long job classes used by the DistilBERT-based predictor. Context thresholds rise from below 256 to below 1024 to below 8192, while generated thresholds rise from below 100 to below 350 to at least 350. The table is a plain classification with no comparison across panels."
+  }
+ ]
+}

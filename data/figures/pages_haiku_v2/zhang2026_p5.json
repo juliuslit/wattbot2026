@@ -1,0 +1,274 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "zhang2026",
+ "page": 5,
+ "seconds": 21.6,
+ "usage": {
+  "input": 7830,
+  "output": 5265,
+  "cost": 0.0034155,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "D. Comparison with Related Work",
+ "inventory": [
+  {
+   "label": "Table III",
+   "panel": "",
+   "kind": "table",
+   "caption": "TABLE III Comparison with related carbon-aware systems",
+   "bbox": [
+    0.09,
+    0.18,
+    0.48,
+    0.29
+   ],
+   "description": "Table III compares the carbon reduction in percent of CarbonEdge with related carbon-aware systems, listing each system's scheduling target. CarbonEdge (ours) reaches 22.9% reduction on Edge DL Inference, while GreenScale reports 10-30% on Edge-Cloud, DRL Scheduler reports up to 24% on Kubernetes, and LLM Edge reports up to 35% on Edge Clusters. The highest published reduction in the table is LLM Edge at up to 35%, and CarbonEdge's 22.9% is the bolded row.",
+   "notes": "CarbonEdge row is bolded as the authors' own result.",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "System",
+       "Target",
+       "Carbon Reduction"
+      ]
+     ],
+     "rows": [
+      [
+       "GreenScale [35]",
+       "Edge-Cloud",
+       "10-30%"
+      ],
+      [
+       "DRL Scheduler [17]",
+       "Kubernetes",
+       "up to 24%"
+      ],
+      [
+       "LLM Edge [16]",
+       "Edge Clusters",
+       "up to 35%"
+      ],
+      [
+       "CarbonEdge (ours)",
+       "Edge DL Inference",
+       "22.9%"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Fig. 3",
+   "panel": "",
+   "kind": "chart_panel",
+   "caption": "Weight sweep showing carbon-latency trade-off. Transition occurs at w_C \u2265 0.50.",
+   "bbox": [
+    0.54,
+    0.065,
+    0.92,
+    0.305
+   ],
+   "description": "Fig. 3 is a scatter plot titled Carbon-Latency Trade-off showing carbon emissions in mgCO2/inf against inference latency in ms for a weight sweep of CarbonEdge. The two labelled points are w_C=0.0 at about 200 ms and roughly 2065 mgCO2/inf, and w_C=1.0 at about 500 ms and roughly 1320 mgCO2/inf. A dashed vertical transition line at 500 ms is marked w_C=0.50, and the legend lists Node-High (620 gCO2/kWh), Node-Medium (530 gCO2/kWh) and Node-Green (380 gCO2/kWh).",
+   "notes": "Legend gives grid carbon intensities: Node-High 620 gCO2/kWh, Node-Medium 530 gCO2/kWh, Node-Green 380 gCO2/kWh. Point labels w_C=0.0 and w_C=1.0 and the transition label w_C=0.50 are printed on the plot. Only the two labelled markers are plotted; no Node-Medium marker is visible. Values are estimated from the axis ticks.",
+   "charts": [
+    {
+     "chart_type": "scatter",
+     "x_axis": {
+      "name": "Inference Latency",
+      "unit": "ms",
+      "range": "200 to 500"
+     },
+     "y_axis": {
+      "name": "Carbon Emissions",
+      "unit": "mgCO2/inf",
+      "range": "1300 to 2100"
+     },
+     "categories": [
+      "200",
+      "250",
+      "300",
+      "350",
+      "400",
+      "450",
+      "500"
+     ],
+     "series": [
+      "Node-High (620 gCO2/kWh)",
+      "Node-Medium (530 gCO2/kWh)",
+      "Node-Green (380 gCO2/kWh)"
+     ],
+     "grid": [
+      {
+       "series": "Node-High (620 gCO2/kWh)",
+       "category": "200",
+       "value": "2065",
+       "unit": "mgCO2/inf",
+       "source": "estimated"
+      },
+      {
+       "series": "Node-Green (380 gCO2/kWh)",
+       "category": "500",
+       "value": "1320",
+       "unit": "mgCO2/inf",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Table IV",
+   "panel": "",
+   "kind": "table",
+   "caption": "TABLE IV Multi-model carbon footprint comparison",
+   "bbox": [
+    0.085,
+    0.45,
+    0.485,
+    0.6
+   ],
+   "description": "Table IV compares Monolithic and CE-Green inference for MobileNetV2, MobileNetV4 and EfficientNet-B0, reporting latency in ms and carbon in gCO2/inf. CE-Green reduces carbon by 22.9% for MobileNetV2, 14.8% for MobileNetV4 and 32.2% for EfficientNet-B0. The largest carbon value is MobileNetV2 Monolithic at 0.0053 gCO2/inf, and the smallest is MobileNetV4 CE-Green at 0.00105 gCO2/inf.",
+   "notes": "Reduction values in bold are the CE-Green reductions; Monolithic rows show a dash for reduction.",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Model",
+       "Mode",
+       "Latency",
+       "Carbon",
+       "Reduction"
+      ],
+      [
+       "",
+       "",
+       "(ms)",
+       "(gCO2/inf)",
+       "(%)"
+      ]
+     ],
+     "rows": [
+      [
+       "MobileNetV2",
+       "Monolithic",
+       "254.85",
+       "0.0053",
+       "-"
+      ],
+      [
+       "MobileNetV2",
+       "CE-Green",
+       "272.02",
+       "0.0041",
+       "22.9%"
+      ],
+      [
+       "MobileNetV4",
+       "Monolithic",
+       "82.96",
+       "0.00123",
+       "-"
+      ],
+      [
+       "MobileNetV4",
+       "CE-Green",
+       "84.28",
+       "0.00105",
+       "14.8%"
+      ],
+      [
+       "EfficientNet-B0",
+       "Monolithic",
+       "116.29",
+       "0.00198",
+       "-"
+      ],
+      [
+       "EfficientNet-B0",
+       "CE-Green",
+       "119.23",
+       "0.00134",
+       "32.2%"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Table V",
+   "panel": "",
+   "kind": "table",
+   "caption": "TABLE V Node usage distribution (% of tasks)",
+   "bbox": [
+    0.105,
+    0.733,
+    0.46,
+    0.828
+   ],
+   "description": "Table V reports the percentage of tasks routed to Node-High, Node-Medium and Node-Green under the Performance, Balanced and Green scheduling modes. Performance and Balanced send 100% of tasks to Node-High, while Green sends 100% of tasks to Node-Green. Node-Medium receives 0% of tasks in every mode.",
+   "notes": "Values are percentages of tasks.",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Mode",
+       "Node-High",
+       "Node-Medium",
+       "Node-Green"
+      ]
+     ],
+     "rows": [
+      [
+       "Performance",
+       "100%",
+       "0%",
+       "0%"
+      ],
+      [
+       "Balanced",
+       "100%",
+       "0%",
+       "0%"
+      ],
+      [
+       "Green",
+       "0%",
+       "0%",
+       "100%"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Table III",
+   "summary": "Table III lists carbon reduction in percent for related carbon-aware systems: GreenScale 10-30%, DRL Scheduler up to 24%, LLM Edge up to 35%. CarbonEdge reports 22.9% reduction on Edge DL Inference. The comparison is approximate because workloads and carbon accounting differ."
+  },
+  {
+   "label": "Fig. 3",
+   "summary": "Fig. 3 plots carbon emissions in mgCO2/inf against inference latency in ms over a weight sweep. The w_C=0.0 point sits near 2065 mgCO2/inf at about 200 ms, while the w_C=1.0 point sits near 1320 mgCO2/inf at about 500 ms. A transition line at w_C=0.50 marks the trade-off threshold."
+  },
+  {
+   "label": "Table IV",
+   "summary": "Table IV compares Monolithic and CE-Green latency in ms and carbon in gCO2/inf for three models. CE-Green reduces carbon by 22.9% for MobileNetV2, 14.8% for MobileNetV4 and 32.2% for EfficientNet-B0. Carbon values range from 0.00105 to 0.0053 gCO2/inf."
+  },
+  {
+   "label": "Table V",
+   "summary": "Table V gives the percentage of tasks sent to Node-High, Node-Medium and Node-Green per scheduling mode. Performance and Balanced send 100% to Node-High, and Green sends 100% to Node-Green. Node-Medium gets 0% in all modes."
+  }
+ ]
+}

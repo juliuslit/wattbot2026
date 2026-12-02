@@ -1,0 +1,122 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "anthony2020",
+ "page": 8,
+ "seconds": 10.8,
+ "usage": {
+  "input": 7830,
+  "output": 2416,
+  "cost": 0.001991,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "A.4. Converting Energy Consumption to Carbon Emissions",
+ "inventory": [
+  {
+   "label": "Figure 6",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Figure 6. A visualization of the carbontracker control flow. The main thread instantiates the CarbonTracker class which then spawns the carbontracker and carbonintensity daemon threads. The carbontracker thread continuously collects power measurements for available devices. The carbonintensity thread fetches the current carbon intensity every 900 s. When the specified epochs before predicting have passed, the total predicted consumption is reported to stdout and optional log files. Similarly, when the specified amount of epochs have been monitored, the actual measured consumption is reported, after which the carbontracker and carbonintensity threads join the main thread. Finally, the carbontracker object runs the cleanup routine delete() which releases all used resources.",
+   "bbox": [
+    0.088,
+    0.085,
+    0.88,
+    0.537
+   ],
+   "description": "Sequence diagram of the carbontracker Python tool's control flow across three lifelines: the main thread, the carbontracker thread and the carbonintensity thread. It shows the tracker.__init__() call that spawns the two daemon threads, the training loop with epoch_start() and epoch_end() signals, and the inner loop that calls collect_measurements() and sleep(update_interval). It also shows the carbonintensity loop that calls fetch_carbon_intensity() once every 900 s, followed by the signal stop, set stop flag and delete() steps. The only numeric value is the 900 s fetch interval, and the diagram has no plotted quantities or legend.",
+   "notes": "The annotation '{ 900 s }' sits between the two fetch_carbon_intensity() calls and marks the 900 second fetch interval; the caption also states that carbon intensity is fetched every 900 s.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": ": main thread",
+     "status": ""
+    },
+    {
+     "name": ": carbontracker thread",
+     "status": ""
+    },
+    {
+     "name": ": carbonintensity thread",
+     "status": ""
+    },
+    {
+     "name": "tracker.__init__()",
+     "status": ""
+    },
+    {
+     "name": "spawn",
+     "status": ""
+    },
+    {
+     "name": "training loop",
+     "status": ""
+    },
+    {
+     "name": "signal start measuring",
+     "status": ""
+    },
+    {
+     "name": "epoch_start()",
+     "status": ""
+    },
+    {
+     "name": "loop",
+     "status": ""
+    },
+    {
+     "name": "collect_measurements()",
+     "status": ""
+    },
+    {
+     "name": "sleep(update_interval)",
+     "status": ""
+    },
+    {
+     "name": "epoch_end()",
+     "status": ""
+    },
+    {
+     "name": "signal stop measuring",
+     "status": ""
+    },
+    {
+     "name": "loop",
+     "status": ""
+    },
+    {
+     "name": "fetch_carbon_intensity()",
+     "status": ""
+    },
+    {
+     "name": "{ 900 s }",
+     "status": ""
+    },
+    {
+     "name": "fetch_carbon_intensity()",
+     "status": ""
+    },
+    {
+     "name": "signal stop",
+     "status": ""
+    },
+    {
+     "name": "set stop flag",
+     "status": ""
+    },
+    {
+     "name": "delete()",
+     "status": ""
+    }
+   ]
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 6",
+   "summary": "Figure 6 is a single sequence diagram of carbontracker's control flow across the main, carbontracker and carbonintensity threads, with no plotted values. Its only quantity is the 900 s interval at which the carbonintensity thread fetches the current carbon intensity. The rest of the diagram shows the spawn, training loop, measurement loop and delete() steps in terms of calls rather than units."
+  }
+ ]
+}

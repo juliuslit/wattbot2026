@@ -1,0 +1,791 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "sunny2021",
+ "page": 5,
+ "seconds": 39.5,
+ "usage": {
+  "input": 7830,
+  "output": 10720,
+  "cost": 0.006143,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "A. Model Sparsification and Clustering Results",
+ "inventory": [
+  {
+   "label": "Table 1",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 1: CNN models considered for experiments.",
+   "bbox": [
+    0.087,
+    0.214,
+    0.482,
+    0.306
+   ],
+   "description": "Table of four CNN datasets (MNIST, CIFAR10, STL10, SVHN) listing convolutional layers, FC layers, number of parameters and baseline accuracy in percent. STL10 has the most parameters at 77,787,738, and its baseline accuracy is the lowest at 74.6%. SVHN has the highest baseline accuracy at 94.6% with 552,362 parameters.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Datasets",
+       "Conv layers",
+       "FC layers",
+       "No. of parameters",
+       "Baseline accuracy"
+      ]
+     ],
+     "rows": [
+      [
+       "MNIST",
+       "2",
+       "2",
+       "1,498,730",
+       "93.2%"
+      ],
+      [
+       "CIFAR10",
+       "6",
+       "1",
+       "552,874",
+       "86.05%"
+      ],
+      [
+       "STL10",
+       "6",
+       "1",
+       "77,787,738",
+       "74.6%"
+      ],
+      [
+       "SVHN",
+       "4",
+       "3",
+       "552,362",
+       "94.6%"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Table 2",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 2: Parameters considered for analysis of accelerators.",
+   "bbox": [
+    0.108,
+    0.313,
+    0.455,
+    0.433
+   ],
+   "description": "Table of device latency and power values used to configure the accelerators, covering EO tuning, TO tuning, VCSEL, photodetector, DAC and ADC devices. Latencies range from 0.07 ns for VCSEL to 4 microseconds for TO tuning. Power ranges from 1.3 mW for VCSEL to 62 mW for the 16-bit ADC.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Devices",
+       "Latency",
+       "Power"
+      ]
+     ],
+     "rows": [
+      [
+       "EO Tuning [13]",
+       "20 ns",
+       "4 \u03bcW/nm"
+      ],
+      [
+       "TO Tuning [14]",
+       "4 \u03bcs",
+       "27.5 mW/FSR"
+      ],
+      [
+       "VCSEL [18]",
+       "0.07 ns",
+       "1.3 mW"
+      ],
+      [
+       "Photodetector [19]",
+       "5.8 ps",
+       "2.8 mW"
+      ],
+      [
+       "DAC (16 bit) [20]",
+       "0.33 ns",
+       "40 mW"
+      ],
+      [
+       "DAC (6 bit) [21]",
+       "0.25 ns",
+       "3 mW"
+      ],
+      [
+       "ADC (16 bit) [22]",
+       "14 ns",
+       "62 mW"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Table 3",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 3: Summary of the sparsification and clustering results.",
+   "bbox": [
+    0.087,
+    0.632,
+    0.475,
+    0.724
+   ],
+   "description": "Table of sparsification and clustering results for the four datasets, giving layers pruned, number of weight clusters, number of parameters after optimization and final accuracy in percent. CIFAR10 needs only 16 weight clusters and 7 pruned layers, while MNIST, STL10 and SVHN use 64 clusters. STL10 keeps the most parameters at 46,672,643 but has the lowest final accuracy at 75.2%.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Datasets",
+       "Layers pruned",
+       "No. of weight clusters",
+       "No. of parameters",
+       "Final accuracy"
+      ]
+     ],
+     "rows": [
+      [
+       "MNIST",
+       "4",
+       "64",
+       "749,365",
+       "92.89%"
+      ],
+      [
+       "CIFAR10",
+       "7",
+       "16",
+       "276,437",
+       "86.86%"
+      ],
+      [
+       "STL10",
+       "5",
+       "64",
+       "46,672,643",
+       "75.2%"
+      ],
+      [
+       "SVHN",
+       "5",
+       "64",
+       "331,417",
+       "95%"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Fig. 6",
+   "panel": "",
+   "kind": "image",
+   "caption": "Fig. 6: Visualization of sparsity and clustering exploration on the CIFAR10 model. Number of layers is the total layers sparsified, sparsity is the average pruning aggressiveness, and number of clusters refers to the total weights clusters. The best (highest accuracy) configuration is indicated by the star.",
+   "bbox": [
+    0.51,
+    0.245,
+    0.906,
+    0.468
+   ],
+   "description": "Three-dimensional scatter plot of the CIFAR10 design space, with number of layers (1 to 7) on one axis, sparsity (0.2 to 0.9) on another, and number of clusters (0 to 250) on the third, with accuracy shown by a colour bar from 0.1 to about 0.8. Filled black and open white circles mark configurations, and the best-accuracy configuration is a magenta star near sparsity 0.5 and 16 clusters. Yellow points, which mark high accuracy, cluster at low cluster counts.",
+   "notes": "Colour bar labelled Accuracy with ticks 0.1 to 0.8. Star marks the best (highest accuracy) configuration. Number of layers is the total layers sparsified; sparsity is the average pruning aggressiveness; number of clusters refers to the total weights clusters.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Number of layers",
+     "status": ""
+    },
+    {
+     "name": "Sparsity",
+     "status": ""
+    },
+    {
+     "name": "Number of Clusters",
+     "status": ""
+    },
+    {
+     "name": "Accuracy",
+     "status": ""
+    },
+    {
+     "name": "16",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 7",
+   "panel": "MNIST model sparsity",
+   "kind": "chart_panel",
+   "caption": "Fig. 7: Sparsity across various layers in the four models considered.",
+   "bbox": [
+    0.517,
+    0.477,
+    0.897,
+    0.751
+   ],
+   "description": "Line chart of the fraction of non-zero elements per layer for weights and activations in the MNIST model, across Conv1, Conv2, FC1 and FC2. Weight sparsity stays at about 0.5 in every layer, while activation sparsity falls from about 1.0 at Conv1 to about 0.4 at FC1. Activation then recovers to about 0.5 at FC2.",
+   "notes": "Values are estimated from the plotted line positions against the y-axis ticks.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Layer",
+      "unit": "",
+      "range": "Conv1 to FC2"
+     },
+     "y_axis": {
+      "name": "% of non-zero elements",
+      "unit": "fraction",
+      "range": "0.4 to 1.0"
+     },
+     "categories": [
+      "Conv1",
+      "Conv2",
+      "FC1",
+      "FC2"
+     ],
+     "series": [
+      "Weight",
+      "Activation"
+     ],
+     "grid": [
+      {
+       "series": "Weight",
+       "category": "Conv1",
+       "value": "0.5",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Weight",
+       "category": "Conv2",
+       "value": "0.5",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Weight",
+       "category": "FC1",
+       "value": "0.5",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Weight",
+       "category": "FC2",
+       "value": "0.5",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Activation",
+       "category": "Conv1",
+       "value": "1.0",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Activation",
+       "category": "Conv2",
+       "value": "0.65",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Activation",
+       "category": "FC1",
+       "value": "0.41",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Activation",
+       "category": "FC2",
+       "value": "0.5",
+       "unit": "fraction",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 7",
+   "panel": "CIFAR10 model sparsity",
+   "kind": "chart_panel",
+   "caption": "Fig. 7: Sparsity across various layers in the four models considered.",
+   "bbox": [
+    0.517,
+    0.543,
+    0.897,
+    0.751
+   ],
+   "description": "Line chart of the fraction of non-zero elements per layer for weights and activations in the CIFAR10 model, across Conv1 to Conv6 and FC1. Weight sparsity stays flat at about 0.5 in every layer, while activation sparsity drops from 1.0 at Conv1 to about 0.6 at Conv2 and peaks near 0.7 at Conv3. Activation reaches its lowest value of about 0.44 at Conv5.",
+   "notes": "Values are estimated from the plotted line positions against the y-axis ticks.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Layer",
+      "unit": "",
+      "range": "Conv1 to FC1"
+     },
+     "y_axis": {
+      "name": "% of non-zero elements",
+      "unit": "fraction",
+      "range": "0.4 to 1.0"
+     },
+     "categories": [
+      "Conv1",
+      "Conv2",
+      "Conv3",
+      "Conv4",
+      "Conv5",
+      "Conv6",
+      "FC1"
+     ],
+     "series": [
+      "Weight",
+      "Activation"
+     ],
+     "grid": [
+      {
+       "series": "Weight",
+       "category": "Conv1",
+       "value": "0.5",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Weight",
+       "category": "Conv2",
+       "value": "0.5",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Weight",
+       "category": "Conv3",
+       "value": "0.5",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Weight",
+       "category": "Conv4",
+       "value": "0.5",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Weight",
+       "category": "Conv5",
+       "value": "0.5",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Weight",
+       "category": "Conv6",
+       "value": "0.5",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Weight",
+       "category": "FC1",
+       "value": "0.5",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Activation",
+       "category": "Conv1",
+       "value": "1.0",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Activation",
+       "category": "Conv2",
+       "value": "0.61",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Activation",
+       "category": "Conv3",
+       "value": "0.7",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Activation",
+       "category": "Conv4",
+       "value": "0.5",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Activation",
+       "category": "Conv5",
+       "value": "0.44",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Activation",
+       "category": "Conv6",
+       "value": "0.51",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Activation",
+       "category": "FC1",
+       "value": "0.48",
+       "unit": "fraction",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 7",
+   "panel": "STL10 model sparsity",
+   "kind": "chart_panel",
+   "caption": "Fig. 7: Sparsity across various layers in the four models considered.",
+   "bbox": [
+    0.517,
+    0.607,
+    0.897,
+    0.751
+   ],
+   "description": "Line chart of the fraction of non-zero elements per layer for weights and activations in the STL10 model, across Conv1 to Conv4 and FC1 to FC3. Weight sparsity holds at 1.0 for Conv1 and Conv2 and then drops to about 0.5 from Conv3 onward. Activation sparsity falls from 1.0 to a minimum of about 0.41 at FC2 before rising slightly to about 0.48 at FC3.",
+   "notes": "Values are estimated from the plotted line positions against the y-axis ticks.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Layer",
+      "unit": "",
+      "range": "Conv1 to FC3"
+     },
+     "y_axis": {
+      "name": "% of non-zero elements",
+      "unit": "fraction",
+      "range": "0.4 to 1.0"
+     },
+     "categories": [
+      "Conv1",
+      "Conv2",
+      "Conv3",
+      "Conv4",
+      "FC1",
+      "FC2",
+      "FC3"
+     ],
+     "series": [
+      "Weight",
+      "Activation"
+     ],
+     "grid": [
+      {
+       "series": "Weight",
+       "category": "Conv1",
+       "value": "1.0",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Weight",
+       "category": "Conv2",
+       "value": "1.0",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Weight",
+       "category": "Conv3",
+       "value": "0.5",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Weight",
+       "category": "Conv4",
+       "value": "0.5",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Weight",
+       "category": "FC1",
+       "value": "0.5",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Weight",
+       "category": "FC2",
+       "value": "0.5",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Weight",
+       "category": "FC3",
+       "value": "0.5",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Activation",
+       "category": "Conv1",
+       "value": "1.0",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Activation",
+       "category": "Conv2",
+       "value": "1.0",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Activation",
+       "category": "Conv3",
+       "value": "0.84",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Activation",
+       "category": "Conv4",
+       "value": "0.66",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Activation",
+       "category": "FC1",
+       "value": "0.46",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Activation",
+       "category": "FC2",
+       "value": "0.41",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Activation",
+       "category": "FC3",
+       "value": "0.48",
+       "unit": "fraction",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 7",
+   "panel": "SVHN model sparsity",
+   "kind": "chart_panel",
+   "caption": "Fig. 7: Sparsity across various layers in the four models considered.",
+   "bbox": [
+    0.517,
+    0.672,
+    0.897,
+    0.751
+   ],
+   "description": "Line chart of the fraction of non-zero elements per layer for weights and activations in the SVHN model, across Conv1 to Conv6 and FC1. Both series start at 1.0 for Conv1 and Conv2, then weight sparsity drops to about 0.5 from Conv3 onward. Activation sparsity peaks near 0.65 at Conv4 and dips to about 0.48 at Conv6.",
+   "notes": "Values are estimated from the plotted line positions against the y-axis ticks.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Layer",
+      "unit": "",
+      "range": "Conv1 to FC1"
+     },
+     "y_axis": {
+      "name": "% of non-zero elements",
+      "unit": "fraction",
+      "range": "0.4 to 1.0"
+     },
+     "categories": [
+      "Conv1",
+      "Conv2",
+      "Conv3",
+      "Conv4",
+      "Conv5",
+      "Conv6",
+      "FC1"
+     ],
+     "series": [
+      "Weight",
+      "Activation"
+     ],
+     "grid": [
+      {
+       "series": "Weight",
+       "category": "Conv1",
+       "value": "1.0",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Weight",
+       "category": "Conv2",
+       "value": "1.0",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Weight",
+       "category": "Conv3",
+       "value": "0.5",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Weight",
+       "category": "Conv4",
+       "value": "0.5",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Weight",
+       "category": "Conv5",
+       "value": "0.5",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Weight",
+       "category": "Conv6",
+       "value": "0.5",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Weight",
+       "category": "FC1",
+       "value": "0.5",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Activation",
+       "category": "Conv1",
+       "value": "1.0",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Activation",
+       "category": "Conv2",
+       "value": "1.0",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Activation",
+       "category": "Conv3",
+       "value": "0.6",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Activation",
+       "category": "Conv4",
+       "value": "0.65",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Activation",
+       "category": "Conv5",
+       "value": "0.55",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Activation",
+       "category": "Conv6",
+       "value": "0.48",
+       "unit": "fraction",
+       "source": "estimated"
+      },
+      {
+       "series": "Activation",
+       "category": "FC1",
+       "value": "0.52",
+       "unit": "fraction",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Table 1",
+   "summary": "Table 1 lists four CNN datasets with their convolutional layer count, FC layer count, parameter count and baseline accuracy in percent. Baseline accuracy ranges from 74.6% for STL10 to 94.6% for SVHN. STL10 has by far the most parameters at 77,787,738."
+  },
+  {
+   "label": "Table 2",
+   "summary": "Table 2 lists latency and power values for the accelerator devices, with latency in ns, us or ps and power in uW/nm, mW/FSR or mW. Latencies span from 0.07 ns for VCSEL to 4 us for TO tuning. Power spans from 1.3 mW for VCSEL to 62 mW for the 16-bit ADC."
+  },
+  {
+   "label": "Table 3",
+   "summary": "Table 3 gives layers pruned, number of weight clusters, parameters and final accuracy in percent for each dataset. CIFAR10 uses only 16 clusters and prunes 7 layers, while the other three use 64 clusters. Final accuracy ranges from 75.2% for STL10 to 95% for SVHN."
+  },
+  {
+   "label": "Fig. 6",
+   "summary": "Fig. 6 is a single three-dimensional scatter plot of the CIFAR10 design space, plotting number of layers, sparsity and number of clusters against accuracy shown by colour. The best-accuracy configuration is starred near 16 clusters. The accuracy colour bar runs from 0.1 to about 0.8."
+  },
+  {
+   "label": "Fig. 7",
+   "summary": "Fig. 7 shows the fraction of non-zero elements (0.4 to 1.0) per layer for weights and activations in four panels: MNIST, CIFAR10, STL10 and SVHN. Weight sparsity settles near 0.5 in most layers in every model, and STL10 and SVHN start at 1.0 for their first two layers. Activation sparsity varies most, reaching its lowest values of about 0.4 near FC1 or FC2 in MNIST and STL10."
+  }
+ ]
+}

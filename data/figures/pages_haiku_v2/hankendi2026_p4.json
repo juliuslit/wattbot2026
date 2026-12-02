@@ -1,0 +1,653 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "hankendi2026",
+ "page": 4,
+ "seconds": 35.9,
+ "usage": {
+  "input": 7831,
+  "output": 10104,
+  "cost": 0.0058351,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "2.4 Impact of Expert Parallelism Across Nodes",
+ "inventory": [
+  {
+   "label": "Figure 3",
+   "panel": "OLMoE-1B-7B",
+   "kind": "chart_panel",
+   "caption": "Figure 3. Pareto frontier expansion for three MoE models (single node, 4\u00d7A100). Four frontiers are shown: SW only (batch sweep, fixed cap), HW only (cap sweep, fixed batch), HW+SW (joint cap\u00d7batch), and full joint (HW+SW+TP). The full frontier dominates any single-knob approach; gains are model-dependent and follow the compute/communication ratio.",
+   "bbox": [
+    0.09,
+    0.1,
+    0.37,
+    0.33
+   ],
+   "description": "This scatter-line chart plots GPU efficiency in tokens per second per watt against throughput in tokens per second for OLMoE-1B-7B on a single node with 4\u00d7A100 GPUs. It compares Pareto frontiers from the power cap sweep only at TP4 and BS64, the TP and batch sweep only at a 400 W cap, and the all-sweeps frontier over TP, batch and power cap, with all configurations shown as grey dots. The highest efficiency is about 2.5 tokens/s/W near 1,300 tokens/s on the all-sweeps frontier, and the power-cap-only frontier reaches about 2.2 tokens/s/W at roughly 1,700 tokens/s.",
+   "notes": "Axis units: GPU Efficiency in Tokens/s/W; Throughput in Tokens/s. Legend: Pareto: Power Cap Sweep Only (TP4, BS64); Pareto: TP/BS Sweep Only (PC=400W); Pareto: All Sweeps (TP, BS, Power Cap); All Configurations. Point labels give TP, BS and PC settings.",
+   "charts": [
+    {
+     "chart_type": "scatter with Pareto frontier lines",
+     "x_axis": {
+      "name": "Throughput",
+      "unit": "Tokens/s",
+      "range": "0 to 2000"
+     },
+     "y_axis": {
+      "name": "GPU Efficiency",
+      "unit": "Tokens/s/W",
+      "range": "0.3 to 2.7"
+     },
+     "categories": [
+      "250",
+      "500",
+      "750",
+      "1000",
+      "1250",
+      "1500",
+      "1750",
+      "2000"
+     ],
+     "series": [
+      "Pareto: Power Cap Sweep Only (TP4, BS64)",
+      "Pareto: TP/BS Sweep Only (PC=400W)",
+      "Pareto: All Sweeps (TP, BS, Power Cap)",
+      "All Configurations"
+     ],
+     "grid": [
+      {
+       "series": "Pareto: Power Cap Sweep Only (TP4, BS64)",
+       "category": "1250",
+       "value": "2.2",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: Power Cap Sweep Only (TP4, BS64)",
+       "category": "1750",
+       "value": "2.2",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: TP/BS Sweep Only (PC=400W)",
+       "category": "250",
+       "value": "0.5",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: TP/BS Sweep Only (PC=400W)",
+       "category": "500",
+       "value": "0.9",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: TP/BS Sweep Only (PC=400W)",
+       "category": "750",
+       "value": "1.3",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: TP/BS Sweep Only (PC=400W)",
+       "category": "1000",
+       "value": "1.6",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: TP/BS Sweep Only (PC=400W)",
+       "category": "1250",
+       "value": "1.9",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: TP/BS Sweep Only (PC=400W)",
+       "category": "1500",
+       "value": "2.0",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: All Sweeps (TP, BS, Power Cap)",
+       "category": "250",
+       "value": "0.4",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: All Sweeps (TP, BS, Power Cap)",
+       "category": "500",
+       "value": "1.0",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: All Sweeps (TP, BS, Power Cap)",
+       "category": "750",
+       "value": "1.8",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: All Sweeps (TP, BS, Power Cap)",
+       "category": "1000",
+       "value": "2.4",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: All Sweeps (TP, BS, Power Cap)",
+       "category": "1250",
+       "value": "2.5",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "All Configurations",
+       "category": "1500",
+       "value": "1.5",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "All Configurations",
+       "category": "1750",
+       "value": "1.9",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 3",
+   "panel": "Qwen 1.5-MoE",
+   "kind": "chart_panel",
+   "caption": "Figure 3. Pareto frontier expansion for three MoE models (single node, 4\u00d7A100). Four frontiers are shown: SW only (batch sweep, fixed cap), HW only (cap sweep, fixed batch), HW+SW (joint cap\u00d7batch), and full joint (HW+SW+TP). The full frontier dominates any single-knob approach; gains are model-dependent and follow the compute/communication ratio.",
+   "bbox": [
+    0.38,
+    0.1,
+    0.64,
+    0.33
+   ],
+   "description": "This scatter-line chart plots GPU efficiency in tokens per second per watt against throughput in tokens per second for Qwen 1.5-MoE on a single node with 4\u00d7A100 GPUs. It compares the power-cap-only Pareto frontier at TP4 and BS64, the TP and batch sweep frontier at 400 W, and the all-sweeps frontier, with all configurations as grey dots. The all-sweeps frontier peaks near 0.82 tokens/s/W at about 400 tokens/s, while the lowest frontier point is about 0.16 tokens/s/W near 50 tokens/s.",
+   "notes": "Axis units: GPU Efficiency in Tokens/s/W; Throughput in Tokens/s. Legend: Pareto: Power Cap Sweep Only (TP4, BS64); Pareto: TP/BS Sweep Only (PC=400W); Pareto: All Sweeps (TP, BS, Power Cap); All Configurations. Point labels give TP, BS and PC settings.",
+   "charts": [
+    {
+     "chart_type": "scatter with Pareto frontier lines",
+     "x_axis": {
+      "name": "Throughput",
+      "unit": "Tokens/s",
+      "range": "0 to 900"
+     },
+     "y_axis": {
+      "name": "GPU Efficiency",
+      "unit": "Tokens/s/W",
+      "range": "0.15 to 0.85"
+     },
+     "categories": [
+      "200",
+      "400",
+      "600",
+      "800"
+     ],
+     "series": [
+      "Pareto: Power Cap Sweep Only (TP4, BS64)",
+      "Pareto: TP/BS Sweep Only (PC=400W)",
+      "Pareto: All Sweeps (TP, BS, Power Cap)",
+      "All Configurations"
+     ],
+     "grid": [
+      {
+       "series": "Pareto: Power Cap Sweep Only (TP4, BS64)",
+       "category": "200",
+       "value": "0.47",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: Power Cap Sweep Only (TP4, BS64)",
+       "category": "400",
+       "value": "0.73",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: Power Cap Sweep Only (TP4, BS64)",
+       "category": "600",
+       "value": "0.83",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: TP/BS Sweep Only (PC=400W)",
+       "category": "200",
+       "value": "0.37",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: TP/BS Sweep Only (PC=400W)",
+       "category": "400",
+       "value": "0.53",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: TP/BS Sweep Only (PC=400W)",
+       "category": "600",
+       "value": "0.69",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: All Sweeps (TP, BS, Power Cap)",
+       "category": "200",
+       "value": "0.62",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: All Sweeps (TP, BS, Power Cap)",
+       "category": "400",
+       "value": "0.82",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "All Configurations",
+       "category": "400",
+       "value": "0.6",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "All Configurations",
+       "category": "800",
+       "value": "0.65",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 3",
+   "panel": "Microsoft-Phi-3.5",
+   "kind": "chart_panel",
+   "caption": "Figure 3. Pareto frontier expansion for three MoE models (single node, 4\u00d7A100). Four frontiers are shown: SW only (batch sweep, fixed cap), HW only (cap sweep, fixed batch), HW+SW (joint cap\u00d7batch), and full joint (HW+SW+TP). The full frontier dominates any single-knob approach; gains are model-dependent and follow the compute/communication ratio.",
+   "bbox": [
+    0.64,
+    0.1,
+    0.9,
+    0.33
+   ],
+   "description": "This scatter-line chart plots GPU efficiency in tokens per second per watt against throughput in tokens per second for Microsoft Phi-3.5 MoE on a single node with 4\u00d7A100 GPUs. It compares the power-cap-only Pareto frontier at TP4 and BS64, the TP and batch sweep frontier at 400 W, and the all-sweeps frontier, with all configurations as grey dots. The best efficiency is about 0.5 tokens/s/W at roughly 420 tokens/s, and the TP and batch sweep frontier stays near 0.1 to 0.4 tokens/s/W across the throughput range.",
+   "notes": "Axis units: GPU Efficiency in Tokens/s/W; Throughput in Tokens/s. Legend: Pareto: Power Cap Sweep Only (TP4, BS64); Pareto: TP/BS Sweep Only (PC=400W); Pareto: All Sweeps (TP, BS, Power Cap); All Configurations. Point labels give TP, BS and PC settings.",
+   "charts": [
+    {
+     "chart_type": "scatter with Pareto frontier lines",
+     "x_axis": {
+      "name": "Throughput",
+      "unit": "Tokens/s",
+      "range": "0 to 600"
+     },
+     "y_axis": {
+      "name": "GPU Efficiency",
+      "unit": "Tokens/s/W",
+      "range": "0.05 to 0.55"
+     },
+     "categories": [
+      "100",
+      "200",
+      "300",
+      "400",
+      "500"
+     ],
+     "series": [
+      "Pareto: Power Cap Sweep Only (TP4, BS64)",
+      "Pareto: TP/BS Sweep Only (PC=400W)",
+      "Pareto: All Sweeps (TP, BS, Power Cap)",
+      "All Configurations"
+     ],
+     "grid": [
+      {
+       "series": "Pareto: Power Cap Sweep Only (TP4, BS64)",
+       "category": "100",
+       "value": "0.34",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: Power Cap Sweep Only (TP4, BS64)",
+       "category": "200",
+       "value": "0.46",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: Power Cap Sweep Only (TP4, BS64)",
+       "category": "300",
+       "value": "0.46",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: Power Cap Sweep Only (TP4, BS64)",
+       "category": "400",
+       "value": "0.5",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: TP/BS Sweep Only (PC=400W)",
+       "category": "100",
+       "value": "0.15",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: TP/BS Sweep Only (PC=400W)",
+       "category": "200",
+       "value": "0.18",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: TP/BS Sweep Only (PC=400W)",
+       "category": "300",
+       "value": "0.3",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: TP/BS Sweep Only (PC=400W)",
+       "category": "400",
+       "value": "0.37",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: TP/BS Sweep Only (PC=400W)",
+       "category": "500",
+       "value": "0.42",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: All Sweeps (TP, BS, Power Cap)",
+       "category": "100",
+       "value": "0.27",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: All Sweeps (TP, BS, Power Cap)",
+       "category": "200",
+       "value": "0.4",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "Pareto: All Sweeps (TP, BS, Power Cap)",
+       "category": "300",
+       "value": "0.47",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "All Configurations",
+       "category": "400",
+       "value": "0.42",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      },
+      {
+       "series": "All Configurations",
+       "category": "500",
+       "value": "0.45",
+       "unit": "Tokens/s/W",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 4",
+   "panel": "(a) Efficiency Does Not Scale Linearly",
+   "kind": "chart_panel",
+   "caption": "Figure 4. Multi-node scaling: (a) efficiency drops as node count grows, especially for communication-bound Qwen-MoE; (b) throughput grows but at diminishing efficiency returns.",
+   "bbox": [
+    0.09,
+    0.72,
+    0.48,
+    0.9
+   ],
+   "description": "This line chart plots normalized tokens per joule for Mixtral-8x7B, Qwen-MoE and OLMoE as the number of nodes grows from 1 to 3. Qwen-MoE falls furthest, to about 0.70 at 3 nodes, while Mixtral holds up best at about 0.85. All three models start at 1.0 on a single node.",
+   "notes": "Y axis: Norm. Tokens/J (normalized, unitless). X axis: Number of Nodes. Legend: Mixtral-8x7B, Qwen-MoE, OLMoE.",
+   "charts": [
+    {
+     "chart_type": "line chart",
+     "x_axis": {
+      "name": "Number of Nodes",
+      "unit": "nodes",
+      "range": "1 to 3"
+     },
+     "y_axis": {
+      "name": "Norm. Tokens/J",
+      "unit": "normalized ratio",
+      "range": "0.7 to 1.0"
+     },
+     "categories": [
+      "1",
+      "2",
+      "3"
+     ],
+     "series": [
+      "Mixtral-8x7B",
+      "Qwen-MoE",
+      "OLMoE"
+     ],
+     "grid": [
+      {
+       "series": "Mixtral-8x7B",
+       "category": "1",
+       "value": "1.00",
+       "unit": "normalized ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "Mixtral-8x7B",
+       "category": "2",
+       "value": "0.92",
+       "unit": "normalized ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "Mixtral-8x7B",
+       "category": "3",
+       "value": "0.85",
+       "unit": "normalized ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "Qwen-MoE",
+       "category": "1",
+       "value": "1.00",
+       "unit": "normalized ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "Qwen-MoE",
+       "category": "2",
+       "value": "0.83",
+       "unit": "normalized ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "Qwen-MoE",
+       "category": "3",
+       "value": "0.70",
+       "unit": "normalized ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "OLMoE",
+       "category": "1",
+       "value": "1.00",
+       "unit": "normalized ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "OLMoE",
+       "category": "2",
+       "value": "0.88",
+       "unit": "normalized ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "OLMoE",
+       "category": "3",
+       "value": "0.78",
+       "unit": "normalized ratio",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 4",
+   "panel": "(b) Throughput Scales but at Efficiency Cost",
+   "kind": "chart_panel",
+   "caption": "Figure 4. Multi-node scaling: (a) efficiency drops as node count grows, especially for communication-bound Qwen-MoE; (b) throughput grows but at diminishing efficiency returns.",
+   "bbox": [
+    0.28,
+    0.72,
+    0.48,
+    0.9
+   ],
+   "description": "This line chart plots normalized throughput for Mixtral-8x7B, Qwen-MoE and OLMoE as the number of nodes grows from 1 to 3. Qwen-MoE reaches the highest value, about 2.55 at 3 nodes, while Mixtral is lowest at about 2.3. All three curves start at 1.0 on a single node and rise at diminishing returns.",
+   "notes": "Y axis: Norm. Throughput (normalized, unitless). X axis: Number of Nodes. Legend: Mixtral-8x7B, Qwen-MoE, OLMoE.",
+   "charts": [
+    {
+     "chart_type": "line chart",
+     "x_axis": {
+      "name": "Number of Nodes",
+      "unit": "nodes",
+      "range": "1 to 3"
+     },
+     "y_axis": {
+      "name": "Norm. Throughput",
+      "unit": "normalized ratio",
+      "range": "1.0 to 2.5"
+     },
+     "categories": [
+      "1",
+      "2",
+      "3"
+     ],
+     "series": [
+      "Mixtral-8x7B",
+      "Qwen-MoE",
+      "OLMoE"
+     ],
+     "grid": [
+      {
+       "series": "Mixtral-8x7B",
+       "category": "1",
+       "value": "1.00",
+       "unit": "normalized ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "Mixtral-8x7B",
+       "category": "2",
+       "value": "1.72",
+       "unit": "normalized ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "Mixtral-8x7B",
+       "category": "3",
+       "value": "2.30",
+       "unit": "normalized ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "Qwen-MoE",
+       "category": "1",
+       "value": "1.00",
+       "unit": "normalized ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "Qwen-MoE",
+       "category": "2",
+       "value": "1.84",
+       "unit": "normalized ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "Qwen-MoE",
+       "category": "3",
+       "value": "2.55",
+       "unit": "normalized ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "OLMoE",
+       "category": "1",
+       "value": "1.00",
+       "unit": "normalized ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "OLMoE",
+       "category": "2",
+       "value": "1.77",
+       "unit": "normalized ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "OLMoE",
+       "category": "3",
+       "value": "2.40",
+       "unit": "normalized ratio",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 3",
+   "summary": "Three Pareto plots, one each for OLMoE-1B-7B, Qwen 1.5-MoE and Microsoft-Phi-3.5, show GPU efficiency in tokens/s/W against throughput in tokens/s on a single 4\u00d7A100 node. In each panel the all-sweeps frontier lies above the single-knob frontiers, and the power-cap-only curve reaches about 2.2 tokens/s/W for OLMoE but only about 0.5 for Phi-3.5. The efficiency scale differs widely across models, so values should be compared within a panel."
+  },
+  {
+   "label": "Figure 4",
+   "summary": "Two line charts show normalized values for Mixtral-8x7B, Qwen-MoE and OLMoE over 1 to 3 nodes. In panel (a), normalized tokens per joule falls for all models, most steeply for Qwen-MoE to about 0.70 at 3 nodes. In panel (b), normalized throughput rises to about 2.3 to 2.55 at 3 nodes, with Qwen-MoE highest and Mixtral lowest; both values are unitless ratios relative to one node."
+  }
+ ]
+}

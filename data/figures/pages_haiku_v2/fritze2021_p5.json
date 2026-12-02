@@ -1,0 +1,203 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "fritze2021",
+ "page": 5,
+ "seconds": 5.3,
+ "usage": {
+  "input": 7828,
+  "output": 1192,
+  "cost": 0.0013788000000000001,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "2.4.2. The unloading mechanism",
+ "inventory": [
+  {
+   "label": "Listing 2",
+   "panel": "",
+   "kind": "table",
+   "caption": "Listing 2: x86_64 Assembler listing with SSE4.1 SIMD extensions of the innermost loop. xmm4 holds four integer iteration counters, xmm5 holds the iteration step (four times zero or one integer values), xmm7 holds the result re^2 + im^2 of four consecutive pixels, xmm9 has all bits set, xmm10 holds four times 4.0f, edx0=0; other explanations see 2.3.",
+   "bbox": [
+    0.06,
+    0.24,
+    0.5,
+    0.87
+   ],
+   "description": "Assembler listing of the innermost loop of an x86_64 Mandelbrot-style kernel using SSE4.1 SIMD extensions, numbered lines 1 to 39 with comments. It shows the setup of iteration step and iteration counter vectors, a compare of re^2 + im^2 against 4.0f, blend, packed add, ptest and conditional move instructions, and a jump back to .Label2. The listing is a code listing rather than a numeric table, so the headline content is the sequence of SIMD instructions such as movdqa, cmpps and ptest operating on xmm registers.",
+   "notes": "Footnote-style explanation under the listing: xmm4 holds four integer iteration counters; xmm5 holds the iteration step (four times zero or one integer values); xmm7 holds the result re^2 + im^2 of four consecutive pixels; xmm9 has all bits set; xmm10 holds four times 4.0f; edx0=0; other explanations see 2.3.",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Line",
+       "Code"
+      ]
+     ],
+     "rows": [
+      [
+       "1",
+       "movdqa xmm5,xmm14"
+      ],
+      [
+       "2",
+       "; xmm5 <- (1,1,1,1).U32, ; iteration step"
+      ],
+      [
+       "3",
+       "; iteration step"
+      ],
+      [
+       "4",
+       "movdqa xmm4,xmm15"
+      ],
+      [
+       "5",
+       "; xmm4 <- (0,0,0,0).U32,"
+      ],
+      [
+       "6",
+       "; iteration counter"
+      ],
+      [
+       "7",
+       "mov rcx,r9 ; ecx <- MAXITER"
+      ],
+      [
+       "8",
+       ""
+      ],
+      [
+       "9",
+       ".Label2:"
+      ],
+      [
+       "10",
+       ""
+      ],
+      [
+       "11",
+       "cmp ecx,0 ; maximum iterations"
+      ],
+      [
+       "12",
+       "; reached ?"
+      ],
+      [
+       "13",
+       "je .Label3 ; yes -> quit inner"
+      ],
+      [
+       "14",
+       "; loop"
+      ],
+      [
+       "15",
+       "dec ecx ; ecx--"
+      ],
+      [
+       "16",
+       ""
+      ],
+      [
+       "17",
+       "(...) ; eleven SIMD floating point"
+      ],
+      [
+       "18",
+       "; instructions to update"
+      ],
+      [
+       "19",
+       "; real and imaginary part"
+      ],
+      [
+       "20",
+       ""
+      ],
+      [
+       "21",
+       "cmpps xmm7,xmm10,2"
+      ],
+      [
+       "22",
+       "; (re^2 + im^2) <= 4.0f ?"
+      ],
+      [
+       "23",
+       "; xmm10 ="
+      ],
+      [
+       "24",
+       "; (4.0f,4.0f,4.0f,4.0f).F32"
+      ],
+      [
+       "25",
+       "pand xmm5,xmm7"
+      ],
+      [
+       "26",
+       "; blend iteration offset"
+      ],
+      [
+       "27",
+       "paddd xmm4,xmm5"
+      ],
+      [
+       "28",
+       "; step vector iteration"
+      ],
+      [
+       "29",
+       "; counter"
+      ],
+      [
+       "30",
+       "ptest xmm5,xmm9"
+      ],
+      [
+       "31",
+       "; ZF=1 if xmm5 &"
+      ],
+      [
+       "32",
+       "; xmm9 == (0,0,0,0).U32"
+      ],
+      [
+       "33",
+       "; xmm9 has all bits set"
+      ],
+      [
+       "34",
+       "cmovz ecx,edx"
+      ],
+      [
+       "35",
+       "; quit loop if ZF==1"
+      ],
+      [
+       "36",
+       "; (edx=0)"
+      ],
+      [
+       "37",
+       "jmp .Label2"
+      ],
+      [
+       "38",
+       ""
+      ],
+      [
+       "39",
+       ".Label3:"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  }
+ ],
+ "figure_summaries": []
+}

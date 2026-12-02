@@ -1,0 +1,62 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "lei2026",
+ "page": 10,
+ "seconds": 18.1,
+ "usage": {
+  "input": 7829,
+  "output": 3548,
+  "cost": 0.0025569,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "5.3 Software-induced Frequency Control is a Useful Lever Today",
+ "inventory": [
+  {
+   "label": "Algorithm 1",
+   "panel": "",
+   "kind": "image",
+   "caption": "Algorithm 1 Execution-Idle-Aware Frequency Control",
+   "bbox": [
+    0.087,
+    0.09,
+    0.477,
+    0.362
+   ],
+   "description": "Pseudocode for Algorithm 1, an execution-idle-aware GPU frequency controller that sets the GPU clock to a minimum frequency after sustained low activity. It reads sm, tensor, fp16, dram, pcie and nvlink counters and tests whether compute activity is below 0.05, memory activity below 0.05 and communication below 1 GB/s. The controller uses a threshold X, a cooldown Y, and clocks f_max and f_min, with a 3 s trigger threshold and a 5 s cooldown in the implementation described in the text.",
+   "notes": "Require line lists threshold X, cooldown Y, clocks f_max and f_min. Line numbers 1 to 17 are printed at the left margin. Symbols epsilon and t are the control interval and time.",
+   "charts": [],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 11",
+   "panel": "",
+   "kind": "chart_panel",
+   "caption": "Figure 11. Power over time under SM-only and SM+memory execution-idle-aware frequency control.",
+   "bbox": [
+    0.532,
+    0.088,
+    0.909,
+    0.249
+   ],
+   "description": "Line chart of GPU power in watts over time in seconds, comparing SM-only and SM plus memory execution-idle-aware frequency control. Power is shown from 0 to about 108 seconds with dotted Execution-idle level near 105 W and dash-dot Deep idle level near 35 W. The largest peak is about 285 W near 85 s, and both traces fall to roughly 35 W during deep idle.",
+   "notes": "Dotted red horizontal line labelled Execution-idle at about 105 W. Dash-dot dark line labelled Deep idle at about 35 W. Values are estimated from the geometry against the 0, 100, 200 and 300 W ticks; x-axis ticks are 0, 20, 40, 60, 80 and 100 s.",
+   "charts": [],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Algorithm 1",
+   "summary": "Algorithm 1 gives the pseudocode for the execution-idle-aware frequency controller, with threshold X, cooldown Y, and clocks f_max and f_min. The controller counts consecutive intervals where compute, memory and communication activity are all low, then lowers the GPU clock to f_min and restores f_max when activity resumes after the cooldown. Thresholds are unitless for compute and memory activity and in GB/s for communication."
+  },
+  {
+   "label": "Figure 11",
+   "summary": "Figure 11 plots GPU power in watts against time in seconds for SM-only and SM plus memory frequency control. The SM plus memory trace (dashed) falls to about 35 W during deep idle and spikes higher, to roughly 285 W near 85 s, while the SM-only trace (solid) stays closer to about 65 W during long low-power stretches. Both traces hover near the 105 W execution-idle level during active periods."
+  }
+ ]
+}

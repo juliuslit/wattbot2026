@@ -1,0 +1,144 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "fritze2021",
+ "page": 7,
+ "seconds": 11.0,
+ "usage": {
+  "input": 7828,
+  "output": 2060,
+  "cost": 0.0018128000000000003,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "2.5. The App",
+ "inventory": [
+  {
+   "label": "Fig. 3",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Figure 3: Activity diagram of the mechanism that should be executed every time before a call to the wrapper library is made. This diagram should be implemented in the app. For further explanation see 2.4.3.",
+   "bbox": [
+    0.163,
+    0.1,
+    0.844,
+    0.44
+   ],
+   "description": "The diagram is an activity diagram in the text-search sense of a flow of actions, showing the mechanism run before every call to the wrapper library, including acquiring the reader lock of RW lock 2, the mutex, the flag and GPU release. It has no numeric quantities; its units are not applicable. The loop is marked iterative, with a decision node asking Abort calculation? that branches to No (call method of wrapper library) or Yes (release GPU resources, then exit loop). The flow starts at a black initial node and ends at a bull's-eye final node after releasing the reader lock of RW lock 2.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Acquire Reader Lock of RW lock 2",
+     "status": ""
+    },
+    {
+     "name": "Call to wrapper library",
+     "status": ""
+    },
+    {
+     "name": "iterative",
+     "status": ""
+    },
+    {
+     "name": "Acquire Mutex 2",
+     "status": ""
+    },
+    {
+     "name": "Copy Flag",
+     "status": ""
+    },
+    {
+     "name": "Release Mutex 2",
+     "status": ""
+    },
+    {
+     "name": "Call method of wrapper library",
+     "status": ""
+    },
+    {
+     "name": "No",
+     "status": ""
+    },
+    {
+     "name": "Yes",
+     "status": ""
+    },
+    {
+     "name": "Release GPU resources",
+     "status": ""
+    },
+    {
+     "name": "Abort calculation?",
+     "status": ""
+    },
+    {
+     "name": "Exit loop",
+     "status": ""
+    },
+    {
+     "name": "Call to Wrapper library",
+     "status": ""
+    },
+    {
+     "name": "Release Reader Lock of RW lock 2",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 4",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Figure 4: Activity diagram of the method the locks the access to the wrapper library. For further explanations see 2.4.3.",
+   "bbox": [
+    0.203,
+    0.46,
+    0.782,
+    0.616
+   ],
+   "description": "The diagram is an activity diagram of the method that locks access to the wrapper library, with no numeric quantities or units. It shows the steps acquire mutex 2, set flag to 1, release mutex 2, acquire writer lock of RW lock 2, release writer lock of RW lock 2 and unload library. The sequence starts at a black initial node and ends at a bull's-eye final node after Unload library.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Acquire mutex 2",
+     "status": ""
+    },
+    {
+     "name": "Set flag to 1",
+     "status": ""
+    },
+    {
+     "name": "Release mutex 2",
+     "status": ""
+    },
+    {
+     "name": "Acquire writer lock of RW lock 2",
+     "status": ""
+    },
+    {
+     "name": "Release writer lock of RW lock 2",
+     "status": ""
+    },
+    {
+     "name": "Unload library",
+     "status": ""
+    }
+   ]
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Fig. 3",
+   "summary": "Figure 3 is a single activity diagram of the wrapper-library mechanism run before each call, with no numeric values or units. Its decision node Abort calculation? splits into a No branch that calls the wrapper method and a Yes branch that releases GPU resources and exits the loop. Both branches rejoin at the Call to Wrapper library step before the reader lock is released."
+  },
+  {
+   "label": "Fig. 4",
+   "summary": "Figure 4 is a single activity diagram of the method that locks access to the wrapper library, with no numeric values or units. It runs linearly from acquiring mutex 2 and setting the flag to 1, through acquiring and releasing the writer lock of RW lock 2, to unloading the library. It is the writer-side counterpart of the reader-side flow in Figure 3."
+  }
+ ]
+}

@@ -1,0 +1,312 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "sunny2021",
+ "page": 3,
+ "seconds": 20.8,
+ "usage": {
+  "input": 7830,
+  "output": 5125,
+  "cost": 0.0033455,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "IV. SONIC Hardware Accelerator Overview",
+ "inventory": [
+  {
+   "label": "Fig. 2",
+   "panel": "(a)",
+   "kind": "diagram",
+   "caption": "Fig. 2: (a) Convolution operation between kernel (weight) matrix and input feature map (activations). A patch of the input feature map is convolved with the kernel matrix at a time to generate an output feature map element (a patch and the corresponding output element are shown in red boxes). (b) Convolution operation unfurled into a vector-matrix-dot-product operation; avenues for compression are indicated by dotted-red outlines. (c) The result of the compression approach, with input feature map still exhibiting parameter sparsity.",
+   "bbox": [
+    0.16,
+    0.36,
+    0.82,
+    0.68
+   ],
+   "description": "This panel is a schematic of a convolution between a kernel (weight) matrix and an input feature map (activations) with its output feature map, drawn as stacked 2-D grids. Zero-valued entries show the sparsity in the activations and kernel. Two patches are highlighted in red, illustrating that one output element is computed from one input patch at a time.",
+   "notes": "Caption describes panels (a), (b) and (c) of the same figure; red boxes mark a patch and its output element.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Input feature map",
+     "status": ""
+    },
+    {
+     "name": "Kernel",
+     "status": ""
+    },
+    {
+     "name": "Output feature map",
+     "status": ""
+    },
+    {
+     "name": "(a)",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 2",
+   "panel": "(b)",
+   "kind": "diagram",
+   "caption": "Fig. 2: (a) Convolution operation between kernel (weight) matrix and input feature map (activations). A patch of the input feature map is convolved with the kernel matrix at a time to generate an output feature map element (a patch and the corresponding output element are shown in red boxes). (b) Convolution operation unfurled into a vector-matrix-dot-product operation; avenues for compression are indicated by dotted-red outlines. (c) The result of the compression approach, with input feature map still exhibiting parameter sparsity.",
+   "bbox": [
+    0.16,
+    0.47,
+    0.82,
+    0.68
+   ],
+   "description": "This panel shows the convolution unfurled into a vector-matrix-dot-product operation, with the input activation matrix multiplied by a kernel weight column of W values and producing an output column O. Zero entries in the activation matrix and kernel are visible. Dotted red outlines mark the avenues for compression of the matrix and vector.",
+   "notes": "Dotted-red outlines indicate avenues for compression. Ellipsis symbols mark continuation of the vectors.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "(b)",
+     "status": ""
+    },
+    {
+     "name": "W1,1",
+     "status": ""
+    },
+    {
+     "name": "W2,2",
+     "status": ""
+    },
+    {
+     "name": "O1,1",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 2",
+   "panel": "(c)",
+   "kind": "diagram",
+   "caption": "Fig. 2: (a) Convolution operation between kernel (weight) matrix and input feature map (activations). A patch of the input feature map is convolved with the kernel matrix at a time to generate an output feature map element (a patch and the corresponding output element are shown in red boxes). (b) Convolution operation unfurled into a vector-matrix-dot-product operation; avenues for compression are indicated by dotted-red outlines. (c) The result of the compression approach, with input feature map still exhibiting parameter sparsity.",
+   "bbox": [
+    0.16,
+    0.47,
+    0.82,
+    0.68
+   ],
+   "description": "This panel shows the result of the compression approach, where the input feature map vector still contains zeros, so parameter sparsity remains. The compressed activation matrix is multiplied by a compressed kernel vector to produce the output column O. Values are symbolic labels such as A and W with indexed subscripts rather than numbers.",
+   "notes": "Ellipsis symbols mark continuation of the vectors.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "(c)",
+     "status": ""
+    },
+    {
+     "name": "W1,1",
+     "status": ""
+    },
+    {
+     "name": "W2,2",
+     "status": ""
+    },
+    {
+     "name": "O1,1",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 3",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Fig. 3: An overview of the SONIC architecture, with N CONV layer-specific VDUs and K FC layer-specific VDUs.",
+   "bbox": [
+    0.54,
+    0.15,
+    0.88,
+    0.33
+   ],
+   "description": "This block diagram gives an overview of the SONIC accelerator, showing the off-chip main memory path through DRAM interface, parameter fetch and compression, and vector decomposition and mapping into the sparse and dense parameter buffers. These feed an optical processing core containing N CONV layer-specific VDUs and K FC layer-specific VDUs, followed by optical summation and an ADC array. Post processing returns the results to the memory path.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Post Processing",
+     "status": ""
+    },
+    {
+     "name": "Dense Parameter Buffer",
+     "status": ""
+    },
+    {
+     "name": "Vector Decomposition and Mapping",
+     "status": ""
+    },
+    {
+     "name": "Parameter Fetch and Compression",
+     "status": ""
+    },
+    {
+     "name": "DRAM Interface",
+     "status": ""
+    },
+    {
+     "name": "Sparse Parameter Buffer",
+     "status": ""
+    },
+    {
+     "name": "CONV VDU #1",
+     "status": ""
+    },
+    {
+     "name": "CONV VDU #N",
+     "status": ""
+    },
+    {
+     "name": "FC VDU #1",
+     "status": ""
+    },
+    {
+     "name": "FC VDU #K",
+     "status": ""
+    },
+    {
+     "name": "ADC Array",
+     "status": ""
+    },
+    {
+     "name": "Optical Summation",
+     "status": ""
+    },
+    {
+     "name": "Off-Chip Main Memory",
+     "status": ""
+    },
+    {
+     "name": "Optical Processing Core",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 4",
+   "panel": "(a)",
+   "kind": "diagram",
+   "caption": "Fig. 4: (a) An all-pass microring resonator (MR) filter (R is the radius of the MR and determines the resonant wavelength). (b) An MR bank where multiple MR filters, each sensitive to a particular wavelength, are arranged to perform vector-matrix multiplication.",
+   "bbox": [
+    0.6,
+    0.455,
+    0.82,
+    0.73
+   ],
+   "description": "This diagram shows an all-pass microring resonator filter, with a tunable ring of radius R coupled to a waveguide, transforming an input optical signal into an output signal of reduced amplitude. The dotted output curve shows the signal before tuning and the solid curve after tuning. The figure has no numeric values; it is a schematic of the tuning mechanism.",
+   "notes": "R is the radius of the MR and determines the resonant wavelength.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Tunable MR",
+     "status": ""
+    },
+    {
+     "name": "Input signal",
+     "status": ""
+    },
+    {
+     "name": "Output signal",
+     "status": ""
+    },
+    {
+     "name": "R",
+     "status": ""
+    },
+    {
+     "name": "Waveguide",
+     "status": ""
+    },
+    {
+     "name": "(a)",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 4",
+   "panel": "(b)",
+   "kind": "diagram",
+   "caption": "Fig. 4: (a) An all-pass microring resonator (MR) filter (R is the radius of the MR and determines the resonant wavelength). (b) An MR bank where multiple MR filters, each sensitive to a particular wavelength, are arranged to perform vector-matrix multiplication.",
+   "bbox": [
+    0.52,
+    0.56,
+    0.88,
+    0.73
+   ],
+   "description": "This diagram shows a tunable MR bank in which three microring filters, labelled \u03bbMR1, \u03bbMR2 and \u03bbMR3 with weights W1, W2 and W3, sit on one waveguide to imprint parameters on a WDM input signal. Input WDM signal wavelengths are shown in green, yellow and orange, and the output WDM signal shows the imprinted reduced amplitudes. The figure has no numeric values.",
+   "notes": "Dotted curves in the output show the signal before imprinting; solid curves show it after imprinting.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Input WDM signal",
+     "status": ""
+    },
+    {
+     "name": "W1",
+     "status": ""
+    },
+    {
+     "name": "W2",
+     "status": ""
+    },
+    {
+     "name": "W3",
+     "status": ""
+    },
+    {
+     "name": "\u03bbMR1",
+     "status": ""
+    },
+    {
+     "name": "\u03bbMR2",
+     "status": ""
+    },
+    {
+     "name": "\u03bbMR3",
+     "status": ""
+    },
+    {
+     "name": "Waveguide",
+     "status": ""
+    },
+    {
+     "name": "Tunable MR bank",
+     "status": ""
+    },
+    {
+     "name": "Output WDM signal with parameters imprinted",
+     "status": ""
+    },
+    {
+     "name": "(b)",
+     "status": ""
+    }
+   ]
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Fig. 2",
+   "summary": "Fig. 2 illustrates how a convolution is unrolled into vector-dot-product operations and then compressed, with panels (a) the convolution of kernel and input feature map, (b) the unfurled vector-matrix form with dotted-red compression avenues, and (c) the compressed result that still has parameter sparsity. The values are symbolic activation and weight entries rather than numeric quantities. The panels differ only in the stage of the transformation shown."
+  },
+  {
+   "label": "Fig. 3",
+   "summary": "Fig. 3 is a block diagram of the SONIC architecture, with no numeric values. It shows the path from off-chip main memory through parameter fetch, sparse and dense buffers, N CONV VDUs and K FC VDUs in the optical processing core, to optical summation and ADC arrays. The number of CONV and FC VDUs is set by N and K."
+  },
+  {
+   "label": "Fig. 4",
+   "summary": "Fig. 4 shows a microring resonator filter in panel (a) and a tunable MR bank with three rings in panel (b). Panel (a) illustrates how tuning reduces the output wavelength amplitude, while panel (b) shows three wavelengths imprinted with weights W1 to W3. Neither panel carries numeric values; amplitudes are relative and drawn schematically."
+  }
+ ]
+}

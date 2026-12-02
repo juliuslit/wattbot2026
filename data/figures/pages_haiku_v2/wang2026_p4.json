@@ -1,0 +1,266 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "wang2026",
+ "page": 4,
+ "seconds": 17.6,
+ "usage": {
+  "input": 7829,
+  "output": 4172,
+  "cost": 0.0028689,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "3.2 Low Bandwidth Utilization",
+ "inventory": [
+  {
+   "label": "Fig. 4",
+   "panel": "(a) Accessing one weight",
+   "kind": "diagram",
+   "caption": "Figure 4. Low bandwidth utilization of accessing weights in HBF. (a) Accessing one weight. (b) Accessing multiple weights.",
+   "bbox": [
+    0.515,
+    0.089,
+    0.906,
+    0.14
+   ],
+   "description": "This diagram shows how one weight tensor is laid out across HBF planes as a hyper page, with the quantity shown being page occupancy per plane. It compares Plane-0, Plane-1, Plane-3071, Plane-3072 and Plane-4915, each holding one page, for a single weight in HBF. The printed note says a weight tensor only occupies 2/3 of a hyper page, so the rest of the hyper page sits unused.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "(a)",
+     "status": ""
+    },
+    {
+     "name": "Plane-0",
+     "status": ""
+    },
+    {
+     "name": "Plane-1",
+     "status": ""
+    },
+    {
+     "name": "Plane-3071",
+     "status": ""
+    },
+    {
+     "name": "Plane-3072",
+     "status": ""
+    },
+    {
+     "name": "Plane-4915",
+     "status": ""
+    },
+    {
+     "name": "Page",
+     "status": ""
+    },
+    {
+     "name": "...",
+     "status": ""
+    },
+    {
+     "name": "Hyper Page",
+     "status": ""
+    },
+    {
+     "name": "A weight tensor only occupies 2/3 of a hyper page",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 4",
+   "panel": "(b) Accessing multiple weights",
+   "kind": "diagram",
+   "caption": "Figure 4. Low bandwidth utilization of accessing weights in HBF. (a) Accessing one weight. (b) Accessing multiple weights.",
+   "bbox": [
+    0.515,
+    0.142,
+    0.906,
+    0.262
+   ],
+   "description": "This diagram compares two weight-placement layouts across HBF planes for accessing multiple weights, with the quantity shown being plane load per hyper page. Case 1 (circled 1) follows source-code declaration order, where weight D sits between A and B and gives a maximum plane load of 3. Case 2 (circled 2) reorders weights by execution order, giving a maximum plane load of 2, which is one third lower.",
+   "notes": "Case 1 is labelled with circled 1 and case 2 with circled 2. Printed text says D was declared between A and B. Hatched cells mark wrapped portions of weights and Unused marks an empty slot.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "(b)",
+     "status": ""
+    },
+    {
+     "name": "D was declared between A and B",
+     "status": ""
+    },
+    {
+     "name": "Plane",
+     "status": ""
+    },
+    {
+     "name": "Weight-A",
+     "status": ""
+    },
+    {
+     "name": "Wei-",
+     "status": ""
+    },
+    {
+     "name": "ght-D",
+     "status": ""
+    },
+    {
+     "name": "Weight-B",
+     "status": ""
+    },
+    {
+     "name": "Weight-C",
+     "status": ""
+    },
+    {
+     "name": "Unused",
+     "status": ""
+    },
+    {
+     "name": "Hyper Page",
+     "status": ""
+    },
+    {
+     "name": "1",
+     "status": ""
+    },
+    {
+     "name": "2",
+     "status": ""
+    },
+    {
+     "name": "ght-B",
+     "status": ""
+    },
+    {
+     "name": "Weight-C",
+     "status": ""
+    },
+    {
+     "name": "Wei-",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 5",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Figure 5. Imbalance of accessing KV cache in HBF.",
+   "bbox": [
+    0.515,
+    0.284,
+    0.906,
+    0.378
+   ],
+   "description": "This diagram shows how KV cache blocks of four requests are distributed across four HBF planes at one inference step, with the quantity shown being KV block placement per plane. It compares Req-1 through Req-4 by their numbered KV blocks, with Plane-0 to Plane-3 each holding several blocks. The headline point is that Req-1 and Req-3 conflict on Plane-0 when loaded together, and that Req-2 has five blocks while Req-1 and Req-3 each have one on the first plane.",
+   "notes": "For clarity, only 4 planes are shown. The arrows and the Next Inference Step column show how the layout moves to the following step.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Req-1 #1",
+     "status": ""
+    },
+    {
+     "name": "The 1st KV block of request-1",
+     "status": ""
+    },
+    {
+     "name": "For clarity, only 4 planes are shown",
+     "status": ""
+    },
+    {
+     "name": "Loading #1 of Req-1 and Req-3 encounters plane conflict",
+     "status": ""
+    },
+    {
+     "name": "Plane-0",
+     "status": ""
+    },
+    {
+     "name": "Plane-1",
+     "status": ""
+    },
+    {
+     "name": "Plane-2",
+     "status": ""
+    },
+    {
+     "name": "Plane-3",
+     "status": ""
+    },
+    {
+     "name": "Req-1 #1",
+     "status": ""
+    },
+    {
+     "name": "Req-1 #2",
+     "status": ""
+    },
+    {
+     "name": "Req-1 #3",
+     "status": ""
+    },
+    {
+     "name": "Req-2 #1",
+     "status": ""
+    },
+    {
+     "name": "Req-2 #2",
+     "status": ""
+    },
+    {
+     "name": "Req-2 #3",
+     "status": ""
+    },
+    {
+     "name": "Req-2 #4",
+     "status": ""
+    },
+    {
+     "name": "Req-2 #5",
+     "status": ""
+    },
+    {
+     "name": "Req-3 #1",
+     "status": ""
+    },
+    {
+     "name": "Req-4 #1",
+     "status": ""
+    },
+    {
+     "name": "Req-4 #2",
+     "status": ""
+    },
+    {
+     "name": "Req-4 #3",
+     "status": ""
+    },
+    {
+     "name": "Next Inference Step",
+     "status": ""
+    }
+   ]
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Fig. 4",
+   "summary": "Figure 4 shows, in panel (a), that a single weight tensor occupies only 2/3 of a hyper page across HBF planes, so reading one weight leaves planes idle. Panel (b) compares two weight layouts for multiple weights, with plane load counted in pages per plane: the declaration-order layout reaches a maximum plane load of 3 while the execution-order layout reaches 2. The reorder therefore cuts the maximum plane load by 33 percent."
+  },
+  {
+   "label": "Fig. 5",
+   "summary": "Figure 5 is a single diagram, not a chart, showing KV cache blocks of Req-1 to Req-4 across four planes in HBF, with block counts given as numbered blocks rather than a unit. It shows that when Req-1 and Req-3 are loaded together they conflict on Plane-0, and that the layout changes in the next inference step. The text cites a maximum plane load of 3 against an average of 2, a 33 percent bandwidth loss."
+  }
+ ]
+}

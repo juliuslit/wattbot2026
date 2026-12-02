@@ -1,0 +1,524 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "husom2024",
+ "page": 3,
+ "seconds": 28.1,
+ "usage": {
+  "input": 7460,
+  "output": 7189,
+  "cost": 0.0043405,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "",
+ "inventory": [
+  {
+   "label": "Fig. 1",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Fig. 1: Overview of the MELODI framework.",
+   "bbox": [
+    0.087,
+    0.044,
+    0.438,
+    0.286
+   ],
+   "description": "This diagram shows the MELODI framework, with a prompt dataset feeding an LLM API client that queries an Ollama LLM, and energy monitoring by scaphandre (CPU) and nvidia-smi (GPU) producing energy metrics stored in an energy consumption dataset. It is the overview of the pipeline in which energy is reported in kilowatt-hours and power in watts. Numbered steps 1, 2 and 3 mark prompt retrieval, monitoring with energy totals per prompt, and iteration over all prompts to store prompt, response and energy metrics.",
+   "notes": "Numbered circles 1, 2 and 3 mark the three steps explained beside the diagram.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "MELODI",
+     "status": ""
+    },
+    {
+     "name": "LLM (Ollama)",
+     "status": ""
+    },
+    {
+     "name": "scaphandre",
+     "status": ""
+    },
+    {
+     "name": "CPU",
+     "status": ""
+    },
+    {
+     "name": "nvidia-smi",
+     "status": ""
+    },
+    {
+     "name": "GPU",
+     "status": ""
+    },
+    {
+     "name": "Energy metrics",
+     "status": ""
+    },
+    {
+     "name": "LLM API Client",
+     "status": ""
+    },
+    {
+     "name": "Prompt",
+     "status": ""
+    },
+    {
+     "name": "Response",
+     "status": ""
+    },
+    {
+     "name": "Data sample",
+     "status": ""
+    },
+    {
+     "name": "Prompt dataset",
+     "status": ""
+    },
+    {
+     "name": "Energy consumption dataset",
+     "status": ""
+    },
+    {
+     "name": "1",
+     "status": ""
+    },
+    {
+     "name": "2",
+     "status": ""
+    },
+    {
+     "name": "3",
+     "status": ""
+    },
+    {
+     "name": "Prompts are pulled from a dataset, and MELODI queries the deployed LLM through an API client.",
+     "status": ""
+    },
+    {
+     "name": "Monitoring tools (scaphandre and nvidia-smi) are used to track the power usage, and MELODI computes the total energy consumption per prompt.",
+     "status": ""
+    },
+    {
+     "name": "MELODI iterates through all prompts from the input dataset and stores the prompt, response, and energy metrics.",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 2",
+   "panel": "(a)",
+   "kind": "chart_panel",
+   "caption": "(a) Power draw during inference (M0 = M1 = 0 and R0 = R1 = 0).",
+   "bbox": [
+    0.708,
+    0.2,
+    0.956,
+    0.335
+   ],
+   "description": "This chart plots power draw in watts against time in seconds during one prompt inference with no monitoring buffer (M0 = M1 = 0), for the LLM service on CPU and on GPU. The GPU power rises from about 30 W to a peak near 72 W around 7.1 s, while the CPU series appears only as a short bar at 0 W near 7.6 to 7.9 s. Nvidia-smi fails to capture the start of the inference, so the GPU trace begins late and ends abruptly.",
+   "notes": "Thick semi-transparent lines indicate active monitoring intervals; solid line with dots shows data points recorded by MELODI. Blank cells are times with no recorded point for that series.",
+   "charts": [
+    {
+     "chart_type": "line chart with monitoring intervals",
+     "x_axis": {
+      "name": "Time",
+      "unit": "s",
+      "range": "6.45 to 7.9"
+     },
+     "y_axis": {
+      "name": "Power consumption",
+      "unit": "W",
+      "range": "0 to 75"
+     },
+     "categories": [
+      "6.50",
+      "6.75",
+      "7.00",
+      "7.25",
+      "7.50",
+      "7.75"
+     ],
+     "series": [
+      "LLM service (CPU)",
+      "LLM service (GPU)"
+     ],
+     "grid": [
+      {
+       "series": "LLM service (CPU)",
+       "category": "6.50",
+       "value": "",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (CPU)",
+       "category": "6.75",
+       "value": "",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (CPU)",
+       "category": "7.00",
+       "value": "",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (CPU)",
+       "category": "7.25",
+       "value": "",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (CPU)",
+       "category": "7.50",
+       "value": "",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (CPU)",
+       "category": "7.75",
+       "value": "0",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (GPU)",
+       "category": "6.50",
+       "value": "30",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (GPU)",
+       "category": "6.75",
+       "value": "31",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (GPU)",
+       "category": "7.00",
+       "value": "65",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (GPU)",
+       "category": "7.25",
+       "value": "",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (GPU)",
+       "category": "7.50",
+       "value": "",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (GPU)",
+       "category": "7.75",
+       "value": "",
+       "unit": "W",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 2",
+   "panel": "(b)",
+   "kind": "chart_panel",
+   "caption": "(b) Power draw during inference (M0 = M1 = 0.5 seconds and R0 = R1 = 0).",
+   "bbox": [
+    0.708,
+    0.339,
+    0.956,
+    0.484
+   ],
+   "description": "This chart plots power draw in watts against time in seconds during one prompt inference with a 0.5-second monitoring buffer before and after (M0 = M1 = 0.5 s, R0 = R1 = 0), for the LLM service on CPU and on GPU. The GPU power stays near 30 W, rises to about 54 W around 9.2 s, peaks near 72 W around 9.4 s, and falls to about 36 W by 9.7 s. The CPU series is a bar at 0 W from about 8.75 to 9.75 s.",
+   "notes": "Thick semi-transparent lines indicate active monitoring intervals; solid line with dots shows data points recorded by MELODI. Blank cells are times with no recorded point for that series.",
+   "charts": [
+    {
+     "chart_type": "line chart with monitoring intervals",
+     "x_axis": {
+      "name": "Time",
+      "unit": "s",
+      "range": "8.4 to 9.8"
+     },
+     "y_axis": {
+      "name": "Power consumption",
+      "unit": "W",
+      "range": "0 to 75"
+     },
+     "categories": [
+      "8.50",
+      "8.75",
+      "9.00",
+      "9.25",
+      "9.50",
+      "9.75"
+     ],
+     "series": [
+      "LLM service (CPU)",
+      "LLM service (GPU)"
+     ],
+     "grid": [
+      {
+       "series": "LLM service (CPU)",
+       "category": "8.50",
+       "value": "",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (CPU)",
+       "category": "8.75",
+       "value": "0",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (CPU)",
+       "category": "9.00",
+       "value": "0",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (CPU)",
+       "category": "9.25",
+       "value": "0",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (CPU)",
+       "category": "9.50",
+       "value": "0",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (CPU)",
+       "category": "9.75",
+       "value": "0",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (GPU)",
+       "category": "8.50",
+       "value": "30",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (GPU)",
+       "category": "8.75",
+       "value": "30",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (GPU)",
+       "category": "9.00",
+       "value": "30",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (GPU)",
+       "category": "9.25",
+       "value": "54",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (GPU)",
+       "category": "9.50",
+       "value": "42",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (GPU)",
+       "category": "9.75",
+       "value": "36",
+       "unit": "W",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 2",
+   "panel": "(c)",
+   "kind": "chart_panel",
+   "caption": "(c) Power draw during inference (M0 = M1 = 0.5 seconds, and R0 = 0 and R1 = 0.2 seconds).",
+   "bbox": [
+    0.708,
+    0.488,
+    0.956,
+    0.635
+   ],
+   "description": "This chart plots power draw in watts against time in seconds during one prompt inference with a 0.5-second monitoring buffer before and a 0.2-second buffer after the inference (R1 = 0.2 s), for the LLM service on CPU and on GPU. The GPU power holds near 31 W, rises to about 56 W around 1.25 s, peaks near 80 W around 1.4 s, and drops to about 37 W by 1.6 s. The CPU series is a bar at 0 W from about 0.7 to 1.6 s.",
+   "notes": "Thick semi-transparent lines indicate active monitoring intervals; solid line with dots shows data points recorded by MELODI. Blank cells are times with no recorded point for that series.",
+   "charts": [
+    {
+     "chart_type": "line chart with monitoring intervals",
+     "x_axis": {
+      "name": "Time",
+      "unit": "s",
+      "range": "0.25 to 1.8"
+     },
+     "y_axis": {
+      "name": "Power consumption",
+      "unit": "W",
+      "range": "0 to 80"
+     },
+     "categories": [
+      "0.25",
+      "0.50",
+      "0.75",
+      "1.00",
+      "1.25",
+      "1.50",
+      "1.75"
+     ],
+     "series": [
+      "LLM service (CPU)",
+      "LLM service (GPU)"
+     ],
+     "grid": [
+      {
+       "series": "LLM service (CPU)",
+       "category": "0.25",
+       "value": "",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (CPU)",
+       "category": "0.50",
+       "value": "",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (CPU)",
+       "category": "0.75",
+       "value": "0",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (CPU)",
+       "category": "1.00",
+       "value": "0",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (CPU)",
+       "category": "1.25",
+       "value": "0",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (CPU)",
+       "category": "1.50",
+       "value": "0",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (CPU)",
+       "category": "1.75",
+       "value": "",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (GPU)",
+       "category": "0.25",
+       "value": "30",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (GPU)",
+       "category": "0.50",
+       "value": "31",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (GPU)",
+       "category": "0.75",
+       "value": "31",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (GPU)",
+       "category": "1.00",
+       "value": "31",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (GPU)",
+       "category": "1.25",
+       "value": "56",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (GPU)",
+       "category": "1.50",
+       "value": "74",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "LLM service (GPU)",
+       "category": "1.75",
+       "value": "38",
+       "unit": "W",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Fig. 1",
+   "summary": "Fig. 1 is a diagram of the MELODI framework with no numeric values, showing prompts flowing from a prompt dataset through an LLM API client to an Ollama LLM. Monitoring by scaphandre (CPU) and nvidia-smi (GPU) feeds energy metrics that are stored in an energy consumption dataset. Its three numbered steps describe prompt retrieval, monitoring and energy totals per prompt, and iteration over all prompts."
+  },
+  {
+   "label": "Fig. 2",
+   "summary": "Fig. 2 plots power draw in watts against time in seconds for three buffer settings, with the LLM service on CPU and GPU. Panel (a), with no buffer, shows the GPU trace rising from about 30 W to about 72 W and ending early, while panel (b), with a 0.5-second buffer, peaks near 72 W around 9.4 s. Panel (c), with 0.5 s before and 0.2 s after, reaches the highest GPU peak of about 80 W near 1.4 s, and the CPU is shown at 0 W in all panels."
+  }
+ ]
+}

@@ -1,0 +1,356 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "crop",
+ "dpi": 300,
+ "doc": "qiu2021",
+ "page": 12,
+ "idx": 0,
+ "item": "Table 1",
+ "panel": "",
+ "kind": "table",
+ "bbox_page": [
+  0.15,
+  0.11,
+  0.85,
+  0.8
+ ],
+ "crop_rect": [
+  79.6,
+  77.1,
+  530.2,
+  643.6
+ ],
+ "crop_png": "data/figures/crops/haiku_v2/qiu2021_p12_i0_table1.png",
+ "seconds": 19.0,
+ "usage": {
+  "input": 7492,
+  "output": 4561,
+  "cost": 0.0030296999999999998,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "read": {
+  "label": "Table 1",
+  "panel": "",
+  "kind": "table",
+  "caption": "Table 1: Energy consumption of centralized training using GPUs against FL settings where each client trains on a small dataset partition using low-power GPU-enabled edge devices. For FL rows, each strategy reports the lowest total energy among 1 and 5 local epochs for non-IID partitions. For centralized setting, one \u201cLocal Epoch\u201d is one standard epoch using the entire dataset and, \u201cPower Usage\u201d is reported as GPU+CPU. The \u201cTime\u201d column reports the total training time required, which is calculated by multiplying the \u201cTime per Epoch\u201d and the \u201cNumber of Rounds\u201d. For FL rows, the \u201cTotal Energy\u201d is obtained by multiplying the \u201cEnergy per Device\u201d by the number of clients participating in each round. Despite edge devices consuming an order of magnitude less power, the total energy required for FL is often greater (but of the same order of magnitude) than centralized training. For Speech Commands, a very lightweight workload, FL can reach the target accuracy while requiring little energy. For datasets with variable amount of data per client (e.g. FEMNIST, CV Italian), we report the time taken to train a client that contains the average data samples observed in the whole dataset.",
+  "bbox": [
+   0.041,
+   0.021,
+   0.952,
+   0.977
+  ],
+  "description": "This table reports the energy cost in watts, seconds and watt-hours (Wh) of centralized GPU training versus federated learning (FL) on low-power edge devices, for five datasets: CIFAR10, ImageNet, FEMNIST, Speech Commands and CV Italian. Centralized V100 rows are compared with FedAVG and FedAdam rows run on TX2 and NX devices, with the costs to reach threshold accuracy given as Num. Rounds, Time(s), Energy per device (Wh) and Total Energy (Wh). The largest total energy is FedAdam on ImageNet with TX2 at 5,049 Wh, while the smallest is FEMNIST FedADAM on NX at 0.2 Wh; centralized ImageNet training needs 971 Wh against 2,494 to 5,049 Wh for FL. Speech Commands FedAdam on NX reaches the target at 3.8 Wh, below its centralized baseline of 10.7 Wh.",
+  "notes": "Header \u201cCosts to Reach Threshold Accuracy\u201d spans the Num. Rounds, Time(s), Energy per device and Total Energy columns. Bold values mark the lowest total energy per dataset. Centralized Power Usage is GPU+CPU in W. Merged cells (Local Epochs, Num. Rounds, dataset and strategy names) are printed once and left blank in the second device row. Each FL strategy row lists TX2 above NX.",
+  "charts": [],
+  "tables": [
+   {
+    "header": [
+     [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "Costs to Reach Threshold Accuracy",
+      "",
+      "",
+      ""
+     ],
+     [
+      "Dataset",
+      "Training Strategy",
+      "HW",
+      "Power Usage (W)",
+      "Local Epochs",
+      "Time per Epoch(s)",
+      "Num. Rounds",
+      "Time(s)",
+      "Energy per device (Wh)",
+      "Total Energy (Wh)"
+     ]
+    ],
+    "rows": [
+     [
+      "CIFAR10",
+      "Centralized",
+      "V100",
+      "160+42",
+      "1",
+      "24",
+      "2",
+      "48",
+      "2.7",
+      "2.7"
+     ],
+     [
+      "",
+      "FedAVG",
+      "TX2",
+      "4.7",
+      "5",
+      "0.8",
+      "580",
+      "2320",
+      "3.03",
+      "30.3"
+     ],
+     [
+      "",
+      "FedAVG",
+      "NX",
+      "6.3",
+      "",
+      "0.6",
+      "",
+      "1740",
+      "3.05",
+      "30.5"
+     ],
+     [
+      "",
+      "FedAdam",
+      "TX2",
+      "4.7",
+      "1",
+      "0.8",
+      "1800",
+      "1440",
+      "1.88",
+      "18.8"
+     ],
+     [
+      "",
+      "FedAdam",
+      "NX",
+      "6.3",
+      "",
+      "0.6",
+      "",
+      "1080",
+      "1.89",
+      "18.9"
+     ],
+     [
+      "ImageNet",
+      "Centralized",
+      "V100",
+      "220+84",
+      "1",
+      "1,440",
+      "8",
+      "11,520",
+      "973",
+      "971"
+     ],
+     [
+      "",
+      "FedAVG",
+      "TX2",
+      "6.5",
+      "1",
+      "474",
+      "339",
+      "160,686",
+      "290",
+      "2,901"
+     ],
+     [
+      "",
+      "FedAVG",
+      "NX",
+      "9.7",
+      "",
+      "273",
+      "",
+      "92,547",
+      "249",
+      "2,494"
+     ],
+     [
+      "",
+      "FedAdam",
+      "TX2",
+      "6.5",
+      "1",
+      "474",
+      "590",
+      "279,660",
+      "504",
+      "5,049"
+     ],
+     [
+      "",
+      "FedAdam",
+      "NX",
+      "9.7",
+      "",
+      "273",
+      "",
+      "161,070",
+      "434",
+      "4,340"
+     ],
+     [
+      "FEMNIST",
+      "Centralized",
+      "V100",
+      "96+20",
+      "1",
+      "19",
+      "1",
+      "19",
+      "0.6",
+      "0.6"
+     ],
+     [
+      "",
+      "FedAVG",
+      "TX2",
+      "2.4",
+      "1",
+      "0.24",
+      "205",
+      "29",
+      "0.03",
+      "1.1"
+     ],
+     [
+      "",
+      "FedAVG",
+      "NX",
+      "2.7",
+      "",
+      "0.15",
+      "",
+      "18",
+      "0.02",
+      "0.8"
+     ],
+     [
+      "",
+      "FedADAM",
+      "TX2",
+      "2.4",
+      "1",
+      "0.24",
+      "60",
+      "14",
+      "0.01",
+      "0.3"
+     ],
+     [
+      "",
+      "FedADAM",
+      "NX",
+      "2.7",
+      "",
+      "0.15",
+      "",
+      "9",
+      "0.007",
+      "0.2"
+     ],
+     [
+      "Speech Commands",
+      "Centralized",
+      "V100",
+      "68+56",
+      "1",
+      "52",
+      "6",
+      "312",
+      "10.7",
+      "10.7"
+     ],
+     [
+      "",
+      "FedAVG",
+      "TX2",
+      "5.7",
+      "5",
+      "1.6",
+      "140",
+      "1,120",
+      "1.8",
+      "17.7"
+     ],
+     [
+      "",
+      "FedAVG",
+      "NX",
+      "7.9",
+      "",
+      "0.9",
+      "",
+      "630",
+      "1.4",
+      "13.8"
+     ],
+     [
+      "",
+      "FedAdam",
+      "TX2",
+      "5.7",
+      "1",
+      "1.6",
+      "193",
+      "309",
+      "0.5",
+      "4.9"
+     ],
+     [
+      "",
+      "FedAdam",
+      "NX",
+      "7.9",
+      "",
+      "0.9",
+      "",
+      "174",
+      "0.4",
+      "3.8"
+     ],
+     [
+      "CV Italian",
+      "Centralized",
+      "V100",
+      "170 + 48",
+      "1",
+      "509",
+      "10",
+      "5090",
+      "308.2",
+      "308"
+     ],
+     [
+      "",
+      "FedAVG",
+      "TX2",
+      "6.7",
+      "5",
+      "76",
+      "50",
+      "19,000",
+      "35.4",
+      "354"
+     ],
+     [
+      "",
+      "FedAVG",
+      "NX",
+      "9.8",
+      "",
+      "48",
+      "",
+      "12,000",
+      "32.7",
+      "327"
+     ]
+    ]
+   }
+  ],
+  "labels": []
+ }
+}

@@ -1,0 +1,148 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "dutt2025",
+ "page": 15,
+ "seconds": 15.8,
+ "usage": {
+  "input": 7830,
+  "output": 2389,
+  "cost": 0.0019775,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "G NVML as a proxy for total energy",
+ "inventory": [
+  {
+   "label": "Table 5",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 5: Module-level MAPE. PIE-P energy prediction across components in 2-GPU and 4-GPU settings.",
+   "bbox": [
+    0.508,
+    0.497,
+    0.82,
+    0.637
+   ],
+   "description": "This table reports the module-level energy prediction MAPE in percent for PIE-P on Vicuna, split into 2 GPUs and 4 GPUs configurations. It compares five modules: Self-Attention, MLP, AllReduce, LayerNorm/RMSNorm and LLMEmbedding. The largest error is for AllReduce at 17.3% (2 GPUs) and 19.4% (4 GPUs), while the smallest is MLP at 6.6% for 2 GPUs and LayerNorm/RMSNorm at 6.4% for 2 GPUs.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Module",
+       "2 GPUs",
+       "4 GPUs"
+      ]
+     ],
+     "rows": [
+      [
+       "Self-Attention",
+       "8.8%",
+       "11.4%"
+      ],
+      [
+       "MLP",
+       "6.6%",
+       "9.5%"
+      ],
+      [
+       "AllReduce",
+       "17.3%",
+       "19.4%"
+      ],
+      [
+       "LayerNorm/RMSNorm",
+       "6.4%",
+       "7.3%"
+      ],
+      [
+       "LLMEmbedding",
+       "9.9%",
+       "9.6%"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Table 6",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 6: MAPE when using NVML-reported GPU energy as a proxy for total system energy. This approach produces substantially higher errors compared to PIE-P.",
+   "bbox": [
+    0.51,
+    0.718,
+    0.819,
+    0.876
+   ],
+   "description": "This table gives the MAPE in percent when NVIDIA Management Library (NVML) reported GPU-only energy is used to predict total system energy for Vicuna, Llama, Mistral and Qwen models. Two side-by-side columns list the model name and its MAPE, covering sizes from 7B to 70B parameters. Vicuna and Llama models range from 28.5% (Llama 70B) to 33.4% (Vicuna 7B), while Mistral models reach 39.0% to 44.2% and Qwen 38.0% to 42.4%, with Mistral 8B at the highest value of 44.2%.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Model",
+       "MAPE",
+       "Model",
+       "MAPE"
+      ]
+     ],
+     "rows": [
+      [
+       "Vicuna 7B",
+       "33.4%",
+       "Llama 7B",
+       "31.1%"
+      ],
+      [
+       "Vicuna 13B",
+       "31.4%",
+       "Llama 13B",
+       "31.3%"
+      ],
+      [
+       "Vicuna 33B",
+       "29.8%",
+       "Llama 70B",
+       "28.5%"
+      ],
+      [
+       "Mistral 8B",
+       "44.2%",
+       "Qwen 8B",
+       "42.4%"
+      ],
+      [
+       "Mistral 24B",
+       "40.3%",
+       "Qwen 14B",
+       "38.0%"
+      ],
+      [
+       "Mistral 48B",
+       "39.0%",
+       "Qwen 32B",
+       "38.3%"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Table 5",
+   "summary": "Table 5 lists module-level energy prediction MAPE in percent for PIE-P on Vicuna under 2-GPU and 4-GPU settings. Compute-intensive modules such as Self-Attention (8.8% and 11.4%) and MLP (6.6% and 9.5%) have low errors. The communication-heavy AllReduce module has the highest errors, at 17.3% and 19.4%."
+  },
+  {
+   "label": "Table 6",
+   "summary": "Table 6 gives the MAPE in percent when NVML-reported GPU energy is used as a proxy for total system energy across Vicuna, Llama, Mistral and Qwen models. Errors are high for every family, ranging from 28.5% (Llama 70B) to 44.2% (Mistral 8B). Mistral and Qwen show higher errors than Vicuna and Llama."
+  }
+ ]
+}

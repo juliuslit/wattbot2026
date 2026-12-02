@@ -1,0 +1,211 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "crop",
+ "dpi": 300,
+ "doc": "fritze2021",
+ "page": 5,
+ "idx": 0,
+ "item": "Listing 2",
+ "panel": "",
+ "kind": "table",
+ "bbox_page": [
+  0.06,
+  0.24,
+  0.5,
+  0.87
+ ],
+ "crop_rect": [
+  25.7,
+  192.1,
+  307.6,
+  742.4
+ ],
+ "crop_png": "data/figures/crops/haiku_v2/fritze2021_p5_i0_listing2.png",
+ "seconds": 12.4,
+ "usage": {
+  "input": 6163,
+  "output": 3021,
+  "cost": 0.0021268000000000003,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "read": {
+  "label": "Listing 2",
+  "panel": "",
+  "kind": "table",
+  "caption": "Listing 2: x86_64 Assembler listing with SSE4.1 SIMD extensions of the innermost loop. xmm4 holds four integer iteration counters, xmm5 holds the iteration step (four times zero or one integer values), xmm7 holds the result re^2 + im^2 of four consecutive pixels, xmm9 has all bits set, xmm10 holds four times 4.0f, edx0=0; other explanations see 2.3.",
+  "bbox": [
+   0.04,
+   0.02,
+   0.96,
+   0.97
+  ],
+  "description": "This item is Listing 2, an x86_64 assembler listing using SSE4.1 SIMD instructions for the innermost loop of an escape-time (Mandelbrot-style) iteration over four pixels at once. It shows 39 numbered lines with movdqa, cmpps, pand, paddd, ptest, cmovz and jmp instructions, with comments explaining each register. The registers are xmm4 for four integer iteration counters, xmm5 for the iteration step of zero or one, xmm7 for the re^2 + im^2 comparison against 4.0f, and xmm10 for four times 4.0f; the loop body has eleven elided SIMD floating point instructions.",
+  "notes": "Line numbers 1 to 39 are printed at the left margin. Comments are printed in italics after semicolons. The (...) on line 17 marks eleven elided SIMD floating point instructions. Caption: other explanations see 2.3.",
+  "charts": [],
+  "tables": [
+   {
+    "header": [],
+    "rows": [
+     [
+      "1",
+      "movdqa xmm5 ,xmm14"
+     ],
+     [
+      "2",
+      "; xmm5 <- (1,1,1,1).U32,"
+     ],
+     [
+      "3",
+      "; iteration step"
+     ],
+     [
+      "4",
+      "movdqa xmm4 ,xmm15"
+     ],
+     [
+      "5",
+      "; xmm4 <- (0,0,0,0).U32,"
+     ],
+     [
+      "6",
+      "; iteration counter"
+     ],
+     [
+      "7",
+      "mov rcx,r9 ; ecx <- MAXITER"
+     ],
+     [
+      "8",
+      ""
+     ],
+     [
+      "9",
+      ".Label2:"
+     ],
+     [
+      "10",
+      ""
+     ],
+     [
+      "11",
+      "cmp ecx,0 ; maximum iterations"
+     ],
+     [
+      "12",
+      "; reached ?"
+     ],
+     [
+      "13",
+      "je .Label3 ; yes -> quit inner"
+     ],
+     [
+      "14",
+      "; loop"
+     ],
+     [
+      "15",
+      "dec ecx ; ecx--"
+     ],
+     [
+      "16",
+      ""
+     ],
+     [
+      "17",
+      "(...) ; eleven SIMD floating point"
+     ],
+     [
+      "18",
+      "; instructions to update"
+     ],
+     [
+      "19",
+      "; real and imaginary part"
+     ],
+     [
+      "20",
+      ""
+     ],
+     [
+      "21",
+      "cmpps xmm7,xmm10,2"
+     ],
+     [
+      "22",
+      "; (re^2 + im^2) <= 4.0f ?"
+     ],
+     [
+      "23",
+      "; xmm10 ="
+     ],
+     [
+      "24",
+      "; (4.0f,4.0f,4.0f,4.0f).F32"
+     ],
+     [
+      "25",
+      "pand xmm5,xmm7"
+     ],
+     [
+      "26",
+      "; blend iteration offset"
+     ],
+     [
+      "27",
+      "paddd xmm4,xmm5"
+     ],
+     [
+      "28",
+      "; step vector iteration"
+     ],
+     [
+      "29",
+      "; counter"
+     ],
+     [
+      "30",
+      "ptest xmm5,xmm9"
+     ],
+     [
+      "31",
+      "; ZF=1 if xmm5 &"
+     ],
+     [
+      "32",
+      "; xmm9 == (0,0,0,0).U32"
+     ],
+     [
+      "33",
+      "; xmm9 has all bits set"
+     ],
+     [
+      "34",
+      "cmovz ecx,edx"
+     ],
+     [
+      "35",
+      "; quit loop if ZF==1"
+     ],
+     [
+      "36",
+      "; (edx=0)"
+     ],
+     [
+      "37",
+      "jmp .Label2"
+     ],
+     [
+      "38",
+      ""
+     ],
+     [
+      "39",
+      ".Label3:"
+     ]
+    ]
+   }
+  ],
+  "labels": []
+ }
+}

@@ -1,0 +1,190 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "lechowicz2025",
+ "page": 5,
+ "seconds": 14.5,
+ "usage": {
+  "input": 7832,
+  "output": 3319,
+  "cost": 0.0024427,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "4.1 PCAPS",
+ "inventory": [
+  {
+   "label": "Figure 2",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Figure 2: PCAPS interfaces with a probabilistic (PB) scheduling policy. Given a probability distribution over nodes \u2776, PCAPS computes a relative importance score \u2777 that is used to determine which nodes should run based on the current carbon intensity \u2778 \u2013 e.g., bottleneck nodes impeding job completion run regardless of carbon \u2779, while less important nodes can be deferred for lower carbon periods \u277a.",
+   "bbox": [
+    0.088,
+    0.089,
+    0.478,
+    0.3
+   ],
+   "description": "This diagram shows the PCAPS architecture for a probabilistic scheduler acting on Spark jobs, with the carbon intensity signal in gCO2 per kWh as an input. It shows a probability distribution over nodes, a relative node importance score computed as a ratio to the maximum probability, and a \u03a8 threshold curve plotted against relative importance with axes U and L. Nodes with high importance run regardless of carbon intensity, while less important nodes are deferred to lower-carbon periods, shown as idle executors in the cluster manager.",
+   "notes": "Numbered markers \u2776 to \u277a are printed in the figure and explained in the caption. The \u03a8 threshold plot has no numeric tick labels, only the marks U and L on the vertical axis.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Spark jobs",
+     "status": ""
+    },
+    {
+     "name": "Cluster manager",
+     "status": ""
+    },
+    {
+     "name": "prob. distribution",
+     "status": ""
+    },
+    {
+     "name": "\u2776",
+     "status": ""
+    },
+    {
+     "name": "relative node importance",
+     "status": ""
+    },
+    {
+     "name": "\u2777",
+     "status": ""
+    },
+    {
+     "name": "\u03a8 threshold",
+     "status": ""
+    },
+    {
+     "name": "\u2778",
+     "status": ""
+    },
+    {
+     "name": "U",
+     "status": ""
+    },
+    {
+     "name": "L",
+     "status": ""
+    },
+    {
+     "name": "probabilistic scheduler",
+     "status": ""
+    },
+    {
+     "name": "max{ }",
+     "status": ""
+    },
+    {
+     "name": "idle",
+     "status": ""
+    },
+    {
+     "name": "run",
+     "status": ""
+    },
+    {
+     "name": "\u2779",
+     "status": ""
+    },
+    {
+     "name": "\u277a",
+     "status": ""
+    },
+    {
+     "name": "Execs.",
+     "status": ""
+    },
+    {
+     "name": "PCAPS",
+     "status": ""
+    },
+    {
+     "name": "Carbon intensity signal",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Algorithm 1",
+   "panel": "",
+   "kind": "table",
+   "caption": "Algorithm 1 PCAPS (Precedence- and Carbon-Aware Provisioning and Scheduling)",
+   "bbox": [
+    0.515,
+    0.09,
+    0.906,
+    0.298
+   ],
+   "description": "This is the pseudocode of the PCAPS algorithm, listing numbered lines that define the inputs, the scheduling event, the relative importance computed from probabilities, the threshold test on carbon intensity c(t), and the send or idle actions. The steps compare a task's relative importance r against the carbon intensity c(t) at each scheduling event. The algorithm has ten numbered lines and uses the hyperparameter gamma and the threshold function Psi.",
+   "notes": "The algorithm is a numbered pseudocode listing with line numbers 1 to 10 printed at the left margin. Symbols include gamma, Psi, c(t), r(v,t) and the max over the task set At.",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Line",
+       "Algorithm 1 PCAPS (Precedence- and Carbon-Aware Provisioning and Scheduling)"
+      ]
+     ],
+     "rows": [
+      [
+       "1",
+       "input: hyperparameter \u03b3, threshold function \u03a8\u03b3(\u00b7), probabilistic (carbon-agnostic) scheduler PB"
+      ],
+      [
+       "2",
+       "define: a scheduling event occurs whenever PB is invoked or the carbon intensity c(t) changes"
+      ],
+      [
+       "3",
+       "while cluster active at time t \u2265 0 do"
+      ],
+      [
+       "4",
+       "if scheduling event at time t then"
+      ],
+      [
+       "5",
+       "Sample v \u2208 At and probabilities pv,t : v \u2208 At from PB"
+      ],
+      [
+       "6",
+       "Compute relative importance rv,t = pv,t / maxu\u2208At pu,t"
+      ],
+      [
+       "7",
+       "if \u03a8\u03b3(rv,t) \u2265 c(t) or no machines currently busy then"
+      ],
+      [
+       "8",
+       "Send task v to an available machine at time t"
+      ],
+      [
+       "9",
+       "else"
+      ],
+      [
+       "10",
+       "Idle until next scheduling event"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 2",
+   "summary": "Figure 2 is a single diagram, not a chart, showing how PCAPS wraps a probabilistic scheduler for Spark jobs. It uses a probability distribution over nodes, a relative importance score, and a \u03a8 threshold curve against the carbon intensity signal. Nodes with high importance run regardless of carbon, while less important nodes are deferred to idle periods."
+  },
+  {
+   "label": "Algorithm 1",
+   "summary": "Algorithm 1 gives the ten-line PCAPS pseudocode, with no numeric values or units printed in the listing. Its key comparison is the relative importance r(v,t), a unitless ratio in [0,1], against the carbon intensity c(t) in the threshold test at line 7. Tasks that pass the test are sent to a machine, and others are left idle until the next scheduling event."
+  }
+ ]
+}

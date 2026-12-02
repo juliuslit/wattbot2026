@@ -1,0 +1,154 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "crop",
+ "dpi": 300,
+ "doc": "kim2025",
+ "page": 6,
+ "idx": 0,
+ "item": "Algorithm 1",
+ "panel": "",
+ "kind": "diagram",
+ "bbox_page": [
+  0.079,
+  0.062,
+  0.488,
+  0.584
+ ],
+ "crop_rect": [
+  38.0,
+  39.1,
+  311.0,
+  472.5
+ ],
+ "crop_png": "data/figures/crops/haiku_v2/kim2025_p6_i0_algorithm1.png",
+ "seconds": 12.3,
+ "usage": {
+  "input": 5387,
+  "output": 2280,
+  "cost": 0.0016787,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "read": {
+  "label": "Algorithm 1",
+  "panel": "",
+  "kind": "diagram",
+  "caption": "Algorithm 1: Resource Suitability Evaluation and Instance Selection (Price Priority)",
+  "bbox": [
+   0.04,
+   0.025,
+   0.967,
+   0.987
+  ],
+  "description": "This item is Algorithm 1, Resource Suitability Evaluation and Instance Selection (Price Priority), a 27-line pseudocode procedure. It screens each GPU instance i by its GPU price against the user-defined maximum price P_max and by its total GPU memory against model weight, activation and KV cache memory requirements. Instances that need KV cache offloading receive an offload fraction C_off = 1 - Mem_avail / Mem_KVcache, and the accepted candidates are sorted by ascending GPU price. Headline points: the candidate set starts empty, a GPU with no room for offloading is marked unsuitable, and the offload fraction is the key value computed for instances that do not fit in GPU memory.",
+  "notes": "Numbered pseudocode lines 1 to 27 with nested if/else blocks. The input list defines Mem_model, Mem_activation, Mem_KVcache, Mem_KVcache,per_layer, GPU memory and GPU price per instance i, and P_max. No footnotes or units are printed.",
+  "charts": [],
+  "tables": [],
+  "labels": [
+   {
+    "name": "Input: Memory Requirements",
+    "status": ""
+   },
+   {
+    "name": "Mem_model - Model weight memory requirement",
+    "status": ""
+   },
+   {
+    "name": "Mem_activation - Activation memory requirement",
+    "status": ""
+   },
+   {
+    "name": "Mem_KVcache - Total KV Cache memory requirement",
+    "status": ""
+   },
+   {
+    "name": "Mem_KVcache, per_layer - KV Cache memory per layer",
+    "status": ""
+   },
+   {
+    "name": "For each GPU instance i",
+    "status": ""
+   },
+   {
+    "name": "GPU memory i - Total GPU memory",
+    "status": ""
+   },
+   {
+    "name": "GPU price i - GPU price",
+    "status": ""
+   },
+   {
+    "name": "User-defined maximum price: P_max",
+    "status": ""
+   },
+   {
+    "name": "Output: GPU candidates that satisfy both price and resource conditions",
+    "status": ""
+   },
+   {
+    "name": "Candidates \u2190 \u2205 // Initialize candidate set",
+    "status": ""
+   },
+   {
+    "name": "Mem_total \u2190 Mem_model + Mem_activation + Mem_KVcache",
+    "status": ""
+   },
+   {
+    "name": "Mem_base \u2190 Mem_model + Mem_activation",
+    "status": ""
+   },
+   {
+    "name": "// Apply Price Filter",
+    "status": ""
+   },
+   {
+    "name": "Mem_avail i \u2190 GPU memory i \u2212 Mem_base // Calculate Available Memory",
+    "status": ""
+   },
+   {
+    "name": "// Offloading Not Required",
+    "status": ""
+   },
+   {
+    "name": "C_off i \u2190 0",
+    "status": ""
+   },
+   {
+    "name": "Add (i, C_off i) to Candidate Set",
+    "status": ""
+   },
+   {
+    "name": "// Offloading Not Possible",
+    "status": ""
+   },
+   {
+    "name": "Mark GPU i as Unsuitable // Exclude from candidates",
+    "status": ""
+   },
+   {
+    "name": "// KV Cache Offloading Required",
+    "status": ""
+   },
+   {
+    "name": "C_off i \u2190 1 \u2212 Mem_avail i / Mem_KVcache",
+    "status": ""
+   },
+   {
+    "name": "// Layer-Level Constraint Check",
+    "status": ""
+   },
+   {
+    "name": "Mark GPU i as Unsuitable // Exclude from candidates",
+    "status": ""
+   },
+   {
+    "name": "Sort Candidate Set by GPU price i in ascending order",
+    "status": ""
+   },
+   {
+    "name": "return Candidate Set Candidates",
+    "status": ""
+   }
+  ]
+ }
+}

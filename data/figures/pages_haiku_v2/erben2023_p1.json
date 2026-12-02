@@ -1,0 +1,241 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "erben2023",
+ "page": 1,
+ "seconds": 24.4,
+ "usage": {
+  "input": 7829,
+  "output": 5739,
+  "cost": 0.0036524,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "1 INTRODUCTION",
+ "inventory": [
+  {
+   "label": "Table 1",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 1: Average us-west cloud pricing in April '23.",
+   "bbox": [
+    0.53,
+    0.222,
+    0.892,
+    0.385
+   ],
+   "description": "Table 1 lists average us-west cloud prices in April 2023 for T4 GPU instances and data traffic across GC, AWS and Azure. Prices are given in $/h for T4 Spot and T4 On-Demand and in $/GB for traffic between zones, regions, continents and ANY-OCE. The cheapest hourly rate is the Azure T4 Spot price of 0.134 $/h, while GC T4 On-Demand at 0.572 $/h and AWS T4 On-Demand at 0.802 $/h are the most expensive hourly rates. The highest traffic price is 0.15 $/GB for ANY-OCE on GC, and AWS inter-zone and inter-region traffic is mostly 0.01 $/GB.",
+   "notes": "Corner cell reads 'Cloud' above 'Type'. Cells are colour-coded from green (cheap) to red (expensive).",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Type",
+       "GC",
+       "AWS",
+       "Azure"
+      ]
+     ],
+     "rows": [
+      [
+       "T4 Spot",
+       "0.180 $/h",
+       "0.395 $/h",
+       "0.134 $/h"
+      ],
+      [
+       "T4 On-Demand",
+       "0.572 $/h",
+       "0.802 $/h",
+       "0.489 $/h"
+      ],
+      [
+       "Traffic (inter-zone)",
+       "0.01 $/GB",
+       "0.01 $/GB",
+       "0.00 $/GB"
+      ],
+      [
+       "Traffic (inter-region) US",
+       "0.01 $/GB",
+       "0.01 $/GB",
+       "0.02 $/GB"
+      ],
+      [
+       "Traffic (inter-region) EU",
+       "0.02 $/GB",
+       "0.01 $/GB",
+       "0.02 $/GB"
+      ],
+      [
+       "Traffic (inter-region) ASIA",
+       "0.05 $/GB",
+       "0.01 $/GB",
+       "0.08 $/GB"
+      ],
+      [
+       "Traffic (inter-region) OCE",
+       "0.08 $/GB",
+       "0.01 $/GB",
+       "0.08 $/GB"
+      ],
+      [
+       "Traffic ANY-OCE",
+       "0.15 $/GB",
+       "0.02 $/GB",
+       "0.08 $/GB"
+      ],
+      [
+       "Traffic (between continents)",
+       "0.08 $/GB",
+       "0.02 $/GB",
+       "0.02 $/GB"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Figure 1",
+   "panel": "",
+   "kind": "chart_panel",
+   "caption": "Figure 1: Cost to throughput tradeoff for ConvNextLarge at different instance types. Our training setups (circled) are cheaper (8xT4) and faster (8xA10) than centralized offerings (DGX-2).",
+   "bbox": [
+    0.515,
+    0.398,
+    0.915,
+    0.545
+   ],
+   "description": "Figure 1 is a scatter plot of ConvNextLarge training cost against throughput, with cost in $ per 1M samples on the x axis and samples per second on the y axis, for spot and on-demand instances. Setups include DGX-2, 8xT4, 8xA10, DDP 4xT4, 1xT4 and 1xA10 on Google Cloud and LambdaLabs hardware. The DGX-2 is the fastest at about 413 samples per second but costs about 4.24 $ per 1M samples, while 1xT4 is cheapest at about 0.62 $ per 1M samples with about 80 samples per second. The circled 8xA10 on-demand setup reaches about 621 samples per second at about 2.15 $ per 1M samples, faster and cheaper than the DGX-2.",
+   "notes": "Throughput in samples per second (y axis, only 0 and 500 printed; values estimated from gridlines). Cost values in the grid are estimated from the x axis ticks at 2, 4, 6, 8 and 10. Blank cells mark setups with no marker printed. Circled ellipses mark the Hivemind training setups.",
+   "charts": [
+    {
+     "chart_type": "scatter",
+     "x_axis": {
+      "name": "Cost in $ per 1M Samples",
+      "unit": "$ per 1M samples",
+      "range": "0 to 10"
+     },
+     "y_axis": {
+      "name": "Samples per Second",
+      "unit": "samples/s",
+      "range": "0 to about 800 (only 0 and 500 printed)"
+     },
+     "categories": [
+      "DGX-2",
+      "8xT4",
+      "8xA10",
+      "DDP 4xT4",
+      "1xT4",
+      "1xA10"
+     ],
+     "series": [
+      "Spot",
+      "On-Demand"
+     ],
+     "grid": [
+      {
+       "series": "Spot",
+       "category": "DGX-2",
+       "value": "4.26",
+       "unit": "$ per 1M samples",
+       "source": "estimated"
+      },
+      {
+       "series": "Spot",
+       "category": "8xT4",
+       "value": "1.78",
+       "unit": "$ per 1M samples",
+       "source": "estimated"
+      },
+      {
+       "series": "Spot",
+       "category": "8xA10",
+       "value": "",
+       "unit": "$ per 1M samples",
+       "source": "not plotted"
+      },
+      {
+       "series": "Spot",
+       "category": "DDP 4xT4",
+       "value": "0.96",
+       "unit": "$ per 1M samples",
+       "source": "estimated"
+      },
+      {
+       "series": "Spot",
+       "category": "1xT4",
+       "value": "0.62",
+       "unit": "$ per 1M samples",
+       "source": "estimated"
+      },
+      {
+       "series": "Spot",
+       "category": "1xA10",
+       "value": "",
+       "unit": "$ per 1M samples",
+       "source": "not plotted"
+      },
+      {
+       "series": "On-Demand",
+       "category": "DGX-2",
+       "value": "9.86",
+       "unit": "$ per 1M samples",
+       "source": "estimated"
+      },
+      {
+       "series": "On-Demand",
+       "category": "8xT4",
+       "value": "5.11",
+       "unit": "$ per 1M samples",
+       "source": "estimated"
+      },
+      {
+       "series": "On-Demand",
+       "category": "8xA10",
+       "value": "2.15",
+       "unit": "$ per 1M samples",
+       "source": "estimated"
+      },
+      {
+       "series": "On-Demand",
+       "category": "DDP 4xT4",
+       "value": "3.06",
+       "unit": "$ per 1M samples",
+       "source": "estimated"
+      },
+      {
+       "series": "On-Demand",
+       "category": "1xT4",
+       "value": "1.98",
+       "unit": "$ per 1M samples",
+       "source": "estimated"
+      },
+      {
+       "series": "On-Demand",
+       "category": "1xA10",
+       "value": "0.87",
+       "unit": "$ per 1M samples",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Table 1",
+   "summary": "Table 1 compares average us-west prices in April 2023 for T4 Spot and On-Demand instances and for network traffic on GC, AWS and Azure. Hourly prices are in $/h, and traffic prices are in $/GB. Azure T4 Spot at 0.134 $/h is the cheapest instance price, while AWS On-Demand at 0.802 $/h is the most expensive."
+  },
+  {
+   "label": "Figure 1",
+   "summary": "Figure 1 plots ConvNextLarge training throughput in samples per second against cost in $ per 1M samples for spot and on-demand setups. The DGX-2 is fastest at about 413 samples per second and about 4.24 $ per 1M samples, while 1xT4 is cheapest at about 0.62 $ per 1M samples. The circled 8xA10 on-demand setup is faster and cheaper than the DGX-2, at about 621 samples per second and about 2.15 $ per 1M samples."
+  }
+ ]
+}

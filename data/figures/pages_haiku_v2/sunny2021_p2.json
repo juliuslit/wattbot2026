@@ -1,0 +1,340 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "sunny2021",
+ "page": 2,
+ "seconds": 8.2,
+ "usage": {
+  "input": 7830,
+  "output": 1945,
+  "cost": 0.0017555,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "III. Software and Dataflow Optimizations",
+ "inventory": [
+  {
+   "label": "Fig. 1",
+   "panel": "(a)",
+   "kind": "diagram",
+   "caption": "Fig. 1: FC layer operation, where the product of the weight matrix and activation vector is calculated. (a) Zero element identification in the activation vector and corresponding columns in weight matrix (marked in dotted outlines); (b) Compressed matrix and vector, but weight matrix still exhibits parameter sparsity.",
+   "bbox": [
+    0.52,
+    0.67,
+    0.9,
+    0.77
+   ],
+   "description": "Diagram of a fully connected layer matrix-vector product showing a 5-by-6 weight matrix with entries W(i,j), a 6-element activation vector A1 to A6 and a 5-element output vector O1 to O5. Panel (a) shows the uncompressed product where zero activations A2 and A4 (marked by dotted purple and red outlines) identify the zero weight columns to be removed. Headline point: zero activation elements and their matching weight columns are identified before computation to reduce model latency and energy consumption.",
+   "notes": "Panel (a) labelled (a) below the diagram; dotted outlines mark zero-element columns in the weight matrix and zero entries in the activation vector.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Weights",
+     "status": ""
+    },
+    {
+     "name": "Activations",
+     "status": ""
+    },
+    {
+     "name": "Output",
+     "status": ""
+    },
+    {
+     "name": "(a)",
+     "status": ""
+    },
+    {
+     "name": "W1,1",
+     "status": ""
+    },
+    {
+     "name": "W1,2",
+     "status": ""
+    },
+    {
+     "name": "W1,3",
+     "status": ""
+    },
+    {
+     "name": "W1,4",
+     "status": ""
+    },
+    {
+     "name": "W1,5",
+     "status": ""
+    },
+    {
+     "name": "W1,6",
+     "status": ""
+    },
+    {
+     "name": "W2,1",
+     "status": ""
+    },
+    {
+     "name": "W2,2",
+     "status": ""
+    },
+    {
+     "name": "W2,3",
+     "status": ""
+    },
+    {
+     "name": "W2,4",
+     "status": ""
+    },
+    {
+     "name": "W2,5",
+     "status": ""
+    },
+    {
+     "name": "W2,6",
+     "status": ""
+    },
+    {
+     "name": "W3,1",
+     "status": ""
+    },
+    {
+     "name": "W3,2",
+     "status": ""
+    },
+    {
+     "name": "W3,3",
+     "status": ""
+    },
+    {
+     "name": "W3,4",
+     "status": ""
+    },
+    {
+     "name": "W3,5",
+     "status": ""
+    },
+    {
+     "name": "W3,6",
+     "status": ""
+    },
+    {
+     "name": "W4,1",
+     "status": ""
+    },
+    {
+     "name": "W4,2",
+     "status": ""
+    },
+    {
+     "name": "W4,3",
+     "status": ""
+    },
+    {
+     "name": "W4,4",
+     "status": ""
+    },
+    {
+     "name": "W4,5",
+     "status": ""
+    },
+    {
+     "name": "W4,6",
+     "status": ""
+    },
+    {
+     "name": "W5,1",
+     "status": ""
+    },
+    {
+     "name": "W5,2",
+     "status": ""
+    },
+    {
+     "name": "W5,3",
+     "status": ""
+    },
+    {
+     "name": "W5,4",
+     "status": ""
+    },
+    {
+     "name": "W5,5",
+     "status": ""
+    },
+    {
+     "name": "W5,6",
+     "status": ""
+    },
+    {
+     "name": "A1",
+     "status": ""
+    },
+    {
+     "name": "A3",
+     "status": ""
+    },
+    {
+     "name": "O1",
+     "status": ""
+    },
+    {
+     "name": "O2",
+     "status": ""
+    },
+    {
+     "name": "O3",
+     "status": ""
+    },
+    {
+     "name": "O4",
+     "status": ""
+    },
+    {
+     "name": "O5",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 1",
+   "panel": "(b)",
+   "kind": "diagram",
+   "caption": "Fig. 1: FC layer operation, where the product of the weight matrix and activation vector is calculated. (a) Zero element identification in the activation vector and corresponding columns in weight matrix (marked in dotted outlines); (b) Compressed matrix and vector, but weight matrix still exhibits parameter sparsity.",
+   "bbox": [
+    0.52,
+    0.67,
+    0.9,
+    0.77
+   ],
+   "description": "Diagram of the compressed fully connected layer product showing the 5-by-6 weight matrix with zero-element columns still present, a reduced 2-element activation vector A1 and A3, and a 5-element output vector O1 to O5. Panel (b) shows the compressed matrix and vector after removing zero activation columns, but the weight matrix still contains zero parameters. Headline point: compression removes the zero activation columns, yet the weight matrix still exhibits parameter sparsity.",
+   "notes": "Panel (b) labelled (b) below the diagram.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Weights",
+     "status": ""
+    },
+    {
+     "name": "Activations",
+     "status": ""
+    },
+    {
+     "name": "Output",
+     "status": ""
+    },
+    {
+     "name": "(b)",
+     "status": ""
+    },
+    {
+     "name": "W1,1",
+     "status": ""
+    },
+    {
+     "name": "W1,3",
+     "status": ""
+    },
+    {
+     "name": "W1,5",
+     "status": ""
+    },
+    {
+     "name": "W1,6",
+     "status": ""
+    },
+    {
+     "name": "W2,1",
+     "status": ""
+    },
+    {
+     "name": "W2,3",
+     "status": ""
+    },
+    {
+     "name": "W2,5",
+     "status": ""
+    },
+    {
+     "name": "W3,1",
+     "status": ""
+    },
+    {
+     "name": "W3,3",
+     "status": ""
+    },
+    {
+     "name": "W3,6",
+     "status": ""
+    },
+    {
+     "name": "W4,1",
+     "status": ""
+    },
+    {
+     "name": "W4,3",
+     "status": ""
+    },
+    {
+     "name": "W4,5",
+     "status": ""
+    },
+    {
+     "name": "W4,6",
+     "status": ""
+    },
+    {
+     "name": "W5,1",
+     "status": ""
+    },
+    {
+     "name": "W5,3",
+     "status": ""
+    },
+    {
+     "name": "W5,5",
+     "status": ""
+    },
+    {
+     "name": "W5,6",
+     "status": ""
+    },
+    {
+     "name": "A1",
+     "status": ""
+    },
+    {
+     "name": "A3",
+     "status": ""
+    },
+    {
+     "name": "O1",
+     "status": ""
+    },
+    {
+     "name": "O2",
+     "status": ""
+    },
+    {
+     "name": "O3",
+     "status": ""
+    },
+    {
+     "name": "O4",
+     "status": ""
+    },
+    {
+     "name": "O5",
+     "status": ""
+    }
+   ]
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Fig. 1",
+   "summary": "Fig. 1 is a schematic of a fully connected layer matrix-vector product with a 5-by-6 weight matrix, shown in panel (a) before compression and panel (b) after compression. Panel (a) marks the zero activation elements and matching weight columns with dotted outlines, while panel (b) shows the reduced activation vector A1 and A3 with the zero columns removed. The values are unitless matrix entries, and the comparison shows that compression removes activation-zero columns but leaves zero weight parameters in place."
+  }
+ ]
+}

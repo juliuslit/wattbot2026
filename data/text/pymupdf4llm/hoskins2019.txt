@@ -1,0 +1,310 @@
+# **Streaming Batch Eigenupdates for Hardware Neuromorphic Networks** 
+
+**Brian D. Hoskins**<sup>**1***</sup> **, Matthew W. Daniels**<sup>**1**</sup> **, Siyuan Huang**<sup>**2**</sup> **, Advait Madhavan**<sup>**1,3**</sup> **, Gina C. Adam**<sup>**2**</sup> **, Nikolai Zhitenev**<sup>**1**</sup> **, Jabez J. McClelland**<sup>**1**</sup> **, Mark D. Stiles**<sup>**1**</sup> 
+
+1Physical Measurement Laboratory, National Institute of Standards and Technology, Gaithersburg, MD, USA 
+
+2Electrical and Computer Engineering, George Washington University, Washington, DC, USA 3Institute for Research in Electronics and Applied Physics, University of Maryland, College Park, MD, USA 
+
+*** Correspondence:** Brian D. Hoskins brian.hoskins@nist.gov 
+
+## **Keywords: neuromorphic, memristor, network training** 
+
+## **1 Abstract** 
+
+Neuromorphic networks based on nanodevices, such as metal oxide memristors, phase change memories, and flash memory cells, have generated considerable interest for their increased energy efficiency and density in comparison to graphics processing units (GPUs) and central processing units (CPUs). Though immense acceleration of the training process can be achieved by leveraging the fact that the time complexity of training does not scale with the network size, it is limited by the space complexity of stochastic gradient descent, which grows quadratically. The main objective of this work is to reduce this space complexity by using low-rank approximations of stochastic gradient descent. This low spatial complexity combined with streaming methods allows for significant reductions in memory and compute overhead, opening the doors for improvements in area, time and energy efficiency of training. We refer to this algorithm and architecture to implement it as the streaming batch eigenupdate (SBE) approach. 
+
+## **2 Introduction** 
+
+Deep neural networks (DNNs) have grown increasingly popular over the years in a wide range of fields from image recognition to natural language processing. These systems have enormous computational overhead, particularly on multiply and accumulate (MAC) operations, and specialized hardware has been made to accelerate these tasks. As the networks are themselves tolerant to noise and low precision computing (4-bit and below), theoretical and experimental investigations have shown that analog implementations of DNNs using Ohm’s and Kirchoff’s laws to perform MAC operations can vastly accelerate the training and reduce the energy of inference by orders of magnitude. 
+
+Investigations regarding an appropriate nanodevice suitable for analog inference have focused on different families of 2-terminal memory devices (memristors, resistive random-access memory (ReRAM), phase change memories (PCM), etc.) as well as 3 terminal devices (flash memory, lithium insertion) (Haensch, Gokmen, and Puri 2019). These devices have the desirable properties of analog tunability, high endurance, and long-term memory needed for use in embedded inference 
+
+**SBE Update** 
+
+applications. Applications based on these devices perform well when used for inference and have been well studied, with intermediate scale systems having been being built by integrating devices into crossbar arrays (Adam et al. 2017; Prezioso et al. 2015; Chakrabarti et al. 2017; Z. Wang et al. 2018). 
+
+Though most of the effort has been focused on building inference engines, more recent work has begun to address difficulties in training such nanodevice arrays (Adam 2018; Ambrogio et al. 2018). In crossbar architectures, there are two approaches to updating the weights.  The first, which fits well with weights computed in software, is to sequentially update each weight separately.  The other, called an outer product update, is to update all the weights simultaneously with two vectors of voltages or voltage pulses.  This latter approach is limited in the type of updates that can be applied, but its speed and energy advantage essentially preclude the use of the former in practical applications.  The goal of the work presented here is to develop a technique based on outer product updates that approaches the training fidelity available for algorithms based on sequential weight updates, which are often employed in software-based platforms. 
+
+A core advantage of such a system is that it’s been observed to have _O_ (1) complexity for the most critical operations, inference and update.  For a suitably parallelized architecture, the number of clock cycles needed for these operations is independent of the size of the memory arrays in each layer (T. Gokmen and Vlasov 2016). For inference, this is not a problem, but for matrix updates, this limits the training algorithm to stochastic gradient descent (SGD), since this is the only algorithm which uses rank 1 outer product updates alone. This approach does not allow independent updates of each element; therefore, a complete high rank update of a whole crossbar would require a series of these outer product updates. Though SGD is a powerful method for training, other methods, employed in software, such as momentum, Adagrad, or, most simply, batch update can sometimes be superior. However, these require additional memory overhead or explicit look-a-head updates of the memory (T. Gokmen, Rasch, and Haensch 2018). 
+
+Mini-batch gradient descent (MBGD), as the simplest possible modification of SGD, is of extreme interest, particularly in the case of nanodevice arrays. It’s been suggested that it can increase tolerance with respect to device nonidealities, as well as be employed to minimize the number of device updates, which can be a problem in systems with low endurance or high energy to program (Kataeva et al. 2015). In PCM arrays, minimizing the number of updates is critical to preventing a hard reset when the device reaches its natural conductance limit (Boybat et al. 2017). Additionally, in cases where the energy of inference is significantly less than the energy of update, reducing the number of updates could result in a substantial decrease in the energy required to train the network, even if it occurs at the expense of training time. 
+
+Here, we propose a new approach to batch update, one in which a batch is broken up into a smaller number of principal components which are subsequently used to train the network. This approach potentially yields some of the critical benefits of batch update but requires substantially less overhead and has a significantly lower computational cost. 
+
+## **3 Materials and Methods** 
+
+## **3.1 Proposed methods for training and new algorithm** 
+
+The key idea behind our alternative approach is to estimate the most representative single outer product update for the batch. Not only is this approach fast, it also minimizes the amount of information that needs to be stored to make each update.  We consider then, an arbitrary network 
+
+2 
+
+**SBE Update** 
+
+layer being trained on batch _i_ with an 𝑎×𝑏 weight matrix 𝐰<sup>𝑖</sup> . The layer receives _j_ activations 𝐱<sup>𝑖,𝑗</sup> of dimension 𝑏 and backpropagated errors 𝛅<sup>𝑖,𝑗</sup> of dimension 𝑎 per batch. In the ideal case, we would like the network to update according to 
+
+
+
+<!-- Start of picture text -->
+𝐰 𝑖+1 = 𝐰 𝑖 + Δ𝐰̂ 𝑖 ,<br><!-- End of picture text -->
+
+where the batch average update Δ𝐰̂<sup>𝑖</sup> is a sum of outer products, 
+
+
+
+<!-- Start of picture text -->
+𝑛<br>Δ𝐰̂ 𝑖 = − 𝑛 𝜂  ∑𝛅 𝑖,𝑗 [𝐱 𝑖,𝑗 ] 𝑇 .<br>𝑗=1<br><!-- End of picture text -->
+
+Each term in this sum is the gradient of the loss function of that input 𝐱<sup>𝑖,𝑗</sup> , which is a rank 1 matrix. The sum of the gradients, Δ𝐰̂<sup>𝑖</sup> , is the gradient of the batch loss function and is in general a rank 𝑛 matrix. Performing such an update with conventional SGD will require 𝑛  outer product operations. An important observation here is that the outer product operation itself is a rank 1 operation, and hence an efficient alternative would entail using a low rank matrix approximation of Δ𝑤̂<sup>𝑖</sup> to reduce the total number of updates performed. More specifically, we perform 𝑘< 𝑛 outer product updates where _k_ is the number of significant singular values of the true gradient Δ𝐰<sup>𝑖</sup> . 
+
+Performing the singular value decomposition (SVD) of Δ𝐰<sup>𝑖</sup> entails significant memory overhead and computational cost, and has been studied extensively in the computer science literature. One solution involves employing unsupervised techniques such as streaming principal component analysis (PCA) to extract the _k_ most significant singular vectors of a streaming covariance matrix (Balsubramani, Dasgupta, and Freund 2013; C. L. Li, Lin, and Lu 2016; I. Mitliagkas, Caramanis, and Jain 2013; P. Yang, Hsieh, and Wang 2018). Oja’s original algorithm for PCA was developed to describe the evolution of neural network weights(E. Oja 1982). By applying his formalism here on the weight _updates_ , we can extract, on the fly, a set of 𝑘 most representative vectors, of the original rank 𝑛 update. This allows us to perform memory limited batch updates with _k_ (𝑎+ 𝑏) additional memory units instead of 𝑎  𝑏 as used in previous studies. This amounts to using a separate unsupervised neural network to train the network of interest, but this network trains on the batch gradient and only needs very short-term memory as the gradient is constantly changing. Such short term memory arrays are already entering into use(Ambrogio et al. 2018). 
+
+If we consider the special case of _k_ =1, we can define an approximation for Δ𝐰<sup>𝑖</sup> , Δ𝐖̂<sup>𝑖</sup> , in terms of left and right singular unit vectors 𝐗<sup>𝑖</sup> and 𝚫<sup>𝑖</sup> corresponding to the largest singular value, 𝜎<sup>𝑖</sup> . The rank 1 approximation, which we call the principal eigenupdate of the batch, is then: 
+
+
+
+<!-- Start of picture text -->
+Δ𝐖̂ 𝑖 ≈−𝜂𝜎 𝑖2 𝚫 𝑖 [𝐗 𝑖 ] 𝑇 .<br><!-- End of picture text -->
+
+This represents the single best rank 1 approximation of the batch update, with 𝜂 the traditional 𝐗<sup>𝑖,𝑛</sup> learning rate. These values can be estimated over a streaming batch of size _n_ such that 𝐗<sup>𝑖</sup> ≈ ~~,~~ ‖𝐗<sup>𝑖,𝑛</sup> ‖ 𝚫<sup>𝑖,𝑛</sup> 𝚫<sup>𝑖</sup> ≈ ~~,~~ and 𝜎<sup>𝑖</sup> ≈ 𝜎<sup>𝑖,𝑛</sup> using the following update rules where _j_ runs from 1 to _n_ : ‖𝚫<sup>𝑖,𝑛</sup> ‖ 
+
+
+
+<!-- Start of picture text -->
+𝑗 1<br>𝐗 𝑖,𝑗+1 = 𝐗 𝑖,𝑗 + 𝐱 𝑖,𝑗 (𝛅𝑖,𝑗 ∙𝚫𝑖,𝑗)<br>𝑗+ 1 𝑗+ 1 ‖𝚫 𝑖,𝑗 ‖<br><!-- End of picture text -->
+
+3 
+
+**SBE Update** 
+
+
+
+<!-- Start of picture text -->
+𝑗 1<br>𝚫 𝑖,𝑗+1 = 𝚫 𝑖,𝑗 + 𝛅 𝑖,𝑗 (𝐱𝑖,𝑗 ∙𝐗𝑖,𝑗+1)<br>𝑗+ 1 𝑗+ 1 ‖𝐗 𝑖,𝑗+1 ‖<br>𝑗 1 (𝐱 𝑖,𝑗 ∙𝐗 𝑖,𝑗+1 ) (𝛅 𝑖,𝑗 ∙𝚫 𝑖,𝑗+1 )<br>𝜎 𝑖,𝑗+12 = 𝜎 𝑖,𝑗2 +<br>𝑗+ 1 𝑗+ 1 ‖𝐗 𝑖,𝑗+1 ‖ ‖𝚫 𝑖,𝑗+1 ‖<br><!-- End of picture text -->
+
+Afterwards the weight matrix is updated using the rank 1 estimators of the singular values. The next batch is calculated from the end condition of the previous batch such that 𝐗<sup>𝑖+1,1</sup> = 𝐗<sup>𝑖,𝑛</sup> , 𝚫<sup>𝑖+1,1</sup> = 𝚫<sup>𝑖,𝑛</sup> , and 𝜎<sup>𝑖+1,1</sup> = 𝜎<sup>𝑖,𝑛</sup> . The previous best estimate is presumed to approximate the subsequent best estimate, which is true if the learning rate is sufficiently small<sup>1</sup> . 
+
+This algorithm falls within a general family of noisy power iterations (M. Hardt and Price 2014), or power iterations performed on stochastic matrices, which are known to extract the eigenvectors of covariance matrixes. It is, additionally, a bi-iterative method for calculating both left and right eigenvectors (Clint and Jennings 1971; P. Strobach 1997). 
+
+Intuitively however, the algorithm can be interpreted as updating the “weighted average” activation and error based on the cross significance of its companion term. For example, the “estimated <u>(𝛅</u><sup>𝑖,𝑗</sup> ∙𝚫<sup>𝑖,𝑗</sup> <u>)</u> activation” of the layer,  𝐗<sup>𝑖,𝑗</sup> , is rotated significantly by 𝐱<sup>𝑖,𝑗</sup> subject to the condition that is ‖𝚫<sup>𝑖,𝑗</sup> ‖ 
+
+large. If the error then of any particular input is small or pointing in an uncommon direction, the estimated activation does not change significantly. The same is true for 𝚫<sup>𝑖,𝑗+1</sup> . This algorithm, in the context of estimating the SVD of a batch update matrix using streaming data, we call the streaming batch eigenupdate (SBE) algorithm. 
+
+An important feature of this approach is that it opens a tradeoff space between the software and the hardware. On one hand, it necessarily throws away a significant amount of the information from the batch, which results in a low rank approximation. Hence, for updates with higher rank, larger eigenvalue matrixes would be less well represented and therefore take a longer time to converge. On the other hand, this approximation, which is a form of compression, allows for a much more compact representation of the error, which has the potential to dramatically reduce hardware costs.  One point to note here is that the smaller the rank of the weight update, the more representative a low rank approximation would be.   Consequently, we might expect the eigenupdate to perform better for activation functions that lead to sparse updates, such as for rectifying activation functions like rectified linear units (ReLU). 
+
+Figure 1 shows an example of the potential effectiveness of our approach prior to running network models.  It shows the relative significance of different singular values, subject to the normalizing condition ∑𝑟𝑝=1 𝜎𝑝2 = 1 for singular index value _p_ up to rank _r_ . The plots show a representative matrix decomposition for a particular batch update in the middle of a conventional 728x256x32x10 network trained on MNIST to 90 % accuracy for the test set. Based on the relative magnitude of values for our 
+
+1Sporadically, one or the other singular vector becomes anti-parallel to the calculated true vector, causing either the other vector to also become anti-parallel or for the singular value squared, 𝜎<sup>𝑖,𝑗2</sup> ,  to become negative. These erroneous sign changes always occur in pairs during the calculation of the approximate eigenupdate, so that the net sign is always correct. 
+
+4 
+
+**SBE Update** 
+
+example batch, ReLU activations can have as much as 60 % of the batch information contained in the first pair of singular vectors. From the cumulative contribution, we can see for sigmoidal activation, which squashes the outputs of the neurons, the first 10 pairs of singular vectors can capture as much as 95 % of the information contained within our example batch. We attribute this fact ultimately to the fact that despite the large sizes of matrixes in these networks, the complexity of the trajectories will ultimately be limited by significantly smaller number of classes which are used to train the networks. Others have observed that the trajectories of networks during training can be reduced to a smaller number of principal components (Antognini and Sohl-Dickstein 2018; E. Lorch 2016). 
+
+## **3.2 Network Modeling and Experiments** 
+
+For our experiments, we compare traditional approaches, stochastic gradient descent (SGD) and mini-batch gradient descent (MBGD), with our PCA based approaches, specifically doing the singular value decomposition (SVD) and the streaming batch eigenupdate (SBE) estimation of the batch between matrix updates. While MBGD and SVD cannot be efficiently implemented, SGD and SBE can. Figure 2 outlines the key distinctions in the process execution of the algorithm. 
+
+To compare these approaches, we choose a very simple network architecture of 728x100x10 neurons, using ReLU activation functions between layers and a cross-entropy loss function (Y. LeCun et al. 1998). To control for the fact that using batches reduces the overall number of updates per epoch, we use a learning rate optimizer prior to network simulations, which minimizes the loss for 5 epochs. There is a hard cutoff terminating our simulations after 900 epochs. Batch sizes were varied from 2<sup>0</sup> to 2<sup>13</sup> . Networks are trained on the MNIST data set using the typical test-training partition. The exemplary series of networks trained below all began from the same randomly drawn starting condition. 
+
+## **4 Results** 
+
+To illustrate the convergence of the SBE algorithm during the batch training process, we calculate the error, ε, for the converging the singular vectors, 𝐗<sup>𝑖,𝑗</sup> , to the true singular vectors, 𝐗<sup>𝑖</sup> , as ε = 1 − <u>(𝐗</u><sup>𝑖</sup> ∙𝐗<sup>𝑖,𝑗</sup> <u>)</u> 𝜎<sup>𝑖2</sup> 𝑎𝑏𝑠( ~~)~~ , and similarly for the singular value as ε = 1 −𝑎𝑏𝑠( ~~)~~ .<sup>1</sup> Figure 3 shows convergence ‖𝐗<sup>𝑖,𝑗</sup> ‖ 𝜎<sup>𝑖,𝑗2</sup> curves of these errors during network training for batch sizes 32 and 1024. While 1024 shows strong periodic behavior between updates and convergence of the singular vectors down to an accuracy below 10<sup>-3</sup> , the smaller batch size of 32 shows periodic behavior but no strong trends toward convergence of the approximate singular vector. Despite this weak convergence of the singular vector, the training of the network converges. 
+
+That the convergence of the singular vectors is not necessary to demonstrate convergence of the network makes sense because convergence of vectors during power iterations is often determined by the eigengap, or the gap between the target eigenvalue and the next smallest eigenvalue of a matrix (C. Musco and Musco 2015). A small eigengap leads to significant contamination of the target vector with other large eigenvalue vectors. This contamination complicates finding the eigenvector itself but still pushes a network to a lower value of the loss function. 
+
+Figure 4 shows that all the training algorithms reduce the training set loss function down to as low as 10<sup>-4</sup> . We find that reducing the training set loss down to 10<sup>-2</sup> is sufficient to achieve 100 % accuracy on the training set and therefore about 97 % to 98 % accuracy on the test set. In these simulations, the SGD function is the fastest algorithm for training in terms of number of epochs, with MBGD, due to its parallelism, having significantly faster wall clock time. When re-plotting the data in terms of 
+
+5 
+
+**SBE Update** 
+
+matrix updates, it’s clear that the batch methods have an advantage in terms of minimizing the number of times the memory needs to be changed. However, these measures do not take into account the time that would be required to do the matrix updates in hardware. Since the SVD and SBE methods use only rank 1 updates, it takes less time for them to update the hardware by a factor of the number of elements in the crossbar. 
+
+These general trends can be seen in Figure 5, which shows the number of epochs and number of matrix updates needed to train the network to a training set loss of both 10<sup>-1</sup> and 10<sup>-2</sup> . For this example, MBGD is clearly the highest performing on all metrics, decreasing the number of updates needed to train the network vs. SGD by more than two orders of magnitude at a batch size of 4096. For the SBD and SBE algorithms, the epochs to train grows much faster, and the number of matrix updates needed to train only falls by a factor of 20 compared to SGD and does so at a much smaller batch size of 128. For very small batch sizes, the SBE algorithm performs worse than the SVD algorithm, which we attribute to poor qualities of the update vector, but at higher batch sizes it outperforms the SVD algorithm, which we attribute to a mixture of better update quality but with added stochasticity lacking in the SVD approach due to the random degree of convergence and sampling of lower significance eigenupdates and singular vectors. 
+
+## **5 Discussion** 
+
+For the example below, the SBE approach is lower performing than the MBGD approach in terms of number of epochs to train and number of matrix updates.  However, its use would vastly accelerate the wall clock time of training in a hardware network since the transfer of the weights has the same complexity as the SGD approach, even in cases where the batches were stored in a local and parallel short-term memory array. Moreover, in the case of _k = 1_ , calculating and storing the low rank versions of activations and error (left and right eigenvalues) take up significantly less area and compute ( _O(a+b)_ ) as compared to the full rank ( _O(a_  _b_ )) versions. 
+
+If a higher quality update were desired, the above algorithm could be extended to the calculation of multiple eigenupdates in parallel, similar to an Oja asymmetrical subspace network (E. Oja 1992). The application of _k_ eigenupdates would still be significantly faster than the time needed to transfer the point-wise or column-wise transfer for a full ranked batch update. Based on Figure 1 _,_ it’s clear that a full rank transfer is unnecessary and possibly even detrimental if excess information leads to over fitting. 
+
+The critical challenge is determining the most efficient hardware implementation of the SBE algorithm. The major operations required are the summation, multiplication and division respectively. Among them the most computationally intensive part is the normalization operation, 𝐗<sup>𝑖,𝑛</sup> ~~.~~ Since we may only be working with low precision, such as 4-bit precision, and only dealing ‖𝐗<sup>𝑖,𝑛</sup> ‖ with a linear number of computations vs problem size, the overhead of implementing these operations is significantly smaller when compared to their full rank counterparts. Digital implementations of such operations can be constructed with systolic array approaches, and if further energy efficiency is required, analog approaches can be used as well(Vanpoucke, Moonen, and Deprettere 1994). 
+
+An alternate analog approach which gets rid of the division operation altogether is borrowed from the original Taylor series formulation of the Oja equations, which replaces division with a multiplication and subtraction (See Supplemental). Such a calculation, though, may run into issues with numerical stability. However, the physical constraints of the system along with the parallel calculation of 
+
+6 
+
+**SBE Update** 
+
+additional singular vectors could stabilize the algorithm. Calculating multiple singular vectors is known to accelerate convergence of the dominant vectors (Balcan et al. 2016). Moreover, future hardware could likely use short term memory cells, such as trench capacitors and FET’s, to perform resistive multiplication and dot product operations in combination with Gilbert cells to scale the outputted values properly (Y. Li et al. 2018). 
+
+This is a rich tradeoff space which requires further exploration and is going to be part of follow-up work. Trading off the different system attributes, digital vs. analog, single vs. multi-rank, and batch size, can be used to build an optimal system for machine learning by efficiently calculating streaming batch eigenupdates. 
+
+## **6 Tables and figures** 
+
+
+
+<!-- Start of picture text -->
+a) 1<br>10 -1<br>10 -2<br>10 -3 ReLU<br>10 -4<br>Sigmoidal<br>10 -5<br>b) 1.0 Sigmoidal<br>ReLU<br>0.8<br>0.6<br>0.4<br>0.2<br>0.0<br>0 20 40 60 80 100 120<br>Singular Value Index<br>Normalized Contribution<br>Cumulative Contribution<br><!-- End of picture text -->
+
+**Figure 1** a) Example of normalized singular values of the middle layer of a 728x256x128x10 network trained for MNIST with ReLU and sigmoidal activation.  The batch size is 10,000. b) Cumulative sum of the singular values. The sum of the first few vectors approaches the total sum, one, showing that they contain most of the batch information. 
+
+7 
+
+**SBE Update** 
+
+
+
+<!-- Start of picture text -->
+Stochastic Gradient Descent Mini-batch Gradient Descent Singular Value Decomposition Streaming Batch Eigenupdate<br>a) b) c) d)<br>Feedforward:  Feedforward:  Feedforward:  Feedforward:<br>Calculate  𝐱 𝑖 Calculate  𝐱 𝑖,𝑗 Calculate  𝐱 𝑖,𝑗 Calculate  𝐱 𝑖,𝑗<br>Backpropagate:  Backpropagate:  Backpropagate:  Backpropagate:<br>Calculate  𝛅 𝑖 Calculate  𝛅 𝑖,𝑗 Calculate  𝛅 𝑖,𝑗 Calculate  𝛅 𝑖,𝑗<br>Update singular vectors:<br>Rank 1 Update: Update Batch Average: Update Batch Average: 𝐗 𝑖,𝑗+1  𝐗 𝑖,𝑗 + Δ𝐗 𝑖,𝑗<br>𝐰 𝑖+1 = 𝐰 𝑖 − 𝜂𝛅 𝑖 [𝐱 𝑖 𝑇 Δ𝐰̂ 𝑖  Δ𝐰̂ 𝑖 − 𝜂 𝑛 𝛅 𝑖,𝑗 [𝐱 𝑖,𝑗 ] 𝑇 Δ𝐰̂ 𝑖  Δ𝐰̂ 𝑖 − 𝜂 𝑛 𝛅 𝑖,𝑗 [𝐱 𝑖,𝑗 ] 𝑇 𝜎𝚫 𝑖,𝑗+1𝑖,𝑗+12  𝜎 𝚫 𝑖,𝑗𝑖,𝑗2 + Δ𝚫+ 𝜎 𝑖,𝑗𝑖,𝑗2<br>End of Batch? End of Batch? End of Batch?<br>Rank 1 Update:<br>Serial Weight Update: Calculate SVD<br>𝐰 𝑖+1 = 𝐰 𝑖 + Δ𝐰̂ 𝒊 Δ𝐖̂ 𝑖 ≈−𝜂𝜎 𝑖2 𝚫 𝑖 [𝐗 𝑖 ] 𝑇 𝐰 𝑖+1 = 𝐰 𝑖 − 𝜂𝜎𝑖,𝑛2𝚫𝑖,𝑛[𝐗𝑖,𝑛]𝑇<br>𝚫 𝑖,𝑛 𝐗 𝑖,𝑛<br>Rank 1 Update:<br>𝐰 𝑖+1 = 𝐰 𝑖 − 𝜂𝜎 𝑖2 𝚫 𝒊 [𝐗 𝑖 𝑇<br><!-- End of picture text -->
+
+**Figure 2** Simplified comparison of the training algorithms for a) stochastic gradient descent (SGD), b) mini-batch gradient descent (MBGD), c) the singular value decomposition (SVD) approximation of the batch, and d) streaming batch eigenupdates (SBE). Both SGD and SBE are rank 1 and calculated on the fly, achieving the highest degree of acceleration. 
+
+
+
+<!-- Start of picture text -->
+a) c)<br>1.0 1<br>0.8 𝒊<br>10 -1<br>0.6 𝒊<br>10 -2<br>0.4<br>0.2 𝑖 10 -3 𝑖<br>b) 0.0 d)<br>0.8<br>0.8<br>0.6 0.6<br>0.4 0.4<br>0.2 0.2<br>0.0 0.0<br>0 50 100 150 0 1000 2000 3000 4000 5000<br>Iteration Iteration<br>Vector Error () ε Vector Error () ε<br>Error () ε Error () ε<br>Singular Value Singular Value<br><!-- End of picture text -->
+
+**Figure 3** Difference between SBE values and the full SVD values for a) and c) singular vectors 𝐗<sup>𝒊</sup> <u>(𝐗</u><sup>𝒊</sup> ∙𝐗<sup>𝒊,𝒋</sup> <u>)</u> and 𝚫<sup>𝒊</sup> as calculated by ε = 1 −𝑎𝑏𝑠( ~~)~~ and b) and d) singular values as calculated by ε = 1 − ‖𝐗<sup>𝒊,𝒋</sup> ‖ 
+
+8 
+
+**SBE Update** 
+
+𝜎<sup>𝑖2</sup> 𝑎𝑏𝑠( ~~)~~ .<sup>1</sup> Batch sizes are 32 a) and b) and 1024 c) and d). The larger batches show greater fidelity 𝜎<sup>𝑖,𝑗2</sup> with more iterations. The sharp increases in the difference correspond to the update of the weight matrix and subsequent change in the gradient. 
+
+
+
+<!-- Start of picture text -->
+a) c)<br>1<br>SVD<br>10 -1 SGD<br>SVD<br>MBGD<br>10 -2<br>10 -3<br>SBE SBE<br>SGD<br>10 -4<br>MBGD<br>0 50 100 150 10 3 10 4 10 5 10 6 10 7<br>Epochs Matrix Updates<br>Training Set Loss<br><!-- End of picture text -->
+
+**Figure 4** Training set loss functions under different SGD and batch learning rules (batch size is 32) vs the number of a) epochs and b) matrix updates. The SVD and SBE algorithms required more epochs to train but fewer matrix updates. 
+
+
+
+<!-- Start of picture text -->
+10 3<br>a)<br>SVD<br>SBE<br>10 2<br>10<br>MBGD<br>b) 10 6<br>10 5<br>SVD<br>SBE<br>10 4<br>10 3<br>MBGD<br>10 2<br>1 4 16 64 256 1024 4096<br>batch size<br>Epochs to Train<br>Matrix Updates to Train<br><!-- End of picture text -->
+
+9 
+
+**SBE Update** 
+
+**Figure 5** Summary of impact of different training rules vs batch size including a) the number of epochs to train the training set loss function down to 0.1 (dashed lines) and 0.01 (solid lines), and b) the number of matrix updates to set the loss function to 0.1(dashed lines) and to 0.01 (solid lines). The SVD and SBE training rules increase the update efficiency, but not as much as full batch update. 
+
+## **7 Conflict of Interest** 
+
+_The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest_ . 
+
+## **8 Author Contributions** 
+
+BDH conceived of the streaming batch eigenupdate concept for training networks. BDH, MWD, and MDS developed the mathematical framework and algorithms implemented. BDH and MWD performed the network simulations. AM and BDH analysed implications of implementing the algorithm in hardware. All authors analysed the results and wrote the manuscript. 
+
+## **9 Funding** 
+
+AM acknowledges support from the Cooperative Research Agreement between the University of Maryland and the National Institute of Standards and Technology Center for Nanoscale Science and Technology, Award 70NANB14H209, through the University of Maryland. 
+
+## **10 References** 
+
+- Adam, G. C. 2018. “Two Artificial Synapses Are Better than One.” _Nature_ 558 (7708): 39. https://doi.org/10.1038/d41586-018-05297-5. 
+
+- Adam, G. C., B. D. Hoskins, M. Prezioso, F. Merrikh-Bayat, B. Chakrabarti, and D. B. Strukov. 2017. “3-D Memristor Crossbars for Analog and Neuromorphic Computing Applications.” _IEEE Transactions on Electron Devices_ 64 (1): 312–18. https://doi.org/10.1109/TED.2016.2630925. 
+
+- Ambrogio, S., P. Narayanan, H. Tsai, R. M. Shelby, I. Boybat, Carmelo di Nolfo, Severin Sidler, et al. 2018. “Equivalent-Accuracy Accelerated Neural-Network Training Using Analogue Memory.” _Nature_ 558 (7708): 60. https://doi.org/10.1038/s41586-018-0180-5. 
+
+- Antognini, J., and J. Sohl-Dickstein. 2018. “PCA of High Dimensional Random Walks with Comparison to Neural Network Training.” In _Advances in Neural Information Processing Systems 31_ , edited by S. Bengio, H. Wallach, H. Larochelle, K. Grauman, N. Cesa-Bianchi, and R. Garnett, 10328–10337. Curran Associates, Inc. http://papers.nips.cc/paper/8232-pcaof-high-dimensional-random-walks-with-comparison-to-neural-network-training.pdf. 
+
+- Balcan, M. F., S. S. Du, Y. Wang, and A. W. Yu. 2016. “An Improved Gap-Dependency Analysis of the Noisy Power Method.” In _Conference on Learning Theory_ , 284–309. http://proceedings.mlr.press/v49/balcan16a.html. 
+
+- Balsubramani, A., S. Dasgupta, and Y. Freund. 2013. “The Fast Convergence of Incremental PCA.” In _Advances in Neural Information Processing Systems 26_ , edited by C. J. C. Burges, L. Bottou, M. Welling, Z. Ghahramani, and K. Q. Weinberger, 3174–3182. Curran Associates, Inc. http://papers.nips.cc/paper/5132-the-fast-convergence-of-incremental-pca.pdf. 
+
+10 
+
+**SBE Update** 
+
+- Boybat, I., C. di Nolfo, S. Ambrogio, M. Bodini, N. C. P. Farinha, R. M. Shelby, P. Narayanan, et al. 2017. “Improved Deep Neural Network Hardware-Accelerators Based on Non-VolatileMemory: The Local Gains Technique.” In _2017 IEEE International Conference on Rebooting Computing (ICRC)_ , 1–8. https://doi.org/10.1109/ICRC.2017.8123642. 
+
+- Chakrabarti, B., M. A. Lastras-Montaño, G. Adam, M. Prezioso, B. Hoskins, M. Payvand, A. Madhavan, et al. 2017. “A Multiply-Add Engine with Monolithically Integrated 3D Memristor Crossbar/CMOS Hybrid Circuit.” _Scientific Reports_ 7 (February): 42429. https://doi.org/10.1038/srep42429. 
+
+- Clint, M., and A. Jennings. 1971. “A Simultaneous Iteration Method for the Unsymmetric Eigenvalue Problem.” _IMA Journal of Applied Mathematics_ 8 (1): 111–21. https://doi.org/10.1093/imamat/8.1.111. 
+
+- Gokmen, T., M. J. Rasch, and W. Haensch. 2018. “Training LSTM Networks With Resistive CrossPoint Devices.” _Frontiers in Neuroscience_ 12. https://doi.org/10.3389/fnins.2018.00745. 
+
+- Gokmen, T., and Y. Vlasov. 2016. “Acceleration of Deep Neural Network Training with Resistive Cross-Point Devices: Design Considerations.” _Frontiers in Neuroscience_ 10. https://doi.org/10.3389/fnins.2016.00333. 
+
+- Haensch, W., T. Gokmen, and R. Puri. 2019. “The Next Generation of Deep Learning Hardware: Analog Computing.” _Proceedings of the IEEE_ 107 (1): 108–22. https://doi.org/10.1109/JPROC.2018.2871057. 
+
+- Hardt, M., and E. Price. 2014. “The Noisy Power Method: A Meta Algorithm with Applications.” In _Advances in Neural Information Processing Systems 27_ , edited by Z. Ghahramani, M. Welling, C. Cortes, N. D. Lawrence, and K. Q. Weinberger, 2861–2869. Curran Associates, Inc. http://papers.nips.cc/paper/5326-the-noisy-power-method-a-meta-algorithm-withapplications.pdf. 
+
+- Kataeva, I., F. Merrikh-Bayat, E. Zamanidoost, and D. Strukov. 2015. “Efficient Training Algorithms for Neural Networks Based on Memristive Crossbar Circuits.” In _2015 International Joint Conference on Neural Networks (IJCNN)_ , 1–8. https://doi.org/10.1109/IJCNN.2015.7280785. 
+
+- LeCun, Y., L. Bottou, G. B. Orr, and K.R. Müller. 1998. “Efficient BackProp.” In _Neural Networks: Tricks of the Trade, This Book Is an Outgrowth of a 1996 NIPS Workshop_ , 9–50. London, UK, UK: Springer-Verlag. http://dl.acm.org/citation.cfm?id=645754.668382. 
+
+- Li, C. L., H. T. Lin, and C. J. Lu. 2016. “Rivalry of Two Families of Algorithms for MemoryRestricted Streaming Pca.” In _Artificial Intelligence and Statistics_ , 473–81. 
+
+- Li, Y., S. Kim, X. Sun, P. Solomon, T. Gokmen, H. Tsai, S. Koswatta, et al. 2018. “Capacitor-Based Cross-Point Array for Analog Neural Network with Record Symmetry and Linearity.” In _2018 IEEE Symposium on VLSI Technology_ , 25–26. https://doi.org/10.1109/VLSIT.2018.8510648. 
+
+- Lorch, E. 2016. “Visualizing Deep Network Training Trajectories with Pca.” In _ICML Workship on Visualization for Deep Learning_ . 
+
+- Mitliagkas, I., C. Caramanis, and P. Jain. 2013. “Memory Limited, Streaming PCA.” In _Advances in Neural Information Processing Systems 26_ , edited by C. J. C. Burges, L. Bottou, M. Welling, Z. Ghahramani, and K. Q. Weinberger, 2886–2894. Curran Associates, Inc. http://papers.nips.cc/paper/5035-memory-limited-streaming-pca.pdf. 
+
+11 
+
+**SBE Update** 
+
+- Musco, C., and Christopher Musco. 2015. “Randomized Block Krylov Methods for Stronger and Faster Approximate Singular Value Decomposition.” In _C._ , edited by C. Cortes, N. D. Lawrence, D. D. Lee, M. Sugiyama, and R. Garnett, 1396–1404. Curran Associates, Inc. http://papers.nips.cc/paper/5735-randomized-block-krylov-methods-for-stronger-and-fasterapproximate-singular-value-decomposition.pdf. 
+
+- Oja, E. 1982. “Simplified Neuron Model as a Principal Component Analyzer.” _Journal of Mathematical Biology_ 15 (3): 267–73. https://doi.org/10.1007/BF00275687. 
+
+- ———. 1992. “Principal Components, Minor Components, and Linear Neural Networks.” _Neural Networks_ 5 (6): 927–35. https://doi.org/10.1016/S0893-6080(05)80089-9. 
+
+- P. Strobach. 1997. “Bi-Iteration SVD Subspace Tracking Algorithms.” _IEEE Transactions on Signal Processing_ 45 (5): 1222–40. https://doi.org/10.1109/78.575696. 
+
+- Prezioso, M., F. Merrikh-Bayat, B. D. Hoskins, G. C. Adam, K. K. Likharev, and D. B. Strukov. 2015. “Training and Operation of an Integrated Neuromorphic Network Based on MetalOxide Memristors.” _Nature_ 521 (7550): 61–64. https://doi.org/10.1038/nature14441. 
+
+- Vanpoucke, F. J., M. Moonen, and E. F. A Deprettere. 1994. “Numerically Stable Jacobi Array for Parallel Singular Value Decomposition (SVD) Updating.” In _Proc.SPIE_ . Vol. 2296. https://doi.org/10.1117/12.190852. 
+
+- Wang, Z., S. Joshi, S. Savel’ev, W. Song, R. Midya, Y. Li, M. Rao, et al. 2018. “Fully Memristive Neural Networks for Pattern Classification with Unsupervised Learning.” _Nature Electronics_ 1 (2): 137. https://doi.org/10.1038/s41928-018-0023-2. 
+
+- Yang, P., C-J. Hsieh, and J-L. Wang. 2018. “History PCA: A New Algorithm for Streaming PCA.” _ArXiv:1802.05447 [Stat]_ , February. http://arxiv.org/abs/1802.05447. 
+
+# **Supplementary Material** 
+
+## **Taylor Expanded SBE Algorithm** 
+
+If we assume that the SBE algorithm has been running for some time such that 𝐗<sup>𝑖,𝑗</sup> and 𝚫<sup>𝑖,𝑗</sup> are already unit vectors and the learning rate is small (as could be in the case of large _j_ , leading to a small learning rate 𝜉), we could formulate the algorithm first with an explicit normalization and then expand this in a Taylor series: 
+
+
+
+<!-- Start of picture text -->
+𝐗 𝑖,𝑗 + 𝜉𝐱 𝑖,𝑗 (𝛅 𝑖,𝑗 ∙𝚫 𝑖,𝑗 )<br>𝐗 𝑖,𝑗+1 =<br>1⁄2<br>((𝐗 𝑖,𝑗 + 𝜉𝐱 𝑖,𝑗 (𝛅 𝑖,𝑗 ∙𝚫 𝑖 )) ∙ (𝐗 𝑖,𝑗 + 𝜉𝐱 𝑖,𝑗 (𝛅 𝑖,𝑗 ∙𝚫 𝑖,𝑗 )))<br><!-- End of picture text -->
+
+For small values of 𝜉, the expansion of the singular vector is: 
+
+
+
+<!-- Start of picture text -->
+𝐗 𝑖,𝑗+1 = 𝐗 𝑖,𝑗 (1 −𝜉 𝛅 𝑖,𝑗 ∙𝚫 𝑖,𝑗  𝐱 𝑖,𝑗 ∙𝐗 𝑖,𝑗 ) + 𝜉𝐱 𝑖,𝑗 (𝛅 𝑖,𝑗 ∙𝚫 𝑖,𝑗 )<br><!-- End of picture text -->
+
+Which naturally implies the other values: 
+
+
+
+<!-- Start of picture text -->
+𝚫 𝑖,𝑗+1 = 𝚫 𝑖,𝑗 (1 −𝜉 𝛅 𝑖,𝑗 ∙𝚫 𝑖,𝑗  𝐱 𝑖,𝑗 ∙𝐗 𝑖,𝑗 ) + 𝜉𝛅 𝑖,𝑗 (𝐱 𝑖,𝑗 ∙𝐗 𝑖,𝑗 )<br><!-- End of picture text -->
+
+12 
+
+**SBE Update** 
+
+
+
+<!-- Start of picture text -->
+𝜎 𝑖,𝑗+12 = 𝜎 𝑖,𝑗2 (1 −𝜉) + 𝜉 𝛅 𝑖,𝑗 ∙𝚫 𝑖,𝑗  𝐱 𝑖,𝑗 ∙𝐗 𝑖,𝑗<br><!-- End of picture text -->
+
+The necessary hardware values that need to be calculated and stored are the scalars 𝐱<sup>𝑖,𝑗</sup> ∙𝐗<sup>𝑖,𝑗</sup> , 𝛅<sup>𝑖,𝑗</sup> ∙ 𝚫<sup>𝑖,𝑗</sup> , and 𝜎<sup>𝑖,𝑗2</sup> along with the necessary update vectors to the singular vectors. With suitable hardware, the MAC, multiplication, and subtraction operations can occur in parallel. 
+
+13 
+

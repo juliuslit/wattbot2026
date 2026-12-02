@@ -1,0 +1,126 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "crop",
+ "dpi": 300,
+ "doc": "lei2026",
+ "page": 3,
+ "idx": 0,
+ "item": "Table 1",
+ "panel": "",
+ "kind": "table",
+ "bbox_page": [
+  0.088,
+  0.088,
+  0.916,
+  0.446
+ ],
+ "crop_rect": [
+  43.0,
+  59.7,
+  570.6,
+  363.2
+ ],
+ "crop_png": "data/figures/crops/haiku_v2/lei2026_p3_i0_table1.png",
+ "seconds": 7.0,
+ "usage": {
+  "input": 6351,
+  "output": 1956,
+  "cost": 0.0016131,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "read": {
+  "label": "Table 1",
+  "panel": "",
+  "kind": "table",
+  "caption": "Table 1. Representative signals collected by our passive profiling pipeline. These signals cover GPU power, activity, clocks, communication, host activity, timing, and job metadata.",
+  "bbox": [
+   0.02,
+   0.04,
+   0.99,
+   0.96
+  ],
+  "description": "This table lists the representative telemetry signals collected by the passive profiling pipeline, with each metric's unit and source, covering GPU power in W, GPU activity in %, GPU clocks in MHz, GPU communication and network throughput in MB/s, host activity in %, and timestamps in s. The signals are grouped by domain: GPU identity, GPU power (NVML, W), GPU activity (DCGM, %), GPU clocks (NVML, MHz), GPU communication (PCIe and NVLink traffic in MB/s), host activity (psutil, %), network activity (OS counters, MB/s), timing (Profiler, s), and job metadata (Slurm). GPU power in watts is the only power signal, used for energy accounting. Some GPU activity counters and NVLink counters are unavailable on some GPU types.",
+  "notes": "",
+  "charts": [],
+  "tables": [
+   {
+    "header": [
+     [
+      "Domain",
+      "Metric",
+      "Unit",
+      "Source",
+      "Description"
+     ]
+    ],
+    "rows": [
+     [
+      "GPU identity",
+      "hostname, gpu_id, gpu_name",
+      "\u2013",
+      "Slurm, NVML",
+      "Identifies the host, GPU instance, and GPU model for each sampled record."
+     ],
+     [
+      "GPU power",
+      "power",
+      "W",
+      "NVML",
+      "GPU board power used for energy accounting."
+     ],
+     [
+      "GPU activity",
+      "sm, tensor, dram, fp16, fp32, fp64",
+      "%",
+      "DCGM",
+      "Compute and memory activity signals used to characterize whether the GPU is actively doing work. Some counters are unavailable on some GPU types."
+     ],
+     [
+      "GPU clocks",
+      "sm_clk, mem_clk",
+      "MHz",
+      "NVML",
+      "Runtime GPU clock frequencies used to study frequency behavior under different execution states."
+     ],
+     [
+      "GPU communication",
+      "pcie_tx, pcie_rx, nvlink_tx, nvlink_rx",
+      "MB/s",
+      "NVML, nvidia-smi",
+      "Device-side communication signals used to track PCIe and NVLink traffic. NVLink counters are unavailable on some GPU types."
+     ],
+     [
+      "Host activity",
+      "cpu_util, host_mem_util",
+      "%",
+      "psutil",
+      "Host-side CPU and memory utilization used to characterize surrounding system activity."
+     ],
+     [
+      "Network activity",
+      "nic_tx, nic_rx",
+      "MB/s",
+      "OS counters",
+      "Per-interface network throughput used to capture external data movement and network activity."
+     ],
+     [
+      "Timing",
+      "timestamp",
+      "s",
+      "Profiler",
+      "Per-sample timestamp used to align telemetry across sources and over time."
+     ],
+     [
+      "Job metadata",
+      "job_id, job_name",
+      "\u2013",
+      "Slurm",
+      "Scheduler metadata used to associate telemetry with jobs and support job-level analysis."
+     ]
+    ]
+   }
+  ],
+  "labels": []
+ }
+}

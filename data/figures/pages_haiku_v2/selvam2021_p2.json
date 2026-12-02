@@ -1,0 +1,320 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "selvam2021",
+ "page": 2,
+ "seconds": 9.5,
+ "usage": {
+  "input": 7828,
+  "output": 2372,
+  "cost": 0.0019688,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "II. Background",
+ "inventory": [
+  {
+   "label": "Fig. 1",
+   "panel": "(a)",
+   "kind": "image",
+   "caption": "Fig. 1: (a). Loop representation of matrix multiplication; (b). Corresponding recurrence relations; (c). Geometric representation of the recurrence relation; (d). Output-stationary dataflow mapping to a systolic-array",
+   "bbox": [
+    0.13,
+    0.06,
+    0.62,
+    0.2
+   ],
+   "description": "Code listing of a triple-nested loop computing matrix multiplication, with C[i,j] accumulated from A[i,k] times B[k,j] over indices in range N. It is the loop representation shown in panel (a) of Fig. 1, the starting point for the systolic array mapping. No numeric results are printed; the listing uses symbolic index N.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Matrix Multiplication in Loops",
+     "status": ""
+    },
+    {
+     "name": "(a)",
+     "status": ""
+    },
+    {
+     "name": "for i in range[N]:",
+     "status": ""
+    },
+    {
+     "name": "for j in range[N]:",
+     "status": ""
+    },
+    {
+     "name": "for k in range[N]:",
+     "status": ""
+    },
+    {
+     "name": "C[i,j] += A[i,k] * B[k,j]",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 1",
+   "panel": "(b)",
+   "kind": "diagram",
+   "caption": "Fig. 1: (a). Loop representation of matrix multiplication; (b). Corresponding recurrence relations; (c). Geometric representation of the recurrence relation; (d). Output-stationary dataflow mapping to a systolic-array",
+   "bbox": [
+    0.11,
+    0.125,
+    0.39,
+    0.2
+   ],
+   "description": "Recurrence relations for matrix multiplication with index bounds 0 <= i,j,k <= N, C[i,j,0]=0, A[0,j,k]=matA, B[i,0,k]=matB, and C[i,j,k]=C[i,j,k-1]+A[i,j,k]*B[i,j,k]. Offsets in the indices are highlighted and labelled as constant, leading to a systolic algorithm; no numeric results are shown.",
+   "notes": "Highlighted offsets (the constant -1 index shifts in the recurrence) are explained beneath the box as 'Offsets in indices are all constant \u21d2 Systolic algorithm'.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Matrix Multiplication in Recurrence relations",
+     "status": ""
+    },
+    {
+     "name": "0<= i,j,k <= N",
+     "status": ""
+    },
+    {
+     "name": "C[i,j,0] = 0, A[0,j,k]= matA, B[i,0,k]= matB",
+     "status": ""
+    },
+    {
+     "name": "C[i,j,k] = C[i,j,k-1] + A[i,j,k] * B[i,j,k]",
+     "status": ""
+    },
+    {
+     "name": "A[i,j,k] = A[i,j-1,k]",
+     "status": ""
+    },
+    {
+     "name": "B[i,j,k] = B[i-1,j,k]",
+     "status": ""
+    },
+    {
+     "name": "Offsets in indices are all constant \u21d2 Systolic algorithm",
+     "status": ""
+    },
+    {
+     "name": "(b)",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 1",
+   "panel": "(c)",
+   "kind": "diagram",
+   "caption": "Fig. 1: (a). Loop representation of matrix multiplication; (b). Corresponding recurrence relations; (c). Geometric representation of the recurrence relation; (d). Output-stationary dataflow mapping to a systolic-array",
+   "bbox": [
+    0.4,
+    0.1,
+    0.64,
+    0.2
+   ],
+   "description": "Three-dimensional geometric drawing of the recurrence relation over axes Systolic dimension 1, Systolic dimension 2 and Time, showing input planes A (green), B (blue) and output C (yellow) on a 4 by 4 index grid. It depicts the 3D space of indices i, j, k from the origin (0,0,0). No numeric results are given.",
+   "notes": "Axis labels: Systolic dimension 1, Systolic dimension 2, Time. Grid cells carry symbols a11 to a44, b11 to b44, c11 to c44 and 0.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Systolic dimension 2",
+     "status": ""
+    },
+    {
+     "name": "Systolic dimension 1",
+     "status": ""
+    },
+    {
+     "name": "Time",
+     "status": ""
+    },
+    {
+     "name": "(c)",
+     "status": ""
+    },
+    {
+     "name": "0",
+     "status": ""
+    },
+    {
+     "name": "a11",
+     "status": ""
+    },
+    {
+     "name": "b11",
+     "status": ""
+    },
+    {
+     "name": "c11",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 1",
+   "panel": "(d)",
+   "kind": "diagram",
+   "caption": "Fig. 1: (a). Loop representation of matrix multiplication; (b). Corresponding recurrence relations; (c). Geometric representation of the recurrence relation; (d). Output-stationary dataflow mapping to a systolic-array",
+   "bbox": [
+    0.66,
+    0.06,
+    0.91,
+    0.2
+   ],
+   "description": "Output-stationary dataflow mapping of matrix multiplication onto a 4 by 4 grid of processing elements (PE), with matrix A entries (a11 to a44) fed along rows from the left and matrix B entries (b11 to b44) fed down columns from the top. Each PE accumulates one output C value over time, illustrating the systolic array mapping. No numeric results are given.",
+   "notes": "Labels a41 to a11 enter the rows and b14 to b41 enter the columns; dashed arrows show the data flow.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "(d)",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "a41",
+     "status": ""
+    },
+    {
+     "name": "a31",
+     "status": ""
+    },
+    {
+     "name": "a21",
+     "status": ""
+    },
+    {
+     "name": "a11",
+     "status": ""
+    },
+    {
+     "name": "a42",
+     "status": ""
+    },
+    {
+     "name": "a32",
+     "status": ""
+    },
+    {
+     "name": "a22",
+     "status": ""
+    },
+    {
+     "name": "a12",
+     "status": ""
+    },
+    {
+     "name": "a43",
+     "status": ""
+    },
+    {
+     "name": "a33",
+     "status": ""
+    },
+    {
+     "name": "a23",
+     "status": ""
+    },
+    {
+     "name": "a13",
+     "status": ""
+    },
+    {
+     "name": "a44",
+     "status": ""
+    },
+    {
+     "name": "a34",
+     "status": ""
+    },
+    {
+     "name": "a24",
+     "status": ""
+    },
+    {
+     "name": "a14",
+     "status": ""
+    },
+    {
+     "name": "b14",
+     "status": ""
+    },
+    {
+     "name": "b13",
+     "status": ""
+    },
+    {
+     "name": "b12",
+     "status": ""
+    },
+    {
+     "name": "b11",
+     "status": ""
+    },
+    {
+     "name": "b24",
+     "status": ""
+    },
+    {
+     "name": "b23",
+     "status": ""
+    },
+    {
+     "name": "b22",
+     "status": ""
+    },
+    {
+     "name": "b21",
+     "status": ""
+    },
+    {
+     "name": "b34",
+     "status": ""
+    },
+    {
+     "name": "b33",
+     "status": ""
+    },
+    {
+     "name": "b32",
+     "status": ""
+    },
+    {
+     "name": "b31",
+     "status": ""
+    },
+    {
+     "name": "b44",
+     "status": ""
+    },
+    {
+     "name": "b43",
+     "status": ""
+    },
+    {
+     "name": "b42",
+     "status": ""
+    },
+    {
+     "name": "b41",
+     "status": ""
+    }
+   ]
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Fig. 1",
+   "summary": "Four panels show matrix multiplication moving from loops to a systolic array, with no numeric values. Panel (a) gives the triple-nested loop code and panel (b) the recurrence relations with constant index offsets. Panel (c) shows the 3D index geometry of A, B and C, and panel (d) the output-stationary mapping onto a grid of processing elements."
+  }
+ ]
+}

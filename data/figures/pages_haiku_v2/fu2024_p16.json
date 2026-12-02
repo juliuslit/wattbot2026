@@ -1,0 +1,201 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "fu2024",
+ "page": 16,
+ "seconds": 9.2,
+ "usage": {
+  "input": 7829,
+  "output": 2100,
+  "cost": 0.0018329000000000002,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "",
+ "inventory": [
+  {
+   "label": "Table 7",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 7: The computation, memory access, and network transfer of kernels without flash attention.",
+   "bbox": [
+    0.17,
+    0.11,
+    0.83,
+    0.39
+   ],
+   "description": "This table lists the operation counts (OPs), memory access, and network transfer for each kernel in a model without flash attention, split into prefill and decode phases. Each cell gives an equation number rather than a numeric value, so the entries point to Eq 2 to Eq 57. Most kernels have Eq 51 to Eq 58 for memory access, while every per-layer kernel has network transfer of 0 in both phases. Only the all reduce row has nonzero network entries, Eq 7 for prefill and Eq 6 for decode.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "kernel",
+       "OPs",
+       "",
+       "memory",
+       "",
+       "network",
+       ""
+      ],
+      [
+       "",
+       "prefill",
+       "decode",
+       "prefill",
+       "decode",
+       "prefill",
+       "decode"
+      ]
+     ],
+     "rows": [
+      [
+       "norm_attn",
+       "Eq 51",
+       "Eq 43",
+       "Eq 57",
+       "Eq 49",
+       "0",
+       "0"
+      ],
+      [
+       "Q_proj",
+       "Eq 15",
+       "Eq 9",
+       "Eq 20",
+       "Eq 14",
+       "0",
+       "0"
+      ],
+      [
+       "K_proj",
+       "Eq 15",
+       "Eq 9",
+       "Eq 20",
+       "Eq 14",
+       "0",
+       "0"
+      ],
+      [
+       "V_proj",
+       "Eq 15",
+       "Eq 9",
+       "Eq 20",
+       "Eq 14",
+       "0",
+       "0"
+      ],
+      [
+       "matmul_QK",
+       "Eq 32",
+       "Eq 21",
+       "Eq 25",
+       "Eq 36",
+       "0",
+       "0"
+      ],
+      [
+       "softmax",
+       "Eq 33",
+       "Eq 22",
+       "Eq 26",
+       "Eq 37",
+       "0",
+       "0"
+      ],
+      [
+       "matmul_SV",
+       "Eq 32",
+       "Eq 21",
+       "Eq 25",
+       "Eq 36",
+       "0",
+       "0"
+      ],
+      [
+       "add_attn",
+       "Eq 52",
+       "Eq 44",
+       "Eq 57",
+       "Eq 49",
+       "0",
+       "0"
+      ],
+      [
+       "norm_mlp",
+       "Eq 51",
+       "Eq 43",
+       "Eq 57",
+       "Eq 49",
+       "0",
+       "0"
+      ],
+      [
+       "gate_proj",
+       "Eq 15",
+       "Eq 9",
+       "Eq 20",
+       "Eq 14",
+       "0",
+       "0"
+      ],
+      [
+       "up_proj",
+       "Eq 15",
+       "Eq 9",
+       "Eq 20",
+       "Eq 14",
+       "0",
+       "0"
+      ],
+      [
+       "act_mlp",
+       "Eq 53",
+       "Eq 45",
+       "Eq 58",
+       "Eq 50",
+       "0",
+       "0"
+      ],
+      [
+       "down_proj",
+       "Eq 15",
+       "Eq 9",
+       "Eq 20",
+       "Eq 14",
+       "0",
+       "0"
+      ],
+      [
+       "add_mlp",
+       "Eq 52",
+       "Eq 44",
+       "Eq 57",
+       "Eq 49",
+       "0",
+       "0"
+      ],
+      [
+       "all reduce",
+       "Eq 3",
+       "Eq 2",
+       "Eq 5",
+       "Eq 4",
+       "Eq 7",
+       "Eq 6"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Table 7",
+   "summary": "Table 7 gives, for each kernel without flash attention, the equation number used for its operation count (OPs) and memory access in the prefill and decode phases, with network transfer also given as equation numbers. Values are equation references (for example Eq 51, Eq 15, Eq 32) rather than numbers with units. Network transfer is 0 for every per-layer kernel, and only the all reduce row has nonzero network entries (Eq 7 prefill, Eq 6 decode)."
+  }
+ ]
+}

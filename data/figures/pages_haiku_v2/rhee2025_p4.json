@@ -1,0 +1,318 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "rhee2025",
+ "page": 4,
+ "seconds": 13.8,
+ "usage": {
+  "input": 7830,
+  "output": 3448,
+  "cost": 0.002507,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "V. HPU PROTOTYPING",
+ "inventory": [
+  {
+   "label": "Fig. 4",
+   "panel": "(a) Head-based parallelism",
+   "kind": "diagram",
+   "caption": "Fig. 4: Parallelism and data placement policy to optimize performance in multi-HPU environments.",
+   "bbox": [
+    0.08,
+    0.06,
+    0.5,
+    0.22
+   ],
+   "description": "This diagram shows head-based parallelism for multi-HPU attention, with the CPU splitting work across HPU 1 to HPU 4 parsers and HPU Result Buffers. Each HPU is assigned a set of attention heads, such as H0, H1, H7, H8, H9, H15, H16, H17, H23, H24, H25 and H31, with batch 8, sequence length 1 and 32 heads printed as parameters. Cmd, key and value packets (64 cmd) are routed from the CPU to each HPU, and the results are gathered by a Concat or Split Copy step on the CPU.",
+   "notes": "*Parameter: Batch 8; Sequence length 1; # of heads 32. Cache Key and xk in current layer are marked under HPU 4. Rotated side label reads 64 cmd and Head Parallel.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "CPU",
+     "status": ""
+    },
+    {
+     "name": "HPU",
+     "status": ""
+    },
+    {
+     "name": "CPU",
+     "status": ""
+    },
+    {
+     "name": "Head Parallel",
+     "status": ""
+    },
+    {
+     "name": "HPU 1 Parser",
+     "status": ""
+    },
+    {
+     "name": "HPU 2 Parser",
+     "status": ""
+    },
+    {
+     "name": "HPU 3 Parser",
+     "status": ""
+    },
+    {
+     "name": "HPU 4 Parser",
+     "status": ""
+    },
+    {
+     "name": "HPU Result Buffer",
+     "status": ""
+    },
+    {
+     "name": "Concat or Split Copy",
+     "status": ""
+    },
+    {
+     "name": "cmd",
+     "status": ""
+    },
+    {
+     "name": "key",
+     "status": ""
+    },
+    {
+     "name": "value",
+     "status": ""
+    },
+    {
+     "name": "Cache Key",
+     "status": ""
+    },
+    {
+     "name": "xk in current layer",
+     "status": ""
+    },
+    {
+     "name": "*Parameter",
+     "status": ""
+    },
+    {
+     "name": "Batch 8",
+     "status": ""
+    },
+    {
+     "name": "Sequence length 1",
+     "status": ""
+    },
+    {
+     "name": "# of heads 32",
+     "status": ""
+    },
+    {
+     "name": "64 cmd",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 4",
+   "panel": "(b) Batch-based parallelism",
+   "kind": "diagram",
+   "caption": "(b) Batch-based parallelism.",
+   "bbox": [
+    0.08,
+    0.22,
+    0.5,
+    0.36
+   ],
+   "description": "This diagram shows batch-based parallelism for multi-HPU attention, in which each HPU receives a subset of the batch across all heads. Labels such as B0 H0 to B0 H31, B2 H0, B4 H0, B6 H0 and B7 H31 show batch indices B0 to B7 assigned to HPU 1 to HPU 4 parsers. Results are collected in HPU Result Buffers and gathered on the CPU, with the cmd, key and value packets (64 cmd) sent to each HPU.",
+   "notes": "Rotated side label reads 64 cmd and Batch Parallel.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "CPU",
+     "status": ""
+    },
+    {
+     "name": "HPU",
+     "status": ""
+    },
+    {
+     "name": "CPU",
+     "status": ""
+    },
+    {
+     "name": "Batch Parallel",
+     "status": ""
+    },
+    {
+     "name": "HPU 1 Parser",
+     "status": ""
+    },
+    {
+     "name": "HPU 2 Parser",
+     "status": ""
+    },
+    {
+     "name": "HPU 3 Parser",
+     "status": ""
+    },
+    {
+     "name": "HPU 4 Parser",
+     "status": ""
+    },
+    {
+     "name": "HPU Result Buffer",
+     "status": ""
+    },
+    {
+     "name": "cmd",
+     "status": ""
+    },
+    {
+     "name": "key",
+     "status": ""
+    },
+    {
+     "name": "value",
+     "status": ""
+    },
+    {
+     "name": "64 cmd",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 5",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Fig. 5: HPU Prototype execution pipeline.",
+   "bbox": [
+    0.5,
+    0.06,
+    0.92,
+    0.28
+   ],
+   "description": "This diagram shows the HPU prototype execution pipeline in three stages: command input, attention operation and result output, with PCIe QDMA transfers. Grouped 256 heads are input to maximize HPU util., with Head0, Head1 and Head255 chunks of command, query, key and value data. The attention operation runs Q\u00b7K dot-product, Find Max, Softmax and S\u00b7V dot-product, and the Result Output stage returns R values.",
+   "notes": "Legend: C: Command; Q: Query; K: Key cache; V: Value cache; R: Result. Stage labels (1) Command Input, (2) Attention Operation, (3) Result Output are printed at left.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "PCIe QDMA",
+     "status": ""
+    },
+    {
+     "name": "Head0",
+     "status": ""
+    },
+    {
+     "name": "Head1",
+     "status": ""
+    },
+    {
+     "name": "Head255",
+     "status": ""
+    },
+    {
+     "name": "Grouped 256 heads input to maximize HPU util.",
+     "status": ""
+    },
+    {
+     "name": "Parser",
+     "status": ""
+    },
+    {
+     "name": "HBM",
+     "status": ""
+    },
+    {
+     "name": "Accel.",
+     "status": ""
+    },
+    {
+     "name": "Parsing Inputs",
+     "status": ""
+    },
+    {
+     "name": "Q\u00b7K dot-product",
+     "status": ""
+    },
+    {
+     "name": "Fully Pipelined Execution",
+     "status": ""
+    },
+    {
+     "name": "Find Max",
+     "status": ""
+    },
+    {
+     "name": "Head0",
+     "status": ""
+    },
+    {
+     "name": "Head1",
+     "status": ""
+    },
+    {
+     "name": "Softmax",
+     "status": ""
+    },
+    {
+     "name": "S\u00b7V dot-product",
+     "status": ""
+    },
+    {
+     "name": "PCIe QDMA",
+     "status": ""
+    },
+    {
+     "name": "R",
+     "status": ""
+    },
+    {
+     "name": "C: Command",
+     "status": ""
+    },
+    {
+     "name": "Q: Query",
+     "status": ""
+    },
+    {
+     "name": "K: Key cache",
+     "status": ""
+    },
+    {
+     "name": "V: Value cache",
+     "status": ""
+    },
+    {
+     "name": "R: Result",
+     "status": ""
+    },
+    {
+     "name": "(1) Command Input",
+     "status": ""
+    },
+    {
+     "name": "(2) Attention Operation",
+     "status": ""
+    },
+    {
+     "name": "(3) Result Output",
+     "status": ""
+    }
+   ]
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Fig. 4",
+   "summary": "Panel (a) shows head-based parallelism, where the CPU assigns different attention heads (H0 to H31) to HPU 1 to HPU 4 for batch 8, sequence length 1 and 32 heads. Panel (b) shows batch-based parallelism, where each HPU receives a subset of batch indices (B0 to B7) across all heads. The two panels differ in how the workload is partitioned, and both route cmd, key and value packets to the HPUs and gather results in HPU Result Buffers; the figure gives no numeric measurements."
+  },
+  {
+   "label": "Fig. 5",
+   "summary": "The single diagram traces the HPU prototype pipeline in three stages: command input over PCIe QDMA, attention operation (Q\u00b7K dot-product, Find Max, Softmax, S\u00b7V dot-product), and result output. Head0, Head1 and Head255 chunks are grouped as 256 heads per transfer to maximize HPU utilization. The figure gives no numeric values with units."
+  }
+ ]
+}

@@ -1,0 +1,274 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "zhang2025cpu",
+ "page": 10,
+ "seconds": 15.7,
+ "usage": {
+  "input": 7833,
+  "output": 3865,
+  "cost": 0.0027158,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "8.4 Limited Scope of Model Size and Precision",
+ "inventory": [
+  {
+   "label": "Figure 7",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Figure 7: Simplified compute graph of decoder block in Transformer model, matrix multiplication with no dependencies are are colored with same color",
+   "bbox": [
+    0.12,
+    0.1,
+    0.49,
+    0.52
+   ],
+   "description": "This diagram shows the simplified compute graph of one decoder block in a Transformer model, with no unit or numeric values. It traces the data flow from input embedding through the Q, K and V projections, Attention, the O projection, and the FFN gate, up and output stages to FFN out. Colored boxes (red Wq, Wk, Wv; green Wo; blue FFN Wgate and FFN Wup; yellow FFN Wout) mark matrix multiplications with no mutual dependencies, so the same color means they can run in parallel.",
+   "notes": "Caption: matrix multiplications with no dependencies are colored with the same color. Colored boxes carry asterisks marking weight matrices. No legend is printed.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "input embedding",
+     "status": ""
+    },
+    {
+     "name": "* Wq",
+     "status": ""
+    },
+    {
+     "name": "* Wk",
+     "status": ""
+    },
+    {
+     "name": "* Wv",
+     "status": ""
+    },
+    {
+     "name": "Q",
+     "status": ""
+    },
+    {
+     "name": "K",
+     "status": ""
+    },
+    {
+     "name": "V",
+     "status": ""
+    },
+    {
+     "name": "Attention",
+     "status": ""
+    },
+    {
+     "name": "* Wo",
+     "status": ""
+    },
+    {
+     "name": "O",
+     "status": ""
+    },
+    {
+     "name": "FFN input",
+     "status": ""
+    },
+    {
+     "name": "* FFN Wgate",
+     "status": ""
+    },
+    {
+     "name": "* FFN Wup",
+     "status": ""
+    },
+    {
+     "name": "FFN gate",
+     "status": ""
+    },
+    {
+     "name": "FFN up",
+     "status": ""
+    },
+    {
+     "name": "* FFN Wout",
+     "status": ""
+    },
+    {
+     "name": "FFN out",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Figure 8",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Figure 8: Comparison of the execution flow in llama.cpp before and after introducing graph-level parallelism. The baseline (Left) sequential execution processes Q, K, and V in series, achieving 11.5 tokens per second (tk/s). In contrast, Version 1 (Right) schedules these operations in parallel, increasing throughput to 13 tk/s.",
+   "bbox": [
+    0.517,
+    0.097,
+    0.855,
+    0.342
+   ],
+   "description": "This diagram compares the llama.cpp execution flow before and after graph-level parallelism, with throughput in tokens per second (tk/s). The left baseline runs the Q, K and V operations in series on the CPU and reaches 11.5 tk/s. The right Version 1 runs Q, K and V in parallel on the CPU and reaches about 13 tk/s, a gain of roughly 1.5 tokens per second over the baseline.",
+   "notes": "Printed annotations: 11.5 tk/s under the baseline and ~13 tk/s under Version 1. Ellipses mark continuation of the sequence. A hollow arrow separates the baseline from Version 1.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "START",
+     "status": ""
+    },
+    {
+     "name": "Q",
+     "status": ""
+    },
+    {
+     "name": "CPU",
+     "status": ""
+    },
+    {
+     "name": "K",
+     "status": ""
+    },
+    {
+     "name": "V",
+     "status": ""
+    },
+    {
+     "name": "11.5 tk/s",
+     "status": ""
+    },
+    {
+     "name": "...",
+     "status": ""
+    },
+    {
+     "name": "START",
+     "status": ""
+    },
+    {
+     "name": "Q",
+     "status": ""
+    },
+    {
+     "name": "CPU",
+     "status": ""
+    },
+    {
+     "name": "K",
+     "status": ""
+    },
+    {
+     "name": "V",
+     "status": ""
+    },
+    {
+     "name": "~13 tk/s",
+     "status": ""
+    },
+    {
+     "name": "...",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Figure 9",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Figure 9: Transition from Version 1 (Top, graph-level parallelism) to Version 2 (Bottom), which incorporates tensor-level parallelism. By leveraging multiple threads per operation, Version 2 achieves further performance improvements, reaching 15 tk/s.",
+   "bbox": [
+    0.532,
+    0.37,
+    0.847,
+    0.696
+   ],
+   "description": "This diagram shows the transition from Version 1 (graph-level parallelism, top) to Version 2 (tensor-level parallelism, bottom) for the Q, K and V operations on the CPU, with throughput in tokens per second (tk/s). Version 1 is printed at about 13 tk/s, while Version 2 is printed at about 15 tk/s, a gain of about 2 tokens per second. In Version 2 each operation is split across multiple threads, shown by two parallel arrows per block.",
+   "notes": "Printed annotations: ~13 tk/s under the top diagram and ~15 tk/s under the bottom diagram. Ellipses mark continuation. A hollow arrow shows the transition from Version 1 to Version 2.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "START",
+     "status": ""
+    },
+    {
+     "name": "CPU",
+     "status": ""
+    },
+    {
+     "name": "Q",
+     "status": ""
+    },
+    {
+     "name": "K",
+     "status": ""
+    },
+    {
+     "name": "V",
+     "status": ""
+    },
+    {
+     "name": "~13 tk/s",
+     "status": ""
+    },
+    {
+     "name": "...",
+     "status": ""
+    },
+    {
+     "name": "START",
+     "status": ""
+    },
+    {
+     "name": "Q",
+     "status": ""
+    },
+    {
+     "name": "CPU",
+     "status": ""
+    },
+    {
+     "name": "K",
+     "status": ""
+    },
+    {
+     "name": "CPU",
+     "status": ""
+    },
+    {
+     "name": "V",
+     "status": ""
+    },
+    {
+     "name": "CPU",
+     "status": ""
+    },
+    {
+     "name": "~15 tk/s",
+     "status": ""
+    },
+    {
+     "name": "...",
+     "status": ""
+    }
+   ]
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 7",
+   "summary": "Figure 7 is a simplified compute graph of one decoder block in a Transformer, drawn as a flow diagram with no numeric values. Colored boxes group the weight matrix multiplications (Wq, Wk, Wv, Wo, FFN Wgate, FFN Wup, FFN Wout) so that operations with no mutual dependencies share a color. The graph runs from input embedding through Attention and the FFN stages to FFN out."
+  },
+  {
+   "label": "Figure 8",
+   "summary": "Figure 8 compares the llama.cpp execution flow before and after graph-level parallelism, with throughput in tokens per second (tk/s). The baseline runs Q, K and V in series on the CPU at 11.5 tk/s, while Version 1 runs them in parallel at about 13 tk/s. The gain is roughly 1.5 tk/s."
+  },
+  {
+   "label": "Figure 9",
+   "summary": "Figure 9 contrasts Version 1 (top, graph-level parallelism) with Version 2 (bottom, tensor-level parallelism) for Q, K and V on the CPU, with throughput in tokens per second (tk/s). Version 1 is printed at about 13 tk/s and Version 2 at about 15 tk/s. Version 2 splits each operation across multiple threads, which yields the further gain of about 2 tk/s."
+  }
+ ]
+}

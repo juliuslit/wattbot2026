@@ -1,0 +1,174 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "shin2018",
+ "page": 2,
+ "seconds": 17.2,
+ "usage": {
+  "input": 7829,
+  "output": 4049,
+  "cost": 0.0028074000000000003,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "2.2. Multi-GPU Data-Parallel Training Frameworks",
+ "inventory": [
+  {
+   "label": "Fig. 1",
+   "panel": "(a) Single-GPU (input for WAP)",
+   "kind": "image",
+   "caption": "Fig. 1: Example pseudocodes for a single or multi-GPU training. (a), (b): single and multi-GPU implementation using default TensorFlow [8], and (c) multi-GPU with Parallax [10]. The red boxes indicate an additional user effort to execute multi-GPU training. Note that WAP can execute multi-GPU training only using (a).",
+   "bbox": [
+    0.088,
+    0.089,
+    0.188,
+    0.268
+   ],
+   "description": "This code listing shows a single-GPU TensorFlow training script for VGG-16 with 10 numbered lines, used as the input for workload-aware parallelization (WAP). The lines are colour-coded into data preparation, model construction, and model execution, and contain no additional user effort for multi-GPU. The listing is the simplest of the three pseudocode panels, with about 10 lines of code and no red highlighted lines.",
+   "notes": "Line numbers 1 to 10 run down the left margin. A legend below the code lists four colour classes: data preparation, model construction, additional user effort (red), and model execution. The panel title reads (a) Single-GPU (input for WAP).",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "data preparation",
+     "status": ""
+    },
+    {
+     "name": "model construction",
+     "status": ""
+    },
+    {
+     "name": "additional user effort",
+     "status": ""
+    },
+    {
+     "name": "model execution",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 1",
+   "panel": "(b) TF multi-GPUs",
+   "kind": "image",
+   "caption": "(b) TF multi-GPUs",
+   "bbox": [
+    0.187,
+    0.089,
+    0.339,
+    0.268
+   ],
+   "description": "This code listing shows default TensorFlow multi-GPU training of VGG-16, with about 21 numbered lines of code. Red highlighted blocks show the extra user effort for replicating the model across GPUs (lines 5 to 11) and aggregating gradients (lines 12 to 18). Compared with the single-GPU version in panel (a), it is roughly twice as long.",
+   "notes": "Line numbers 1 to 21 run down the left margin. Colour classes match the legend in panel (a): data preparation, model construction, additional user effort in red, and model execution. Panel (a) is the single-GPU input for WAP.",
+   "charts": [],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 1",
+   "panel": "(c) Parallax multi-GPUs",
+   "kind": "image",
+   "caption": "(c) Parallax multi-GPUs",
+   "bbox": [
+    0.338,
+    0.089,
+    0.484,
+    0.268
+   ],
+   "description": "This code listing shows multi-GPU VGG-16 training written with the Parallax framework, with about 17 numbered lines of code. Red highlighted lines mark the small additional user effort, such as the call to parallax.parallel_run on line 15. It is much shorter than the default TensorFlow multi-GPU version in panel (b).",
+   "notes": "Line numbers 1 to 17 run down the left margin. Colour classes match the legend in panel (a). Line 15 contains the comment-free call parallax.parallel_run(single_gpu_graph, resource_info_file, config).",
+   "charts": [],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 2",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Fig. 2: Overview of workload-aware auto parallelization (WAP). The white boxes represent execution steps in TensorFlow core source code, and the navy boxes are added steps for WAP.",
+   "bbox": [
+    0.55,
+    0.089,
+    0.868,
+    0.268
+   ],
+   "description": "This block diagram shows the overall workflow of workload-aware auto parallelization (WAP) in TensorFlow. A user high-level Python API feeds a graph construction step, then a Neural-Net Parser, a Workload Analysis Unit, a Graph Modifier, and Post Processing, which yields a partial graph and GPU or CPU kernel launch. The navy boxes are the steps added for WAP, while the white boxes are existing TensorFlow core C++ steps.",
+   "notes": "The grey box at the bottom left is labelled TF core code (C++). A red cross marks the link between Graph Construction and Partial Graph. Arrow labels include Graph def., Network info., Parallel mode info., Final modified graph, and 1st phase modified graph.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "User High-level API (Python)",
+     "status": ""
+    },
+    {
+     "name": "Device Environment Information",
+     "status": ""
+    },
+    {
+     "name": "Graph Construction",
+     "status": ""
+    },
+    {
+     "name": "Neural-Net Parser",
+     "status": ""
+    },
+    {
+     "name": "Workload Analysis Unit",
+     "status": ""
+    },
+    {
+     "name": "Graph def.",
+     "status": ""
+    },
+    {
+     "name": "Network info.",
+     "status": ""
+    },
+    {
+     "name": "Parallel mode info.",
+     "status": ""
+    },
+    {
+     "name": "Graph Modifier",
+     "status": ""
+    },
+    {
+     "name": "Post Processing",
+     "status": ""
+    },
+    {
+     "name": "Final modified graph",
+     "status": ""
+    },
+    {
+     "name": "1st phase modified graph",
+     "status": ""
+    },
+    {
+     "name": "Partial Graph",
+     "status": ""
+    },
+    {
+     "name": "GPU or CPU kernel launch",
+     "status": ""
+    },
+    {
+     "name": "TF core code (C++)",
+     "status": ""
+    }
+   ]
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Fig. 1",
+   "summary": "Three pseudocode panels compare single-GPU, default TensorFlow multi-GPU, and Parallax multi-GPU training of VGG-16. Panel (a) is about 10 numbered lines and serves as the single-GPU input for WAP. Panel (b) runs to about 21 lines with red extra user effort for replication and gradient aggregation, and panel (c) runs to about 17 lines with only a small Parallax call as extra effort. The panels show line counts, not numeric values with units."
+  },
+  {
+   "label": "Fig. 2",
+   "summary": "A block diagram shows the WAP pipeline, from a Python user API through Graph Construction, Neural-Net Parser, Workload Analysis Unit, Graph Modifier, and Post Processing to the partial graph and GPU or CPU kernel launch. The navy boxes mark steps added by WAP, and the white boxes mark existing TensorFlow core C++ steps. The figure has no numeric values or units."
+  }
+ ]
+}

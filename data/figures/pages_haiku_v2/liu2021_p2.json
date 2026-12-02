@@ -1,0 +1,430 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "liu2021",
+ "page": 2,
+ "seconds": 17.4,
+ "usage": {
+  "input": 7827,
+  "output": 4679,
+  "cost": 0.0031222,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "II. Fully Quantized BERT",
+ "inventory": [
+  {
+   "label": "Fig. 2",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "The overall architecture of the proposed accelerator for fully quantized BERT.",
+   "bbox": [
+    0.11,
+    0.08,
+    0.9,
+    0.32
+   ],
+   "description": "This block diagram shows the architecture of the proposed accelerator for fully quantized BERT, with an off-chip memory and CPU on the left and processing units PU_0 to PU_H on the right. It shows the input/output buffer, weight, bias and scale buffers, Format Change blocks, BIM, Accu, Psum Buf and Quant units inside each PE, plus the LN core, Layer Norm Param Buf, Softmax Core and Output Buf. The diagram gives no numeric values, but it names the buffers and processing elements (PE_0, PE_1, PE_N) that make up the design.",
+   "notes": "Dots (\u22ee and ...) indicate repeated units (PU_1 to PU_H, PE_1 to PE_N, and the buffers between them).",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "CPU",
+     "status": ""
+    },
+    {
+     "name": "Off-chip Memory",
+     "status": ""
+    },
+    {
+     "name": "Controller",
+     "status": ""
+    },
+    {
+     "name": "Weight Buf",
+     "status": ""
+    },
+    {
+     "name": "buf",
+     "status": ""
+    },
+    {
+     "name": "buf",
+     "status": ""
+    },
+    {
+     "name": "Bias Buf",
+     "status": ""
+    },
+    {
+     "name": "Scale Buf",
+     "status": ""
+    },
+    {
+     "name": "PU_H",
+     "status": ""
+    },
+    {
+     "name": "PU_1",
+     "status": ""
+    },
+    {
+     "name": "PU_0",
+     "status": ""
+    },
+    {
+     "name": "PE_N",
+     "status": ""
+    },
+    {
+     "name": "PE_1",
+     "status": ""
+    },
+    {
+     "name": "PE_0",
+     "status": ""
+    },
+    {
+     "name": "W",
+     "status": ""
+    },
+    {
+     "name": "Q",
+     "status": ""
+    },
+    {
+     "name": "V",
+     "status": ""
+    },
+    {
+     "name": "K",
+     "status": ""
+    },
+    {
+     "name": "Attn",
+     "status": ""
+    },
+    {
+     "name": "Input/Output Buf",
+     "status": ""
+    },
+    {
+     "name": "Format Change",
+     "status": ""
+    },
+    {
+     "name": "BIM",
+     "status": ""
+    },
+    {
+     "name": "X",
+     "status": ""
+    },
+    {
+     "name": "<<",
+     "status": ""
+    },
+    {
+     "name": "Accu",
+     "status": ""
+    },
+    {
+     "name": "X",
+     "status": ""
+    },
+    {
+     "name": "Psum Buf",
+     "status": ""
+    },
+    {
+     "name": "buf",
+     "status": ""
+    },
+    {
+     "name": "buf",
+     "status": ""
+    },
+    {
+     "name": "Quant",
+     "status": ""
+    },
+    {
+     "name": "Format Change",
+     "status": ""
+    },
+    {
+     "name": "Q Buf",
+     "status": ""
+    },
+    {
+     "name": "K Buf",
+     "status": ""
+    },
+    {
+     "name": "V Buf",
+     "status": ""
+    },
+    {
+     "name": "Attn Buf",
+     "status": ""
+    },
+    {
+     "name": "Output Buf",
+     "status": ""
+    },
+    {
+     "name": "LN core",
+     "status": ""
+    },
+    {
+     "name": "Layer Norm Param Buf",
+     "status": ""
+    },
+    {
+     "name": "Softmax Core",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 3",
+   "panel": "SST-2",
+   "kind": "chart_panel",
+   "caption": "Impact of different quantization bitwidth of weights on accuracy.",
+   "bbox": [
+    0.52,
+    0.35,
+    0.74,
+    0.48
+   ],
+   "description": "This bar chart shows classification accuracy in percent for SST-2 at different weight quantization bitwidths of 32, 8, 6, 4 and 2 bits, comparing the CLIP and NO_CLIP settings. Accuracy stays near 92 percent for 32-bit, 8-bit, 6-bit and 4-bit CLIP weights, while 2-bit weights fall to 83.26 percent with CLIP and 77.64 percent with NO_CLIP. The largest value is 92.32 percent at 32 bits and the smallest is 77.64 percent at 2 bits without clipping.",
+   "notes": "Legend gives the weight bitwidth (32, 8, 6, 4, 2). The accuracy unit is not printed on the axis; values are shown above each bar and the y axis runs from 70 to 95.",
+   "charts": [
+    {
+     "chart_type": "grouped bar chart",
+     "x_axis": {
+      "name": "",
+      "unit": "",
+      "range": "CLIP, NO_CLIP"
+     },
+     "y_axis": {
+      "name": "Accuracy",
+      "unit": "%",
+      "range": "70 to 95"
+     },
+     "categories": [
+      "CLIP",
+      "NO_CLIP"
+     ],
+     "series": [
+      "32",
+      "8",
+      "6",
+      "4",
+      "2"
+     ],
+     "grid": [
+      {
+       "series": "32",
+       "category": "CLIP",
+       "value": "92.32",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "8",
+       "category": "CLIP",
+       "value": "91.74",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "6",
+       "category": "CLIP",
+       "value": "92.09",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "4",
+       "category": "CLIP",
+       "value": "91.63",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "2",
+       "category": "CLIP",
+       "value": "83.26",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "32",
+       "category": "NO_CLIP",
+       "value": "92.32",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "8",
+       "category": "NO_CLIP",
+       "value": "91.28",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "6",
+       "category": "NO_CLIP",
+       "value": "91.86",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "4",
+       "category": "NO_CLIP",
+       "value": "89.33",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "2",
+       "category": "NO_CLIP",
+       "value": "77.64",
+       "unit": "%",
+       "source": "printed"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 3",
+   "panel": "MNLI",
+   "kind": "chart_panel",
+   "caption": "Impact of different quantization bitwidth of weights on accuracy.",
+   "bbox": [
+    0.73,
+    0.35,
+    0.95,
+    0.48
+   ],
+   "description": "This bar chart shows classification accuracy in percent for the MNLI dataset at weight quantization bitwidths of 32, 8, 6, 4 and 2 bits, comparing CLIP and NO_CLIP settings. Accuracy is about 83 to 84 percent for 32, 8, 6 and 4 bits with CLIP, and drops to 71.9 percent at 2 bits; with NO_CLIP, 4-bit gives 79.91 and 2-bit gives 48.58 percent. The largest value is 84.19 percent at 32 bits and the smallest is 48.58 percent at 2 bits without clipping.",
+   "notes": "Legend gives the weight bitwidth (32, 8, 6, 4, 2). The accuracy unit is not printed on the axis; values are shown above each bar and the y axis runs from 40 to 90.",
+   "charts": [
+    {
+     "chart_type": "grouped bar chart",
+     "x_axis": {
+      "name": "",
+      "unit": "",
+      "range": "CLIP, NO_CLIP"
+     },
+     "y_axis": {
+      "name": "Accuracy",
+      "unit": "%",
+      "range": "40 to 90"
+     },
+     "categories": [
+      "CLIP",
+      "NO_CLIP"
+     ],
+     "series": [
+      "32",
+      "8",
+      "6",
+      "4",
+      "2"
+     ],
+     "grid": [
+      {
+       "series": "32",
+       "category": "CLIP",
+       "value": "84.19",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "8",
+       "category": "CLIP",
+       "value": "83.11",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "6",
+       "category": "CLIP",
+       "value": "82.89",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "4",
+       "category": "CLIP",
+       "value": "83.21",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "2",
+       "category": "CLIP",
+       "value": "71.9",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "32",
+       "category": "NO_CLIP",
+       "value": "84.19",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "8",
+       "category": "NO_CLIP",
+       "value": "83.51",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "6",
+       "category": "NO_CLIP",
+       "value": "82.8",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "4",
+       "category": "NO_CLIP",
+       "value": "79.91",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "2",
+       "category": "NO_CLIP",
+       "value": "48.58",
+       "unit": "%",
+       "source": "printed"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Fig. 2",
+   "summary": "The figure is a block diagram of the proposed accelerator for fully quantized BERT, showing the CPU, off-chip memory, input/output buffer, processing units PU_0 to PU_H with PE_0 to PE_N, and the LN core and Softmax Core. It contains no numeric values. Its labels name the buffers and compute blocks such as BIM, Accu, Psum Buf and Quant."
+  },
+  {
+   "label": "Fig. 3",
+   "summary": "Two grouped bar charts show classification accuracy in percent against weight quantization bitwidth (32, 8, 6, 4, 2) for SST-2 (a) and MNLI (b), each split into CLIP and NO_CLIP. Accuracy stays near its 32-bit level down to 4 bits in CLIP for both datasets, while 2-bit weights drop to 83.26 percent (SST-2) and 71.9 percent (MNLI) with CLIP. Without clipping the drop is larger, reaching 77.64 percent on SST-2 and 48.58 percent on MNLI at 2 bits, so NO_CLIP at low bitwidth is much worse on MNLI than on SST-2."
+  }
+ ]
+}

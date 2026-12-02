@@ -1,0 +1,370 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "shin2018",
+ "page": 3,
+ "seconds": 22.1,
+ "usage": {
+  "input": 7829,
+  "output": 5489,
+  "cost": 0.0035274,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "4.1. Experimental Setup",
+ "inventory": [
+  {
+   "label": "Fig. 3",
+   "panel": "(a)",
+   "kind": "diagram",
+   "caption": "Fig. 3: Illustration of workload-aware parallelization (WAP). (a) A dataflow graph for Single-GPU code. (b) The primary computation nodes are replicated with \"split\" and \"concatenate\" nodes (red and blue triangles, respectively). (c) Unnecessary data communication between devices are removed. (d) Gradients aggregation is optimized with NCCL AllReduce.",
+   "bbox": [
+    0.11,
+    0.095,
+    0.245,
+    0.27
+   ],
+   "description": "Diagram of a single-GPU dataflow graph for AlexNet-style training, showing the forward pass nodes DATA, CONV1, CONV2 and LOSS, the backward pass nodes CONV2_GRADS and CONV1_GRADS, and UPDATE and PARAMS on one GPU 1. It is the starting point of the workload-aware parallelization (WAP) graph transformation. No numerical values appear; the figure compares no quantities, only graph structure.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "GPU 1",
+     "status": ""
+    },
+    {
+     "name": "FP",
+     "status": ""
+    },
+    {
+     "name": "DATA",
+     "status": ""
+    },
+    {
+     "name": "CONV1",
+     "status": ""
+    },
+    {
+     "name": "CONV2",
+     "status": ""
+    },
+    {
+     "name": "LOSS",
+     "status": ""
+    },
+    {
+     "name": "BP",
+     "status": ""
+    },
+    {
+     "name": "CONV2_GRADS",
+     "status": ""
+    },
+    {
+     "name": "CONV1_GRADS",
+     "status": ""
+    },
+    {
+     "name": "UPDATE",
+     "status": ""
+    },
+    {
+     "name": "PARAMS",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 3",
+   "panel": "(b)",
+   "kind": "diagram",
+   "caption": "Fig. 3: Illustration of workload-aware parallelization (WAP). (a) A dataflow graph for Single-GPU code. (b) The primary computation nodes are replicated with \"split\" and \"concatenate\" nodes (red and blue triangles, respectively). (c) Unnecessary data communication between devices are removed. (d) Gradients aggregation is optimized with NCCL AllReduce.",
+   "bbox": [
+    0.31,
+    0.095,
+    0.49,
+    0.26
+   ],
+   "description": "Diagram of Step 1 (node replication) of WAP, showing the primary computation nodes CONV1, CONV2, CONV2_GRADS and CONV1_GRADS copied onto GPU 1 and GPU 2 with red split and blue concatenate triangles linking them. The copies on GPU 2 show the naive replication that creates unnecessary cross-GPU links. The figure has no numerical values; it contrasts the two GPUs' node layouts in the two-GPU AlexNet graph.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "GPU 1",
+     "status": ""
+    },
+    {
+     "name": "GPU 2",
+     "status": ""
+    },
+    {
+     "name": "FP",
+     "status": ""
+    },
+    {
+     "name": "DATA",
+     "status": ""
+    },
+    {
+     "name": "CONV1",
+     "status": ""
+    },
+    {
+     "name": "CONV2",
+     "status": ""
+    },
+    {
+     "name": "LOSS",
+     "status": ""
+    },
+    {
+     "name": "BP",
+     "status": ""
+    },
+    {
+     "name": "CONV2_GRADS",
+     "status": ""
+    },
+    {
+     "name": "CONV1_GRADS",
+     "status": ""
+    },
+    {
+     "name": "UPDATE",
+     "status": ""
+    },
+    {
+     "name": "PARAMS",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 3",
+   "panel": "(c)",
+   "kind": "diagram",
+   "caption": "Fig. 3: Illustration of workload-aware parallelization (WAP). (a) A dataflow graph for Single-GPU code. (b) The primary computation nodes are replicated with \"split\" and \"concatenate\" nodes (red and blue triangles, respectively). (c) Unnecessary data communication between devices are removed. (d) Gradients aggregation is optimized with NCCL AllReduce.",
+   "bbox": [
+    0.11,
+    0.28,
+    0.29,
+    0.46
+   ],
+   "description": "Diagram of Step 2 (removing overhead) of WAP on two GPUs, with DATA, CONV1, CONV2, LOSS, CONV2_GRADS and CONV1_GRADS replicated on GPU 1 and GPU 2 and red crossing links between the CONV1_GRADS nodes that are removed. Each GPU then has its own AGGREGATE and UPDATE nodes feeding PARAMS. The figure shows no numbers; it illustrates unnecessary all-to-all gradient communication across GPUs.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "GPU 1",
+     "status": ""
+    },
+    {
+     "name": "GPU 2",
+     "status": ""
+    },
+    {
+     "name": "FP",
+     "status": ""
+    },
+    {
+     "name": "DATA(1)",
+     "status": ""
+    },
+    {
+     "name": "DATA(2)",
+     "status": ""
+    },
+    {
+     "name": "CONV1",
+     "status": ""
+    },
+    {
+     "name": "CONV2",
+     "status": ""
+    },
+    {
+     "name": "LOSS(1)",
+     "status": ""
+    },
+    {
+     "name": "LOSS(2)",
+     "status": ""
+    },
+    {
+     "name": "BP",
+     "status": ""
+    },
+    {
+     "name": "CONV2_GRADS(1)",
+     "status": ""
+    },
+    {
+     "name": "CONV2_GRADS(2)",
+     "status": ""
+    },
+    {
+     "name": "CONV1_GRADS(1)",
+     "status": ""
+    },
+    {
+     "name": "CONV1_GRADS(2)",
+     "status": ""
+    },
+    {
+     "name": "AGGREGATE",
+     "status": ""
+    },
+    {
+     "name": "UPDATE",
+     "status": ""
+    },
+    {
+     "name": "PARAMS",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 3",
+   "panel": "(d)",
+   "kind": "diagram",
+   "caption": "Fig. 3: Illustration of workload-aware parallelization (WAP). (a) A dataflow graph for Single-GPU code. (b) The primary computation nodes are replicated with \"split\" and \"concatenate\" nodes (red and blue triangles, respectively). (c) Unnecessary data communication between devices are removed. (d) Gradients aggregation is optimized with NCCL AllReduce.",
+   "bbox": [
+    0.31,
+    0.28,
+    0.49,
+    0.47
+   ],
+   "description": "Diagram of Step 3 (efficient gradient aggregation) of WAP on two GPUs, where the per-GPU AGGREGATE nodes of Step 2 are replaced by ALLREDUCE nodes joined by a single red link, followed by UPDATE and PARAMS on each GPU. The forward and backward nodes DATA, CONV1, CONV2, LOSS, CONV2_GRADS and CONV1_GRADS are replicated on both GPUs. The figure contains no numbers; the throughput gain from this step appears in Table 1 as a 9% increase.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "GPU 1",
+     "status": ""
+    },
+    {
+     "name": "GPU 2",
+     "status": ""
+    },
+    {
+     "name": "FP",
+     "status": ""
+    },
+    {
+     "name": "DATA(1)",
+     "status": ""
+    },
+    {
+     "name": "DATA(2)",
+     "status": ""
+    },
+    {
+     "name": "CONV1",
+     "status": ""
+    },
+    {
+     "name": "CONV2",
+     "status": ""
+    },
+    {
+     "name": "LOSS(1)",
+     "status": ""
+    },
+    {
+     "name": "LOSS(2)",
+     "status": ""
+    },
+    {
+     "name": "BP",
+     "status": ""
+    },
+    {
+     "name": "CONV2_GRADS(1)",
+     "status": ""
+    },
+    {
+     "name": "CONV2_GRADS(2)",
+     "status": ""
+    },
+    {
+     "name": "CONV1_GRADS(1)",
+     "status": ""
+    },
+    {
+     "name": "CONV1_GRADS(2)",
+     "status": ""
+    },
+    {
+     "name": "ALLREDUCE",
+     "status": ""
+    },
+    {
+     "name": "ALLREDUCE",
+     "status": ""
+    },
+    {
+     "name": "UPDATE",
+     "status": ""
+    },
+    {
+     "name": "PARAMS",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Table 1",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 1: Training throughput (images/sec) of the WAP graph transformation steps on AlexNet [1] with four GPUs and 2048 minibatch. Note that \"before\" represents single GPU performance. Experiments are conducted on \"single machine\" which is explained in Section 4.1.",
+   "bbox": [
+    0.51,
+    0.09,
+    0.91,
+    0.18
+   ],
+   "description": "Table of training throughput in images per second for AlexNet [1] with four GPUs and a 2048 minibatch, across the WAP graph transformation steps Before, Step1, Step2 and Step3. Single-GPU performance is the Before column, with a value of 2482 images/sec. The largest throughput is 7904 images/sec after Step3, and Step1 drops sharply to 421 images/sec.",
+   "notes": "Caption notes that \"before\" represents single GPU performance and that experiments are conducted on \"single machine\" as explained in Section 4.1.",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "",
+       "Before",
+       "Step1",
+       "Step2",
+       "Step3"
+      ]
+     ],
+     "rows": [
+      [
+       "AlexNet",
+       "2482",
+       "421",
+       "7264",
+       "7904"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Fig. 3",
+   "summary": "Panels (a) to (d) show the dataflow graph of WAP for AlexNet-style training, moving from a single-GPU graph in (a) to node replication in (b), removal of cross-GPU communication in (c), and NCCL AllReduce gradient aggregation in (d). The panels compare graph structure across one and two GPUs and carry no numerical values. The unit-free node layouts are what change between panels, and the throughput effect of these steps is reported in Table 1 in images/sec."
+  },
+  {
+   "label": "Table 1",
+   "summary": "Table 1 reports AlexNet training throughput in images/sec for the WAP steps on four GPUs with a 2048 minibatch. Before (single GPU) reaches 2482 images/sec, Step1 falls to 421, Step2 recovers to 7264, and Step3 reaches 7904 images/sec. The values are in images per second and show that naive replication severely degrades throughput."
+  }
+ ]
+}

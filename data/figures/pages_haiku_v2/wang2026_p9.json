@@ -1,0 +1,141 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "wang2026",
+ "page": 9,
+ "seconds": 11.7,
+ "usage": {
+  "input": 7829,
+  "output": 2567,
+  "cost": 0.0020664,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "7.2 Evaluation Results",
+ "inventory": [
+  {
+   "label": "Table 1",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 1. Model configuration",
+   "bbox": [
+    0.085,
+    0.09,
+    0.488,
+    0.205
+   ],
+   "description": "Table 1 lists the model configuration of four LLMs used in the evaluation, giving the attention mechanism with its KV-cache size per token in KB and the FFN type with its parallelism strategy. The models are Qwen3-235B, Qwen3-Coder-480B, LLaMA3.1-405B and DeepseekV3-671B. The smallest KV cache is DeepseekV3-671B at 70KB/token using MLA with DP, and the largest is LLaMA3.1-405B at 502KB/token using GQA with TP. Qwen3-235B and Qwen3-Coder-480B use GQA with DP at 188KB/token and 248KB/token, both with MoE and EP.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Models",
+       "Attention",
+       "FFN"
+      ]
+     ],
+     "rows": [
+      [
+       "Qwen3-235B [63]",
+       "GQA / DP @ 188KB/token",
+       "MoE / EP"
+      ],
+      [
+       "Qwen3-Coder-480B [63]",
+       "GQA / DP @ 248KB/token",
+       "MoE / EP"
+      ],
+      [
+       "LLaMA3.1-405B [18]",
+       "GQA / TP @ 502KB/token",
+       "Dense / TP"
+      ],
+      [
+       "DeepseekV3-671B [16]",
+       "MLA / DP @ 70KB/token",
+       "MoE / EP"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Table 2",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 2. HBF configuration.",
+   "bbox": [
+    0.532,
+    0.09,
+    0.89,
+    0.327
+   ],
+   "description": "Table 2 gives the HBF configuration, covering the array die, circuit die, base die and the full HBF stack, with areas in mm\u00b2 and timing in \u03bcs. The array die has a plane area of 1.43 mm\u00b2 and a total area of 149 mm\u00b2, with tR of 4 \u03bcs and tProg of 75 \u03bcs. The HBF stack combines 8 flash dies and 1 base die at 768GB/s, reaching a total of 192GB flash and 32MB SRAM. The circuit die total area is 143 mm\u00b2 and the base die SRAM capacity is 8MB.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Component",
+       "Specification"
+      ]
+     ],
+     "rows": [
+      [
+       "Array Die",
+       "SLC 96 wordline-layers, 4KB / page"
+      ],
+      [
+       "Array Die",
+       "256 pages / 256 blocks / 96 planes, 192 Gb / die"
+      ],
+      [
+       "Array Die",
+       "Plane area= 1.43 mm\u00b2, TSV area = 12 mm\u00b2, total area = 149 mm\u00b2"
+      ],
+      [
+       "Array Die",
+       "tR = 4 \u03bcs, tProg = 75 \u03bcs"
+      ],
+      [
+       "Circuit Die",
+       "Plane peripheral circuit area = 1.21 mm\u00b2, 32KB SRAM per plane ( 0.050mm\u00b2)"
+      ],
+      [
+       "Circuit Die",
+       "Total area = 143 mm\u00b2 (including TSV 12 mm\u00b2 and Other Peripheral area 10.17 mm\u00b2)"
+      ],
+      [
+       "Base Die",
+       "SRAM capacity = 8MB"
+      ],
+      [
+       "HBF stack",
+       "8 \u00d7 Flash Die + 1 \u00d7 Base Die @ 768GB/s"
+      ],
+      [
+       "HBF stack",
+       "Total Flash/SRAM capacity = 192GB / 32MB"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Table 1",
+   "summary": "Table 1 lists four evaluated models with their attention type, KV-cache size per token in KB, FFN type and parallelism strategy. KV-cache sizes range from 70KB/token for DeepseekV3-671B (MLA, DP) to 502KB/token for LLaMA3.1-405B (GQA, TP). The two Qwen3 models both use GQA with DP and MoE with EP, at 188KB/token and 248KB/token."
+  },
+  {
+   "label": "Table 2",
+   "summary": "Table 2 specifies the HBF design in areas (mm\u00b2), timing (\u03bcs) and capacities (GB, MB), split into array die, circuit die, base die and HBF stack rows. The array die is 149 mm\u00b2 total with tR of 4 \u03bcs and tProg of 75 \u03bcs, while the circuit die totals 143 mm\u00b2. The stack pairs 8 flash dies with 1 base die at 768GB/s, giving 192GB flash and 32MB SRAM."
+  }
+ ]
+}

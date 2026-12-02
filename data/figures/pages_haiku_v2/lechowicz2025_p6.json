@@ -1,0 +1,144 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "lechowicz2025",
+ "page": 6,
+ "seconds": 12.1,
+ "usage": {
+  "input": 7832,
+  "output": 2546,
+  "cost": 0.0020561999999999998,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "4.2 Carbon-aware provisioning (CAP)",
+ "inventory": [
+  {
+   "label": "Figure 3",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Figure 3: Illustrating PCAPS's carbon-awareness filter. Jobs A and B are DAGs found in TPC-H queries and Alibaba traces, respectively [1, 60]. Highlighted nodes explain two scheduling outcomes. In job A, the sampled node has low relative importance, so it is deferred. In contrast, job B's sampled node is a bottleneck task with high relative importance: even when the current carbon intensity is high, such tasks are scheduled to avoid increasing job completion time.",
+   "bbox": [
+    0.087,
+    0.089,
+    0.479,
+    0.316
+   ],
+   "description": "This diagram illustrates PCAPS's carbon-awareness filter, showing task-graph DAGs for Job A (from TPC-H queries) and Job B (from Alibaba traces) with nodes marked completed, ready to execute, or waiting. A middle plot plots relative importance U against a carbon threshold L, with a current carbon level and the scheduled curve Psi-gamma rising steeply with relative importance. Job A's sampled node has low relative importance and is deferred, while Job B's bottleneck node with high relative importance is scheduled even when the current carbon intensity is high.",
+   "notes": "Legend: a green check marks completed, a dark gear marks ready to execute, and a hand icon marks waiting. Axes are labeled U (relative importance) and carbon/L on the middle plot; the plot has no numeric tick values printed.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Job A",
+     "status": ""
+    },
+    {
+     "name": "Job B",
+     "status": ""
+    },
+    {
+     "name": "scheduled",
+     "status": ""
+    },
+    {
+     "name": "current carbon",
+     "status": ""
+    },
+    {
+     "name": "U",
+     "status": ""
+    },
+    {
+     "name": "L",
+     "status": ""
+    },
+    {
+     "name": "\u03a8\u03b3",
+     "status": ""
+    },
+    {
+     "name": "relative importance",
+     "status": ""
+    },
+    {
+     "name": "completed",
+     "status": ""
+    },
+    {
+     "name": "ready to execute",
+     "status": ""
+    },
+    {
+     "name": "waiting",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Figure 4",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Figure 4: The CAP (Carbon-Aware Provisioning) module interacts directly with a cluster manager to specify the amount of resources (e.g., no. of machines) that can be used at any given time, based on a carbon intensity signal. CAP can be implemented without changes to an existing scheduling policy and/or the cluster manager.",
+   "bbox": [
+    0.515,
+    0.089,
+    0.909,
+    0.296
+   ],
+   "description": "This diagram shows the CAP (Carbon-Aware Provisioning) module, which sends a resource quota to the cluster manager based on a carbon intensity signal. Spark jobs feed a scheduler, which allocates tasks to executors over time, while a carbon-versus-time plot below shows the carbon intensity rising and falling. The diagram conveys that CAP limits how many machines can be used at any given time without changing the scheduling policy or cluster manager.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Spark jobs",
+     "status": ""
+    },
+    {
+     "name": "Cluster manager",
+     "status": ""
+    },
+    {
+     "name": "scheduler",
+     "status": ""
+    },
+    {
+     "name": "executors",
+     "status": ""
+    },
+    {
+     "name": "time",
+     "status": ""
+    },
+    {
+     "name": "carbon",
+     "status": ""
+    },
+    {
+     "name": "time",
+     "status": ""
+    },
+    {
+     "name": "Carbon intensity signal",
+     "status": ""
+    },
+    {
+     "name": "CAP",
+     "status": ""
+    }
+   ]
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 3",
+   "summary": "Figure 3 is a single diagram with no numeric axis ticks, showing two task DAGs (Job A from TPC-H queries and Job B from Alibaba traces) and a middle plot of relative importance U versus carbon threshold L. Job A's low-importance node is deferred, while Job B's high-importance bottleneck node is scheduled despite high current carbon. Values are not given in numeric units on the figure itself."
+  },
+  {
+   "label": "Figure 4",
+   "summary": "Figure 4 is a single diagram of the CAP module linking Spark jobs, a scheduler, executors over time, and a cluster manager to a carbon intensity signal plotted in carbon units against time. The carbon intensity curve rises to a peak and then falls, and CAP uses it to set the number of machines available at each time. No numeric values are printed on the figure."
+  }
+ ]
+}

@@ -1,0 +1,2168 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "yeo2024",
+ "page": 6,
+ "seconds": 88.3,
+ "usage": {
+  "input": 7830,
+  "output": 25233,
+  "cost": 0.0133995,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "3.3 Effect of Data Preprocessing on MIG Throughput",
+ "inventory": [
+  {
+   "label": "Figure 8",
+   "panel": "Computer vision",
+   "kind": "chart_panel",
+   "caption": "(Left axis) Inference throughput with (black) and without (grey) the data preprocessing stage. (Right axis) The minimum number of CPU cores required for just preprocessing to sustain a single A100 GPU's model execution throughput (i.e., matching the throughput of gray bars). Experiments are conducted over a server containing 32 CPU cores with 1g.5gb(7x) MIG configuration.",
+   "bbox": [
+    0.094,
+    0.102,
+    0.438,
+    0.2
+   ],
+   "description": "Chart of inference throughput in requests/sec (left axis, 0 to 32000) with and without data preprocessing, overlaid with the minimum number of CPU cores needed for preprocessing (right axis, 0 to 200), for MobileNet, SqueezeNet and Swin-Transformer at batch sizes 10, 30, 50 and 70 on a 32-core server with 1g.5gb(7x) MIG. Grey bars without preprocessing reach about 27500 requests/sec for MobileNet, while Swin-Transformer stays near 6500 requests/sec. The CPU core requirement for MobileNet rises to about 160 cores at the largest batch size, while Swin-Transformer needs only about 40 cores.",
+   "notes": "Left axis is throughput in requests/sec; right axis is '# of CPU cores' (0 to 200). Black bars are with preprocessing, grey bars without, and red diamonds are the number of cores. X-axis labels are printed only at batch sizes 10, 30, 50 and 70 for each model; the bars between them are unlabelled. Values are estimated against the axis ticks.",
+   "charts": [
+    {
+     "chart_type": "overlaid bar chart with marker series",
+     "x_axis": {
+      "name": "Batch size",
+      "unit": "",
+      "range": "10 to 70 per model"
+     },
+     "y_axis": {
+      "name": "Throughput (requests/sec)",
+      "unit": "requests/sec",
+      "range": "0 to 32000"
+     },
+     "categories": [
+      "10",
+      "",
+      "30",
+      "",
+      "50",
+      "",
+      "70",
+      "",
+      "10",
+      "",
+      "30",
+      "",
+      "50",
+      "",
+      "70",
+      "",
+      "10",
+      "",
+      "30",
+      "",
+      "50",
+      "",
+      "70",
+      ""
+     ],
+     "series": [
+      "W/o preprocessing",
+      "W/ preprocessing",
+      "# of cores"
+     ],
+     "grid": [
+      {
+       "series": "W/o preprocessing",
+       "category": "10",
+       "value": "16000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "10",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "10",
+       "value": "83",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "",
+       "value": "25000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "",
+       "value": "130",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "30",
+       "value": "26500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "30",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "30",
+       "value": "147",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "",
+       "value": "27000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "",
+       "value": "152",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "50",
+       "value": "27500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "50",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "50",
+       "value": "155",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "",
+       "value": "27500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "",
+       "value": "158",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "70",
+       "value": "27500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "70",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "70",
+       "value": "160",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "",
+       "value": "27500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "",
+       "value": "162",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "10",
+       "value": "13500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "10",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "10",
+       "value": "70",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "",
+       "value": "13500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "",
+       "value": "70",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "30",
+       "value": "13500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "30",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "30",
+       "value": "70",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "",
+       "value": "13500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "",
+       "value": "70",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "50",
+       "value": "13500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "50",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "50",
+       "value": "70",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "",
+       "value": "13500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "",
+       "value": "72",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "70",
+       "value": "13500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "70",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "70",
+       "value": "72",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "",
+       "value": "13500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "",
+       "value": "72",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "10",
+       "value": "6500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "10",
+       "value": "2000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "10",
+       "value": "40",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "",
+       "value": "6500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "",
+       "value": "2000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "",
+       "value": "40",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "30",
+       "value": "6500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "30",
+       "value": "2000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "30",
+       "value": "40",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "",
+       "value": "6500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "",
+       "value": "2000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "",
+       "value": "40",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "50",
+       "value": "6500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "50",
+       "value": "2000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "50",
+       "value": "40",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "",
+       "value": "6500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "",
+       "value": "2000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "",
+       "value": "40",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "70",
+       "value": "6500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "70",
+       "value": "2000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "70",
+       "value": "40",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "",
+       "value": "6500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "",
+       "value": "2000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "",
+       "value": "40",
+       "unit": "CPU cores",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 8",
+   "panel": "Audio processing",
+   "kind": "chart_panel",
+   "caption": "(Left axis) Inference throughput with (black) and without (grey) the data preprocessing stage. (Right axis) The minimum number of CPU cores required for just preprocessing to sustain a single A100 GPU's model execution throughput (i.e., matching the throughput of gray bars). Experiments are conducted over a server containing 32 CPU cores with 1g.5gb(7x) MIG configuration.",
+   "bbox": [
+    0.094,
+    0.214,
+    0.438,
+    0.316
+   ],
+   "description": "Chart of audio inference throughput in requests/sec (left axis, 0 to 8000) with and without data preprocessing, overlaid with the minimum CPU cores needed for preprocessing (right axis, 0 to 480) for CitriNet, Conformer (default) and Conformer (large) at batch sizes 10, 30, 50 and 70 on a 32-core server with 1g.5gb(7x) MIG. CitriNet without preprocessing climbs to about 6600 requests/sec, while Conformer (large) stays near 2300 requests/sec. CitriNet needs the most CPU cores, about 395 at the largest batch size, against roughly 110 to 120 for Conformer (large).",
+   "notes": "Left axis is throughput in requests/sec; right axis is '# of CPU cores' (0 to 480). Black bars are with preprocessing, grey bars without, and red diamonds are the number of cores. X-axis labels are printed only at batch sizes 10, 30, 50 and 70 for each model; the bars between them are unlabelled. Values are estimated against the axis ticks.",
+   "charts": [
+    {
+     "chart_type": "overlaid bar chart with marker series",
+     "x_axis": {
+      "name": "Batch size",
+      "unit": "",
+      "range": "10 to 70 per model"
+     },
+     "y_axis": {
+      "name": "Throughput (requests/sec)",
+      "unit": "requests/sec",
+      "range": "0 to 8000"
+     },
+     "categories": [
+      "10",
+      "",
+      "30",
+      "",
+      "50",
+      "",
+      "70",
+      "",
+      "10",
+      "",
+      "30",
+      "",
+      "50",
+      "",
+      "70",
+      "",
+      "10",
+      "",
+      "30",
+      "",
+      "50",
+      "",
+      "70",
+      ""
+     ],
+     "series": [
+      "W/o preprocessing",
+      "W/ preprocessing",
+      "# of cores"
+     ],
+     "grid": [
+      {
+       "series": "W/o preprocessing",
+       "category": "10",
+       "value": "1800",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "10",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "10",
+       "value": "110",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "",
+       "value": "3500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "",
+       "value": "320",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "30",
+       "value": "5000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "30",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "30",
+       "value": "350",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "",
+       "value": "5800",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "",
+       "value": "370",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "50",
+       "value": "6100",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "50",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "50",
+       "value": "385",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "",
+       "value": "6500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "",
+       "value": "390",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "70",
+       "value": "6600",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "70",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "70",
+       "value": "395",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "",
+       "value": "6600",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "",
+       "value": "395",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "10",
+       "value": "2000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "10",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "10",
+       "value": "120",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "",
+       "value": "3500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "",
+       "value": "230",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "30",
+       "value": "4300",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "30",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "30",
+       "value": "260",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "",
+       "value": "4500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "",
+       "value": "265",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "50",
+       "value": "4400",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "50",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "50",
+       "value": "260",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "",
+       "value": "4400",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "",
+       "value": "260",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "70",
+       "value": "4300",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "70",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "70",
+       "value": "260",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "",
+       "value": "4300",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "",
+       "value": "260",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "10",
+       "value": "1800",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "10",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "10",
+       "value": "110",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "",
+       "value": "2100",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "",
+       "value": "120",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "30",
+       "value": "2100",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "30",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "30",
+       "value": "120",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "",
+       "value": "2200",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "",
+       "value": "120",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "50",
+       "value": "2200",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "50",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "50",
+       "value": "120",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "",
+       "value": "2200",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "",
+       "value": "120",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "70",
+       "value": "2300",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "70",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "70",
+       "value": "120",
+       "unit": "CPU cores",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "",
+       "value": "2300",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "# of cores",
+       "category": "",
+       "value": "120",
+       "unit": "CPU cores",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 9",
+   "panel": "Computer vision",
+   "kind": "chart_panel",
+   "caption": "Throughput (left axis) and CPU utilization (right axis) as a function of the number of inference servers activated, each server executing on a vGPU within a 1g.5gb(7x) MIG configuration.",
+   "bbox": [
+    0.517,
+    0.101,
+    0.906,
+    0.189
+   ],
+   "description": "Chart of computer vision inference throughput in requests/sec (left axis, 0 to 32000) with and without data preprocessing, overlaid with CPU utilization in % (right axis, 0 to 100), for MobileNet, SqueezeNet and Swin-Transformer as 1x to 7x inference servers on a 1g.5gb(7x) MIG configuration. MobileNet without preprocessing rises to about 27500 requests/sec at 7x, while Swin-Transformer stays near 6500 requests/sec. MobileNet CPU utilization sits near 81 to 85 percent from one server onward, while Swin-Transformer rises from about 35 percent at 1x to about 90 percent at 7x.",
+   "notes": "Left axis is throughput in requests/sec; right axis is CPU utilization in percent (0 to 100). Black bars are with preprocessing, grey bars without, and red diamonds are CPU utilization. Values are estimated against the axis ticks.",
+   "charts": [
+    {
+     "chart_type": "overlaid bar chart with marker series",
+     "x_axis": {
+      "name": "Number of inference servers",
+      "unit": "servers",
+      "range": "1x to 7x"
+     },
+     "y_axis": {
+      "name": "Throughput (requests/sec)",
+      "unit": "requests/sec",
+      "range": "0 to 32000"
+     },
+     "categories": [
+      "1x",
+      "2x",
+      "3x",
+      "4x",
+      "5x",
+      "6x",
+      "7x",
+      "1x",
+      "2x",
+      "3x",
+      "4x",
+      "5x",
+      "6x",
+      "7x",
+      "1x",
+      "2x",
+      "3x",
+      "4x",
+      "5x",
+      "6x",
+      "7x"
+     ],
+     "series": [
+      "W/o preprocessing",
+      "W/ preprocessing",
+      "CPU utilization"
+     ],
+     "grid": [
+      {
+       "series": "W/o preprocessing",
+       "category": "1x",
+       "value": "3500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "1x",
+       "value": "3500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "1x",
+       "value": "81",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "2x",
+       "value": "8000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "2x",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "2x",
+       "value": "84",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "3x",
+       "value": "13000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "3x",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "3x",
+       "value": "85",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "4x",
+       "value": "16500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "4x",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "4x",
+       "value": "85",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "5x",
+       "value": "20500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "5x",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "5x",
+       "value": "85",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "6x",
+       "value": "24500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "6x",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "6x",
+       "value": "85",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "7x",
+       "value": "27500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "7x",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "7x",
+       "value": "85",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "1x",
+       "value": "1500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "1x",
+       "value": "1200",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "1x",
+       "value": "52",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "2x",
+       "value": "3500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "2x",
+       "value": "3000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "2x",
+       "value": "75",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "3x",
+       "value": "4200",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "3x",
+       "value": "4000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "3x",
+       "value": "88",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "4x",
+       "value": "7500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "4x",
+       "value": "5000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "4x",
+       "value": "88",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "5x",
+       "value": "9000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "5x",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "5x",
+       "value": "88",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "6x",
+       "value": "11000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "6x",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "6x",
+       "value": "88",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "7x",
+       "value": "14000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "7x",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "7x",
+       "value": "88",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "1x",
+       "value": "800",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "1x",
+       "value": "600",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "1x",
+       "value": "35",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "2x",
+       "value": "1500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "2x",
+       "value": "1000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "2x",
+       "value": "51",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "3x",
+       "value": "3000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "3x",
+       "value": "2000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "3x",
+       "value": "62",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "4x",
+       "value": "4500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "4x",
+       "value": "3000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "4x",
+       "value": "74",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "5x",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "5x",
+       "value": "4000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "5x",
+       "value": "86",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "6x",
+       "value": "6000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "6x",
+       "value": "4500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "6x",
+       "value": "88",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "7x",
+       "value": "6500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "7x",
+       "value": "4500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "7x",
+       "value": "90",
+       "unit": "%",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 9",
+   "panel": "Audio processing",
+   "kind": "chart_panel",
+   "caption": "Throughput (left axis) and CPU utilization (right axis) as a function of the number of inference servers activated, each server executing on a vGPU within a 1g.5gb(7x) MIG configuration.",
+   "bbox": [
+    0.517,
+    0.202,
+    0.906,
+    0.295
+   ],
+   "description": "Chart of audio processing inference throughput in requests/sec (left axis, 0 to 8000) with and without data preprocessing, overlaid with CPU utilization in % (right axis, 0 to 100), for CitriNet, Conformer (default) and Conformer (large) as 1x to 7x inference servers on a 1g.5gb(7x) MIG configuration. CitriNet without preprocessing rises to about 5500 requests/sec at 7x with CPU utilization near 90 percent, while Conformer (default) reaches about 4500 requests/sec. Conformer (large) starts at about 50 percent CPU utilization with one server and reaches about 95 percent from two servers onward, with throughput near 2300 requests/sec at 7x.",
+   "notes": "Left axis is throughput in requests/sec (0 to 8000); right axis is CPU utilization in percent (0 to 100). Black bars are with preprocessing, grey bars without, and red diamonds are CPU utilization. Values are estimated against the axis ticks.",
+   "charts": [
+    {
+     "chart_type": "overlaid bar chart with marker series",
+     "x_axis": {
+      "name": "Number of inference servers",
+      "unit": "servers",
+      "range": "1x to 7x"
+     },
+     "y_axis": {
+      "name": "Throughput (requests/sec)",
+      "unit": "requests/sec",
+      "range": "0 to 8000"
+     },
+     "categories": [
+      "1x",
+      "2x",
+      "3x",
+      "4x",
+      "5x",
+      "6x",
+      "7x",
+      "1x",
+      "2x",
+      "3x",
+      "4x",
+      "5x",
+      "6x",
+      "7x",
+      "1x",
+      "2x",
+      "3x",
+      "4x",
+      "5x",
+      "6x",
+      "7x"
+     ],
+     "series": [
+      "W/o preprocessing",
+      "W/ preprocessing",
+      "CPU utilization"
+     ],
+     "grid": [
+      {
+       "series": "W/o preprocessing",
+       "category": "1x",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "1x",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "1x",
+       "value": "90",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "2x",
+       "value": "1500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "2x",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "2x",
+       "value": "90",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "3x",
+       "value": "2300",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "3x",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "3x",
+       "value": "90",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "4x",
+       "value": "3200",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "4x",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "4x",
+       "value": "90",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "5x",
+       "value": "4000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "5x",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "5x",
+       "value": "92",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "6x",
+       "value": "4800",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "6x",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "6x",
+       "value": "92",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "7x",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "7x",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "7x",
+       "value": "93",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "1x",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "1x",
+       "value": "400",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "1x",
+       "value": "94",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "2x",
+       "value": "1200",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "2x",
+       "value": "400",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "2x",
+       "value": "94",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "3x",
+       "value": "2000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "3x",
+       "value": "400",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "3x",
+       "value": "94",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "4x",
+       "value": "2600",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "4x",
+       "value": "400",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "4x",
+       "value": "94",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "5x",
+       "value": "3200",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "5x",
+       "value": "400",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "5x",
+       "value": "94",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "6x",
+       "value": "4000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "6x",
+       "value": "400",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "6x",
+       "value": "94",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "7x",
+       "value": "4500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "7x",
+       "value": "400",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "7x",
+       "value": "94",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "1x",
+       "value": "300",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "1x",
+       "value": "200",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "1x",
+       "value": "50",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "2x",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "2x",
+       "value": "400",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "2x",
+       "value": "95",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "3x",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "3x",
+       "value": "400",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "3x",
+       "value": "95",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "4x",
+       "value": "1200",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "4x",
+       "value": "400",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "4x",
+       "value": "95",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "5x",
+       "value": "1600",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "5x",
+       "value": "400",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "5x",
+       "value": "95",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "6x",
+       "value": "2000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "6x",
+       "value": "400",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "6x",
+       "value": "95",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "W/o preprocessing",
+       "category": "7x",
+       "value": "2300",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "W/ preprocessing",
+       "category": "7x",
+       "value": "400",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU utilization",
+       "category": "7x",
+       "value": "95",
+       "unit": "%",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 8",
+   "summary": "Figure 8 compares inference throughput in requests/sec with and without data preprocessing for MobileNet, SqueezeNet and Swin-Transformer (computer vision) and for CitriNet, Conformer (default) and Conformer (large) (audio) at batch sizes 10 to 70 on a 32-core server with 1g.5gb(7x) MIG. Grey bars without preprocessing reach about 27500 requests/sec for MobileNet and about 6600 for CitriNet, while black bars with preprocessing fall to roughly 5500 and 500 requests/sec. The right axis gives the minimum CPU cores needed for preprocessing in CPU cores, peaking near 160 for MobileNet and near 395 for CitriNet."
+  },
+  {
+   "label": "Figure 9",
+   "summary": "Figure 9 plots throughput in requests/sec (left axis) and CPU utilization in % (right axis) against 1x to 7x inference servers on a 1g.5gb(7x) MIG configuration, for computer vision and audio models. MobileNet without preprocessing rises to about 27500 requests/sec at 7x with CPU utilization already near 85 percent, while Swin-Transformer stays near 6500 requests/sec with utilization climbing from about 35 to 90 percent. In audio, CitriNet reaches about 5500 requests/sec at 7x with utilization around 90 to 93 percent, and Conformer (large) jumps from about 50 percent at 1x to about 95 percent from 2x onward."
+  }
+ ]
+}

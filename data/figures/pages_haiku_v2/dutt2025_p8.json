@@ -1,0 +1,225 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "dutt2025",
+ "page": 8,
+ "seconds": 13.3,
+ "usage": {
+  "input": 7830,
+  "output": 3337,
+  "cost": 0.0024515,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "5.2 Use case: Inference time vs energy for different levels of parallelization",
+ "inventory": [
+  {
+   "label": "Table 2",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 2: Energy prediction errors at the transformer module level across model families; models with more complex attention mechanisms (e.g., Mistral, Qwen) tend to show higher errors.",
+   "bbox": [
+    0.406,
+    0.156,
+    0.818,
+    0.277
+   ],
+   "description": "Table 2 lists the PIE-P energy prediction error as MAPE in percent, along with FLOPs per transformer block in GFlops and the modules in each block, for four model families. Vicuna has the lowest MAPE at 6.28% with 187 GFlops per block, while Mistral has the highest at 11.01% with 245 GFlops per block. Llama (7.93%, 203 GFlops) and Qwen (9.03%, 213 GFlops) fall in between, and the table ties higher error to more complex attention mechanisms such as grouped-query and multi-query attention.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Model",
+       "MAPE",
+       "FLOPs/Block",
+       "Modules/Block"
+      ]
+     ],
+     "rows": [
+      [
+       "Vicuna",
+       "6.28%",
+       "187 GFlops",
+       "Standard Self-Attn., MLP"
+      ],
+      [
+       "Mistral",
+       "11.01%",
+       "245 GFlops",
+       "Grouped-Query Attn., SwiGLU"
+      ],
+      [
+       "Llama",
+       "7.93%",
+       "203 GFlops",
+       "Rotary Embeddings, RMSNorm"
+      ],
+      [
+       "Qwen",
+       "9.03%",
+       "213 GFlops",
+       "Multi-Query Attn., Rotary"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Table 3",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 3: Leave-one-out prediction results for PIE-P. One model size or batch size (BS) is excluded from training and used only for testing.",
+   "bbox": [
+    0.509,
+    0.357,
+    0.824,
+    0.543
+   ],
+   "description": "Table 3 gives leave-one-out MAPE in percent for PIE-P when one model size or batch size is held out, covering Vicuna, Llama, Mistral and Qwen model sizes and batch sizes BS-16 and BS-32. The MAPE ranges from 15.84% for Vicuna 7B to 24.52% for Mistral 48B, the largest value in the table. Batch-size holdouts stay between 16.89% (Vicuna BS-16) and 21.82% (Mistral BS-32), and Llama 7B at 18.15% and Qwen 32B at 18.98% are typical of the rest.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Model",
+       "MAPE",
+       "Model",
+       "MAPE"
+      ]
+     ],
+     "rows": [
+      [
+       "Vicuna 7B",
+       "15.84%",
+       "Llama 7B",
+       "18.15%"
+      ],
+      [
+       "Vicuna 13B",
+       "17.72%",
+       "Llama 13B",
+       "21.11%"
+      ],
+      [
+       "Vicuna 33B",
+       "17.55%",
+       "Llama 70B",
+       "22.41%"
+      ],
+      [
+       "Vicuna BS-16",
+       "16.89%",
+       "Llama BS-16",
+       "18.33%"
+      ],
+      [
+       "Vicuna BS-32",
+       "18.20%",
+       "Llama BS-32",
+       "19.16%"
+      ],
+      [
+       "Mistral 8B",
+       "21.17%",
+       "Qwen 8B",
+       "20.15%"
+      ],
+      [
+       "Mistral 24B",
+       "23.13%",
+       "Qwen 14B",
+       "20.99%"
+      ],
+      [
+       "Mistral 48B",
+       "24.52%",
+       "Qwen 32B",
+       "18.98%"
+      ],
+      [
+       "Mistral BS-16",
+       "19.79%",
+       "Qwen BS-16",
+       "20.15%"
+      ],
+      [
+       "Mistral BS-32",
+       "21.82%",
+       "Qwen BS-32",
+       "19.15%"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Table 4",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 4: Cross-architecture generalization results. Each row lists the model excluded from training.",
+   "bbox": [
+    0.587,
+    0.718,
+    0.818,
+    0.828
+   ],
+   "description": "Table 4 reports cross-architecture generalization error as MAPE in percent, comparing PIE-P with IrEne when one model family is excluded from training. For every held-out family PIE-P has a much lower error, from 24.1% for Vicuna to 27.6% for Qwen, while IrEne ranges from 49.3% to 58.4%. The largest gap is for Qwen (27.6% versus 58.4%), and the smallest IrEne error is 49.3% for Vicuna.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Excluded family",
+       "PIE-P",
+       "IrEne"
+      ]
+     ],
+     "rows": [
+      [
+       "Vicuna",
+       "24.1%",
+       "49.3%"
+      ],
+      [
+       "Mistral",
+       "27.0%",
+       "56.5%"
+      ],
+      [
+       "Llama",
+       "26.1%",
+       "55.3%"
+      ],
+      [
+       "Qwen",
+       "27.6%",
+       "58.4%"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Table 2",
+   "summary": "Table 2 compares energy prediction MAPE in percent and FLOPs per transformer block in GFlops across Vicuna, Mistral, Llama and Qwen. Mistral has the highest error at 11.01% with 245 GFlops per block, and Vicuna has the lowest at 6.28% with 187 GFlops. The table links higher error to more complex attention designs such as grouped-query and multi-query attention."
+  },
+  {
+   "label": "Table 3",
+   "summary": "Table 3 reports leave-one-out MAPE in percent for PIE-P when one model size or batch size is held out, with rows for Vicuna, Llama, Mistral and Qwen. Values range from 15.84% (Vicuna 7B) to 24.52% (Mistral 48B), and batch-size holdouts range from 16.89% to 21.82%. Most held-out results fall between about 17% and 22%."
+  },
+  {
+   "label": "Table 4",
+   "summary": "Table 4 compares cross-architecture generalization MAPE in percent for PIE-P and IrEne, where one model family is excluded from training each time. PIE-P errors are 24.1% to 27.6%, roughly half of IrEne's 49.3% to 58.4%. The gap is consistent across all four held-out families."
+  }
+ ]
+}

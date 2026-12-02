@@ -1,0 +1,190 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "fu2024",
+ "page": 4,
+ "seconds": 13.4,
+ "usage": {
+  "input": 7829,
+  "output": 2846,
+  "cost": 0.0022059000000000002,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "4 LLMCO2",
+ "inventory": [
+  {
+   "label": "Table 1",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 1: The comparison of LLMCO\u2082 against prior work.",
+   "bbox": [
+    0.23,
+    0.11,
+    0.76,
+    0.218
+   ],
+   "description": "This table compares LLMCO\u2082 with prior latency and energy predictors (LLMCarbon, nn-Meter, DeepEn, NNLQP) on five advantages, marked with check or cross symbols; no units apply. Each advantage is a feature such as ML-based regression technique, prefill and decode phases, hardware (core, mem, and net) features, tensor parallelism on multi-GPUs, or sampling common inference configs. LLMCO\u2082 (ours) has a check on all five advantages, while LLMCarbon has only the hardware-features check, and nn-Meter, DeepEn and NNLQP each have checks only on the ML-based regression technique row.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "advantage",
+       "LLMCarbon",
+       "nn-Meter",
+       "DeepEn",
+       "NNLQP",
+       "ours"
+      ]
+     ],
+     "rows": [
+      [
+       "ML-based regression technique",
+       "\u2717",
+       "\u2713",
+       "\u2713",
+       "\u2713",
+       "\u2713"
+      ],
+      [
+       "prefill and decode phases",
+       "\u2717",
+       "\u2717",
+       "\u2717",
+       "\u2717",
+       "\u2713"
+      ],
+      [
+       "hardware (core, mem, & net) features",
+       "\u2713",
+       "\u2717",
+       "\u2717",
+       "\u2717",
+       "\u2713"
+      ],
+      [
+       "tensor parallelism on multi-GPUs",
+       "\u2717",
+       "\u2717",
+       "\u2717",
+       "\u2717",
+       "\u2713"
+      ],
+      [
+       "sampling common inference configs",
+       "\u2717",
+       "\u2717",
+       "\u2717",
+       "\u2717",
+       "\u2713"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Figure 7",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Figure 7: The overview of LLMCO\u2082.",
+   "bbox": [
+    0.498,
+    0.598,
+    0.82,
+    0.757
+   ],
+   "description": "This diagram shows the LLMCO\u2082 pipeline: real machine profiling produces ground truth operational energy, while focused sampling supplies GPU configs, inference configs and LLM archs that feed kernel optimization and kernel fusion. Kernels extracted from the transformer layer form a graph embedding, which graph convolution and linear layers combine with global features to predict op. energy. No numeric values are printed; the key elements are the two numbered steps, one for graph embedding and one for focused sampling of configurations.",
+   "notes": "Circled numbers 1 and 2 mark the two steps (graph embedding and focused sampling) referred to in the text. No legend is printed.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "real machine profiling",
+     "status": ""
+    },
+    {
+     "name": "focused sampling",
+     "status": ""
+    },
+    {
+     "name": "ground truth op. energy",
+     "status": ""
+    },
+    {
+     "name": "GPU configs",
+     "status": ""
+    },
+    {
+     "name": "inference configs",
+     "status": ""
+    },
+    {
+     "name": "LLM archs",
+     "status": ""
+    },
+    {
+     "name": "kernel optimization",
+     "status": ""
+    },
+    {
+     "name": "kernel fusion, small batch GeMM, flash attention...",
+     "status": ""
+    },
+    {
+     "name": "linear",
+     "status": ""
+    },
+    {
+     "name": "op. energy",
+     "status": ""
+    },
+    {
+     "name": "global features",
+     "status": ""
+    },
+    {
+     "name": "graph features",
+     "status": ""
+    },
+    {
+     "name": "graph conv.",
+     "status": ""
+    },
+    {
+     "name": "graph embedding",
+     "status": ""
+    },
+    {
+     "name": "kernels",
+     "status": ""
+    },
+    {
+     "name": "kernel extraction",
+     "status": ""
+    },
+    {
+     "name": "\u2776",
+     "status": ""
+    },
+    {
+     "name": "\u2777",
+     "status": ""
+    }
+   ]
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Table 1",
+   "summary": "Table 1 compares LLMCO\u2082 against LLMCarbon, nn-Meter, DeepEn and NNLQP using check and cross marks rather than numbers, so no units apply. LLMCO\u2082 is the only method with checks on all five advantages, including prefill and decode phases, tensor parallelism on multi-GPUs and sampling common inference configs. The prior methods mostly have crosses, with LLMCarbon alone checked for hardware features and the other three checked only for ML-based regression."
+  },
+  {
+   "label": "Figure 7",
+   "summary": "Figure 7 is a pipeline diagram of LLMCO\u2082 with no numeric values, so it has no units. It shows real machine profiling and focused sampling of GPU configs, inference configs and LLM archs feeding kernel optimization and extraction, then graph embedding and graph convolution combined with global features to predict op. energy. The two numbered steps, graph embedding and focused sampling, are the two contributions described in the text."
+  }
+ ]
+}

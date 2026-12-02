@@ -1,0 +1,772 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "fernandez2025",
+ "page": 14,
+ "seconds": 47.2,
+ "usage": {
+  "input": 7829,
+  "output": 12628,
+  "cost": 0.0070969,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "",
+ "inventory": [
+  {
+   "label": "Table 5",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 5: Node Hardware Specifications",
+   "bbox": [
+    0.128,
+    0.143,
+    0.853,
+    0.227
+   ],
+   "description": "Table 5 lists node hardware specifications, comparing three configurations by CPU, RAM, GPU, GPU TDP in watts, FP32 TFLOPS and Bfloat16 TFLOPS. The GPUs are the Nvidia RTX A6000, RTX A6000 Ada and RTX A100-80 GB, each at 300W TDP. The A100-80 GB has the highest FP32 throughput at 156 TFLOPS and the only Bfloat16 value, 312 TFLOPS, while the A6000 has the lowest FP32 value at 38.7 TFLOPS.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "CPU",
+       "RAM",
+       "GPU",
+       "GPU TDP",
+       "FP32 TFLOPS",
+       "Bfloat16 TFLOPS"
+      ]
+     ],
+     "rows": [
+      [
+       "256xAMD EPYC 7763",
+       "1TB",
+       "Nvidia RTX A6000",
+       "300W",
+       "38.7",
+       "\u2013"
+      ],
+      [
+       "128xAMD EPYC 7513",
+       "500GB",
+       "Nvidia RTX A6000 Ada",
+       "300W",
+       "91.1",
+       "\u2013"
+      ],
+      [
+       "128xAMD EPYC 7763",
+       "1TB",
+       "Nvidia RTX A100-80 GB",
+       "300W",
+       "156",
+       "312"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Fig. 9",
+   "panel": "(a) A100 80GB PCIe",
+   "kind": "chart_panel",
+   "caption": "Figure 9: Energy reduction comparison between online and offline serving modes across different GPUs (E_offline \u2212 E_online) * 100/E_offline. The optimizations employed for online serving save up to 5% energy at larger batch sizes",
+   "bbox": [
+    0.118,
+    0.361,
+    0.339,
+    0.509
+   ],
+   "description": "This scatter panel shows energy reduction in percent of online versus offline serving on an A100 80GB PCIe GPU, computed as (E_offline \u2212 E_online) \u00d7 100 / E_offline, plotted against batch size on a log2 axis. The batch size runs from 1 to 512 and the reduction ranges from about \u221213% at batch size 1 to about +2.7% at batch size 512. Energy is worse for online serving at small batches and only saves energy at large batches, with a crossing near batch size 128.",
+   "notes": "Dashed horizontal line marks 0% (no change). Positive values mean online serving saves energy. Sub-caption: (a) A100 80GB PCIe.",
+   "charts": [
+    {
+     "chart_type": "scatter",
+     "x_axis": {
+      "name": "Batch size",
+      "unit": "",
+      "range": "2^1 to 2^9"
+     },
+     "y_axis": {
+      "name": "Energy Reduction",
+      "unit": "%",
+      "range": "-13 to 3"
+     },
+     "categories": [
+      "1",
+      "8",
+      "128",
+      "256",
+      "512"
+     ],
+     "series": [
+      "online vs offline"
+     ],
+     "grid": [
+      {
+       "series": "online vs offline",
+       "category": "1",
+       "value": "-13.6",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "online vs offline",
+       "category": "8",
+       "value": "-3.9",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "online vs offline",
+       "category": "128",
+       "value": "-0.2",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "online vs offline",
+       "category": "256",
+       "value": "2.1",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "online vs offline",
+       "category": "512",
+       "value": "2.7",
+       "unit": "%",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 9",
+   "panel": "(b) A6000 Ada",
+   "kind": "chart_panel",
+   "caption": "Figure 9: Energy reduction comparison between online and offline serving modes across different GPUs (E_offline \u2212 E_online) * 100/E_offline. The optimizations employed for online serving save up to 5% energy at larger batch sizes",
+   "bbox": [
+    0.381,
+    0.361,
+    0.602,
+    0.509
+   ],
+   "description": "This scatter panel shows energy reduction in percent of online versus offline serving on an A6000 Ada GPU, plotted against batch size on a log2 axis from 1 to 256. The reduction is about \u221212.3% at batch size 1, about \u22121.4% at batch size 8, and rises to roughly +5 to +6% at batch sizes 64 to 256. The largest saving is near 6% at batch size 256, and the trend is strongly positive with batch size.",
+   "notes": "Dashed horizontal line marks 0% (no change). Sub-caption: (b) A6000 Ada.",
+   "charts": [
+    {
+     "chart_type": "scatter",
+     "x_axis": {
+      "name": "Batch size",
+      "unit": "",
+      "range": "2^0 to 2^8"
+     },
+     "y_axis": {
+      "name": "Energy Reduction",
+      "unit": "%",
+      "range": "-12.5 to 5.0"
+     },
+     "categories": [
+      "1",
+      "8",
+      "64",
+      "128",
+      "256"
+     ],
+     "series": [
+      "online vs offline"
+     ],
+     "grid": [
+      {
+       "series": "online vs offline",
+       "category": "1",
+       "value": "-12.3",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "online vs offline",
+       "category": "8",
+       "value": "-1.4",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "online vs offline",
+       "category": "64",
+       "value": "5.6",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "online vs offline",
+       "category": "128",
+       "value": "4.5",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "online vs offline",
+       "category": "256",
+       "value": "6.2",
+       "unit": "%",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 9",
+   "panel": "(c) A6000",
+   "kind": "chart_panel",
+   "caption": "Figure 9: Energy reduction comparison between online and offline serving modes across different GPUs (E_offline \u2212 E_online) * 100/E_offline. The optimizations employed for online serving save up to 5% energy at larger batch sizes",
+   "bbox": [
+    0.644,
+    0.361,
+    0.865,
+    0.509
+   ],
+   "description": "This scatter panel shows energy reduction in percent of online versus offline serving on an A6000 GPU, plotted against batch size on a log2 axis from 1 to 256. The value is about \u221211.3% at batch size 1, then jumps to about +2.8% at batch size 8 and reaches about +4.8% to +6.3% at batch sizes 64 to 256. The largest saving is near 6% at batch size 256, showing a positive trend with batch size.",
+   "notes": "Dashed horizontal line marks 0% (no change). Sub-caption: (c) A6000.",
+   "charts": [
+    {
+     "chart_type": "scatter",
+     "x_axis": {
+      "name": "Batch size",
+      "unit": "",
+      "range": "2^0 to 2^8"
+     },
+     "y_axis": {
+      "name": "Energy Reduction",
+      "unit": "%",
+      "range": "-10.0 to 5.0"
+     },
+     "categories": [
+      "1",
+      "8",
+      "64",
+      "128",
+      "256"
+     ],
+     "series": [
+      "online vs offline"
+     ],
+     "grid": [
+      {
+       "series": "online vs offline",
+       "category": "1",
+       "value": "-11.3",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "online vs offline",
+       "category": "8",
+       "value": "2.8",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "online vs offline",
+       "category": "64",
+       "value": "4.8",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "online vs offline",
+       "category": "128",
+       "value": "4.4",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "online vs offline",
+       "category": "256",
+       "value": "6.3",
+       "unit": "%",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 10",
+   "panel": "Prefill energy vs. input sequence length",
+   "kind": "chart_panel",
+   "caption": "Figure 10: Controlled sweeps of input and output sequence lengths on A6000 GPUs, with vanilla PyTorch backend.",
+   "bbox": [
+    0.142,
+    0.697,
+    0.369,
+    0.812
+   ],
+   "description": "This log-scale scatter panel shows prefill energy in kWh for 1024 examples against input sequence length in tokens, on A6000 GPUs with vanilla PyTorch. It compares batch sizes bs=1, bs=8 and bs=64, with circle markers for 8 output tokens and triangle markers for 64 output tokens. Energy rises from about 3e-5 kWh at 1 token with bs=64 to about 0.5 kWh at roughly 30000 tokens for bs=1 with 64 output tokens, and bs=1 sits highest at short lengths.",
+   "notes": "Legend: bs=1 (blue), bs=8 (orange), bs=64 (green); markers circle = 8 output toks, triangle = 64 output toks. Log scales on both axes; y-axis in kWh for 1024 examples.",
+   "charts": [
+    {
+     "chart_type": "scatter",
+     "x_axis": {
+      "name": "Input sequence length",
+      "unit": "tokens",
+      "range": "1 to 1e4"
+     },
+     "y_axis": {
+      "name": "Energy for 1024 ex.",
+      "unit": "kWh",
+      "range": "1e-5 to 1e2"
+     },
+     "categories": [
+      "1",
+      "10",
+      "100",
+      "1000",
+      "10000"
+     ],
+     "series": [
+      "bs=1",
+      "bs=8",
+      "bs=64"
+     ],
+     "grid": [
+      {
+       "series": "bs=1",
+       "category": "1",
+       "value": "0.0018",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=1",
+       "category": "10",
+       "value": "0.0018",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=1",
+       "category": "100",
+       "value": "0.0027",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=1",
+       "category": "1000",
+       "value": "0.011",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=1",
+       "category": "10000",
+       "value": "0.1",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=8",
+       "category": "1",
+       "value": "0.0002",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=8",
+       "category": "10",
+       "value": "0.00022",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=8",
+       "category": "100",
+       "value": "0.0012",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=8",
+       "category": "1000",
+       "value": "0.011",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=8",
+       "category": "10000",
+       "value": "0.1",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=64",
+       "category": "1",
+       "value": "0.00003",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=64",
+       "category": "10",
+       "value": "0.0001",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=64",
+       "category": "100",
+       "value": "0.0013",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=64",
+       "category": "1000",
+       "value": "0.011",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=64",
+       "category": "10000",
+       "value": "0.1",
+       "unit": "kWh",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 10",
+   "panel": "Decode energy vs. input sequence length",
+   "kind": "chart_panel",
+   "caption": "Figure 10: Controlled sweeps of input and output sequence lengths on A6000 GPUs, with vanilla PyTorch backend.",
+   "bbox": [
+    0.378,
+    0.697,
+    0.605,
+    0.812
+   ],
+   "description": "This log-scale scatter panel shows decode energy in kWh for 1024 examples against input sequence length in tokens, on A6000 GPUs with vanilla PyTorch. It compares bs=1, bs=8 and bs=64 with circle markers for 8 output tokens and triangle markers for 64 output tokens. Decode energy is flat near 0.13 kWh for bs=1 at short inputs, around 0.015 kWh for bs=8, and about 0.0025 kWh for bs=64, with all series rising at longer inputs.",
+   "notes": "Legend: bs=1 (blue), bs=8 (orange), bs=64 (green); markers circle = 8 output toks, triangle = 64 output toks. Log scales; y-axis in kWh for 1024 examples.",
+   "charts": [
+    {
+     "chart_type": "scatter",
+     "x_axis": {
+      "name": "Input sequence length",
+      "unit": "tokens",
+      "range": "1 to 1e4"
+     },
+     "y_axis": {
+      "name": "Energy for 1024 ex.",
+      "unit": "kWh",
+      "range": "1e-5 to 1e2"
+     },
+     "categories": [
+      "1",
+      "10",
+      "100",
+      "1000",
+      "10000"
+     ],
+     "series": [
+      "bs=1",
+      "bs=8",
+      "bs=64"
+     ],
+     "grid": [
+      {
+       "series": "bs=1",
+       "category": "1",
+       "value": "0.13",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=1",
+       "category": "10",
+       "value": "0.13",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=1",
+       "category": "100",
+       "value": "0.13",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=1",
+       "category": "1000",
+       "value": "0.15",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=1",
+       "category": "10000",
+       "value": "0.25",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=8",
+       "category": "1",
+       "value": "0.015",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=8",
+       "category": "10",
+       "value": "0.015",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=8",
+       "category": "100",
+       "value": "0.015",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=8",
+       "category": "1000",
+       "value": "0.025",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=8",
+       "category": "10000",
+       "value": "0.1",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=64",
+       "category": "1",
+       "value": "0.0025",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=64",
+       "category": "10",
+       "value": "0.0028",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=64",
+       "category": "100",
+       "value": "0.0035",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=64",
+       "category": "1000",
+       "value": "0.012",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=64",
+       "category": "10000",
+       "value": "0.04",
+       "unit": "kWh",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 10",
+   "panel": "Energy scaling for input and output context lengths",
+   "kind": "chart_panel",
+   "caption": "Figure 10: Controlled sweeps of input and output sequence lengths on A6000 GPUs, with vanilla PyTorch backend.",
+   "bbox": [
+    0.614,
+    0.697,
+    0.84,
+    0.812
+   ],
+   "description": "This log-scale scatter panel shows energy in kWh for 1024 examples against input or output sequence length in tokens, on A6000 GPUs with vanilla PyTorch. It separates input (right-pointing triangles) and output (star) markers for bs=1, bs=8 and bs=64. Energy ranges from about 0.002 kWh at short lengths for bs=64 to about 1 kWh at roughly 30000 tokens for bs=1, and bs=1 is the highest series at most lengths.",
+   "notes": "Legend: bs=1 (blue), bs=8 (orange), bs=64 (green); markers triangle right = Input, star = Output. Log scales; y-axis in kWh for 1024 examples.",
+   "charts": [
+    {
+     "chart_type": "scatter",
+     "x_axis": {
+      "name": "Input or output sequence length",
+      "unit": "tokens",
+      "range": "1 to 1e4"
+     },
+     "y_axis": {
+      "name": "Energy for 1024 examples",
+      "unit": "kWh",
+      "range": "1e-3 to 1e1"
+     },
+     "categories": [
+      "1",
+      "10",
+      "100",
+      "1000",
+      "10000"
+     ],
+     "series": [
+      "bs=1",
+      "bs=8",
+      "bs=64"
+     ],
+     "grid": [
+      {
+       "series": "bs=1",
+       "category": "1",
+       "value": "0.007",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=1",
+       "category": "10",
+       "value": "0.012",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=1",
+       "category": "100",
+       "value": "0.12",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=1",
+       "category": "1000",
+       "value": "0.2",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=1",
+       "category": "10000",
+       "value": "1.0",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=8",
+       "category": "1",
+       "value": "0.005",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=8",
+       "category": "10",
+       "value": "0.007",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=8",
+       "category": "100",
+       "value": "0.02",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=8",
+       "category": "1000",
+       "value": "0.2",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=8",
+       "category": "10000",
+       "value": "0.2",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=64",
+       "category": "1",
+       "value": "0.0025",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=64",
+       "category": "10",
+       "value": "0.0028",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=64",
+       "category": "100",
+       "value": "0.012",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=64",
+       "category": "1000",
+       "value": "0.1",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "bs=64",
+       "category": "10000",
+       "value": "0.2",
+       "unit": "kWh",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Table 5",
+   "summary": "Table 5 gives node hardware specifications for three configurations: 256 AMD EPYC 7763 with Nvidia RTX A6000, 128 AMD EPYC 7513 with RTX A6000 Ada, and 128 AMD EPYC 7763 with RTX A100-80 GB, all at 300W GPU TDP. FP32 throughput in TFLOPS ranges from 38.7 for the A6000 to 156 for the A100-80 GB, with 91.1 for the A6000 Ada. Only the A100-80 GB lists a Bfloat16 value, 312 TFLOPS."
+  },
+  {
+   "label": "Fig. 9",
+   "summary": "Figure 9 plots energy reduction in percent, defined as (E_offline \u2212 E_online) \u00d7 100 / E_offline, against batch size for online versus offline serving on three GPUs. On the A100 80GB PCIe the reduction goes from about \u221213% at batch size 1 to about +2.7% at batch size 512, while on the A6000 Ada and A6000 it starts near \u221211 to \u221212% at batch size 1 and reaches about +6% at batch size 256. The savings from online serving thus appear only at larger batch sizes, and the A6000 and A6000 Ada panels show similar trends."
+  },
+  {
+   "label": "Fig. 10",
+   "summary": "Figure 10 shows energy in kWh for 1024 examples on A6000 GPUs with vanilla PyTorch, in three log-scale panels: prefill and decode energy against input sequence length, and energy against input or output length. Across all panels bs=1 is the highest series at short lengths, while bs=64 is the lowest, with energy rising roughly steadily as sequence length grows toward 10^4 tokens. Decode energy is nearly flat with input length at short inputs, whereas prefill energy grows with input length from about 3e-5 kWh to about 0.5 kWh."
+  }
+ ]
+}

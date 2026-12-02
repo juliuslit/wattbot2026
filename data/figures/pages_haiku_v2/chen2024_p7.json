@@ -1,0 +1,192 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "chen2024",
+ "page": 7,
+ "seconds": 13.6,
+ "usage": {
+  "input": 7829,
+  "output": 3151,
+  "cost": 0.0023584,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "4.2.2 Resource Utilization Overlapping",
+ "inventory": [
+  {
+   "label": "Figure 5",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Figure 5: Diagram of WR submission with FHBN send and conventional GPU-aware send implementations.",
+   "bbox": [
+    0.109,
+    0.091,
+    0.418,
+    0.359
+   ],
+   "description": "This diagram shows the host CPU, host DRAM RDMA Send Queue, PCIe Switch, GPU, and RNIC data paths for work request (WR) submission in bytes of data flow, comparing the regular GPU-aware send with the FHBN send. The red regular GPU-aware send path runs from the CPU core through ibv_post_send and the WQ to the RNIC, while the blue FHBN send path goes directly through the DB and BlueFlame register in the User Access Region. The figure has no numeric values, and the headline point is that the FHBN path skips the PCIe DMA read of the WR from host memory. The labels are printed in English, with the legend at the right identifying the red and blue arrows.",
+   "notes": "Red arrows mark the regular GPU-aware send path and blue arrows mark the FHBN send path, as the legend at right indicates.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Host CPU",
+     "status": ""
+    },
+    {
+     "name": "CPU Core",
+     "status": ""
+    },
+    {
+     "name": "Host DRAM",
+     "status": ""
+    },
+    {
+     "name": "RDMA Send Queue",
+     "status": ""
+    },
+    {
+     "name": "ibv_post_send (libibverbs)",
+     "status": ""
+    },
+    {
+     "name": "cudaDeviceSync (CUDA Driver)",
+     "status": ""
+    },
+    {
+     "name": "WQ",
+     "status": ""
+    },
+    {
+     "name": "CQ",
+     "status": ""
+    },
+    {
+     "name": "User Access Region",
+     "status": ""
+    },
+    {
+     "name": "DB",
+     "status": ""
+    },
+    {
+     "name": "BlueFlame",
+     "status": ""
+    },
+    {
+     "name": "GPU",
+     "status": ""
+    },
+    {
+     "name": "PCIe Switch",
+     "status": ""
+    },
+    {
+     "name": "RNIC",
+     "status": ""
+    },
+    {
+     "name": "Regular GPU-aware send",
+     "status": "red arrow: Regular GPU-aware send"
+    },
+    {
+     "name": "FHBN send",
+     "status": "blue arrow: FHBN send"
+    }
+   ]
+  },
+  {
+   "label": "Figure 6",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Figure 6: The partitioned computation graph of an LLM.",
+   "bbox": [
+    0.518,
+    0.091,
+    0.903,
+    0.317
+   ],
+   "description": "This diagram shows the partitioned computation graph of an LLM split into Slice 1, Slice 2 and Slice 3 by minimum cuts at attention operators. Edge weights are data sizes in units of values per edge, mostly 10240, rising to 30720 on the edge after the LPqkv node in Slice 1 and to 24576 in Slice 3. The graph contains the input, Embd, LN1, LN2, LPqkv, Attention, MLP and residual add nodes, and the minimum cut edges are marked with blue dotted lines and labelled min cut. The largest edge weight is 30720 and the smallest visible weight is 10240, which appears on almost every edge.",
+   "notes": "Numbers on the edges are edge weights giving the size of the data passed between operators. Blue dotted lines mark the minimum cuts, and the ellipsis at the far right indicates the graph continues. Shaded background bands distinguish Slice 1, Slice 2 and Slice 3.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "input",
+     "status": ""
+    },
+    {
+     "name": "4",
+     "status": ""
+    },
+    {
+     "name": "Embd",
+     "status": ""
+    },
+    {
+     "name": "LN1",
+     "status": ""
+    },
+    {
+     "name": "MLP",
+     "status": ""
+    },
+    {
+     "name": "LN2",
+     "status": ""
+    },
+    {
+     "name": "LPqkv",
+     "status": ""
+    },
+    {
+     "name": "Attention",
+     "status": ""
+    },
+    {
+     "name": "10240",
+     "status": ""
+    },
+    {
+     "name": "30720",
+     "status": ""
+    },
+    {
+     "name": "24576",
+     "status": ""
+    },
+    {
+     "name": "Slice 1",
+     "status": ""
+    },
+    {
+     "name": "Slice 2",
+     "status": ""
+    },
+    {
+     "name": "Slice 3",
+     "status": ""
+    },
+    {
+     "name": "min cut",
+     "status": ""
+    },
+    {
+     "name": "...",
+     "status": ""
+    }
+   ]
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 5",
+   "summary": "Figure 5 is a block diagram of work request submission in an RDMA setup, contrasting the regular GPU-aware send path with the FHBN send path. It contains no numeric values, and the two paths are distinguished by red and blue arrows listed in the legend. The FHBN path writes the WR directly to the RNIC via the BlueFlame mechanism, while the regular path goes through the WQ and a PCIe DMA read."
+  },
+  {
+   "label": "Figure 6",
+   "summary": "Figure 6 is a computation graph of an LLM partitioned into three slices by minimum cuts at attention operators, with edge labels giving data sizes. Most edges carry 10240 units, the edge after the LPqkv node in Slice 1 carries 30720 units, and the edge after LPqkv in Slice 3 carries 24576 units. The graph has a single panel, so there is no cross-panel comparison."
+  }
+ ]
+}

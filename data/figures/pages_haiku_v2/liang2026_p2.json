@@ -1,0 +1,264 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "liang2026",
+ "page": 2,
+ "seconds": 19.7,
+ "usage": {
+  "input": 7829,
+  "output": 4720,
+  "cost": 0.0031429,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "II. Analysis of GPU Measurement Data",
+ "inventory": [
+  {
+   "label": "Fig. 1",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Fig. 1. GPU-to-Grid (G2G) framework for voltage regulation. The aggregated GPU behavior is simulated based on real measurement data in [15], and grid feedback is provided by the power system simulator (e.g., OpenDSS [16]).",
+   "bbox": [
+    0.079,
+    0.073,
+    0.488,
+    0.339
+   ],
+   "description": "This block diagram of the GPU-to-Grid (G2G) voltage regulation framework shows a batch size controller that updates the batch size b using voltage measurements v\u0302 and latency measurements l\u0302 with the update b \u2190 b \u2212 \u03c1_b\u2207L(v(p(b)), l(b), r(b)). The power system simulator (Substation feeding buses v1(p), v2(p) to vn(p)) returns voltage, while the cluster simulator based on real measurements (GPUs and Users) returns power p(b) and latency l(b) per batch size. The diagram has no numeric values, only labeled blocks and arrows showing that power p(b) and latency l(b) drive the feedback loop.",
+   "notes": "Caption is printed below the diagram. The batch size b arrow runs back to the GPUs block along the bottom of the figure.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "batch size controller",
+     "status": ""
+    },
+    {
+     "name": "b \u2190 b \u2212 \u03c1_b\u2207L(v(p(b)), l(b), r(b))",
+     "status": ""
+    },
+    {
+     "name": "voltage measurement v\u0302",
+     "status": ""
+    },
+    {
+     "name": "Power system simulator",
+     "status": ""
+    },
+    {
+     "name": "v1(p)",
+     "status": ""
+    },
+    {
+     "name": "v2(p)",
+     "status": ""
+    },
+    {
+     "name": "vn(p)",
+     "status": ""
+    },
+    {
+     "name": "Substation",
+     "status": ""
+    },
+    {
+     "name": "power p(b)",
+     "status": ""
+    },
+    {
+     "name": "latency measurement l\u0302",
+     "status": ""
+    },
+    {
+     "name": "GPUs",
+     "status": ""
+    },
+    {
+     "name": "latency l(b)",
+     "status": ""
+    },
+    {
+     "name": "Users",
+     "status": ""
+    },
+    {
+     "name": "prompts",
+     "status": ""
+    },
+    {
+     "name": "Cluster simulator based on real measurements",
+     "status": ""
+    },
+    {
+     "name": "batch size b",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "TABLE I",
+   "panel": "",
+   "kind": "table",
+   "caption": "TABLE I. LLMs studied in this paper",
+   "bbox": [
+    0.507,
+    0.073,
+    0.912,
+    0.193
+   ],
+   "description": "This table lists the five LLMs studied in the paper, with model name, type (dense or MoE), active parameters, precision and number of GPUs. The Llama 3.1 family includes 8B, 70B and 405B dense models, and the Qwen3 family includes a 30B A3B MoE and a 235B A22B MoE. The largest active parameter count is 405B for Llama 3.1 405B, while Qwen3 30B A3B has the fewest active parameters at 3B.",
+   "notes": "Dagger symbol: MoE models dynamically activate only a subset of total parameters.",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Model name",
+       "Type",
+       "Active params\u2020",
+       "Precision",
+       "#GPUs"
+      ]
+     ],
+     "rows": [
+      [
+       "Llama 3.1 8B",
+       "Dense",
+       "8B",
+       "BF16",
+       "1"
+      ],
+      [
+       "Llama 3.1 70B",
+       "Dense",
+       "70B",
+       "BF16",
+       "4"
+      ],
+      [
+       "Llama 3.1 405B",
+       "Dense",
+       "405B",
+       "FP8",
+       "8"
+      ],
+      [
+       "Qwen3 30B A3B",
+       "MoE",
+       "3B",
+       "BF16",
+       "2"
+      ],
+      [
+       "Qwen3 235B A22B",
+       "MoE",
+       "22B",
+       "BF16",
+       "8"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Fig. 2",
+   "panel": "Llama 3.1 405B",
+   "kind": "chart_panel",
+   "caption": "Fig. 2. Aggregated power trajectories across batch sizes for the Llama 3.1 405B and Qwen3 235B A22B models.",
+   "bbox": [
+    0.512,
+    0.214,
+    0.906,
+    0.28
+   ],
+   "description": "This line chart panel shows aggregated total-GPU power in kW over 60 seconds for Llama 3.1 405B on 8 GPUs, with one trace per batch size from batch=8 to batch=512. The power axis ticks are 2 and 4 kW, and the traces for batch=256 and batch=512 sit near 5 kW while batch=8 stays near 3 kW. The batch=512 and batch=256 curves are the highest, and batch=8 is the lowest and flattest trajectory.",
+   "notes": "Legend inside the plot lists batch=8, batch=16, batch=32, batch=64, batch=128, batch=256 and batch=512. Y axis is in kW; no categorical x labels are printed on this panel, the time axis is shared with panel (b).",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Time",
+      "unit": "seconds",
+      "range": "0 to 60 (shared with panel b)"
+     },
+     "y_axis": {
+      "name": "Power",
+      "unit": "kW",
+      "range": "about 1.5 to 6"
+     },
+     "categories": [],
+     "series": [
+      "batch=8",
+      "batch=16",
+      "batch=32",
+      "batch=64",
+      "batch=128",
+      "batch=256",
+      "batch=512"
+     ],
+     "grid": []
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 2",
+   "panel": "Qwen3 235B A22B",
+   "kind": "chart_panel",
+   "caption": "Fig. 2. Aggregated power trajectories across batch sizes for the Llama 3.1 405B and Qwen3 235B A22B models.",
+   "bbox": [
+    0.512,
+    0.283,
+    0.906,
+    0.367
+   ],
+   "description": "This line chart panel shows aggregated total-GPU power in kW over 0 to 60 seconds for Qwen3 235B A22B on 8 GPUs, one trace per batch size. The y axis is labeled with ticks 3.0, 3.5 and 4.0 kW, and the batch=512 and batch=256 traces sit near 3.8 to 4.0 kW. The batch=8 trace is the lowest at roughly 2.8 kW, and the traces are much flatter than in the Llama 3.1 405B panel.",
+   "notes": "Time axis ticks are 0, 10, 20, 30, 40, 50 and 60 seconds. Y axis is in kW, and a spike near 60 seconds reaches about 4.3 kW on the pink batch=512 trace.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Time",
+      "unit": "seconds",
+      "range": "0 to 60"
+     },
+     "y_axis": {
+      "name": "Power",
+      "unit": "kW",
+      "range": "about 2.8 to 4.3"
+     },
+     "categories": [],
+     "series": [
+      "batch=8",
+      "batch=16",
+      "batch=32",
+      "batch=64",
+      "batch=128",
+      "batch=256",
+      "batch=512"
+     ],
+     "grid": []
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Fig. 1",
+   "summary": "The diagram shows the GPU-to-Grid (G2G) loop in which a batch size controller updates b using voltage measurements and latency measurements, with GPU power p(b) and latency l(b) from a cluster simulator based on real measurements. The power system simulator (substation with buses v1(p) to vn(p)) provides the voltage feedback. No numeric values are printed on the figure itself."
+  },
+  {
+   "label": "TABLE I",
+   "summary": "Table I lists five LLMs with type, active parameters in billions, precision and GPU count. Active parameters range from 3B for Qwen3 30B A3B to 405B for Llama 3.1 405B, and the GPU counts range from 1 to 8. The dagger note states that MoE models activate only a subset of their total parameters."
+  },
+  {
+   "label": "Fig. 2",
+   "summary": "Two power-trace panels show aggregated total-GPU power in kW over 60 seconds across batch sizes from 8 to 512 for Llama 3.1 405B (8 GPUs) and Qwen3 235B A22B (8 GPUs). The Llama 3.1 405B panel has a wider spread, with the largest batches near 5 kW and batch=8 near 3 kW. The Qwen3 235B A22B panel is much flatter, with batch=512 and batch=256 near 3.8 to 4.0 kW and batch=8 near 2.8 kW."
+  }
+ ]
+}

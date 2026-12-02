@@ -1,0 +1,986 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "yeo2024",
+ "page": 9,
+ "seconds": 40.5,
+ "usage": {
+  "input": 7830,
+  "output": 11235,
+  "cost": 0.0064005,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "4.3 Dynamic Batching System for MIG",
+ "inventory": [
+  {
+   "label": "Figure 13",
+   "panel": "",
+   "kind": "chart_panel",
+   "caption": "Figure 13. Histogram of Librispeech's audio input lengths [67]",
+   "bbox": [
+    0.09,
+    0.09,
+    0.49,
+    0.27
+   ],
+   "description": "This histogram shows the percentage of Librispeech utterances (%) by audio input length in seconds. The distribution is heavily right-skewed, with the bulk of audio clips between about 2 and 10 seconds. The tallest bar, near 3 seconds, reaches roughly 16 percent, while lengths beyond 20 seconds are rare, each below about 1 percent.",
+   "notes": "Y axis is Percentage (%) from 0 to 20; X axis is Audio input length (sec). Grid values are approximate estimates read against the axis ticks; the chart has no legend, so the single series is labelled Percentage. Source: Librispeech, cited as [67].",
+   "charts": [
+    {
+     "chart_type": "histogram",
+     "x_axis": {
+      "name": "Audio input length",
+      "unit": "sec",
+      "range": "0 to 33"
+     },
+     "y_axis": {
+      "name": "Percentage",
+      "unit": "%",
+      "range": "0 to 20"
+     },
+     "categories": [
+      "0",
+      "5",
+      "10",
+      "15",
+      "20",
+      "25",
+      "30"
+     ],
+     "series": [
+      "Percentage"
+     ],
+     "grid": [
+      {
+       "series": "Percentage",
+       "category": "0",
+       "value": "0",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Percentage",
+       "category": "5",
+       "value": "14",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Percentage",
+       "category": "10",
+       "value": "4",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Percentage",
+       "category": "15",
+       "value": "1",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Percentage",
+       "category": "20",
+       "value": "0.5",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Percentage",
+       "category": "25",
+       "value": "0.2",
+       "unit": "%",
+       "source": "estimated"
+      },
+      {
+       "series": "Percentage",
+       "category": "30",
+       "value": "0.1",
+       "unit": "%",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 14",
+   "panel": "1g.5gb(7x)",
+   "kind": "image",
+   "caption": "Figure 14. Effect of input batch size (x-axis) and audio input length (y-axis) on tail latency (different colors in the heat map, 0\u2013200 ms) over (a) 1g.5gb(7x) and (b) 7g.40gb(1x) when executing Conformer(default). The Batch_knee point corresponds to the point where the heat map color rapidly transitions from green to yellow.",
+   "bbox": [
+    0.52,
+    0.09,
+    0.7,
+    0.29
+   ],
+   "description": "This heat map shows 95%-ile tail latency in milliseconds, with colours from green (low, about 50 ms) to red (200 ms), across batch sizes 1 to 128 and audio lengths 5 to 30 seconds for Conformer(default) on a 1g.5gb(7x) MIG configuration. Most cells on the right side and lower-right are dark red, meaning latency at or above 200 ms. The green region in the upper left stays near 50 ms for short audio and small batches.",
+   "notes": "Colour bar runs from 50 to 200 ms. Caption explains that the Batch_knee point is where colour transitions from green to yellow. Cell values are not printed.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Audio length (sec)",
+     "status": ""
+    },
+    {
+     "name": "95%-ile latency (ms)",
+     "status": ""
+    },
+    {
+     "name": "Batch size",
+     "status": ""
+    },
+    {
+     "name": "(a) 1g.5gb(7x)",
+     "status": ""
+    },
+    {
+     "name": "5",
+     "status": ""
+    },
+    {
+     "name": "10",
+     "status": ""
+    },
+    {
+     "name": "15",
+     "status": ""
+    },
+    {
+     "name": "20",
+     "status": ""
+    },
+    {
+     "name": "25",
+     "status": ""
+    },
+    {
+     "name": "30",
+     "status": ""
+    },
+    {
+     "name": "1",
+     "status": ""
+    },
+    {
+     "name": "2",
+     "status": ""
+    },
+    {
+     "name": "4",
+     "status": ""
+    },
+    {
+     "name": "8",
+     "status": ""
+    },
+    {
+     "name": "16",
+     "status": ""
+    },
+    {
+     "name": "32",
+     "status": ""
+    },
+    {
+     "name": "64",
+     "status": ""
+    },
+    {
+     "name": "128",
+     "status": ""
+    },
+    {
+     "name": "50",
+     "status": ""
+    },
+    {
+     "name": "100",
+     "status": ""
+    },
+    {
+     "name": "150",
+     "status": ""
+    },
+    {
+     "name": "200",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Figure 14",
+   "panel": "7g.40gb(1x)",
+   "kind": "image",
+   "caption": "Figure 14. Effect of input batch size (x-axis) and audio input length (y-axis) on tail latency (different colors in the heat map, 0\u2013200 ms) over (a) 1g.5gb(7x) and (b) 7g.40gb(1x) when executing Conformer(default). The Batch_knee point corresponds to the point where the heat map color rapidly transitions from green to yellow.",
+   "bbox": [
+    0.71,
+    0.09,
+    0.92,
+    0.29
+   ],
+   "description": "This heat map shows 95%-ile tail latency in milliseconds, with colours from green (low, about 50 ms) to red (200 ms), across batch sizes 1 to 128 and audio lengths 5 to 30 seconds for Conformer(default) on a 7g.40gb(1x) MIG configuration. Almost the whole grid is green for batch sizes up to 32, and red appears only at the largest batch sizes for longer audio. Compared with the 1g.5gb(7x) panel, the red region starts at larger batch sizes.",
+   "notes": "Colour bar runs from 50 to 200 ms. Caption explains that the Batch_knee point is where colour transitions from green to yellow. Cell values are not printed.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Audio length (sec)",
+     "status": ""
+    },
+    {
+     "name": "95%-ile latency (ms)",
+     "status": ""
+    },
+    {
+     "name": "Batch size",
+     "status": ""
+    },
+    {
+     "name": "(b) 7g.40gb(1x)",
+     "status": ""
+    },
+    {
+     "name": "5",
+     "status": ""
+    },
+    {
+     "name": "10",
+     "status": ""
+    },
+    {
+     "name": "15",
+     "status": ""
+    },
+    {
+     "name": "20",
+     "status": ""
+    },
+    {
+     "name": "25",
+     "status": ""
+    },
+    {
+     "name": "30",
+     "status": ""
+    },
+    {
+     "name": "1",
+     "status": ""
+    },
+    {
+     "name": "2",
+     "status": ""
+    },
+    {
+     "name": "4",
+     "status": ""
+    },
+    {
+     "name": "8",
+     "status": ""
+    },
+    {
+     "name": "16",
+     "status": ""
+    },
+    {
+     "name": "32",
+     "status": ""
+    },
+    {
+     "name": "64",
+     "status": ""
+    },
+    {
+     "name": "128",
+     "status": ""
+    },
+    {
+     "name": "50",
+     "status": ""
+    },
+    {
+     "name": "100",
+     "status": ""
+    },
+    {
+     "name": "150",
+     "status": ""
+    },
+    {
+     "name": "200",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Figure 15",
+   "panel": "CitriNet",
+   "kind": "chart_panel",
+   "caption": "Figure 15. Tail latency of the CitriNet and two Conformer models over 1g.5gb(7x) when the audio input length changes among 5/15/25 seconds. Note that the tail latency value at Batch_knee (denoted as diamond markers) is almost constant around 35 ms (i.e., Time_knee), regardless of the audio input length.",
+   "bbox": [
+    0.52,
+    0.31,
+    0.66,
+    0.5
+   ],
+   "description": "This line chart shows 95%-ile tail latency in milliseconds for the CitriNet model on 1g.5gb(7x) MIG, for batch sizes 1 to 128 and audio input lengths of 5, 15 and 25 seconds. All three curves start near 38 ms at batch size 1 and stay flat to about batch 8. The 25 second curve climbs fastest, reaching about 75 ms at batch 16 and passing the 100 ms axis top by batch 32.",
+   "notes": "Diamond markers denote Batch_knee points, at roughly 35 to 40 ms. Values are estimated from the geometry against the 0 to 100 ms axis; curves that exceed 100 ms are clipped at the axis top. Legend: 5 sec green, 15 sec blue, 25 sec black.",
+   "charts": [
+    {
+     "chart_type": "line chart",
+     "x_axis": {
+      "name": "Batch size",
+      "unit": "",
+      "range": "1 to 128"
+     },
+     "y_axis": {
+      "name": "95%-ile latency",
+      "unit": "ms",
+      "range": "0 to 100"
+     },
+     "categories": [
+      "1",
+      "2",
+      "4",
+      "8",
+      "16",
+      "32",
+      "64",
+      "128"
+     ],
+     "series": [
+      "5 sec",
+      "15 sec",
+      "25 sec"
+     ],
+     "grid": [
+      {
+       "series": "5 sec",
+       "category": "1",
+       "value": "38",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "5 sec",
+       "category": "2",
+       "value": "38",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "5 sec",
+       "category": "4",
+       "value": "38",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "5 sec",
+       "category": "8",
+       "value": "40",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "5 sec",
+       "category": "16",
+       "value": "42",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "5 sec",
+       "category": "32",
+       "value": "55",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "5 sec",
+       "category": "64",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "5 sec",
+       "category": "128",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "15 sec",
+       "category": "1",
+       "value": "38",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "15 sec",
+       "category": "2",
+       "value": "38",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "15 sec",
+       "category": "4",
+       "value": "39",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "15 sec",
+       "category": "8",
+       "value": "42",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "15 sec",
+       "category": "16",
+       "value": "52",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "15 sec",
+       "category": "32",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "15 sec",
+       "category": "64",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "15 sec",
+       "category": "128",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "25 sec",
+       "category": "1",
+       "value": "38",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "25 sec",
+       "category": "2",
+       "value": "39",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "25 sec",
+       "category": "4",
+       "value": "40",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "25 sec",
+       "category": "8",
+       "value": "46",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "25 sec",
+       "category": "16",
+       "value": "75",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "25 sec",
+       "category": "32",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "25 sec",
+       "category": "64",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "25 sec",
+       "category": "128",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 15",
+   "panel": "Conformer (default)",
+   "kind": "chart_panel",
+   "caption": "Figure 15. Tail latency of the CitriNet and two Conformer models over 1g.5gb(7x) when the audio input length changes among 5/15/25 seconds. Note that the tail latency value at Batch_knee (denoted as diamond markers) is almost constant around 35 ms (i.e., Time_knee), regardless of the audio input length.",
+   "bbox": [
+    0.66,
+    0.31,
+    0.78,
+    0.5
+   ],
+   "description": "This line chart shows 95%-ile tail latency in milliseconds for the Conformer(default) model on 1g.5gb(7x) MIG, for batch sizes 1 to 128 and audio input lengths of 5, 15 and 25 seconds. All curves start near 32 ms at batch size 1, and the 25 second curve shoots up to the 100 ms axis top by batch size 4. The 5 second curve stays lowest, rising to about 50 ms at batch 16 before reaching 100 ms at batch 32.",
+   "notes": "Diamond markers denote Batch_knee points at roughly 32 to 35 ms. Values are estimated from the geometry against the 0 to 100 ms axis; curves above 100 ms are clipped at the axis top. Legend: 5 sec green, 15 sec blue, 25 sec black.",
+   "charts": [
+    {
+     "chart_type": "line chart",
+     "x_axis": {
+      "name": "Batch size",
+      "unit": "",
+      "range": "1 to 128"
+     },
+     "y_axis": {
+      "name": "95%-ile latency",
+      "unit": "ms",
+      "range": "0 to 100"
+     },
+     "categories": [
+      "1",
+      "2",
+      "4",
+      "8",
+      "16",
+      "32",
+      "64",
+      "128"
+     ],
+     "series": [
+      "5 sec",
+      "15 sec",
+      "25 sec"
+     ],
+     "grid": [
+      {
+       "series": "5 sec",
+       "category": "1",
+       "value": "32",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "5 sec",
+       "category": "2",
+       "value": "32",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "5 sec",
+       "category": "4",
+       "value": "31",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "5 sec",
+       "category": "8",
+       "value": "35",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "5 sec",
+       "category": "16",
+       "value": "50",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "5 sec",
+       "category": "32",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "5 sec",
+       "category": "64",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "5 sec",
+       "category": "128",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "15 sec",
+       "category": "1",
+       "value": "32",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "15 sec",
+       "category": "2",
+       "value": "32",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "15 sec",
+       "category": "4",
+       "value": "40",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "15 sec",
+       "category": "8",
+       "value": "55",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "15 sec",
+       "category": "16",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "15 sec",
+       "category": "32",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "15 sec",
+       "category": "64",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "15 sec",
+       "category": "128",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "25 sec",
+       "category": "1",
+       "value": "32",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "25 sec",
+       "category": "2",
+       "value": "62",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "25 sec",
+       "category": "4",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "25 sec",
+       "category": "8",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "25 sec",
+       "category": "16",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "25 sec",
+       "category": "32",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "25 sec",
+       "category": "64",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "25 sec",
+       "category": "128",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 15",
+   "panel": "Conformer (large)",
+   "kind": "chart_panel",
+   "caption": "Figure 15. Tail latency of the CitriNet and two Conformer models over 1g.5gb(7x) when the audio input length changes among 5/15/25 seconds. Note that the tail latency value at Batch_knee (denoted as diamond markers) is almost constant around 35 ms (i.e., Time_knee), regardless of the audio input length.",
+   "bbox": [
+    0.78,
+    0.31,
+    0.92,
+    0.5
+   ],
+   "description": "This line chart shows 95%-ile tail latency in milliseconds for the Conformer(large) model on 1g.5gb(7x) MIG, for batch sizes 1 to 128 and audio input lengths of 5, 15 and 25 seconds. The 25 second curve starts highest at about 65 ms at batch size 1 and reaches the 100 ms axis top by batch size 2. The 5 second curve stays near 33 to 35 ms through batch 4 before rising to about 55 ms at batch 8.",
+   "notes": "Diamond markers denote Batch_knee points at roughly 33 to 35 ms. Values are estimated from the geometry against the 0 to 100 ms axis; curves above 100 ms are clipped at the axis top. Legend: 5 sec green, 15 sec blue, 25 sec black.",
+   "charts": [
+    {
+     "chart_type": "line chart",
+     "x_axis": {
+      "name": "Batch size",
+      "unit": "",
+      "range": "1 to 128"
+     },
+     "y_axis": {
+      "name": "95%-ile latency",
+      "unit": "ms",
+      "range": "0 to 100"
+     },
+     "categories": [
+      "1",
+      "2",
+      "4",
+      "8",
+      "16",
+      "32",
+      "64",
+      "128"
+     ],
+     "series": [
+      "5 sec",
+      "15 sec",
+      "25 sec"
+     ],
+     "grid": [
+      {
+       "series": "5 sec",
+       "category": "1",
+       "value": "33",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "5 sec",
+       "category": "2",
+       "value": "35",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "5 sec",
+       "category": "4",
+       "value": "35",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "5 sec",
+       "category": "8",
+       "value": "55",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "5 sec",
+       "category": "16",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "5 sec",
+       "category": "32",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "5 sec",
+       "category": "64",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "5 sec",
+       "category": "128",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "15 sec",
+       "category": "1",
+       "value": "33",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "15 sec",
+       "category": "2",
+       "value": "62",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "15 sec",
+       "category": "4",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "15 sec",
+       "category": "8",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "15 sec",
+       "category": "16",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "15 sec",
+       "category": "32",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "15 sec",
+       "category": "64",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "15 sec",
+       "category": "128",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "25 sec",
+       "category": "1",
+       "value": "65",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "25 sec",
+       "category": "2",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "25 sec",
+       "category": "4",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "25 sec",
+       "category": "8",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "25 sec",
+       "category": "16",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "25 sec",
+       "category": "32",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "25 sec",
+       "category": "64",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "25 sec",
+       "category": "128",
+       "value": "100",
+       "unit": "ms",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 13",
+   "summary": "A histogram of Librispeech audio input lengths in seconds, with the share of clips in percent on the y axis from 0 to 20. The distribution peaks near 3 seconds at roughly 16 percent and is strongly right-skewed, with lengths beyond 20 seconds each contributing under about 1 percent."
+  },
+  {
+   "label": "Figure 14",
+   "summary": "Two heat maps of 95%-ile tail latency in milliseconds (colour scale 0 to 200 ms) against batch size and audio length for Conformer(default), with panel (a) on 1g.5gb(7x) and panel (b) on 7g.40gb(1x). Panel (b) stays green over a much wider range of batch sizes, so its red region only appears at the largest batch sizes. Panel (a) turns red at smaller batch sizes, which shows the earlier Batch_knee transition."
+  },
+  {
+   "label": "Figure 15",
+   "summary": "Line charts of 95%-ile tail latency in ms against batch size for CitriNet and two Conformer models on 1g.5gb(7x), each with 5, 15 and 25 second audio curves. Across all three panels the curves rise steeply past the Batch_knee diamond markers at about 35 ms, and the 25 second curve reaches 100 ms at the smallest batch sizes for Conformer(large). CitriNet stays lowest at small batch sizes, while Conformer(default) and Conformer(large) rise faster."
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "crop",
+ "dpi": 300,
+ "doc": "arputharaj2025",
+ "page": 6,
+ "idx": 1,
+ "item": "Algorithm 1",
+ "panel": "",
+ "kind": "table",
+ "bbox_page": [
+  0.505,
+  0.335,
+  0.916,
+  0.628
+ ],
+ "crop_rect": [
+  299.1,
+  255.3,
+  574.0,
+  507.4
+ ],
+ "crop_png": "data/figures/crops/haiku_v2/arputharaj2025_p6_i1_algorithm1.png",
+ "seconds": 9.5,
+ "usage": {
+  "input": 4281,
+  "output": 2234,
+  "cost": 0.0015451,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "read": {
+  "label": "Algorithm 1",
+  "panel": "",
+  "kind": "table",
+  "caption": "Algorithm 1: Carbon-Aware FL Algorithm",
+  "bbox": [
+   0.04,
+   0.05,
+   0.98,
+   0.98
+  ],
+  "description": "Pseudocode for Algorithm 1, the Carbon-Aware FL Algorithm, a federated learning procedure that schedules client training using carbon intensity values g_c^(t). The box has 14 numbered lines whose inputs include the carbon intensities, local steps \u03c4, learning rate \u03b7, rounds T, scheduler parameters t_sl, t_ft and \u03b1, and outputs a_c^(t) and s from the CarbonScheduler. Lines 9 to 14 switch between standard FedAvg averaging on rounds in F(s) and a weighted U-FedAvg update that uses a_c^(t) and \u03c0_c on all other rounds.",
+  "notes": "",
+  "charts": [],
+  "tables": [
+   {
+    "header": [
+     [
+      "Line",
+      "Step"
+     ]
+    ],
+    "rows": [
+     [
+      "1",
+      "Input: \u03b8(1), {D_c} for c=1 to K, \u03c4, \u03b7, (g_c^(t))_{c,t}, T, t_sl, t_ft, \u03b1"
+     ],
+     [
+      "2",
+      "((a_c^(t))_{c,t}, s) \u2190 CarbonScheduler((g_c^(t))_{c,t}, t_sl, t_ft, \u03b1)"
+     ],
+     [
+      "3",
+      "for t = 1, \u2026, T + s do"
+     ],
+     [
+      "4",
+      "for c = 1, \u2026, K : a_c^(t) = 1, in parallel do"
+     ],
+     [
+      "5",
+      "\u03b8_c^(t,0) \u2190 \u03b8^(t)"
+     ],
+     [
+      "6",
+      "for l = 0, 1, \u2026, \u03c4 \u2212 1 do"
+     ],
+     [
+      "7",
+      "\u03b8_c^(t,l+1) = \u03b8_c^(t,l) \u2212 \u03b7\u2207F_c(\u03b8_c^(t,l), B_c^(t,l))"
+     ],
+     [
+      "8",
+      "\u0394_c^(t) \u2190 (\u03b8^(t) \u2212 \u03b8_c^(t,\u03c4))"
+     ],
+     [
+      "9",
+      "if t \u2208 F(s) then"
+     ],
+     [
+      "10",
+      "\u0394_FedAvg^(t) = (1/K) \u03a3_{c=1}^K \u0394_c^(t)"
+     ],
+     [
+      "11",
+      "\u03b8^(t+1) = \u03b8^(t) \u2212 \u0394_FedAvg^(t)"
+     ],
+     [
+      "12",
+      "else"
+     ],
+     [
+      "13",
+      "\u0394_U-FedAvg^(t) = (1/K) \u03a3_{c=1}^K a_c^(t) \u0394_c^(t)/\u03c0_c"
+     ],
+     [
+      "14",
+      "\u03b8^(t+1) = \u03b8^(t) \u2212 \u0394_U-FedAvg^(t)"
+     ]
+    ]
+   }
+  ],
+  "labels": []
+ }
+}

@@ -1,0 +1,2046 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "yeo2024",
+ "page": 11,
+ "seconds": 74.0,
+ "usage": {
+  "input": 7830,
+  "output": 22458,
+  "cost": 0.012012,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "6 Evaluation",
+ "inventory": [
+  {
+   "label": "Table 1",
+   "panel": "",
+   "kind": "table",
+   "caption": "FPGA resource utilization of our proposed DPU.",
+   "bbox": [
+    0.09,
+    0.09,
+    0.48,
+    0.245
+   ],
+   "description": "Table 1 reports FPGA resource utilization in percent for the proposed DPU, broken down by application (Image and Audio) and processing unit (Decode, Resize, Crop, Normalize, Resample, Mel spectrogram, Total). Columns are LUT, REG, BRAM, URAM and DSP. The largest totals are for Audio LUT at 45.9% and Audio URAM at 45.0%, while Image Crop is 0.0% in several columns and Audio Resample is 0.0% in URAM and DSP. Mel spectrogram is the largest single contributor with 41.5% LUT and 37.5% URAM.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Application",
+       "Unit",
+       "LUT",
+       "REG",
+       "BRAM",
+       "URAM",
+       "DSP"
+      ]
+     ],
+     "rows": [
+      [
+       "Image",
+       "Decode",
+       "19.7%",
+       "8.6%",
+       "0.7%",
+       "22.5%",
+       "6.2%"
+      ],
+      [
+       "Image",
+       "Resize",
+       "7.1%",
+       "2.3%",
+       "0.0%",
+       "0.0%",
+       "8.6%"
+      ],
+      [
+       "Image",
+       "Crop",
+       "0.6%",
+       "0.4%",
+       "0.0%",
+       "0.0%",
+       "0.0%"
+      ],
+      [
+       "Image",
+       "Normalize",
+       "13.0%",
+       "3.3%",
+       "11.2%",
+       "0.0%",
+       "3.0%"
+      ],
+      [
+       "Image",
+       "Total",
+       "44.5%",
+       "16.5%",
+       "19.3%",
+       "22.5%",
+       "17.8%"
+      ],
+      [
+       "Audio",
+       "Resample",
+       "0.2%",
+       "0.1%",
+       "1.0%",
+       "0.0%",
+       "0.0%"
+      ],
+      [
+       "Audio",
+       "Mel spectrogram",
+       "41.5%",
+       "24.6%",
+       "18.2%",
+       "37.5%",
+       "34.2%"
+      ],
+      [
+       "Audio",
+       "Normalize",
+       "3.1%",
+       "1.7%",
+       "1.7%",
+       "7.5%",
+       "1.3%"
+      ],
+      [
+       "Audio",
+       "Total",
+       "45.9%",
+       "26.9%",
+       "23.3%",
+       "45.0%",
+       "35.5%"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Figure 17",
+   "panel": "Computer vision",
+   "kind": "chart_panel",
+   "caption": "Figure 17. Inference throughput of 1g.5gb(7x) when the number of activated inference servers is changed from one (1x) to seven (7x).",
+   "bbox": [
+    0.52,
+    0.1,
+    0.91,
+    0.2
+   ],
+   "description": "Grouped bar chart of inference throughput in requests per second for MobileNet, SqueezeNet and Swin-Transformer on a 1g.5gb(7x) MIG configuration as the number of activated inference servers goes from 1x to 7x. Series are Ideal, Preprocessing (DPU) and Preprocessing (CPU). The largest value is the MobileNet Ideal bar at 7x near 27500 requests/sec, while Swin-Transformer stays below about 8000 requests/sec and CPU preprocessing stays lowest throughout.",
+   "notes": "Values for bars are estimated from the axis (0, 8000, 16000, 24000, 32000 requests/sec); the axis label reads Throughput (requests/sec). Caption: 1x to 7x denotes number of activated inference servers.",
+   "charts": [
+    {
+     "chart_type": "grouped bar",
+     "x_axis": {
+      "name": "Number of instances",
+      "unit": "",
+      "range": "1x to 7x per model"
+     },
+     "y_axis": {
+      "name": "Throughput (requests/sec)",
+      "unit": "requests/sec",
+      "range": "0 to 32000"
+     },
+     "categories": [
+      "MobileNet 1x",
+      "MobileNet 2x",
+      "MobileNet 3x",
+      "MobileNet 4x",
+      "MobileNet 5x",
+      "MobileNet 6x",
+      "MobileNet 7x",
+      "SqueezeNet 1x",
+      "SqueezeNet 2x",
+      "SqueezeNet 3x",
+      "SqueezeNet 4x",
+      "SqueezeNet 5x",
+      "SqueezeNet 6x",
+      "SqueezeNet 7x",
+      "Swin-Transformer 1x",
+      "Swin-Transformer 2x",
+      "Swin-Transformer 3x",
+      "Swin-Transformer 4x",
+      "Swin-Transformer 5x",
+      "Swin-Transformer 6x",
+      "Swin-Transformer 7x"
+     ],
+     "series": [
+      "Ideal",
+      "Preprocessing (DPU)",
+      "Preprocessing (CPU)"
+     ],
+     "grid": [
+      {
+       "series": "Ideal",
+       "category": "MobileNet 1x",
+       "value": "3500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "MobileNet 1x",
+       "value": "3800",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "MobileNet 1x",
+       "value": "3500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "MobileNet 2x",
+       "value": "8000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "MobileNet 2x",
+       "value": "8500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "MobileNet 2x",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "MobileNet 3x",
+       "value": "13000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "MobileNet 3x",
+       "value": "12500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "MobileNet 3x",
+       "value": "5200",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "MobileNet 4x",
+       "value": "16500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "MobileNet 4x",
+       "value": "16000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "MobileNet 4x",
+       "value": "5200",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "MobileNet 5x",
+       "value": "22000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "MobileNet 5x",
+       "value": "16000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "MobileNet 5x",
+       "value": "5200",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "MobileNet 6x",
+       "value": "25000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "MobileNet 6x",
+       "value": "15500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "MobileNet 6x",
+       "value": "5000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "MobileNet 7x",
+       "value": "27500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "MobileNet 7x",
+       "value": "15500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "MobileNet 7x",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "SqueezeNet 1x",
+       "value": "1800",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "SqueezeNet 1x",
+       "value": "1800",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "SqueezeNet 1x",
+       "value": "1500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "SqueezeNet 2x",
+       "value": "3800",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "SqueezeNet 2x",
+       "value": "3500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "SqueezeNet 2x",
+       "value": "2000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "SqueezeNet 3x",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "SqueezeNet 3x",
+       "value": "5000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "SqueezeNet 3x",
+       "value": "3000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "SqueezeNet 4x",
+       "value": "7500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "SqueezeNet 4x",
+       "value": "7000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "SqueezeNet 4x",
+       "value": "4000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "SqueezeNet 5x",
+       "value": "9000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "SqueezeNet 5x",
+       "value": "8500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "SqueezeNet 5x",
+       "value": "5000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "SqueezeNet 6x",
+       "value": "11500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "SqueezeNet 6x",
+       "value": "11000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "SqueezeNet 6x",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "SqueezeNet 7x",
+       "value": "13500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "SqueezeNet 7x",
+       "value": "13000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "SqueezeNet 7x",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "Swin-Transformer 1x",
+       "value": "800",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "Swin-Transformer 1x",
+       "value": "700",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "Swin-Transformer 1x",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "Swin-Transformer 2x",
+       "value": "1800",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "Swin-Transformer 2x",
+       "value": "1800",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "Swin-Transformer 2x",
+       "value": "1000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "Swin-Transformer 3x",
+       "value": "3000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "Swin-Transformer 3x",
+       "value": "2800",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "Swin-Transformer 3x",
+       "value": "1700",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "Swin-Transformer 4x",
+       "value": "4300",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "Swin-Transformer 4x",
+       "value": "4000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "Swin-Transformer 4x",
+       "value": "2500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "Swin-Transformer 5x",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "Swin-Transformer 5x",
+       "value": "5500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "Swin-Transformer 5x",
+       "value": "3500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "Swin-Transformer 6x",
+       "value": "6500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "Swin-Transformer 6x",
+       "value": "6500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "Swin-Transformer 6x",
+       "value": "4000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "Swin-Transformer 7x",
+       "value": "7500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "Swin-Transformer 7x",
+       "value": "7000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "Swin-Transformer 7x",
+       "value": "4500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 17",
+   "panel": "Audio processing",
+   "kind": "chart_panel",
+   "caption": "(b) Audio processing",
+   "bbox": [
+    0.52,
+    0.21,
+    0.91,
+    0.31
+   ],
+   "description": "Grouped bar chart of audio inference throughput in requests per second for CitriNet, Conformer (default) and Conformer (large) at 1x to 7x activated inference servers on a 1g.5gb(7x) configuration. Series are Ideal, Preprocessing (DPU) and Preprocessing (CPU). The highest bar is CitriNet Ideal at 7x near 6500 requests/sec, while Conformer (large) peaks near 2700 and CPU preprocessing stays under about 600 requests/sec.",
+   "notes": "Values estimated from axis ticks 0, 2000, 4000, 6000, 8000 requests/sec. Caption for the full figure: throughput when activated inference servers changes from 1x to 7x.",
+   "charts": [
+    {
+     "chart_type": "grouped bar",
+     "x_axis": {
+      "name": "Number of instances",
+      "unit": "",
+      "range": "1x to 7x per model"
+     },
+     "y_axis": {
+      "name": "Throughput (requests/sec)",
+      "unit": "requests/sec",
+      "range": "0 to 8000"
+     },
+     "categories": [
+      "CitriNet 1x",
+      "CitriNet 2x",
+      "CitriNet 3x",
+      "CitriNet 4x",
+      "CitriNet 5x",
+      "CitriNet 6x",
+      "CitriNet 7x",
+      "Conformer (default) 1x",
+      "Conformer (default) 2x",
+      "Conformer (default) 3x",
+      "Conformer (default) 4x",
+      "Conformer (default) 5x",
+      "Conformer (default) 6x",
+      "Conformer (default) 7x",
+      "Conformer (large) 1x",
+      "Conformer (large) 2x",
+      "Conformer (large) 3x",
+      "Conformer (large) 4x",
+      "Conformer (large) 5x",
+      "Conformer (large) 6x",
+      "Conformer (large) 7x"
+     ],
+     "series": [
+      "Ideal",
+      "Preprocessing (DPU)",
+      "Preprocessing (CPU)"
+     ],
+     "grid": [
+      {
+       "series": "Ideal",
+       "category": "CitriNet 1x",
+       "value": "1000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "CitriNet 1x",
+       "value": "700",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "CitriNet 1x",
+       "value": "400",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "CitriNet 2x",
+       "value": "2000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "CitriNet 2x",
+       "value": "1600",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "CitriNet 2x",
+       "value": "450",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "CitriNet 3x",
+       "value": "3000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "CitriNet 3x",
+       "value": "2300",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "CitriNet 3x",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "CitriNet 4x",
+       "value": "4000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "CitriNet 4x",
+       "value": "3000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "CitriNet 4x",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "CitriNet 5x",
+       "value": "4800",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "CitriNet 5x",
+       "value": "3800",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "CitriNet 5x",
+       "value": "550",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "CitriNet 6x",
+       "value": "6000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "CitriNet 6x",
+       "value": "4500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "CitriNet 6x",
+       "value": "550",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "CitriNet 7x",
+       "value": "6500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "CitriNet 7x",
+       "value": "5100",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "CitriNet 7x",
+       "value": "600",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "Conformer (default) 1x",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "Conformer (default) 1x",
+       "value": "450",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "Conformer (default) 1x",
+       "value": "300",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "Conformer (default) 2x",
+       "value": "1200",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "Conformer (default) 2x",
+       "value": "1100",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "Conformer (default) 2x",
+       "value": "350",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "Conformer (default) 3x",
+       "value": "2000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "Conformer (default) 3x",
+       "value": "1900",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "Conformer (default) 3x",
+       "value": "400",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "Conformer (default) 4x",
+       "value": "2600",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "Conformer (default) 4x",
+       "value": "2500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "Conformer (default) 4x",
+       "value": "400",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "Conformer (default) 5x",
+       "value": "3200",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "Conformer (default) 5x",
+       "value": "3000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "Conformer (default) 5x",
+       "value": "450",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "Conformer (default) 6x",
+       "value": "3900",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "Conformer (default) 6x",
+       "value": "3700",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "Conformer (default) 6x",
+       "value": "450",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "Conformer (default) 7x",
+       "value": "4200",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "Conformer (default) 7x",
+       "value": "4000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "Conformer (default) 7x",
+       "value": "500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "Conformer (large) 1x",
+       "value": "300",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "Conformer (large) 1x",
+       "value": "250",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "Conformer (large) 1x",
+       "value": "200",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "Conformer (large) 2x",
+       "value": "700",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "Conformer (large) 2x",
+       "value": "600",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "Conformer (large) 2x",
+       "value": "250",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "Conformer (large) 3x",
+       "value": "1200",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "Conformer (large) 3x",
+       "value": "1000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "Conformer (large) 3x",
+       "value": "300",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "Conformer (large) 4x",
+       "value": "1500",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "Conformer (large) 4x",
+       "value": "1300",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "Conformer (large) 4x",
+       "value": "300",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "Conformer (large) 5x",
+       "value": "2000",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "Conformer (large) 5x",
+       "value": "1700",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "Conformer (large) 5x",
+       "value": "350",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "Conformer (large) 6x",
+       "value": "2400",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "Conformer (large) 6x",
+       "value": "2200",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "Conformer (large) 6x",
+       "value": "350",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "Conformer (large) 7x",
+       "value": "2700",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "Conformer (large) 7x",
+       "value": "2300",
+       "unit": "requests/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "Conformer (large) 7x",
+       "value": "400",
+       "unit": "requests/sec",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 18",
+   "panel": "Computer vision MobileNet",
+   "kind": "chart_panel",
+   "caption": "Figure 18. Throughput vs. tail latency curve. All three designs run on top of a 1g.5gb(7x) MIG configuration.",
+   "bbox": [
+    0.52,
+    0.37,
+    0.65,
+    0.49
+   ],
+   "description": "Line chart of 95%-ile tail latency in ms against throughput in requests per second for MobileNet on a 1g.5gb(7x) MIG configuration. Three series are shown: Ideal (gray), Preprocessing (DPU) (red) and Preprocessing (CPU) (black). The red DPU curve turns vertical near 16000 requests/sec, while the CPU curve reaches 40 ms by about 6000 requests/sec and the Ideal curve rises steeply only near 24000 requests/sec.",
+   "notes": "Panel-level legend: Ideal, Preprocessing (DPU), Preprocessing (CPU). Y axis 95%-ile latency (ms) 0 to 40; x axis throughput (requests/sec) 0 to 30000. Values are estimated from the curves at tick positions.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Throughput",
+      "unit": "requests/sec",
+      "range": "0 to 30000"
+     },
+     "y_axis": {
+      "name": "95%-ile latency",
+      "unit": "ms",
+      "range": "0 to 40"
+     },
+     "categories": [
+      "0",
+      "10000",
+      "20000"
+     ],
+     "series": [
+      "Ideal",
+      "Preprocessing (DPU)",
+      "Preprocessing (CPU)"
+     ],
+     "grid": [
+      {
+       "series": "Ideal",
+       "category": "0",
+       "value": "10",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "10000",
+       "value": "10",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "20000",
+       "value": "12",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "0",
+       "value": "10",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "10000",
+       "value": "9",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "20000",
+       "value": "40",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "0",
+       "value": "15",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "10000",
+       "value": "40",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "20000",
+       "value": "40",
+       "unit": "ms",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 18",
+   "panel": "Computer vision SqueezeNet",
+   "kind": "chart_panel",
+   "caption": "Figure 18. Throughput vs. tail latency curve. All three designs run on top of a 1g.5gb(7x) MIG configuration.",
+   "bbox": [
+    0.66,
+    0.37,
+    0.78,
+    0.49
+   ],
+   "description": "Line chart of 95%-ile tail latency in ms against throughput in requests per second for SqueezeNet on a 1g.5gb(7x) MIG configuration. The red Preprocessing (DPU) curve stays near 5 ms until it rises sharply near 13000 requests/sec, while the black Preprocessing (CPU) curve reaches 40 ms by about 5500 requests/sec. The CPU baseline saturates at a far lower throughput than the DPU design.",
+   "notes": "Y axis 95%-ile latency (ms) 0 to 40; x axis throughput (requests/sec) 0 to 15000. Ideal series is not clearly visible in this panel; values are estimated from the curves.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Throughput",
+      "unit": "requests/sec",
+      "range": "0 to 15000"
+     },
+     "y_axis": {
+      "name": "95%-ile latency",
+      "unit": "ms",
+      "range": "0 to 40"
+     },
+     "categories": [
+      "0",
+      "5000",
+      "10000"
+     ],
+     "series": [
+      "Ideal",
+      "Preprocessing (DPU)",
+      "Preprocessing (CPU)"
+     ],
+     "grid": [
+      {
+       "series": "Ideal",
+       "category": "0",
+       "value": "5",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "5000",
+       "value": "5",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "10000",
+       "value": "6",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "0",
+       "value": "5",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "5000",
+       "value": "4",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "10000",
+       "value": "6",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "0",
+       "value": "10",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "5000",
+       "value": "30",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "10000",
+       "value": "40",
+       "unit": "ms",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 18",
+   "panel": "Computer vision Swin-Transformer",
+   "kind": "chart_panel",
+   "caption": "Figure 18. Throughput vs. tail latency curve. All three designs run on top of a 1g.5gb(7x) MIG configuration.",
+   "bbox": [
+    0.78,
+    0.37,
+    0.91,
+    0.49
+   ],
+   "description": "Line chart of 95%-ile tail latency in ms against throughput in requests per second for Swin-Transformer on a 1g.5gb(7x) MIG configuration. The red Preprocessing (DPU) curve stays between about 3 and 10 ms and only goes vertical near 8000 requests/sec, while the black Preprocessing (CPU) curve reaches 40 ms near 4500 requests/sec. The DPU design sustains roughly twice the throughput of the CPU baseline before its tail latency rises.",
+   "notes": "Y axis 95%-ile latency (ms) 0 to 40; x axis throughput (requests/sec) 0 to 9000. Values are estimated from the curves.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Throughput",
+      "unit": "requests/sec",
+      "range": "0 to 9000"
+     },
+     "y_axis": {
+      "name": "95%-ile latency",
+      "unit": "ms",
+      "range": "0 to 40"
+     },
+     "categories": [
+      "0",
+      "3000",
+      "6000"
+     ],
+     "series": [
+      "Ideal",
+      "Preprocessing (DPU)",
+      "Preprocessing (CPU)"
+     ],
+     "grid": [
+      {
+       "series": "Ideal",
+       "category": "0",
+       "value": "5",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "3000",
+       "value": "5",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "6000",
+       "value": "8",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "0",
+       "value": "4",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "3000",
+       "value": "4",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "6000",
+       "value": "7",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "0",
+       "value": "8",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "3000",
+       "value": "12",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "6000",
+       "value": "20",
+       "unit": "ms",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 18",
+   "panel": "Audio processing CitriNet",
+   "kind": "chart_panel",
+   "caption": "Figure 18. Throughput vs. tail latency curve. All three designs run on top of a 1g.5gb(7x) MIG configuration.",
+   "bbox": [
+    0.52,
+    0.5,
+    0.65,
+    0.62
+   ],
+   "description": "Line chart of 95%-ile tail latency in ms against throughput in requests per second for CitriNet audio processing on a 1g.5gb(7x) MIG configuration. The red Preprocessing (DPU) line stays near 50 ms and turns vertical near 5000 requests/sec, while the black CPU line starts near 150 ms and reaches the 200 ms ceiling at very low throughput. Ideal rises to about 200 ms only near 5500 requests/sec.",
+   "notes": "Y axis 95%-ile latency (ms) 0 to 200; x axis throughput (requests/sec) 0 to 9000. Values are estimated from the curves.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Throughput",
+      "unit": "requests/sec",
+      "range": "0 to 9000"
+     },
+     "y_axis": {
+      "name": "95%-ile latency",
+      "unit": "ms",
+      "range": "0 to 200"
+     },
+     "categories": [
+      "0",
+      "3000",
+      "6000"
+     ],
+     "series": [
+      "Ideal",
+      "Preprocessing (DPU)",
+      "Preprocessing (CPU)"
+     ],
+     "grid": [
+      {
+       "series": "Ideal",
+       "category": "0",
+       "value": "50",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "3000",
+       "value": "50",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "6000",
+       "value": "180",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "0",
+       "value": "50",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "3000",
+       "value": "52",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "6000",
+       "value": "60",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "0",
+       "value": "150",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "3000",
+       "value": "200",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "6000",
+       "value": "200",
+       "unit": "ms",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 18",
+   "panel": "Audio processing Conformer (default)",
+   "kind": "chart_panel",
+   "caption": "Figure 18. Throughput vs. tail latency curve. All three designs run on top of a 1g.5gb(7x) MIG configuration.",
+   "bbox": [
+    0.65,
+    0.5,
+    0.78,
+    0.62
+   ],
+   "description": "Line chart of 95%-ile tail latency in ms against throughput in requests per second for Conformer (default) on a 1g.5gb(7x) MIG configuration. The red Preprocessing (DPU) line stays near 45 ms up to about 4000 requests/sec before going vertical, while the black Preprocessing (CPU) line starts near 130 ms and quickly reaches the 200 ms limit. Ideal stays flat near 45 ms and rises only close to 4200 requests/sec.",
+   "notes": "Y axis 95%-ile latency (ms) 0 to 200; x axis throughput (requests/sec) 0 to 6000. Values are estimated from the curves.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Throughput",
+      "unit": "requests/sec",
+      "range": "0 to 6000"
+     },
+     "y_axis": {
+      "name": "95%-ile latency",
+      "unit": "ms",
+      "range": "0 to 200"
+     },
+     "categories": [
+      "0",
+      "2000",
+      "4000"
+     ],
+     "series": [
+      "Ideal",
+      "Preprocessing (DPU)",
+      "Preprocessing (CPU)"
+     ],
+     "grid": [
+      {
+       "series": "Ideal",
+       "category": "0",
+       "value": "45",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "2000",
+       "value": "45",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "4000",
+       "value": "50",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "0",
+       "value": "45",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "2000",
+       "value": "45",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "4000",
+       "value": "50",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "0",
+       "value": "130",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "2000",
+       "value": "200",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "4000",
+       "value": "200",
+       "unit": "ms",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 18",
+   "panel": "Audio processing Conformer (large)",
+   "kind": "chart_panel",
+   "caption": "Figure 18. Throughput vs. tail latency curve. All three designs run on top of a 1g.5gb(7x) MIG configuration.",
+   "bbox": [
+    0.78,
+    0.5,
+    0.91,
+    0.62
+   ],
+   "description": "Line chart of 95%-ile tail latency in ms against throughput in requests per second for Conformer (large) on a 1g.5gb(7x) MIG configuration. The red Preprocessing (DPU) line stays near 40 to 50 ms before turning vertical near 2000 requests/sec, while the black Preprocessing (CPU) line starts near 120 ms and reaches the 200 ms ceiling near 600 requests/sec. The Ideal curve turns up only close to 2100 requests/sec.",
+   "notes": "Y axis 95%-ile latency (ms) 0 to 200; x axis throughput (requests/sec) 0 to 3000. Values are estimated from the curves.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Throughput",
+      "unit": "requests/sec",
+      "range": "0 to 3000"
+     },
+     "y_axis": {
+      "name": "95%-ile latency",
+      "unit": "ms",
+      "range": "0 to 200"
+     },
+     "categories": [
+      "0",
+      "1000",
+      "2000"
+     ],
+     "series": [
+      "Ideal",
+      "Preprocessing (DPU)",
+      "Preprocessing (CPU)"
+     ],
+     "grid": [
+      {
+       "series": "Ideal",
+       "category": "0",
+       "value": "40",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "1000",
+       "value": "45",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Ideal",
+       "category": "2000",
+       "value": "120",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "0",
+       "value": "40",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "1000",
+       "value": "45",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (DPU)",
+       "category": "2000",
+       "value": "50",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "0",
+       "value": "120",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "1000",
+       "value": "180",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing (CPU)",
+       "category": "2000",
+       "value": "200",
+       "unit": "ms",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 19",
+   "panel": "SqueezeNet",
+   "kind": "chart_panel",
+   "caption": "Figure 19. Breakdown of end-to-end latency while running the experiments shown in Figure 18. For brevity, we only show results for SqueezeNet (left) and Conformer(default) (right).",
+   "bbox": [
+    0.51,
+    0.68,
+    0.71,
+    0.77
+   ],
+   "description": "Stacked bar chart of average end-to-end latency in ms for SqueezeNet, comparing CPU-based and DPU-based preprocessing. Segments are Model execution, Preprocessing, Batching, Memcpy and Others. The CPU bar totals about 10.7 ms with preprocessing near 5.9 ms, while the DPU bar totals about 4.3 ms, so preprocessing drops sharply.",
+   "notes": "Legend: Model execution (green), Preprocessing (red), Batching (blue), Memcpy (yellow), Others (black). Y axis Avg. latency (ms) 0 to 12. Values are estimated from segment geometry.",
+   "charts": [
+    {
+     "chart_type": "stacked bar",
+     "x_axis": {
+      "name": "Platform",
+      "unit": "",
+      "range": "CPU, DPU"
+     },
+     "y_axis": {
+      "name": "Avg. latency",
+      "unit": "ms",
+      "range": "0 to 12"
+     },
+     "categories": [
+      "CPU",
+      "DPU"
+     ],
+     "series": [
+      "Model execution",
+      "Preprocessing",
+      "Batching",
+      "Memcpy",
+      "Others"
+     ],
+     "grid": [
+      {
+       "series": "Model execution",
+       "category": "CPU",
+       "value": "2.8",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing",
+       "category": "CPU",
+       "value": "5.9",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Batching",
+       "category": "CPU",
+       "value": "0.2",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Memcpy",
+       "category": "CPU",
+       "value": "0.5",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Others",
+       "category": "CPU",
+       "value": "1.3",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "total",
+       "category": "CPU",
+       "value": "10.7",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Model execution",
+       "category": "DPU",
+       "value": "2.9",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing",
+       "category": "DPU",
+       "value": "0.8",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Batching",
+       "category": "DPU",
+       "value": "0.1",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Memcpy",
+       "category": "DPU",
+       "value": "0.5",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Others",
+       "category": "DPU",
+       "value": "0.0",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "total",
+       "category": "DPU",
+       "value": "4.3",
+       "unit": "ms",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 19",
+   "panel": "Conformer (default)",
+   "kind": "chart_panel",
+   "caption": "Figure 19. Breakdown of end-to-end latency while running the experiments shown in Figure 18. For brevity, we only show results for SqueezeNet (left) and Conformer(default) (right).",
+   "bbox": [
+    0.72,
+    0.68,
+    0.91,
+    0.77
+   ],
+   "description": "Stacked bar chart of average end-to-end latency in ms for Conformer (default), comparing CPU-based and DPU-based preprocessing. Segments are Model execution, Preprocessing, Batching, Memcpy and Others. The CPU bar totals about 145 ms with preprocessing near 105 ms, while the DPU bar totals about 40 ms, a large reduction.",
+   "notes": "Legend: Model execution (green), Preprocessing (red), Batching (blue), Memcpy (yellow), Others (black). Y axis Avg. latency (ms) 0 to 160. Values are estimated from segment geometry.",
+   "charts": [
+    {
+     "chart_type": "stacked bar",
+     "x_axis": {
+      "name": "Platform",
+      "unit": "",
+      "range": "CPU, DPU"
+     },
+     "y_axis": {
+      "name": "Avg. latency",
+      "unit": "ms",
+      "range": "0 to 160"
+     },
+     "categories": [
+      "CPU",
+      "DPU"
+     ],
+     "series": [
+      "Model execution",
+      "Preprocessing",
+      "Batching",
+      "Memcpy",
+      "Others"
+     ],
+     "grid": [
+      {
+       "series": "Model execution",
+       "category": "CPU",
+       "value": "35",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing",
+       "category": "CPU",
+       "value": "105",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Batching",
+       "category": "CPU",
+       "value": "4",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Memcpy",
+       "category": "CPU",
+       "value": "0",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Others",
+       "category": "CPU",
+       "value": "1",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "total",
+       "category": "CPU",
+       "value": "145",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Model execution",
+       "category": "DPU",
+       "value": "38",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Preprocessing",
+       "category": "DPU",
+       "value": "0",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Batching",
+       "category": "DPU",
+       "value": "0",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Memcpy",
+       "category": "DPU",
+       "value": "2",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Others",
+       "category": "DPU",
+       "value": "0",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "total",
+       "category": "DPU",
+       "value": "40",
+       "unit": "ms",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Table 1",
+   "summary": "Table 1 lists FPGA resource utilization percentages (LUT, REG, BRAM, URAM, DSP) for the Image and Audio pipelines of the proposed DPU. Audio totals are highest, with LUT at 45.9% and URAM at 45.0%, while Image totals are 44.5% LUT and 22.5% URAM. Mel spectrogram is the largest audio contributor at 41.5% LUT."
+  },
+  {
+   "label": "Figure 17",
+   "summary": "Figure 17 plots inference throughput in requests/sec against the number of activated inference servers (1x to 7x) on 1g.5gb(7x). The computer vision panel shows MobileNet reaching about 27500 requests/sec for Ideal and about 15500 for DPU preprocessing, while SqueezeNet and Swin-Transformer stay far lower. The audio panel shows CitriNet reaching about 6500 requests/sec Ideal and about 5100 DPU, with CPU preprocessing staying below about 600 requests/sec across all models."
+  },
+  {
+   "label": "Figure 18",
+   "summary": "Figure 18 plots 95%-ile tail latency in ms against throughput in requests/sec for three designs (Ideal, Preprocessing (DPU), Preprocessing (CPU)) across six workloads on 1g.5gb(7x). The CPU baseline reaches 40 ms or the 200 ms ceiling at much lower throughput than the DPU design in every panel. The DPU curves stay near 4 to 50 ms until they turn vertical close to the Ideal curves' saturation point."
+  },
+  {
+   "label": "Figure 19",
+   "summary": "Figure 19 breaks down average end-to-end latency in ms into model execution, preprocessing, batching, memcpy and others for SqueezeNet and Conformer (default). For SqueezeNet, the CPU total is about 10.7 ms with about 5.9 ms preprocessing, versus about 4.3 ms total on DPU. For Conformer (default), the CPU total is about 145 ms with about 105 ms preprocessing, versus about 40 ms on DPU."
+  }
+ ]
+}

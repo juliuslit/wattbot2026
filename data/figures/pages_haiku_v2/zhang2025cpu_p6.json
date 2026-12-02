@@ -1,0 +1,266 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "zhang2025cpu",
+ "page": 6,
+ "seconds": 10.9,
+ "usage": {
+  "input": 7833,
+  "output": 2451,
+  "cost": 0.0020088000000000003,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "5.2 F16 Precision Performance Analysis",
+ "inventory": [
+  {
+   "label": "Figure 3",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Figure 3: Execution sequence of nodes within transformer blocks. Each operation is processed sequentially.",
+   "bbox": [
+    0.12,
+    0.093,
+    0.875,
+    0.43
+   ],
+   "description": "This diagram shows the execution sequence of operation nodes (such as mul_mm, rms_norm, rope, reshape, copy, flash_attn_ext, silu and add) within one transformer block, grouped into Embedding + Norm, Q, K, V, Attention, O, FFN and FFN Gate/Up/Down blocks. It has no numeric quantities, units, hardware, or model-size conditions, and no values are printed. The notable features are the sequential flow of 40 or so nodes and the parallel-looking K and V branches that feed the attention step.",
+   "notes": "No legend or footnotes. Node labels are operation names (ggml-style ops such as mul_mm, mul_mv, flash_attn_ext) with sub-labels printed in italics above each box; the boxes are connected by arrows showing sequential order.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Embedding + Norm",
+     "status": ""
+    },
+    {
+     "name": "Input embedding",
+     "status": ""
+    },
+    {
+     "name": "get_rows",
+     "status": ""
+    },
+    {
+     "name": "rms_norm",
+     "status": ""
+    },
+    {
+     "name": "attn norm",
+     "status": ""
+    },
+    {
+     "name": "mul_mv",
+     "status": ""
+    },
+    {
+     "name": "Q",
+     "status": ""
+    },
+    {
+     "name": "emb * Wq",
+     "status": ""
+    },
+    {
+     "name": "mul_mm",
+     "status": ""
+    },
+    {
+     "name": "Split MHA",
+     "status": ""
+    },
+    {
+     "name": "reshape",
+     "status": ""
+    },
+    {
+     "name": "rope",
+     "status": ""
+    },
+    {
+     "name": "K",
+     "status": ""
+    },
+    {
+     "name": "emb * Wk",
+     "status": ""
+    },
+    {
+     "name": "mul_mm",
+     "status": ""
+    },
+    {
+     "name": "Split MHA",
+     "status": ""
+    },
+    {
+     "name": "reshape",
+     "status": ""
+    },
+    {
+     "name": "rope",
+     "status": ""
+    },
+    {
+     "name": "V",
+     "status": ""
+    },
+    {
+     "name": "emb * Wv",
+     "status": ""
+    },
+    {
+     "name": "mul_mm",
+     "status": ""
+    },
+    {
+     "name": "view",
+     "status": ""
+    },
+    {
+     "name": "copy K cache",
+     "status": ""
+    },
+    {
+     "name": "copy",
+     "status": ""
+    },
+    {
+     "name": "view",
+     "status": ""
+    },
+    {
+     "name": "copy V cache",
+     "status": ""
+    },
+    {
+     "name": "copy",
+     "status": ""
+    },
+    {
+     "name": "permute",
+     "status": ""
+    },
+    {
+     "name": "view",
+     "status": ""
+    },
+    {
+     "name": "view",
+     "status": ""
+    },
+    {
+     "name": "copy",
+     "status": ""
+    },
+    {
+     "name": "Attention",
+     "status": ""
+    },
+    {
+     "name": "Flash Attention",
+     "status": ""
+    },
+    {
+     "name": "flash_attn_ext",
+     "status": ""
+    },
+    {
+     "name": "O",
+     "status": ""
+    },
+    {
+     "name": "Merge MHA results",
+     "status": ""
+    },
+    {
+     "name": "reshape",
+     "status": ""
+    },
+    {
+     "name": "kqv_out * Wo",
+     "status": ""
+    },
+    {
+     "name": "mul_mm",
+     "status": ""
+    },
+    {
+     "name": "Residual Connection",
+     "status": ""
+    },
+    {
+     "name": "add",
+     "status": ""
+    },
+    {
+     "name": "rms_norm",
+     "status": ""
+    },
+    {
+     "name": "FFN",
+     "status": ""
+    },
+    {
+     "name": "FFN norm",
+     "status": ""
+    },
+    {
+     "name": "mul_mv",
+     "status": ""
+    },
+    {
+     "name": "FFN Gate",
+     "status": ""
+    },
+    {
+     "name": "mul_mm",
+     "status": ""
+    },
+    {
+     "name": "Activation",
+     "status": ""
+    },
+    {
+     "name": "silu",
+     "status": ""
+    },
+    {
+     "name": "FFN Up",
+     "status": ""
+    },
+    {
+     "name": "mul_mm",
+     "status": ""
+    },
+    {
+     "name": "mul_mv",
+     "status": ""
+    },
+    {
+     "name": "FFN Down",
+     "status": ""
+    },
+    {
+     "name": "mul_mm",
+     "status": ""
+    },
+    {
+     "name": "Residual Connection",
+     "status": ""
+    },
+    {
+     "name": "add",
+     "status": ""
+    }
+   ]
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 3",
+   "summary": "Figure 3 is a single flow diagram with no numeric values, so no units apply. It lays out the order in which operations run in one transformer block, from embedding and normalization through the Q, K and V projections, attention, output projection, and the FFN, with residual connections. The caption states that each operation is processed sequentially."
+  }
+ ]
+}

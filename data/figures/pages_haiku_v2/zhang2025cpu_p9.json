@@ -1,0 +1,996 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "zhang2025cpu",
+ "page": 9,
+ "seconds": 39.8,
+ "usage": {
+  "input": 7833,
+  "output": 12062,
+  "cost": 0.0068143000000000006,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "7.5 Future Directions for Optimization",
+ "inventory": [
+  {
+   "label": "Fig. 5",
+   "panel": "Prefill",
+   "kind": "chart_panel",
+   "caption": "(a) OPs performance in prefill stage | Figure 5: Profiling result of different OPs in prefill and decode stages.",
+   "bbox": [
+    0.13,
+    0.1,
+    0.475,
+    0.31
+   ],
+   "description": "Pie chart of the share of total operator time in percent for the prefill stage of Llama 3.2-1B-F16 on mobile hardware, shown as Figure 5(a). Each slice is an operator type (MUL_MAT, UNARY, FLASH_ATTN_EXT, MUL, ROPE) and the unit is percent of time. MUL_MAT dominates at 87.6 percent, while the labeled UNARY and FLASH_ATTN_EXT slices are each 3.0 percent and ROPE is the smallest labeled slice at 1.2 percent.",
+   "notes": "Percentages are printed beside the labeled slices; unlabeled slivers are not annotated.",
+   "charts": [
+    {
+     "chart_type": "pie",
+     "x_axis": {
+      "name": "",
+      "unit": "",
+      "range": ""
+     },
+     "y_axis": {
+      "name": "",
+      "unit": "",
+      "range": ""
+     },
+     "categories": [
+      "MUL_MAT",
+      "UNARY",
+      "FLASH_ATTN_EXT",
+      "MUL",
+      "ROPE"
+     ],
+     "series": [
+      "share of OP time"
+     ],
+     "grid": [
+      {
+       "series": "share of OP time",
+       "category": "MUL_MAT",
+       "value": "87.6",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "share of OP time",
+       "category": "UNARY",
+       "value": "3.0",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "share of OP time",
+       "category": "FLASH_ATTN_EXT",
+       "value": "3.0",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "share of OP time",
+       "category": "MUL",
+       "value": "1.8",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "share of OP time",
+       "category": "ROPE",
+       "value": "1.2",
+       "unit": "%",
+       "source": "printed"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 5",
+   "panel": "Decode",
+   "kind": "chart_panel",
+   "caption": "(b) OPs performance in decode stage | Figure 5: Profiling result of different OPs in prefill and decode stages.",
+   "bbox": [
+    0.13,
+    0.32,
+    0.475,
+    0.53
+   ],
+   "description": "Pie chart of the share of total operator time in percent for the decode stage of Llama 3.2-1B-F16 on mobile hardware, shown as Figure 5(b). Slices cover MUL_MAT, FLASH_ATTN_EXT, UNARY, ADD, GET_ROWS, MUL, RMS_NORM and RESHAPE, with values in percent. MUL_MAT is the largest at 76.2 percent, FLASH_ATTN_EXT is the largest non-matrix operator at 5.2 percent, and MUL is the smallest at 1.6 percent.",
+   "notes": "Percentages are printed beside each labeled slice; unlabeled slivers are not annotated.",
+   "charts": [
+    {
+     "chart_type": "pie",
+     "x_axis": {
+      "name": "",
+      "unit": "",
+      "range": ""
+     },
+     "y_axis": {
+      "name": "",
+      "unit": "",
+      "range": ""
+     },
+     "categories": [
+      "MUL_MAT",
+      "FLASH_ATTN_EXT",
+      "UNARY",
+      "ADD",
+      "GET_ROWS",
+      "RESHAPE",
+      "RMS_NORM",
+      "MUL"
+     ],
+     "series": [
+      "share of OP time"
+     ],
+     "grid": [
+      {
+       "series": "share of OP time",
+       "category": "MUL_MAT",
+       "value": "76.2",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "share of OP time",
+       "category": "FLASH_ATTN_EXT",
+       "value": "5.2",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "share of OP time",
+       "category": "UNARY",
+       "value": "4.2",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "share of OP time",
+       "category": "ADD",
+       "value": "2.2",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "share of OP time",
+       "category": "GET_ROWS",
+       "value": "2.8",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "share of OP time",
+       "category": "RESHAPE",
+       "value": "1.5",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "share of OP time",
+       "category": "RMS_NORM",
+       "value": "2.0",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "share of OP time",
+       "category": "MUL",
+       "value": "1.6",
+       "unit": "%",
+       "source": "printed"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 6",
+   "panel": "MatMul prefill",
+   "kind": "chart_panel",
+   "caption": "(a) MatMul performance in prefill stage | Figure 6: MatMul performance comparison between prefill and decode stages.",
+   "bbox": [
+    0.518,
+    0.098,
+    0.877,
+    0.29
+   ],
+   "description": "Grouped bar chart of average MatMul time in milliseconds per tensor (Kcur, Qcur, Vcur, ffn_gate, ffn_out, ffn_up, kqv_out) in the prefill stage, comparing CPU with 1 to 6 threads against the GPU for Llama 3.2-1B-F16 on mobile hardware. The GPU bars are the tallest, reaching about 38 ms for ffn_out and about 35 ms for ffn_gate and ffn_up, while CPU 6-thread bars reach about 13 to 17 ms. The smallest bars are the CPU 1 to 5 thread times on Vcur and Kcur, which are below 0.5 ms.",
+   "notes": "Y-axis is Average time (ms) scaled 0 to 40. Bar values are estimated from bar heights against gridlines, not printed.",
+   "charts": [
+    {
+     "chart_type": "grouped bar",
+     "x_axis": {
+      "name": "Tensor",
+      "unit": "",
+      "range": "Kcur to kqv_out"
+     },
+     "y_axis": {
+      "name": "Average time",
+      "unit": "ms",
+      "range": "0 to 40"
+     },
+     "categories": [
+      "Kcur",
+      "Qcur",
+      "Vcur",
+      "ffn_gate",
+      "ffn_out",
+      "ffn_up",
+      "kqv_out"
+     ],
+     "series": [
+      "CPU 1 threads",
+      "CPU 2 threads",
+      "CPU 3 threads",
+      "CPU 4 threads",
+      "CPU 5 threads",
+      "CPU 6 threads",
+      "GPU"
+     ],
+     "grid": [
+      {
+       "series": "CPU 1 threads",
+       "category": "Kcur",
+       "value": "0.2",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 2 threads",
+       "category": "Kcur",
+       "value": "0.3",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 3 threads",
+       "category": "Kcur",
+       "value": "0.3",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 4 threads",
+       "category": "Kcur",
+       "value": "0.2",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 5 threads",
+       "category": "Kcur",
+       "value": "0.3",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 6 threads",
+       "category": "Kcur",
+       "value": "14.9",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "GPU",
+       "category": "Kcur",
+       "value": "24.4",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 1 threads",
+       "category": "Qcur",
+       "value": "0.4",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 2 threads",
+       "category": "Qcur",
+       "value": "0.8",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 3 threads",
+       "category": "Qcur",
+       "value": "0.8",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 4 threads",
+       "category": "Qcur",
+       "value": "0.6",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 5 threads",
+       "category": "Qcur",
+       "value": "0.7",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 6 threads",
+       "category": "Qcur",
+       "value": "15.2",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "GPU",
+       "category": "Qcur",
+       "value": "26.5",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 1 threads",
+       "category": "Vcur",
+       "value": "0.1",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 2 threads",
+       "category": "Vcur",
+       "value": "0.2",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 3 threads",
+       "category": "Vcur",
+       "value": "0.2",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 4 threads",
+       "category": "Vcur",
+       "value": "0.1",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 5 threads",
+       "category": "Vcur",
+       "value": "0.3",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 6 threads",
+       "category": "Vcur",
+       "value": "13.5",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "GPU",
+       "category": "Vcur",
+       "value": "24.6",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 1 threads",
+       "category": "ffn_gate",
+       "value": "1.0",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 2 threads",
+       "category": "ffn_gate",
+       "value": "3.0",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 3 threads",
+       "category": "ffn_gate",
+       "value": "1.5",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 4 threads",
+       "category": "ffn_gate",
+       "value": "1.5",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 5 threads",
+       "category": "ffn_gate",
+       "value": "1.8",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 6 threads",
+       "category": "ffn_gate",
+       "value": "16.0",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "GPU",
+       "category": "ffn_gate",
+       "value": "34.8",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 1 threads",
+       "category": "ffn_out",
+       "value": "1.6",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 2 threads",
+       "category": "ffn_out",
+       "value": "1.5",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 3 threads",
+       "category": "ffn_out",
+       "value": "1.2",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 4 threads",
+       "category": "ffn_out",
+       "value": "1.6",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 5 threads",
+       "category": "ffn_out",
+       "value": "2.2",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 6 threads",
+       "category": "ffn_out",
+       "value": "16.6",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "GPU",
+       "category": "ffn_out",
+       "value": "38.2",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 1 threads",
+       "category": "ffn_up",
+       "value": "1.5",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 2 threads",
+       "category": "ffn_up",
+       "value": "2.2",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 3 threads",
+       "category": "ffn_up",
+       "value": "1.3",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 4 threads",
+       "category": "ffn_up",
+       "value": "1.4",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 5 threads",
+       "category": "ffn_up",
+       "value": "1.8",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 6 threads",
+       "category": "ffn_up",
+       "value": "15.1",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "GPU",
+       "category": "ffn_up",
+       "value": "35.0",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 1 threads",
+       "category": "kqv_out",
+       "value": "0.3",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 2 threads",
+       "category": "kqv_out",
+       "value": "0.5",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 3 threads",
+       "category": "kqv_out",
+       "value": "0.5",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 4 threads",
+       "category": "kqv_out",
+       "value": "0.4",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 5 threads",
+       "category": "kqv_out",
+       "value": "0.5",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 6 threads",
+       "category": "kqv_out",
+       "value": "14.4",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "GPU",
+       "category": "kqv_out",
+       "value": "26.0",
+       "unit": "ms",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 6",
+   "panel": "MatMul decode",
+   "kind": "chart_panel",
+   "caption": "(b) MatMul performance in decode stage | Figure 6: MatMul performance comparison between prefill and decode stages.",
+   "bbox": [
+    0.518,
+    0.292,
+    0.877,
+    0.476
+   ],
+   "description": "Grouped bar chart of average MatMul time in milliseconds per tensor (Kcur, Qcur, Vcur, ffn_gate, ffn_out, ffn_up, kqv_out) in the decode stage, comparing CPU with 1 to 6 threads against the GPU for Llama 3.2-1B-F16 on mobile hardware. CPU 6-thread bars reach about 27 ms for ffn_out and 24 ms for ffn_up, while the GPU reaches about 25.5 ms for ffn_out and 23 ms for ffn_gate. The smallest values are about 0.8 ms for CPU 1 to 3 threads on Kcur and Vcur.",
+   "notes": "Y-axis is Average time (ms) scaled 0 to 30. Bar values are estimated from bar heights against gridlines, not printed.",
+   "charts": [
+    {
+     "chart_type": "grouped bar",
+     "x_axis": {
+      "name": "Tensor",
+      "unit": "",
+      "range": "Kcur to kqv_out"
+     },
+     "y_axis": {
+      "name": "Average time",
+      "unit": "ms",
+      "range": "0 to 30"
+     },
+     "categories": [
+      "Kcur",
+      "Qcur",
+      "Vcur",
+      "ffn_gate",
+      "ffn_out",
+      "ffn_up",
+      "kqv_out"
+     ],
+     "series": [
+      "CPU 1 threads",
+      "CPU 2 threads",
+      "CPU 3 threads",
+      "CPU 4 threads",
+      "CPU 5 threads",
+      "CPU 6 threads",
+      "GPU"
+     ],
+     "grid": [
+      {
+       "series": "CPU 1 threads",
+       "category": "Kcur",
+       "value": "0.8",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 2 threads",
+       "category": "Kcur",
+       "value": "0.8",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 3 threads",
+       "category": "Kcur",
+       "value": "0.8",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 4 threads",
+       "category": "Kcur",
+       "value": "0.9",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 5 threads",
+       "category": "Kcur",
+       "value": "1.0",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 6 threads",
+       "category": "Kcur",
+       "value": "15.6",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "GPU",
+       "category": "Kcur",
+       "value": "10.1",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 1 threads",
+       "category": "Qcur",
+       "value": "3.0",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 2 threads",
+       "category": "Qcur",
+       "value": "3.5",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 3 threads",
+       "category": "Qcur",
+       "value": "3.0",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 4 threads",
+       "category": "Qcur",
+       "value": "3.5",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 5 threads",
+       "category": "Qcur",
+       "value": "4.0",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 6 threads",
+       "category": "Qcur",
+       "value": "20.1",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "GPU",
+       "category": "Qcur",
+       "value": "15.0",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 1 threads",
+       "category": "Vcur",
+       "value": "0.8",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 2 threads",
+       "category": "Vcur",
+       "value": "1.0",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 3 threads",
+       "category": "Vcur",
+       "value": "1.2",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 4 threads",
+       "category": "Vcur",
+       "value": "1.3",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 5 threads",
+       "category": "Vcur",
+       "value": "1.4",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 6 threads",
+       "category": "Vcur",
+       "value": "15.8",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "GPU",
+       "category": "Vcur",
+       "value": "10.8",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 1 threads",
+       "category": "ffn_gate",
+       "value": "10.4",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 2 threads",
+       "category": "ffn_gate",
+       "value": "11.3",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 3 threads",
+       "category": "ffn_gate",
+       "value": "9.2",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 4 threads",
+       "category": "ffn_gate",
+       "value": "9.8",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 5 threads",
+       "category": "ffn_gate",
+       "value": "10.2",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 6 threads",
+       "category": "ffn_gate",
+       "value": "23.0",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "GPU",
+       "category": "ffn_gate",
+       "value": "23.2",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 1 threads",
+       "category": "ffn_out",
+       "value": "12.9",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 2 threads",
+       "category": "ffn_out",
+       "value": "12.6",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 3 threads",
+       "category": "ffn_out",
+       "value": "10.9",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 4 threads",
+       "category": "ffn_out",
+       "value": "11.4",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 5 threads",
+       "category": "ffn_out",
+       "value": "12.3",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 6 threads",
+       "category": "ffn_out",
+       "value": "26.7",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "GPU",
+       "category": "ffn_out",
+       "value": "25.5",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 1 threads",
+       "category": "ffn_up",
+       "value": "10.1",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 2 threads",
+       "category": "ffn_up",
+       "value": "11.1",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 3 threads",
+       "category": "ffn_up",
+       "value": "8.8",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 4 threads",
+       "category": "ffn_up",
+       "value": "10.5",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 5 threads",
+       "category": "ffn_up",
+       "value": "9.9",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 6 threads",
+       "category": "ffn_up",
+       "value": "24.2",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "GPU",
+       "category": "ffn_up",
+       "value": "22.6",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 1 threads",
+       "category": "kqv_out",
+       "value": "2.4",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 2 threads",
+       "category": "kqv_out",
+       "value": "3.1",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 3 threads",
+       "category": "kqv_out",
+       "value": "2.4",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 4 threads",
+       "category": "kqv_out",
+       "value": "2.6",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 5 threads",
+       "category": "kqv_out",
+       "value": "2.8",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "CPU 6 threads",
+       "category": "kqv_out",
+       "value": "16.4",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "GPU",
+       "category": "kqv_out",
+       "value": "12.5",
+       "unit": "ms",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Fig. 5",
+   "summary": "Figure 5 contains two pie charts of the percentage share of operator time for Llama 3.2-1B-F16, one for the prefill stage and one for the decode stage. In prefill, MUL_MAT accounts for 87.6 percent, with UNARY and FLASH_ATTN_EXT at 3.0 percent each, MUL at 1.8 percent and ROPE at 1.2 percent. In decode, MUL_MAT falls to 76.2 percent while FLASH_ATTN_EXT rises to 5.2 percent and UNARY to 4.2 percent, so non-matrix operators take a larger share."
+  },
+  {
+   "label": "Fig. 6",
+   "summary": "Figure 6 compares MatMul average time in milliseconds per tensor for CPU with 1 to 6 threads and GPU, with the prefill stage in panel (a) and the decode stage in panel (b). In prefill the GPU is far slower than the CPU, reaching about 38 ms on ffn_out versus about 17 ms for the 6-thread CPU, while in decode the GPU and 6-thread CPU are much closer, around 25 to 27 ms on ffn_out. Values are estimated from bar heights in milliseconds, and the decode panel shows the CPU advantage shrinking on large tensors."
+  }
+ ]
+}

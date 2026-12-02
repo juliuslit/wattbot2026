@@ -1,0 +1,410 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "wang2026",
+ "page": 3,
+ "seconds": 29.6,
+ "usage": {
+  "input": 7829,
+  "output": 7250,
+  "cost": 0.004407899999999999,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "2.3 Flash for LLM Inference",
+ "inventory": [
+  {
+   "label": "Figure 2",
+   "panel": "(a) Benefits of batching",
+   "kind": "chart_panel",
+   "caption": "Figure 2. (a) Benefits of batching. All results are obtained using an 8-layer configuration of Qwen3-32B due to capacity limits (For the full model, H100 only supports batch size less than 8). (b) Benefits of KV cache reuse.",
+   "bbox": [
+    0.105,
+    0.09,
+    0.25,
+    0.175
+   ],
+   "description": "This line chart with markers shows latency in ms and throughput in tokens/s against batch size for an 8-layer Qwen3-32B configuration. Latency is plotted on the left axis from 0 to 40 ms and throughput on the right axis from 0 to 10k tokens/s, with batch sizes 1 to 64 on a logarithmic-looking x axis. Throughput rises from about 300 tokens/s at batch 1 to about 6200 tokens/s at batch 64, while latency stays near 4 ms until batch 16 and reaches about 10 ms at batch 64.",
+   "notes": "Left y axis is Latency (ms), 0 to 40; right y axis is Throughput (tokens/s), 0 to 10k. A dashed vertical marker labelled BS=8 sits at batch size 8. Unlabelled intermediate markers near batch 2, 8 and 32 read about 4, 4.5 and 6 ms latency and about 500, 2300 and 5500 tokens/s throughput. Values are estimated from gridlines.",
+   "charts": [
+    {
+     "chart_type": "dual-axis line chart with markers",
+     "x_axis": {
+      "name": "Batch size",
+      "unit": "",
+      "range": "1 to 64"
+     },
+     "y_axis": {
+      "name": "Latency",
+      "unit": "ms",
+      "range": "0 to 40"
+     },
+     "categories": [
+      "1",
+      "4",
+      "16",
+      "64"
+     ],
+     "series": [
+      "Latency",
+      "Throughput"
+     ],
+     "grid": [
+      {
+       "series": "Latency",
+       "category": "1",
+       "value": "4",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Latency",
+       "category": "4",
+       "value": "4",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Latency",
+       "category": "16",
+       "value": "5",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Latency",
+       "category": "64",
+       "value": "10",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Throughput",
+       "category": "1",
+       "value": "300",
+       "unit": "tokens/s",
+       "source": "estimated"
+      },
+      {
+       "series": "Throughput",
+       "category": "4",
+       "value": "1200",
+       "unit": "tokens/s",
+       "source": "estimated"
+      },
+      {
+       "series": "Throughput",
+       "category": "16",
+       "value": "3800",
+       "unit": "tokens/s",
+       "source": "estimated"
+      },
+      {
+       "series": "Throughput",
+       "category": "64",
+       "value": "6200",
+       "unit": "tokens/s",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Latency (ms)",
+     "status": ""
+    },
+    {
+     "name": "Throughput (tokens/s)",
+     "status": ""
+    },
+    {
+     "name": "Batch size",
+     "status": ""
+    },
+    {
+     "name": "Latency",
+     "status": ""
+    },
+    {
+     "name": "Throughput",
+     "status": ""
+    },
+    {
+     "name": "BS=8",
+     "status": ""
+    },
+    {
+     "name": "(a)",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Figure 2",
+   "panel": "(b) Benefits of KV cache reuse",
+   "kind": "diagram",
+   "caption": "Figure 2. (a) Benefits of batching. All results are obtained using an 8-layer configuration of Qwen3-32B due to capacity limits (For the full model, H100 only supports batch size less than 8). (b) Benefits of KV cache reuse.",
+   "bbox": [
+    0.28,
+    0.09,
+    0.46,
+    0.175
+   ],
+   "description": "This diagram shows the KV cache of a two-turn conversation about ASPLOS 27, with Turn-1 and Turn-2 text boxes. The Turn-1 cache holds Q1 and A1 and the Turn-2 cache holds Q2 and A2, with the Reuse segment marked on the Turn-1 cache. The diagram illustrates reuse of prior-turn KV cache in multi-turn interaction; it has no numeric values or units.",
+   "notes": "Text boxes read Q1: Where will ASPLOS 27 be held?, A1: Grace, Q2: What language is spoken there?, A2: Greek. Turn-1 and Turn-2 are grey italic tags. The bar segments are labelled Q1, Reuse, A1, Q2 and A2.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Q1:Where will ASPLOS 27 be held?",
+     "status": ""
+    },
+    {
+     "name": "A1: Grace",
+     "status": ""
+    },
+    {
+     "name": "Turn-1",
+     "status": ""
+    },
+    {
+     "name": "Q2:What language is spoken there?",
+     "status": ""
+    },
+    {
+     "name": "A2: Greek",
+     "status": ""
+    },
+    {
+     "name": "Turn-2",
+     "status": ""
+    },
+    {
+     "name": "The KV Cache of Turn-1",
+     "status": ""
+    },
+    {
+     "name": "The KV Cache of Turn-2",
+     "status": ""
+    },
+    {
+     "name": "Q1",
+     "status": ""
+    },
+    {
+     "name": "Reuse",
+     "status": ""
+    },
+    {
+     "name": "A1",
+     "status": ""
+    },
+    {
+     "name": "Q2",
+     "status": ""
+    },
+    {
+     "name": "A2",
+     "status": ""
+    },
+    {
+     "name": "(b)",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Figure 3",
+   "panel": "(a) Physical structure",
+   "kind": "diagram",
+   "caption": "Figure 3. Architecture of Flash memory. (a) Physical structure. (b) Logical structure.",
+   "bbox": [
+    0.52,
+    0.09,
+    0.705,
+    0.22
+   ],
+   "description": "This diagram shows the physical structure of a Flash die, with a NAND array die of vertically stacked layers over a circuit die joined by bonding. It labels bit lines, word lines, NAND cells, layers, peripheral circuits, R/W circuit and page buffer in the circuit die. It is a schematic with no numeric values.",
+   "notes": "Labels are printed in colour: Bit Lines in orange, NAND cells in green and Word Line and Layers in grey. The Flash Die and Circuit Die blocks are outlined, with Peripheral Circuit blocks beside the page buffer.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "(a)",
+     "status": ""
+    },
+    {
+     "name": "Bit Lines",
+     "status": ""
+    },
+    {
+     "name": "NAND cells",
+     "status": ""
+    },
+    {
+     "name": "Word Line",
+     "status": ""
+    },
+    {
+     "name": "Layers",
+     "status": ""
+    },
+    {
+     "name": "Array Die",
+     "status": ""
+    },
+    {
+     "name": "Flash Die",
+     "status": ""
+    },
+    {
+     "name": "Bonding",
+     "status": ""
+    },
+    {
+     "name": "Circuit Die",
+     "status": ""
+    },
+    {
+     "name": "Peripheral Circuit",
+     "status": ""
+    },
+    {
+     "name": "R/W Circuit",
+     "status": ""
+    },
+    {
+     "name": "Page Buffer",
+     "status": ""
+    },
+    {
+     "name": "Peripheral Circuit",
+     "status": ""
+    },
+    {
+     "name": "...",
+     "status": ""
+    },
+    {
+     "name": "Peripheral Circuit",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Figure 3",
+   "panel": "(b) Logical structure",
+   "kind": "diagram",
+   "caption": "Figure 3. Architecture of Flash memory. (a) Physical structure. (b) Logical structure.",
+   "bbox": [
+    0.7,
+    0.09,
+    0.91,
+    0.22
+   ],
+   "description": "This diagram shows the logical hierarchy of a Flash device from Controller/Host down through channels, flash dies, planes, blocks and pages. Channels CH 0 to CH X each serve Flash Die 0 to Flash Die X, and each die holds Plane 0 to Plane Y. Blocks 0 to M and pages 0 to N sit below the planes, and the diagram has no numeric values.",
+   "notes": "Dashed lines connect Flash Die 1 to the plane row, and the plane row to the block stack. Blocks and pages are shown as stacked boxes with ellipses marking omitted entries.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "(b)",
+     "status": ""
+    },
+    {
+     "name": "Controller/Host",
+     "status": ""
+    },
+    {
+     "name": "CH 0",
+     "status": ""
+    },
+    {
+     "name": "CH 1",
+     "status": ""
+    },
+    {
+     "name": "...",
+     "status": ""
+    },
+    {
+     "name": "CH X",
+     "status": ""
+    },
+    {
+     "name": "Flash Die 0",
+     "status": ""
+    },
+    {
+     "name": "Flash Die 1",
+     "status": ""
+    },
+    {
+     "name": "Flash Die X",
+     "status": ""
+    },
+    {
+     "name": "Plane 0",
+     "status": ""
+    },
+    {
+     "name": "Plane 1",
+     "status": ""
+    },
+    {
+     "name": "...",
+     "status": ""
+    },
+    {
+     "name": "Plane Y",
+     "status": ""
+    },
+    {
+     "name": "Block 0",
+     "status": ""
+    },
+    {
+     "name": "Block 1",
+     "status": ""
+    },
+    {
+     "name": "...",
+     "status": ""
+    },
+    {
+     "name": "Block M",
+     "status": ""
+    },
+    {
+     "name": "Page 0",
+     "status": ""
+    },
+    {
+     "name": "Page 1",
+     "status": ""
+    },
+    {
+     "name": "...",
+     "status": ""
+    },
+    {
+     "name": "Page N",
+     "status": ""
+    }
+   ]
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 2",
+   "summary": "Panel (a) plots latency in ms on a 0 to 40 scale and throughput in tokens/s on a 0 to 10k scale against batch size for an 8-layer Qwen3-32B. Throughput climbs from about 300 tokens/s at batch 1 to about 6200 tokens/s at batch 64, while latency only rises from about 4 ms to about 10 ms. Panel (b) is a schematic of KV cache for Turn-1 and Turn-2 showing that the Turn-1 cache is reused, with no numeric values."
+  },
+  {
+   "label": "Figure 3",
+   "summary": "Panel (a) is a schematic of the physical structure of a Flash die, with a NAND array die stacked over a circuit die via bonding, and contains no numeric values. Panel (b) is a logical hierarchy from Controller/Host through channels CH 0 to CH X, Flash Die 0 to Flash Die X, Plane 0 to Plane Y, Block 0 to Block M and Page 0 to Page N. The two panels differ in scope: (a) shows the physical die layers while (b) shows the logical hierarchy."
+  }
+ ]
+}

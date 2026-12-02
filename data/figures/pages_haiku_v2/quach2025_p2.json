@@ -1,0 +1,285 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "quach2025",
+ "page": 2,
+ "seconds": 22.1,
+ "usage": {
+  "input": 7829,
+  "output": 5196,
+  "cost": 0.0033809,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "B. GPU Energy-efficiency Techniques",
+ "inventory": [
+  {
+   "label": "Figure 1",
+   "panel": "(a) Latency of 8 longest albert kernels",
+   "kind": "chart_panel",
+   "caption": "(a) Latency of 8 longest albert kernels.",
+   "bbox": [
+    0.5,
+    0.06,
+    0.72,
+    0.22
+   ],
+   "description": "This grouped bar chart shows the execution time in microseconds (\u00b5s, log scale) of the 8 longest albert kernels, comparing runs With CU IOCTL against runs Without CU IOCTL. The bars are indexed by kernel number 0 to 7, and the blue With CU IOCTL bars are consistently much taller than the green Without CU IOCTL bars. The longest kernel, number 0, reaches about 170 \u00b5s with CU IOCTL against about 150 \u00b5s without, while kernel 7 drops to about 2 \u00b5s without CU IOCTL, the largest gap in relative terms. Execution time falls steadily from kernel 0 to kernel 7 in both series.",
+   "notes": "Shared figure caption printed below both panels: Figure 1: CU masking timing characteristics. Y axis is logarithmic with labelled ticks 10^1 and 10^2. Values are estimated from bar heights against the log gridlines. The bars are averages over 100 inference requests as described in the text.",
+   "charts": [
+    {
+     "chart_type": "grouped bar chart (log scale)",
+     "x_axis": {
+      "name": "Kernels",
+      "unit": "",
+      "range": "0 to 7"
+     },
+     "y_axis": {
+      "name": "Execution time",
+      "unit": "\u00b5s",
+      "range": "about 4 to 200, log scale with ticks 10^1 and 10^2"
+     },
+     "categories": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+     ],
+     "series": [
+      "With CU IOCTL",
+      "Without CU IOCTL"
+     ],
+     "grid": [
+      {
+       "series": "With CU IOCTL",
+       "category": "0",
+       "value": "171",
+       "unit": "\u00b5s",
+       "source": "estimated"
+      },
+      {
+       "series": "With CU IOCTL",
+       "category": "1",
+       "value": "93",
+       "unit": "\u00b5s",
+       "source": "estimated"
+      },
+      {
+       "series": "With CU IOCTL",
+       "category": "2",
+       "value": "28",
+       "unit": "\u00b5s",
+       "source": "estimated"
+      },
+      {
+       "series": "With CU IOCTL",
+       "category": "3",
+       "value": "28",
+       "unit": "\u00b5s",
+       "source": "estimated"
+      },
+      {
+       "series": "With CU IOCTL",
+       "category": "4",
+       "value": "17",
+       "unit": "\u00b5s",
+       "source": "estimated"
+      },
+      {
+       "series": "With CU IOCTL",
+       "category": "5",
+       "value": "14",
+       "unit": "\u00b5s",
+       "source": "estimated"
+      },
+      {
+       "series": "With CU IOCTL",
+       "category": "6",
+       "value": "13",
+       "unit": "\u00b5s",
+       "source": "estimated"
+      },
+      {
+       "series": "With CU IOCTL",
+       "category": "7",
+       "value": "11",
+       "unit": "\u00b5s",
+       "source": "estimated"
+      },
+      {
+       "series": "Without CU IOCTL",
+       "category": "0",
+       "value": "147",
+       "unit": "\u00b5s",
+       "source": "estimated"
+      },
+      {
+       "series": "Without CU IOCTL",
+       "category": "1",
+       "value": "22",
+       "unit": "\u00b5s",
+       "source": "estimated"
+      },
+      {
+       "series": "Without CU IOCTL",
+       "category": "2",
+       "value": "8",
+       "unit": "\u00b5s",
+       "source": "estimated"
+      },
+      {
+       "series": "Without CU IOCTL",
+       "category": "3",
+       "value": "6",
+       "unit": "\u00b5s",
+       "source": "estimated"
+      },
+      {
+       "series": "Without CU IOCTL",
+       "category": "4",
+       "value": "5",
+       "unit": "\u00b5s",
+       "source": "estimated"
+      },
+      {
+       "series": "Without CU IOCTL",
+       "category": "5",
+       "value": "4",
+       "unit": "\u00b5s",
+       "source": "estimated"
+      },
+      {
+       "series": "Without CU IOCTL",
+       "category": "6",
+       "value": "2.8",
+       "unit": "\u00b5s",
+       "source": "estimated"
+      },
+      {
+       "series": "Without CU IOCTL",
+       "category": "7",
+       "value": "2",
+       "unit": "\u00b5s",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 1",
+   "panel": "(b) Number of CU-masked Streams vs. Inference Latency",
+   "kind": "chart_panel",
+   "caption": "(b) Number of CU-masked Streams vs. Inference Latency.",
+   "bbox": [
+    0.71,
+    0.06,
+    0.92,
+    0.22
+   ],
+   "description": "This line chart plots inference latency in milliseconds (ms) of the albert model against the Number of CU Masked Streams on an AMD GPU. Latency stays flat near 24 to 27 ms for few masked streams, then rises sharply after about 6 streams. The largest value is about 112 ms near 14 streams, and the trace is jagged, with a dip to about 68 ms near 11 streams.",
+   "notes": "No legend. Y axis tick labels 20, 40, 60, 80, 100, 120. X axis ticks 0, 2, 4, ..., 14. Values are estimated from the line against the gridlines; the line is a single unlabelled series.",
+   "charts": [
+    {
+     "chart_type": "line chart",
+     "x_axis": {
+      "name": "Number of CU Masked Streams",
+      "unit": "",
+      "range": "0 to 15"
+     },
+     "y_axis": {
+      "name": "Inference latency",
+      "unit": "ms",
+      "range": "20 to 120"
+     },
+     "categories": [
+      "0",
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12",
+      "14"
+     ],
+     "series": [
+      "Inference latency"
+     ],
+     "grid": [
+      {
+       "series": "Inference latency",
+       "category": "0",
+       "value": "24",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Inference latency",
+       "category": "2",
+       "value": "25",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Inference latency",
+       "category": "4",
+       "value": "27",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Inference latency",
+       "category": "6",
+       "value": "32",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Inference latency",
+       "category": "8",
+       "value": "53",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Inference latency",
+       "category": "10",
+       "value": "82",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Inference latency",
+       "category": "12",
+       "value": "99",
+       "unit": "ms",
+       "source": "estimated"
+      },
+      {
+       "series": "Inference latency",
+       "category": "14",
+       "value": "112",
+       "unit": "ms",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 1",
+   "summary": "Panel (a) compares the execution time in \u00b5s of the 8 longest albert kernels with and without CU IOCTL, on a log scale. The With CU IOCTL bars are higher than the Without CU IOCTL bars for every kernel, with kernel 0 near 171 \u00b5s versus 147 \u00b5s and kernel 1 near 93 \u00b5s versus 22 \u00b5s. Panel (b) shows inference latency in ms rising from about 24 ms at few CU masked streams to about 112 ms at 14 streams."
+  }
+ ]
+}

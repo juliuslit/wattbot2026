@@ -1,0 +1,238 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "eshratifar2019",
+ "page": 2,
+ "seconds": 13.4,
+ "usage": {
+  "input": 7832,
+  "output": 3160,
+  "cost": 0.0023631999999999998,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "2 PROPOSED METHOD",
+ "inventory": [
+  {
+   "label": "Figure 2",
+   "panel": "(a) channel",
+   "kind": "diagram",
+   "caption": "Figure 2: Learnable dimension reduction and restoration units along the (a) channel and (b) spatial dimension of features.",
+   "bbox": [
+    0.51,
+    0.1,
+    0.92,
+    0.31
+   ],
+   "description": "This diagram shows the learnable channel-wise dimension reduction and restoration units applied to a feature tensor with width w, height h and channel count c, reduced to c'. The reduction unit is a 1x1 Conv followed by BN and Relu, and the restoration unit repeats the same 1x1 Conv, BN and Relu stack to return the features to size c. It is a schematic with no numeric values, and its focus is the channel dimension of the features.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Channel-wise Reduction Unit",
+     "status": ""
+    },
+    {
+     "name": "Channel-wise Restoration Unit",
+     "status": ""
+    },
+    {
+     "name": "Features",
+     "status": ""
+    },
+    {
+     "name": "w",
+     "status": ""
+    },
+    {
+     "name": "h",
+     "status": ""
+    },
+    {
+     "name": "c",
+     "status": ""
+    },
+    {
+     "name": "c'",
+     "status": ""
+    },
+    {
+     "name": "1x1 Conv",
+     "status": ""
+    },
+    {
+     "name": "BN",
+     "status": ""
+    },
+    {
+     "name": "Relu",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Figure 2",
+   "panel": "(b) spatial",
+   "kind": "diagram",
+   "caption": "Figure 2: Learnable dimension reduction and restoration units along the (a) channel and (b) spatial dimension of features.",
+   "bbox": [
+    0.51,
+    0.17,
+    0.92,
+    0.31
+   ],
+   "description": "This diagram shows the learnable spatial dimension reduction and restoration units applied to a feature tensor with width w, height h and channel count c, reduced to spatial size w' by h'. The reduction unit uses a w1 x h1 Conv followed by BN and Relu, and the restoration unit uses a wr x hr Deconv followed by BN and Relu. It is a schematic with no numeric values, and its focus is the spatial dimension of the features.",
+   "notes": "Panel markers (a) and (b) are printed below the diagrams. The word spatia at the right edge is cut off in the print.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Spatial Reduction Unit",
+     "status": ""
+    },
+    {
+     "name": "Spatial Restoration Unit",
+     "status": ""
+    },
+    {
+     "name": "Features",
+     "status": ""
+    },
+    {
+     "name": "w",
+     "status": ""
+    },
+    {
+     "name": "h",
+     "status": ""
+    },
+    {
+     "name": "c",
+     "status": ""
+    },
+    {
+     "name": "w'",
+     "status": ""
+    },
+    {
+     "name": "h'",
+     "status": ""
+    },
+    {
+     "name": "w1 x h1 Conv",
+     "status": ""
+    },
+    {
+     "name": "wr x hr Deconv",
+     "status": ""
+    },
+    {
+     "name": "BN",
+     "status": ""
+    },
+    {
+     "name": "Relu",
+     "status": ""
+    },
+    {
+     "name": "spatia",
+     "status": ""
+    },
+    {
+     "name": "(a)",
+     "status": ""
+    },
+    {
+     "name": "(b)",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Figure 3",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Figure 3: The bottleneck unit embedded with a non-differentiable lossy compression (e.g., JPEG).",
+   "bbox": [
+    0.51,
+    0.33,
+    0.92,
+    0.46
+   ],
+   "description": "This diagram shows the bottleneck unit as a pipeline from input Features (width w, height h, channels c) through spatial reduction and channel-wise reduction on the mobile, then a JPEG compressor producing compressed features, then a JPEG decompressor, channel-wise restoration and spatial restoration on the cloud. The steps on the mobile and on the cloud are grouped by brackets. It is a schematic with no numeric values, and it shows where the non-differentiable lossy compression sits inside the bottleneck unit.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Bottleneck Unit",
+     "status": ""
+    },
+    {
+     "name": "On the mobile",
+     "status": ""
+    },
+    {
+     "name": "On the cloud",
+     "status": ""
+    },
+    {
+     "name": "Features",
+     "status": ""
+    },
+    {
+     "name": "w",
+     "status": ""
+    },
+    {
+     "name": "h",
+     "status": ""
+    },
+    {
+     "name": "c",
+     "status": ""
+    },
+    {
+     "name": "Spatial Reduction",
+     "status": ""
+    },
+    {
+     "name": "Channel-wise Reduction",
+     "status": ""
+    },
+    {
+     "name": "JPEG Compressor",
+     "status": ""
+    },
+    {
+     "name": "Compressed Features",
+     "status": ""
+    },
+    {
+     "name": "JPEG Decompressor",
+     "status": ""
+    },
+    {
+     "name": "Channel-wise Restoration",
+     "status": ""
+    },
+    {
+     "name": "Spatial Restoration",
+     "status": ""
+    }
+   ]
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 2",
+   "summary": "Figure 2 has two schematic panels, (a) channel and (b) spatial, showing learnable reduction and restoration units that wrap a feature tensor of size w by h by c. Panel (a) reduces the channel count to c' using a 1x1 Conv, BN and Relu block, while panel (b) reduces the spatial size to w' by h' using a w1 x h1 Conv block and restores it with a wr x hr Deconv block. The figure has no numeric values, so the units are only symbolic dimensions."
+  },
+  {
+   "label": "Figure 3",
+   "summary": "Figure 3 is a single schematic of the bottleneck unit with a non-differentiable lossy compression (JPEG) in the middle. The stages before the JPEG compressor are grouped as On the mobile and the stages after the JPEG decompressor are grouped as On the cloud. The figure has no numeric values, so it shows only the processing order and the placement of the compression step."
+  }
+ ]
+}

@@ -1,0 +1,190 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "wang2019",
+ "page": 6,
+ "seconds": 14.0,
+ "usage": {
+  "input": 7829,
+  "output": 3715,
+  "cost": 0.0026404,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "3 Methodology",
+ "inventory": [
+  {
+   "label": "Table 4",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 4: Hardware Setup",
+   "bbox": [
+    0.125,
+    0.28,
+    0.867,
+    0.39
+   ],
+   "description": "This table lists the hardware setup of the accelerators evaluated for DNN training, with memory size in GB, theoretical FLOPS in T (FP32 or bfloat16 tensor throughput), memory bandwidth in GB/s or TB/s, memory type, and host CPU. It covers an Intel Alibaba Cloud CPU with 12 physical cores, NVIDIA Titan X (Pascal), Tesla P100 and Tesla V100, AMD Radeon VII, and Google TPU v2-8 and TPU v3-8. The highest theoretical FLOPS is 420 T (bfloat16) for TPU v3-8, and the lowest is 3.84 T (FP32) for the Intel CPU. The highest memory bandwidth is 1 TB/s for Radeon VII, and the lowest is 119.21 GB/s for the Intel CPU.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Vendor",
+       "Accelerator Model",
+       "Memory",
+       "Theoretical FLOPS",
+       "Memory Bdw",
+       "Memory Type",
+       "CPU"
+      ]
+     ],
+     "rows": [
+      [
+       "Intel",
+       "An Alibaba Cloud CPU, 12 physical cores.",
+       "48GB",
+       "3.84 T(FP32)",
+       "119.21 GB/s",
+       "DDR4",
+       "Xeon Platinum 8163"
+      ],
+      [
+       "NVIDIA",
+       "Titan X(Pascal)",
+       "12GB",
+       "11 T(FP32)",
+       "480.4 GB/s",
+       "GDDR5X",
+       "i7-7820X"
+      ],
+      [
+       "NVIDIA",
+       "Tesla P100",
+       "16GB",
+       "9.5 T(FP32)",
+       "732.2 GB/s",
+       "HBM2",
+       "i7-6800K"
+      ],
+      [
+       "NVIDIA",
+       "Tesla V100",
+       "16GB",
+       "112 T(Tensor Core)",
+       "897.0 GB/s",
+       "HBM2",
+       "i7-6800K"
+      ],
+      [
+       "AMD",
+       "Radeon VII",
+       "16GB",
+       "13.44 T(FP32)",
+       "1 TB/s",
+       "HBM2",
+       "i7-4790"
+      ],
+      [
+       "Google",
+       "TPU v2-8",
+       "64GB",
+       "180 T (bfloat16)",
+       "600 GB/s",
+       "HBM",
+       "-"
+      ],
+      [
+       "Google",
+       "TPU v3-8",
+       "128GB",
+       "420 T (bfloat16)",
+       "900 GB/s",
+       "HBM",
+       "-"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Table 5",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 5: Input Tensor Sizes of Ops",
+   "bbox": [
+    0.258,
+    0.749,
+    0.733,
+    0.844
+   ],
+   "description": "This table gives the input tensor sizes and floating-point operation counts (FLOPs) for the Matmul and Conv2d ops used in the workload evaluation. Matmul sizes run from 2048x2048 to 8192x8192, with FLOPs from 1.72E+10 to 1.10E+12. Conv2d inputs F and filters K with strides S are taken from Resnet50, with FLOPs from 5.72E+10 to 4.40E+11. The largest value is 1.10E+12 FLOPs for Matmul III, and the smallest is 1.72E+10 FLOPs for Matmul I.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Matmul Shape",
+       "Matmul I",
+       "Matmul II",
+       "Matmul III"
+      ],
+      [
+       "",
+       "(2048, 2048)",
+       "(4096, 4096)",
+       "(8192, 8192)"
+      ]
+     ],
+     "rows": [
+      [
+       "FLOPs",
+       "1.72E+10",
+       "1.37E+11",
+       "1.10E+12"
+      ],
+      [
+       "Conv2d Shape",
+       "Conv2d I",
+       "Conv2d II",
+       "Conv2d III"
+      ],
+      [
+       "",
+       "F(256, 224, 224, 3)",
+       "F(128, 112, 112, 64)",
+       "F(256,56,56,128)"
+      ],
+      [
+       "",
+       "K(7, 7, 3, 64) S(2,2)",
+       "K(3, 3, 64, 128) S(1,1)",
+       "K(3, 3, 128, 256) S(1,1)"
+      ],
+      [
+       "FLOPs",
+       "5.72E+10",
+       "2.28E+11",
+       "4.40E+11"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Table 4",
+   "summary": "Table 4 lists the hardware setup for Intel, NVIDIA, AMD and Google accelerators, giving memory in GB, theoretical FLOPS in T, and memory bandwidth in GB/s or TB/s. Theoretical FLOPS range from 3.84 T (FP32) for the Intel CPU to 420 T (bfloat16) for TPU v3-8. Memory bandwidth ranges from 119.21 GB/s for the Intel CPU to 1 TB/s for Radeon VII."
+  },
+  {
+   "label": "Table 5",
+   "summary": "Table 5 gives the input tensor sizes and FLOPs for the Matmul and Conv2d operators used in the evaluation. Matmul FLOPs grow from 1.72E+10 for 2048x2048 to 1.10E+12 for 8192x8192. Conv2d FLOPs range from 5.72E+10 to 4.40E+11 across the three Resnet50-derived configurations."
+  }
+ ]
+}

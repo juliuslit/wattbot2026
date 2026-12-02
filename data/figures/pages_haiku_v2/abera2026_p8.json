@@ -1,0 +1,1119 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "abera2026",
+ "page": 8,
+ "seconds": 46.9,
+ "usage": {
+  "input": 7829,
+  "output": 12959,
+  "cost": 0.0072624,
+  "stop": "end_turn"
+ },
+ "section_heading": "V. Numerical Experiments",
+ "inventory": [
+  {
+   "label": "TABLE IV",
+   "panel": "",
+   "kind": "table",
+   "caption": "Parameters of the control algorithm.",
+   "bbox": [
+    0.088,
+    0.066,
+    0.474,
+    0.301
+   ],
+   "description": "Table IV lists the parameters of the control algorithm, with notation, numerical value, unit and description for each. It gives a control sampling time of 30 sec and an MPC prediction horizon of 2. Temperature and airflow bounds are included: supply-air temperature 18 to 27 \u00b0C, supply airflow rate 0.009 to 0.03 m3/s, and PID gains Kp 4.5, Ki 0.18 and Kd 0.1. Safety limits are also listed, including return-air temperature at most 70 \u00b0C, cold-aisle inlet at most 12 \u00b0C and GPU inlet at most 50 \u00b0C.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Notation",
+       "Value",
+       "Unit",
+       "Description"
+      ]
+     ],
+     "rows": [
+      [
+       "T_S",
+       "30",
+       "sec",
+       "Control sampling time"
+      ],
+      [
+       "N_p",
+       "2",
+       "\u2013",
+       "Prediction horizon of MPC"
+      ],
+      [
+       "\u03b8^min_RCU",
+       "18",
+       "\u00b0C",
+       "Lower bound of supply-air temp"
+      ],
+      [
+       "\u03b8^max_RCU",
+       "27",
+       "\u00b0C",
+       "Upper bound of supply-air temp"
+      ],
+      [
+       "\u03a6^min_RCU",
+       "0.009",
+       "m3/s",
+       "Lower bound of supply airflow rate"
+      ],
+      [
+       "\u03a6^max_RCU",
+       "0.03",
+       "m3/s",
+       "Upper bound of supply airflow rate"
+      ],
+      [
+       "\u03b8^max_ret",
+       "70",
+       "\u00b0C",
+       "Upper limit of return-air temperature"
+      ],
+      [
+       "\u03b8^max_c",
+       "12",
+       "\u00b0C",
+       "Upper limit of cold-aisle inlet temp"
+      ],
+      [
+       "\u03b8^max_GPU",
+       "50",
+       "\u00b0C",
+       "Upper limit of GPU inlet temperature"
+      ],
+      [
+       "K_p",
+       "4.5",
+       "\u2013",
+       "Proportional gain of PID controller"
+      ],
+      [
+       "K_i",
+       "0.18",
+       "\u2013",
+       "Integral gain of PID controller"
+      ],
+      [
+       "K_d",
+       "0.1",
+       "\u2013",
+       "Derivative gain of PID controller"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Fig. 3",
+   "panel": "(a) TPS",
+   "kind": "chart_panel",
+   "caption": "Simulation results of the hierarchical control framework integrating workload utilization, cluster-level provisioning, MILP-based frequency tuning, computing power consumption, and cooling regulation. The bottom panels show the comparison between PID and MPC controllers in the cooling layer, illustrating the control efforts required by supply air temperature and airflow rate from both controllers.",
+   "bbox": [
+    0.088,
+    0.682,
+    0.229,
+    0.784
+   ],
+   "description": "This panel plots token throughput in tokens per second over a 24-hour day for the Azure LLM inference workload. Throughput stays near 0.9 to 1.0 tokens per second for most of the day. The sharpest drop is to about 0.25 near hour 21, and a dip to about 0.4 appears around hour 04.",
+   "notes": "",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Time",
+      "unit": "hour",
+      "range": "0 to 24"
+     },
+     "y_axis": {
+      "name": "Token per second",
+      "unit": "tokens/s",
+      "range": "0.2 to 1.0"
+     },
+     "categories": [
+      "03",
+      "06",
+      "09",
+      "12",
+      "15",
+      "18",
+      "21"
+     ],
+     "series": [
+      "TPS"
+     ],
+     "grid": [
+      {
+       "series": "TPS",
+       "category": "03",
+       "value": "0.9",
+       "unit": "tokens/s",
+       "source": "estimated"
+      },
+      {
+       "series": "TPS",
+       "category": "06",
+       "value": "1.0",
+       "unit": "tokens/s",
+       "source": "estimated"
+      },
+      {
+       "series": "TPS",
+       "category": "09",
+       "value": "1.0",
+       "unit": "tokens/s",
+       "source": "estimated"
+      },
+      {
+       "series": "TPS",
+       "category": "12",
+       "value": "1.0",
+       "unit": "tokens/s",
+       "source": "estimated"
+      },
+      {
+       "series": "TPS",
+       "category": "15",
+       "value": "0.9",
+       "unit": "tokens/s",
+       "source": "estimated"
+      },
+      {
+       "series": "TPS",
+       "category": "18",
+       "value": "0.9",
+       "unit": "tokens/s",
+       "source": "estimated"
+      },
+      {
+       "series": "TPS",
+       "category": "21",
+       "value": "0.25",
+       "unit": "tokens/s",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 3",
+   "panel": "(b) Active Servers",
+   "kind": "chart_panel",
+   "caption": "Simulation results of the hierarchical control framework integrating workload utilization, cluster-level provisioning, MILP-based frequency tuning, computing power consumption, and cooling regulation. The bottom panels show the comparison between PID and MPC controllers in the cooling layer, illustrating the control efforts required by supply air temperature and airflow rate from both controllers.",
+   "bbox": [
+    0.265,
+    0.682,
+    0.4,
+    0.784
+   ],
+   "description": "This panel shows the number of active GPU servers over a 24-hour day as hatched bars, with the cluster-level provisioning controller updating the count every 30 minutes. The server count ranges from about 3 to 13. It is lowest in the early morning near hour 04 and reaches its maximum of 13 servers in the afternoon and evening.",
+   "notes": "",
+   "charts": [
+    {
+     "chart_type": "bar",
+     "x_axis": {
+      "name": "Time",
+      "unit": "hour",
+      "range": "0 to 24"
+     },
+     "y_axis": {
+      "name": "Servers",
+      "unit": "servers",
+      "range": "0 to 12"
+     },
+     "categories": [
+      "03",
+      "06",
+      "09",
+      "12",
+      "15",
+      "18",
+      "21"
+     ],
+     "series": [
+      "Active servers"
+     ],
+     "grid": [
+      {
+       "series": "Active servers",
+       "category": "03",
+       "value": "12",
+       "unit": "servers",
+       "source": "estimated"
+      },
+      {
+       "series": "Active servers",
+       "category": "06",
+       "value": "4",
+       "unit": "servers",
+       "source": "estimated"
+      },
+      {
+       "series": "Active servers",
+       "category": "09",
+       "value": "9",
+       "unit": "servers",
+       "source": "estimated"
+      },
+      {
+       "series": "Active servers",
+       "category": "12",
+       "value": "12",
+       "unit": "servers",
+       "source": "estimated"
+      },
+      {
+       "series": "Active servers",
+       "category": "15",
+       "value": "13",
+       "unit": "servers",
+       "source": "estimated"
+      },
+      {
+       "series": "Active servers",
+       "category": "18",
+       "value": "13",
+       "unit": "servers",
+       "source": "estimated"
+      },
+      {
+       "series": "Active servers",
+       "category": "21",
+       "value": "12",
+       "unit": "servers",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 3",
+   "panel": "(c) Mean GPU Freq",
+   "kind": "chart_panel",
+   "caption": "Simulation results of the hierarchical control framework integrating workload utilization, cluster-level provisioning, MILP-based frequency tuning, computing power consumption, and cooling regulation. The bottom panels show the comparison between PID and MPC controllers in the cooling layer, illustrating the control efforts required by supply air temperature and airflow rate from both controllers.",
+   "bbox": [
+    0.424,
+    0.682,
+    0.568,
+    0.784
+   ],
+   "description": "This panel plots the mean GPU clock frequency in MHz over a 24-hour day after MILP-based frequency tuning. Frequency sits around 1050 to 1150 MHz during the morning and midday peaks, near 1180 MHz at the highest. It drops to a flat floor of about 1000 MHz from roughly hour 15 onward.",
+   "notes": "",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Time",
+      "unit": "hour",
+      "range": "0 to 24"
+     },
+     "y_axis": {
+      "name": "Freq",
+      "unit": "MHz",
+      "range": "900 to 1200"
+     },
+     "categories": [
+      "03",
+      "06",
+      "09",
+      "12",
+      "15",
+      "18",
+      "21"
+     ],
+     "series": [
+      "Mean GPU Freq"
+     ],
+     "grid": [
+      {
+       "series": "Mean GPU Freq",
+       "category": "03",
+       "value": "1050",
+       "unit": "MHz",
+       "source": "estimated"
+      },
+      {
+       "series": "Mean GPU Freq",
+       "category": "06",
+       "value": "1130",
+       "unit": "MHz",
+       "source": "estimated"
+      },
+      {
+       "series": "Mean GPU Freq",
+       "category": "09",
+       "value": "1120",
+       "unit": "MHz",
+       "source": "estimated"
+      },
+      {
+       "series": "Mean GPU Freq",
+       "category": "12",
+       "value": "1080",
+       "unit": "MHz",
+       "source": "estimated"
+      },
+      {
+       "series": "Mean GPU Freq",
+       "category": "15",
+       "value": "1000",
+       "unit": "MHz",
+       "source": "estimated"
+      },
+      {
+       "series": "Mean GPU Freq",
+       "category": "18",
+       "value": "1000",
+       "unit": "MHz",
+       "source": "estimated"
+      },
+      {
+       "series": "Mean GPU Freq",
+       "category": "21",
+       "value": "1000",
+       "unit": "MHz",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 3",
+   "panel": "(d) Computing Power",
+   "kind": "chart_panel",
+   "caption": "Simulation results of the hierarchical control framework integrating workload utilization, cluster-level provisioning, MILP-based frequency tuning, computing power consumption, and cooling regulation. The bottom panels show the comparison between PID and MPC controllers in the cooling layer, illustrating the control efforts required by supply air temperature and airflow rate from both controllers.",
+   "bbox": [
+    0.6,
+    0.682,
+    0.74,
+    0.784
+   ],
+   "description": "This panel plots computing power in kW, labeled P_computing, over a 24-hour day. Power is about 20 to 23 kW overnight, drops to near 2 kW around hour 05, and climbs stepwise to a peak near 50 kW around hour 18. A sharp dip to about 5 kW appears near hour 21.",
+   "notes": "",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Time",
+      "unit": "hour",
+      "range": "0 to 24"
+     },
+     "y_axis": {
+      "name": "P_computing",
+      "unit": "kW",
+      "range": "10 to 50"
+     },
+     "categories": [
+      "03",
+      "06",
+      "09",
+      "12",
+      "15",
+      "18",
+      "21"
+     ],
+     "series": [
+      "Computing power"
+     ],
+     "grid": [
+      {
+       "series": "Computing power",
+       "category": "03",
+       "value": "22",
+       "unit": "kW",
+       "source": "estimated"
+      },
+      {
+       "series": "Computing power",
+       "category": "06",
+       "value": "15",
+       "unit": "kW",
+       "source": "estimated"
+      },
+      {
+       "series": "Computing power",
+       "category": "09",
+       "value": "23",
+       "unit": "kW",
+       "source": "estimated"
+      },
+      {
+       "series": "Computing power",
+       "category": "12",
+       "value": "35",
+       "unit": "kW",
+       "source": "estimated"
+      },
+      {
+       "series": "Computing power",
+       "category": "15",
+       "value": "42",
+       "unit": "kW",
+       "source": "estimated"
+      },
+      {
+       "series": "Computing power",
+       "category": "18",
+       "value": "50",
+       "unit": "kW",
+       "source": "estimated"
+      },
+      {
+       "series": "Computing power",
+       "category": "21",
+       "value": "15",
+       "unit": "kW",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 3",
+   "panel": "(e) Return Temp",
+   "kind": "chart_panel",
+   "caption": "Simulation results of the hierarchical control framework integrating workload utilization, cluster-level provisioning, MILP-based frequency tuning, computing power consumption, and cooling regulation. The bottom panels show the comparison between PID and MPC controllers in the cooling layer, illustrating the control efforts required by supply air temperature and airflow rate from both controllers.",
+   "bbox": [
+    0.776,
+    0.682,
+    0.912,
+    0.784
+   ],
+   "description": "This panel compares return-air temperature in \u00b0C for the MPC and PID cooling controllers over a 24-hour day, with a dotted red Max line at 70 \u00b0C. Both controllers peak near 65 \u00b0C around hour 05 and settle near 28 \u00b0C in the afternoon. The two curves nearly overlap, and the lowest value is about 20 \u00b0C near hour 21.",
+   "notes": "Dotted red horizontal line labeled Max marks the 70 \u00b0C upper limit.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Time",
+      "unit": "hour",
+      "range": "0 to 24"
+     },
+     "y_axis": {
+      "name": "\u03b8_ret",
+      "unit": "\u00b0C",
+      "range": "20 to 70"
+     },
+     "categories": [
+      "03",
+      "06",
+      "09",
+      "12",
+      "15",
+      "18",
+      "21"
+     ],
+     "series": [
+      "MPC",
+      "PID"
+     ],
+     "grid": [
+      {
+       "series": "MPC",
+       "category": "03",
+       "value": "29",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "MPC",
+       "category": "06",
+       "value": "50",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "MPC",
+       "category": "09",
+       "value": "30",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "MPC",
+       "category": "12",
+       "value": "28",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "MPC",
+       "category": "15",
+       "value": "28",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "MPC",
+       "category": "18",
+       "value": "28",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "MPC",
+       "category": "21",
+       "value": "21",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "PID",
+       "category": "03",
+       "value": "30",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "PID",
+       "category": "06",
+       "value": "52",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "PID",
+       "category": "09",
+       "value": "31",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "PID",
+       "category": "12",
+       "value": "28",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "PID",
+       "category": "15",
+       "value": "28",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "PID",
+       "category": "18",
+       "value": "28",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "PID",
+       "category": "21",
+       "value": "21",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 3",
+   "panel": "(f) Inlet Temp",
+   "kind": "chart_panel",
+   "caption": "Simulation results of the hierarchical control framework integrating workload utilization, cluster-level provisioning, MILP-based frequency tuning, computing power consumption, and cooling regulation. The bottom panels show the comparison between PID and MPC controllers in the cooling layer, illustrating the control efforts required by supply air temperature and airflow rate from both controllers.",
+   "bbox": [
+    0.088,
+    0.79,
+    0.229,
+    0.892
+   ],
+   "description": "This panel plots the inlet temperature \u03b8I(t) in \u00b0C for the MPC controller over a 24-hour day. The temperature stays near 7.9 to 8.0 \u00b0C for most of the day, rises to a peak of about 9.5 \u00b0C around hour 04 to 05, and shows a small bump near 8.15 \u00b0C around hour 21.",
+   "notes": "",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Time",
+      "unit": "hour",
+      "range": "0 to 24"
+     },
+     "y_axis": {
+      "name": "\u03b8_I(t)",
+      "unit": "\u00b0C",
+      "range": "8.00 to 9.50"
+     },
+     "categories": [
+      "03",
+      "06",
+      "09",
+      "12",
+      "15",
+      "18",
+      "21"
+     ],
+     "series": [
+      "MPC"
+     ],
+     "grid": [
+      {
+       "series": "MPC",
+       "category": "03",
+       "value": "7.9",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "MPC",
+       "category": "06",
+       "value": "8.1",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "MPC",
+       "category": "09",
+       "value": "8.0",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "MPC",
+       "category": "12",
+       "value": "8.0",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "MPC",
+       "category": "15",
+       "value": "7.9",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "MPC",
+       "category": "18",
+       "value": "7.9",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "MPC",
+       "category": "21",
+       "value": "8.1",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 3",
+   "panel": "(g) MPC \u2014 Supply Air Temp",
+   "kind": "chart_panel",
+   "caption": "Simulation results of the hierarchical control framework integrating workload utilization, cluster-level provisioning, MILP-based frequency tuning, computing power consumption, and cooling regulation. The bottom panels show the comparison between PID and MPC controllers in the cooling layer, illustrating the control efforts required by supply air temperature and airflow rate from both controllers.",
+   "bbox": [
+    0.265,
+    0.79,
+    0.4,
+    0.892
+   ],
+   "description": "This panel shows the MPC supply-air temperature \u03b8RCU in \u00b0C over a 24-hour day. It stays at the 18 \u00b0C lower bound most of the time, with short excursions to about 27 \u00b0C near hour 03 to 04 and near hour 13, and a spike to 24 \u00b0C near hour 11. Values near 27 \u00b0C also appear around hour 22.",
+   "notes": "Supply-air temperature bounds in Table IV are 18 \u00b0C and 27 \u00b0C.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Time",
+      "unit": "hour",
+      "range": "0 to 24"
+     },
+     "y_axis": {
+      "name": "\u03b8_RCU",
+      "unit": "\u00b0C",
+      "range": "18 to 26"
+     },
+     "categories": [
+      "03",
+      "06",
+      "09",
+      "12",
+      "15",
+      "18",
+      "21"
+     ],
+     "series": [
+      "MPC"
+     ],
+     "grid": [
+      {
+       "series": "MPC",
+       "category": "03",
+       "value": "27",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "MPC",
+       "category": "06",
+       "value": "18",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "MPC",
+       "category": "09",
+       "value": "18",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "MPC",
+       "category": "12",
+       "value": "24",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "MPC",
+       "category": "15",
+       "value": "18",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "MPC",
+       "category": "18",
+       "value": "18",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "MPC",
+       "category": "21",
+       "value": "22",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 3",
+   "panel": "(h) MPC \u2014 Airflow Rate",
+   "kind": "chart_panel",
+   "caption": "Simulation results of the hierarchical control framework integrating workload utilization, cluster-level provisioning, MILP-based frequency tuning, computing power consumption, and cooling regulation. The bottom panels show the comparison between PID and MPC controllers in the cooling layer, illustrating the control efforts required by supply air temperature and airflow rate from both controllers.",
+   "bbox": [
+    0.424,
+    0.79,
+    0.568,
+    0.892
+   ],
+   "description": "This panel plots the MPC supply airflow rate \u03a6_RCU in m3/s over a 24-hour day. The airflow peaks near 0.0107 m3/s around hour 04 and then falls back to a band of about 0.0091 to 0.0095 m3/s. Its lowest levels sit near the 0.0090 m3/s lower bound.",
+   "notes": "",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Time",
+      "unit": "hour",
+      "range": "0 to 24"
+     },
+     "y_axis": {
+      "name": "\u03a6_RCU",
+      "unit": "m3/s",
+      "range": "0.00900 to 0.01050"
+     },
+     "categories": [
+      "03",
+      "06",
+      "09",
+      "12",
+      "15",
+      "18",
+      "21"
+     ],
+     "series": [
+      "MPC"
+     ],
+     "grid": [
+      {
+       "series": "MPC",
+       "category": "03",
+       "value": "0.0100",
+       "unit": "m3/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MPC",
+       "category": "06",
+       "value": "0.0095",
+       "unit": "m3/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MPC",
+       "category": "09",
+       "value": "0.0093",
+       "unit": "m3/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MPC",
+       "category": "12",
+       "value": "0.0094",
+       "unit": "m3/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MPC",
+       "category": "15",
+       "value": "0.0092",
+       "unit": "m3/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MPC",
+       "category": "18",
+       "value": "0.0092",
+       "unit": "m3/s",
+       "source": "estimated"
+      },
+      {
+       "series": "MPC",
+       "category": "21",
+       "value": "0.0093",
+       "unit": "m3/s",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 3",
+   "panel": "(i) PID \u2014 Supply Air Temp",
+   "kind": "chart_panel",
+   "caption": "Simulation results of the hierarchical control framework integrating workload utilization, cluster-level provisioning, MILP-based frequency tuning, computing power consumption, and cooling regulation. The bottom panels show the comparison between PID and MPC controllers in the cooling layer, illustrating the control efforts required by supply air temperature and airflow rate from both controllers.",
+   "bbox": [
+    0.6,
+    0.79,
+    0.74,
+    0.892
+   ],
+   "description": "This panel shows the PID supply-air temperature \u03b8RCU in \u00b0C over a 24-hour day. It holds at 27 \u00b0C, the upper bound, except for a drop to the 18 \u00b0C lower bound from about hour 03 to hour 06. The PID trace is therefore much flatter than the MPC trace in the matching panel (g).",
+   "notes": "Dashed red line; legend entry PID.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Time",
+      "unit": "hour",
+      "range": "0 to 24"
+     },
+     "y_axis": {
+      "name": "\u03b8_RCU",
+      "unit": "\u00b0C",
+      "range": "18 to 26"
+     },
+     "categories": [
+      "03",
+      "06",
+      "09",
+      "12",
+      "15",
+      "18",
+      "21"
+     ],
+     "series": [
+      "PID"
+     ],
+     "grid": [
+      {
+       "series": "PID",
+       "category": "03",
+       "value": "27",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "PID",
+       "category": "06",
+       "value": "18",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "PID",
+       "category": "09",
+       "value": "27",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "PID",
+       "category": "12",
+       "value": "27",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "PID",
+       "category": "15",
+       "value": "27",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "PID",
+       "category": "18",
+       "value": "27",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      },
+      {
+       "series": "PID",
+       "category": "21",
+       "value": "27",
+       "unit": "\u00b0C",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 3",
+   "panel": "(j) PID \u2014 Airflow Rate",
+   "kind": "chart_panel",
+   "caption": "Simulation results of the hierarchical control framework integrating workload utilization, cluster-level provisioning, MILP-based frequency tuning, computing power consumption, and cooling regulation. The bottom panels show the comparison between PID and MPC controllers in the cooling layer, illustrating the control efforts required by supply air temperature and airflow rate from both controllers.",
+   "bbox": [
+    0.776,
+    0.79,
+    0.912,
+    0.892
+   ],
+   "description": "This panel shows the PID supply airflow rate \u03a6_RCU in m3/s over a 24-hour day. The PID airflow is constant at 0.0300 m3/s, the upper bound in Table IV, for the whole day. It contrasts with the varying MPC airflow in panel (h), which stays between about 0.0090 and 0.0107 m3/s.",
+   "notes": "Dashed red line; legend entry PID.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Time",
+      "unit": "hour",
+      "range": "0 to 24"
+     },
+     "y_axis": {
+      "name": "\u03a6_RCU",
+      "unit": "m3/s",
+      "range": "0.0285 to 0.0315"
+     },
+     "categories": [
+      "03",
+      "06",
+      "09",
+      "12",
+      "15",
+      "18",
+      "21"
+     ],
+     "series": [
+      "PID"
+     ],
+     "grid": [
+      {
+       "series": "PID",
+       "category": "03",
+       "value": "0.0300",
+       "unit": "m3/s",
+       "source": "estimated"
+      },
+      {
+       "series": "PID",
+       "category": "06",
+       "value": "0.0300",
+       "unit": "m3/s",
+       "source": "estimated"
+      },
+      {
+       "series": "PID",
+       "category": "09",
+       "value": "0.0300",
+       "unit": "m3/s",
+       "source": "estimated"
+      },
+      {
+       "series": "PID",
+       "category": "12",
+       "value": "0.0300",
+       "unit": "m3/s",
+       "source": "estimated"
+      },
+      {
+       "series": "PID",
+       "category": "15",
+       "value": "0.0300",
+       "unit": "m3/s",
+       "source": "estimated"
+      },
+      {
+       "series": "PID",
+       "category": "18",
+       "value": "0.0300",
+       "unit": "m3/s",
+       "source": "estimated"
+      },
+      {
+       "series": "PID",
+       "category": "21",
+       "value": "0.0300",
+       "unit": "m3/s",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "TABLE IV",
+   "summary": "Table IV lists the control algorithm parameters: a control sampling time of 30 sec, an MPC prediction horizon of 2, supply-air temperature bounds of 18 to 27 \u00b0C, and supply airflow bounds of 0.009 to 0.03 m3/s. It also gives PID gains Kp 4.5, Ki 0.18 and Kd 0.1. Safety limits are 70 \u00b0C for return-air temperature, 12 \u00b0C for cold-aisle inlet and 50 \u00b0C for GPU inlet."
+  },
+  {
+   "label": "Fig. 3",
+   "summary": "Fig. 3 shows a 24-hour simulation of the hierarchical controller, with panels for token throughput (tokens per second), active servers, mean GPU frequency (MHz), computing power (kW), return-air temperature (\u00b0C) and inlet temperature (\u00b0C). The bottom row compares MPC and PID cooling control: MPC supply-air temperature (\u00b0C) and airflow (m3/s) vary sharply with spikes, while PID holds supply air near 27 \u00b0C and airflow at a constant 0.0300 m3/s apart from a drop to 18 \u00b0C. The two controllers' return-air temperature curves nearly overlap, both peaking near 65 \u00b0C."
+  }
+ ]
+}

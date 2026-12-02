@@ -1,0 +1,261 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "fu2024",
+ "page": 2,
+ "seconds": 17.1,
+ "usage": {
+  "input": 7829,
+  "output": 3941,
+  "cost": 0.0027534,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "2 Background",
+ "inventory": [
+  {
+   "label": "Figure 1",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Figure 1: A decoder-only LLM's autoregressive inference consists of prefill and decode phases.",
+   "bbox": [
+    0.176,
+    0.102,
+    0.49,
+    0.21
+   ],
+   "description": "This diagram shows the autoregressive inference steps of a decoder-only LLM as boxes labelled LLM iteration0, iteration1 and iteration2, with KV cache blocks feeding each iteration. The prompt 'Where is Brazil?' is processed in a prefill phase, and the generated tokens 'Brazil' and 'is' are produced during the decode phase. The figure has no numeric quantities; its key point is that the first iteration is prefill and the later iterations are decode.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "prefill",
+     "status": ""
+    },
+    {
+     "name": "decode",
+     "status": ""
+    },
+    {
+     "name": "LLM iteration0",
+     "status": ""
+    },
+    {
+     "name": "Where is Brazil?",
+     "status": ""
+    },
+    {
+     "name": "LLM iteration1",
+     "status": ""
+    },
+    {
+     "name": "KV cache",
+     "status": ""
+    },
+    {
+     "name": "Brazil",
+     "status": ""
+    },
+    {
+     "name": "LLM iteration2",
+     "status": ""
+    },
+    {
+     "name": "KV cache",
+     "status": ""
+    },
+    {
+     "name": "is",
+     "status": ""
+    },
+    {
+     "name": "...",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Figure 2",
+   "panel": "",
+   "kind": "chart_panel",
+   "caption": "Figure 2: Comparing the energy of 2 phases in a Bloom-3B inference on an Nvidia L4 GPU.",
+   "bbox": [
+    0.503,
+    0.104,
+    0.807,
+    0.21
+   ],
+   "description": "This stacked bar chart compares the energy in Joule of the prefill phase (black) and the decode phase (grey) for a Bloom-3B inference with batch size 1 on an Nvidia L4 GPU. It covers a 1K-tok prompt with 20, 200 and 400 generated tokens, and a 2K-tok prompt with 20, 100 and 400 generated tokens. The largest bar is about 1000 Joule for 400 tokens with a 1K-tok prompt, while the 20-token bars are below about 250 Joule, and decode dominates the energy at the longer generations.",
+   "notes": "Y axis labelled Joule with ticks 0 to 1200. Legend: prefill (black), decode (grey). Group labels 1K-tok prompt and 2K-tok prompt. No values are printed on the bars, so all values are estimated from the bar geometry against the gridlines.",
+   "charts": [
+    {
+     "chart_type": "stacked bar",
+     "x_axis": {
+      "name": "Generated tokens",
+      "unit": "tokens",
+      "range": "20 to 400"
+     },
+     "y_axis": {
+      "name": "Energy",
+      "unit": "Joule",
+      "range": "0 to 1200"
+     },
+     "categories": [
+      "20 toks",
+      "200 toks",
+      "400 toks",
+      "20 toks",
+      "100 toks",
+      "400 toks"
+     ],
+     "series": [
+      "prefill",
+      "decode"
+     ],
+     "grid": [
+      {
+       "series": "prefill",
+       "category": "20 toks",
+       "value": "30",
+       "unit": "Joule",
+       "source": "estimated"
+      },
+      {
+       "series": "decode",
+       "category": "20 toks",
+       "value": "110",
+       "unit": "Joule",
+       "source": "estimated"
+      },
+      {
+       "series": "total",
+       "category": "20 toks",
+       "value": "140",
+       "unit": "Joule",
+       "source": "estimated"
+      },
+      {
+       "series": "prefill",
+       "category": "200 toks",
+       "value": "80",
+       "unit": "Joule",
+       "source": "estimated"
+      },
+      {
+       "series": "decode",
+       "category": "200 toks",
+       "value": "460",
+       "unit": "Joule",
+       "source": "estimated"
+      },
+      {
+       "series": "total",
+       "category": "200 toks",
+       "value": "540",
+       "unit": "Joule",
+       "source": "estimated"
+      },
+      {
+       "series": "prefill",
+       "category": "400 toks",
+       "value": "90",
+       "unit": "Joule",
+       "source": "estimated"
+      },
+      {
+       "series": "decode",
+       "category": "400 toks",
+       "value": "910",
+       "unit": "Joule",
+       "source": "estimated"
+      },
+      {
+       "series": "total",
+       "category": "400 toks",
+       "value": "1000",
+       "unit": "Joule",
+       "source": "estimated"
+      },
+      {
+       "series": "prefill",
+       "category": "20 toks",
+       "value": "130",
+       "unit": "Joule",
+       "source": "estimated"
+      },
+      {
+       "series": "decode",
+       "category": "20 toks",
+       "value": "110",
+       "unit": "Joule",
+       "source": "estimated"
+      },
+      {
+       "series": "total",
+       "category": "20 toks",
+       "value": "240",
+       "unit": "Joule",
+       "source": "estimated"
+      },
+      {
+       "series": "prefill",
+       "category": "100 toks",
+       "value": "180",
+       "unit": "Joule",
+       "source": "estimated"
+      },
+      {
+       "series": "decode",
+       "category": "100 toks",
+       "value": "520",
+       "unit": "Joule",
+       "source": "estimated"
+      },
+      {
+       "series": "total",
+       "category": "100 toks",
+       "value": "700",
+       "unit": "Joule",
+       "source": "estimated"
+      },
+      {
+       "series": "prefill",
+       "category": "400 toks",
+       "value": "190",
+       "unit": "Joule",
+       "source": "estimated"
+      },
+      {
+       "series": "decode",
+       "category": "400 toks",
+       "value": "1020",
+       "unit": "Joule",
+       "source": "estimated"
+      },
+      {
+       "series": "total",
+       "category": "400 toks",
+       "value": "1210",
+       "unit": "Joule",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 1",
+   "summary": "Figure 1 is a schematic of autoregressive decoder-only LLM inference, with no numeric values. It shows the first iteration as the prefill phase and the following iterations as the decode phase, each reusing the KV cache. The figure is qualitative and contains no units."
+  },
+  {
+   "label": "Figure 2",
+   "summary": "Figure 2 is a stacked bar chart of energy in Joule for prefill (black) and decode (grey) in a Bloom-3B inference on an Nvidia L4 GPU, for 1K-tok and 2K-tok prompts. Values are estimated from the bars, not printed. The 400-token bars reach about 1000 to 1200 Joule and the 20-token bars about 140 to 240 Joule, with decode dominating the longer generations while prefill is a larger share for short outputs."
+  }
+ ]
+}

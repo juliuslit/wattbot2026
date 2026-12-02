@@ -1,0 +1,726 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "fu2024",
+ "page": 3,
+ "seconds": 60.8,
+ "usage": {
+  "input": 7829,
+  "output": 15041,
+  "cost": 0.008303399999999999,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "",
+ "inventory": [
+  {
+   "label": "Figure 3",
+   "panel": "(a) initial state",
+   "kind": "diagram",
+   "caption": "Figure 3: An example of an all-reduce kernel running on four GPUs.",
+   "bbox": [
+    0.235,
+    0.102,
+    0.406,
+    0.193
+   ],
+   "description": "Diagram of the initial state of an all-reduce kernel on four GPUs, with each GPU holding one column of a 4 by 4 matrix of entries X with subscript and superscript indices. Columns are labelled GPU0, GPU1, GPU2 and GPU3, and the example matrix is evenly distributed across four GPUs. No numerical values are printed, only symbolic entries.",
+   "notes": "Panel titles '(a) initial state', '(b) reduce-scatter' and '(c) all-gather' are printed under each panel. Entries are symbolic (X with indices), not numeric.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "GPU0",
+     "status": ""
+    },
+    {
+     "name": "GPU1",
+     "status": ""
+    },
+    {
+     "name": "GPU2",
+     "status": ""
+    },
+    {
+     "name": "GPU3",
+     "status": ""
+    },
+    {
+     "name": "(a) initial state",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Figure 3",
+   "panel": "(b) reduce-scatter",
+   "kind": "diagram",
+   "caption": "Figure 3: An example of an all-reduce kernel running on four GPUs.",
+   "bbox": [
+    0.412,
+    0.102,
+    0.579,
+    0.193
+   ],
+   "description": "Diagram of the reduce-scatter step of an all-reduce kernel on four GPUs, where each row of the matrix is summed and placed on one GPU. The panel shows summed entries written as sigma-i X with a subscript, one per GPU, for GPU0 through GPU3. No numerical values are printed, only symbolic sums.",
+   "notes": "Panel title '(b) reduce-scatter' printed under the panel. Entries are symbolic sums (sigma over i of X with indices).",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "GPU0",
+     "status": ""
+    },
+    {
+     "name": "GPU1",
+     "status": ""
+    },
+    {
+     "name": "GPU2",
+     "status": ""
+    },
+    {
+     "name": "GPU3",
+     "status": ""
+    },
+    {
+     "name": "(b) reduce-scatter",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Figure 3",
+   "panel": "(c) all-gather",
+   "kind": "diagram",
+   "caption": "Figure 3: An example of an all-reduce kernel running on four GPUs.",
+   "bbox": [
+    0.585,
+    0.102,
+    0.753,
+    0.193
+   ],
+   "description": "Diagram of the all-gather step of an all-reduce kernel on four GPUs, where the summed values are shared so that every GPU holds all four sums. Each of GPU0 through GPU3 shows the same four sigma-i X entries. No numerical values are printed, only symbolic sums.",
+   "notes": "Panel title '(c) all-gather' printed under the panel. Entries are symbolic sums.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "GPU0",
+     "status": ""
+    },
+    {
+     "name": "GPU1",
+     "status": ""
+    },
+    {
+     "name": "GPU2",
+     "status": ""
+    },
+    {
+     "name": "GPU3",
+     "status": ""
+    },
+    {
+     "name": "(c) all-gather",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Figure 4",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Figure 4: The kernels in a transformer layer.",
+   "bbox": [
+    0.497,
+    0.284,
+    0.818,
+    0.4
+   ],
+   "description": "Block diagram of the kernels in one transformer layer, split into an attention block (grey, left) and a feed forward block (right). It shows norm, projection, fuse_atten, add and all reduce kernels, with arrows giving the data flow from input to output. Two all-reduce kernels appear, one after attention (add_atten) and one after the MLP (add_mlp).",
+   "notes": "The grey shaded region on the left is labelled 'attention' and the region on the right is labelled 'feed forward'. No numerical values are shown.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "add_atten",
+     "status": ""
+    },
+    {
+     "name": "all reduce",
+     "status": ""
+    },
+    {
+     "name": "fuse_atten",
+     "status": ""
+    },
+    {
+     "name": "out_proj",
+     "status": ""
+    },
+    {
+     "name": "V_proj",
+     "status": ""
+    },
+    {
+     "name": "K_proj",
+     "status": ""
+    },
+    {
+     "name": "Q_proj",
+     "status": ""
+    },
+    {
+     "name": "norm_atten",
+     "status": ""
+    },
+    {
+     "name": "input",
+     "status": ""
+    },
+    {
+     "name": "norm_mlp",
+     "status": ""
+    },
+    {
+     "name": "up_proj",
+     "status": ""
+    },
+    {
+     "name": "gate_proj",
+     "status": ""
+    },
+    {
+     "name": "act_mlp",
+     "status": ""
+    },
+    {
+     "name": "down_proj",
+     "status": ""
+    },
+    {
+     "name": "add_mlp",
+     "status": ""
+    },
+    {
+     "name": "all reduce",
+     "status": ""
+    },
+    {
+     "name": "output",
+     "status": ""
+    },
+    {
+     "name": "attention",
+     "status": ""
+    },
+    {
+     "name": "feed forward",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Figure 5",
+   "panel": "(a) memory",
+   "kind": "chart_panel",
+   "caption": "Figure 5: The memory and network Roofline models for an Nvidia V100 GPU.",
+   "bbox": [
+    0.194,
+    0.484,
+    0.482,
+    0.575
+   ],
+   "description": "Memory-specific Roofline chart of performance in 10T OPs/s against memory-specific arithmetic intensity in OPs/byte for an Nvidia V100 GPU, with HBM and GDDR memory and FP32, FP16 and INT8 compute ceilings. The FP32 ceiling is about 1.5, the FP16 ceiling about 3 and the INT8 ceiling about 6.4 in 10T OPs/s. The six ridge points run from about 17 OPs/byte (FP32 with HBM) to about 104 OPs/byte (INT8 with GDDR).",
+   "notes": "Printed labels: INT8, FP16, FP32, GDDR, HBM, 'ridge points' with arrows, K0 marked by a dotted vertical line near 90 OPs/byte. Ridge point values are estimated from the knee positions against the axis ticks.",
+   "charts": [
+    {
+     "chart_type": "line roofline",
+     "x_axis": {
+      "name": "memory-specific arithmetic intensity",
+      "unit": "OPs/byte",
+      "range": "0 to 140"
+     },
+     "y_axis": {
+      "name": "performance",
+      "unit": "10T OPs/s",
+      "range": "0 to 7"
+     },
+     "categories": [
+      "HBM",
+      "GDDR"
+     ],
+     "series": [
+      "FP32",
+      "FP16",
+      "INT8"
+     ],
+     "grid": [
+      {
+       "series": "FP32",
+       "category": "HBM",
+       "value": "17",
+       "unit": "OPs/byte",
+       "source": "estimated"
+      },
+      {
+       "series": "FP32",
+       "category": "GDDR",
+       "value": "26",
+       "unit": "OPs/byte",
+       "source": "estimated"
+      },
+      {
+       "series": "FP16",
+       "category": "HBM",
+       "value": "33",
+       "unit": "OPs/byte",
+       "source": "estimated"
+      },
+      {
+       "series": "FP16",
+       "category": "GDDR",
+       "value": "52",
+       "unit": "OPs/byte",
+       "source": "estimated"
+      },
+      {
+       "series": "INT8",
+       "category": "HBM",
+       "value": "70",
+       "unit": "OPs/byte",
+       "source": "estimated"
+      },
+      {
+       "series": "INT8",
+       "category": "GDDR",
+       "value": "104",
+       "unit": "OPs/byte",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 5",
+   "panel": "(b) network",
+   "kind": "chart_panel",
+   "caption": "Figure 5: The memory and network Roofline models for an Nvidia V100 GPU.",
+   "bbox": [
+    0.503,
+    0.484,
+    0.794,
+    0.575
+   ],
+   "description": "Network-specific Roofline chart of performance in 10T FP16 OPs/s against network-specific arithmetic intensity in 100 OPs/byte for an Nvidia V100 GPU, comparing NVLink and PCIe interfaces. Both curves share a flat ceiling of about 3.2 in 10T FP16 OPs/s. The NVLink ridge point is near 1.2 (100 OPs/byte) while the PCIe ridge point is near 9.9, about eight times larger.",
+   "notes": "Printed labels: NVLink, PCIe, axis titles. Values are estimated from the knee positions against the axis ticks.",
+   "charts": [
+    {
+     "chart_type": "line roofline",
+     "x_axis": {
+      "name": "network-specific arithmetic intensity",
+      "unit": "100 OPs/byte",
+      "range": "0 to 12"
+     },
+     "y_axis": {
+      "name": "performance",
+      "unit": "10T FP16 OPs/s",
+      "range": "0 to 4"
+     },
+     "categories": [
+      "ridge point",
+      "plateau"
+     ],
+     "series": [
+      "NVLink",
+      "PCIe"
+     ],
+     "grid": [
+      {
+       "series": "NVLink",
+       "category": "ridge point",
+       "value": "1.2",
+       "unit": "100 OPs/byte",
+       "source": "estimated"
+      },
+      {
+       "series": "NVLink",
+       "category": "plateau",
+       "value": "3.2",
+       "unit": "10T FP16 OPs/s",
+       "source": "estimated"
+      },
+      {
+       "series": "PCIe",
+       "category": "ridge point",
+       "value": "9.9",
+       "unit": "100 OPs/byte",
+       "source": "estimated"
+      },
+      {
+       "series": "PCIe",
+       "category": "plateau",
+       "value": "3.2",
+       "unit": "10T FP16 OPs/s",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": [
+    {
+     "name": "NVLink",
+     "status": ""
+    },
+    {
+     "name": "PCIe",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Figure 6",
+   "panel": "(a) code prompt",
+   "kind": "chart_panel",
+   "caption": "Figure 6: The distribution of prompt and generated tokens in Microsoft Azure cloud.",
+   "bbox": [
+    0.176,
+    0.768,
+    0.338,
+    0.866
+   ],
+   "description": "Histogram of the density of prompt length in 1K tokens for code prompts in the Microsoft Azure cloud, with x from 0 to 8. The density is highest in the first bin, about 0.37, and falls steadily to about 0.03 in the middle bins. A small rise to about 0.07 appears in the last bin near 7 to 8 thousand tokens.",
+   "notes": "No legend. Bin edges are read at 1K-token steps from the axis. Density values are estimated from bar heights against the axis ticks.",
+   "charts": [
+    {
+     "chart_type": "histogram",
+     "x_axis": {
+      "name": "prompt length",
+      "unit": "1K toks",
+      "range": "0 to 8"
+     },
+     "y_axis": {
+      "name": "density",
+      "unit": "",
+      "range": "0.0 to 0.4"
+     },
+     "categories": [
+      "0-1",
+      "1-2",
+      "2-3",
+      "3-4",
+      "4-5",
+      "5-6",
+      "6-7",
+      "7-8"
+     ],
+     "series": [
+      "density"
+     ],
+     "grid": [
+      {
+       "series": "density",
+       "category": "0-1",
+       "value": "0.37",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "density",
+       "category": "1-2",
+       "value": "0.26",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "density",
+       "category": "2-3",
+       "value": "0.18",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "density",
+       "category": "3-4",
+       "value": "0.09",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "density",
+       "category": "4-5",
+       "value": "0.05",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "density",
+       "category": "5-6",
+       "value": "0.03",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "density",
+       "category": "6-7",
+       "value": "0.03",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "density",
+       "category": "7-8",
+       "value": "0.07",
+       "unit": "",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 6",
+   "panel": "(b) chat prompt",
+   "kind": "chart_panel",
+   "caption": "Figure 6: The distribution of prompt and generated tokens in Microsoft Azure cloud.",
+   "bbox": [
+    0.338,
+    0.768,
+    0.494,
+    0.866
+   ],
+   "description": "Histogram of the density of prompt length in 1K tokens for chat prompts in the Microsoft Azure cloud, with x from 0 to 8. Density is concentrated at short prompts, with the first two bins near 0.47 each. Beyond about 2K tokens the density is small, around 0.03 to 0.04 per bin.",
+   "notes": "No legend. Bin edges are approximate, read at 1K-token steps from the axis. Density values are estimated from bar heights against the axis ticks.",
+   "charts": [
+    {
+     "chart_type": "histogram",
+     "x_axis": {
+      "name": "prompt length",
+      "unit": "1K toks",
+      "range": "0 to 8"
+     },
+     "y_axis": {
+      "name": "density",
+      "unit": "",
+      "range": "0.0 to 0.6"
+     },
+     "categories": [
+      "0-1",
+      "1-2",
+      "2-3",
+      "3-4",
+      "4-5",
+      "5-6",
+      "6-7",
+      "7-8"
+     ],
+     "series": [
+      "density"
+     ],
+     "grid": [
+      {
+       "series": "density",
+       "category": "0-1",
+       "value": "0.47",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "density",
+       "category": "1-2",
+       "value": "0.47",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "density",
+       "category": "2-3",
+       "value": "0.03",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "density",
+       "category": "3-4",
+       "value": "0.03",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "density",
+       "category": "4-5",
+       "value": "0.04",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "density",
+       "category": "5-6",
+       "value": "0.04",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "density",
+       "category": "6-7",
+       "value": "0.00",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "density",
+       "category": "7-8",
+       "value": "0.00",
+       "unit": "",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 6",
+   "panel": "(c) code generation",
+   "kind": "chart_panel",
+   "caption": "Figure 6: The distribution of prompt and generated tokens in Microsoft Azure cloud.",
+   "bbox": [
+    0.497,
+    0.768,
+    0.647,
+    0.866
+   ],
+   "description": "Histogram of the density of generated length in 100 tokens for code generation in the Microsoft Azure cloud, with x from 0 to 10. A single block spans roughly 0 to 4 (400 tokens) at a density of about 0.26. Nothing is plotted beyond about 4 (400 tokens).",
+   "notes": "No legend. Bin edges are approximate, read from the axis in 100-token steps. Density is estimated from the bar height against the axis ticks.",
+   "charts": [
+    {
+     "chart_type": "histogram",
+     "x_axis": {
+      "name": "gen. length",
+      "unit": "100 toks",
+      "range": "0 to 10"
+     },
+     "y_axis": {
+      "name": "density",
+      "unit": "",
+      "range": "0.00 to 0.50"
+     },
+     "categories": [
+      "0-4"
+     ],
+     "series": [
+      "density"
+     ],
+     "grid": [
+      {
+       "series": "density",
+       "category": "0-4",
+       "value": "0.26",
+       "unit": "",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 6",
+   "panel": "(d) chat generation",
+   "kind": "chart_panel",
+   "caption": "Figure 6: The distribution of prompt and generated tokens in Microsoft Azure cloud.",
+   "bbox": [
+    0.65,
+    0.768,
+    0.809,
+    0.866
+   ],
+   "description": "Histogram of the density of generated length in 100 tokens for chat generation in the Microsoft Azure cloud, with x from 0 to 10. Density is concentrated in the first bin (0 to 200 tokens) at about 0.32, with the next two bins near 0.10 and 0.09. Nothing material is plotted beyond about 6 (600 tokens).",
+   "notes": "No legend. Bin edges are approximate, read from the axis in 100-token steps. Density values are estimated from bar heights against the axis ticks.",
+   "charts": [
+    {
+     "chart_type": "histogram",
+     "x_axis": {
+      "name": "gen. length",
+      "unit": "100 toks",
+      "range": "0 to 10"
+     },
+     "y_axis": {
+      "name": "density",
+      "unit": "",
+      "range": "0.0 to 0.4"
+     },
+     "categories": [
+      "0-2",
+      "2-4",
+      "4-6",
+      "6-8"
+     ],
+     "series": [
+      "density"
+     ],
+     "grid": [
+      {
+       "series": "density",
+       "category": "0-2",
+       "value": "0.32",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "density",
+       "category": "2-4",
+       "value": "0.10",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "density",
+       "category": "4-6",
+       "value": "0.09",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "density",
+       "category": "6-8",
+       "value": "0.00",
+       "unit": "",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 3",
+   "summary": "Three diagram panels show an all-reduce kernel on four GPUs as an initial state, a reduce-scatter step and an all-gather step. The entries are symbolic matrix elements X with indices and sums, so no numerical values are printed. The example uses a 4 by 4 matrix spread over four GPUs."
+  },
+  {
+   "label": "Figure 4",
+   "summary": "A single block diagram shows the kernels of one transformer layer, with an attention block and a feed forward block. Two all-reduce kernels, one after attention and one after the MLP, are inserted for tensor parallelism. No numerical values or units are shown."
+  },
+  {
+   "label": "Figure 5",
+   "summary": "Panel (a) plots memory Roofline performance in 10T OPs/s against memory-specific intensity in OPs/byte (0 to 140) for HBM and GDDR, with ridge points rising from about 17 to about 104 OPs/byte. Panel (b) plots network Roofline performance in 10T FP16 OPs/s against network intensity in 100 OPs/byte (0 to 12) for NVLink and PCIe, with ridge points near 1.2 and 9.9. NVLink reaches its ceiling of about 3.2 far earlier than PCIe, so PCIe kernels need about eight times the intensity to become compute-bound."
+  },
+  {
+   "label": "Figure 6",
+   "summary": "Four histogram panels show the density of prompt and generated token counts in the Microsoft Azure cloud, with prompt lengths in 1K tokens and generation lengths in 100 tokens. Code prompts (density up to about 0.37) are spread over longer lengths than chat prompts, whose density peaks near 0.47 in the first 2K tokens. Generated lengths are short for chat (first bin about 0.32) and mostly under 400 tokens for code (density about 0.26)."
+  }
+ ]
+}

@@ -1,0 +1,304 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "eshratifar2019",
+ "page": 4,
+ "seconds": 19.2,
+ "usage": {
+  "input": 7832,
+  "output": 4404,
+  "cost": 0.0029852,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "3.2 Latency and Energy Improvements",
+ "inventory": [
+  {
+   "label": "Figure 5",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Figure 5: ResNet-50 architecture and its 16 residual blocks.",
+   "bbox": [
+    0.085,
+    0.11,
+    0.915,
+    0.205
+   ],
+   "description": "This diagram shows the ResNet-50 network architecture as a left-to-right chain of layers, with the input image (224x224x3), a 7x7 convolution with 64 channels and stride 2, a 3x3 max pooling layer, sixteen residual blocks RB1 to RB16, a 7x7 average pool, and a 100-way fully connected layer with softmax. Each residual block lists its 1x1, 3x3 and 1x1 convolution channel counts, and the blocks are colour-coded by stage. The diagram has no numeric values beyond layer sizes and channel counts; the strides /2 appear on the first block of stages RB4, RB8, and RB14.",
+   "notes": "Dashed arcs mark projection shortcuts (RB1, RB4, RB8, RB14); solid arcs mark identity shortcuts. Labels such as 128/2 and 256/2 denote stride 2 in the first convolution of the block.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Image 224x224x3",
+     "status": ""
+    },
+    {
+     "name": "7x7 conv, 64/2",
+     "status": ""
+    },
+    {
+     "name": "3x3 max pool, /2",
+     "status": ""
+    },
+    {
+     "name": "RB1: 1x1 conv, 64 / 3x3 conv, 64 / 1x1 conv, 256",
+     "status": ""
+    },
+    {
+     "name": "RB2: 1x1 conv, 64 / 3x3 conv, 64 / 1x1 conv, 256",
+     "status": ""
+    },
+    {
+     "name": "RB3: 1x1 conv, 64 / 3x3 conv, 64 / 1x1 conv, 256",
+     "status": ""
+    },
+    {
+     "name": "RB4: 1x1 conv, 128/2 / 3x3 conv, 128 / 1x1 conv, 512",
+     "status": ""
+    },
+    {
+     "name": "RB5: 1x1 conv, 128 / 3x3 conv, 128 / 1x1 conv, 512",
+     "status": ""
+    },
+    {
+     "name": "RB6: 1x1 conv, 128 / 3x3 conv, 128 / 1x1 conv, 512",
+     "status": ""
+    },
+    {
+     "name": "RB7: 1x1 conv, 128 / 3x3 conv, 128 / 1x1 conv, 512",
+     "status": ""
+    },
+    {
+     "name": "RB8: 1x1 conv, 256/2 / 3x3 conv, 256 / 1x1 conv, 1024",
+     "status": ""
+    },
+    {
+     "name": "RB9: 1x1 conv, 256 / 3x3 conv, 256 / 1x1 conv, 1024",
+     "status": ""
+    },
+    {
+     "name": "RB10: 1x1 conv, 256 / 3x3 conv, 256 / 1x1 conv, 1024",
+     "status": ""
+    },
+    {
+     "name": "RB11: 1x1 conv, 256 / 3x3 conv, 256 / 1x1 conv, 1024",
+     "status": ""
+    },
+    {
+     "name": "RB12: 1x1 conv, 256 / 3x3 conv, 256 / 1x1 conv, 1024",
+     "status": ""
+    },
+    {
+     "name": "RB13: 1x1 conv, 256 / 3x3 conv, 256 / 1x1 conv, 1024",
+     "status": ""
+    },
+    {
+     "name": "RB14: 1x1 conv, 512/2 / 3x3 conv, 512 / 1x1 conv, 2048",
+     "status": ""
+    },
+    {
+     "name": "RB15: 1x1 conv, 512 / 3x3 conv, 512 / 1x1 conv, 2048",
+     "status": ""
+    },
+    {
+     "name": "RB16: 1x1 conv, 512 / 3x3 conv, 512 / 1x1 conv, 2048",
+     "status": ""
+    },
+    {
+     "name": "7x7 avg pool",
+     "status": ""
+    },
+    {
+     "name": "100 fc, softmax",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Figure 6",
+   "panel": "",
+   "kind": "chart_panel",
+   "caption": "Figure 6: Input image size of the model and the size of output feature tensor of each residual block in ResNet-50.",
+   "bbox": [
+    0.085,
+    0.234,
+    0.48,
+    0.348
+   ],
+   "description": "This bar chart shows the data size in bytes (B) of the ResNet-50 input image and the output feature tensor of each residual block RB1 to RB16, on a logarithmic y-axis. The input is about 150000 B, the first three blocks RB1 to RB3 reach about 802816 B, the largest values, and blocks RB4 to RB7 are about 401408 B. Blocks RB8 to RB13 fall to about 200704 B, and RB14 to RB16 are the smallest at about 100352 B.",
+   "notes": "Y axis labelled Data Size (B) with printed tick values 100352, 200704, 401408 and 802816; values for bars are estimated against these ticks. Colours group the stages.",
+   "charts": [
+    {
+     "chart_type": "bar",
+     "x_axis": {
+      "name": "Residual block",
+      "unit": "",
+      "range": "Input to RB16"
+     },
+     "y_axis": {
+      "name": "Data Size",
+      "unit": "B",
+      "range": "100352 to 802816"
+     },
+     "categories": [
+      "Input",
+      "RB1",
+      "RB2",
+      "RB3",
+      "RB4",
+      "RB5",
+      "RB6",
+      "RB7",
+      "RB8",
+      "RB9",
+      "RB10",
+      "RB11",
+      "RB12",
+      "RB13",
+      "RB14",
+      "RB15",
+      "RB16"
+     ],
+     "series": [
+      "Data size"
+     ],
+     "grid": [
+      {
+       "series": "Data size",
+       "category": "Input",
+       "value": "150000",
+       "unit": "B",
+       "source": "estimated"
+      },
+      {
+       "series": "Data size",
+       "category": "RB1",
+       "value": "802816",
+       "unit": "B",
+       "source": "estimated"
+      },
+      {
+       "series": "Data size",
+       "category": "RB2",
+       "value": "802816",
+       "unit": "B",
+       "source": "estimated"
+      },
+      {
+       "series": "Data size",
+       "category": "RB3",
+       "value": "802816",
+       "unit": "B",
+       "source": "estimated"
+      },
+      {
+       "series": "Data size",
+       "category": "RB4",
+       "value": "401408",
+       "unit": "B",
+       "source": "estimated"
+      },
+      {
+       "series": "Data size",
+       "category": "RB5",
+       "value": "401408",
+       "unit": "B",
+       "source": "estimated"
+      },
+      {
+       "series": "Data size",
+       "category": "RB6",
+       "value": "401408",
+       "unit": "B",
+       "source": "estimated"
+      },
+      {
+       "series": "Data size",
+       "category": "RB7",
+       "value": "401408",
+       "unit": "B",
+       "source": "estimated"
+      },
+      {
+       "series": "Data size",
+       "category": "RB8",
+       "value": "200704",
+       "unit": "B",
+       "source": "estimated"
+      },
+      {
+       "series": "Data size",
+       "category": "RB9",
+       "value": "200704",
+       "unit": "B",
+       "source": "estimated"
+      },
+      {
+       "series": "Data size",
+       "category": "RB10",
+       "value": "200704",
+       "unit": "B",
+       "source": "estimated"
+      },
+      {
+       "series": "Data size",
+       "category": "RB11",
+       "value": "200704",
+       "unit": "B",
+       "source": "estimated"
+      },
+      {
+       "series": "Data size",
+       "category": "RB12",
+       "value": "200704",
+       "unit": "B",
+       "source": "estimated"
+      },
+      {
+       "series": "Data size",
+       "category": "RB13",
+       "value": "200704",
+       "unit": "B",
+       "source": "estimated"
+      },
+      {
+       "series": "Data size",
+       "category": "RB14",
+       "value": "100352",
+       "unit": "B",
+       "source": "estimated"
+      },
+      {
+       "series": "Data size",
+       "category": "RB15",
+       "value": "100352",
+       "unit": "B",
+       "source": "estimated"
+      },
+      {
+       "series": "Data size",
+       "category": "RB16",
+       "value": "100352",
+       "unit": "B",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 5",
+   "summary": "Figure 5 is a schematic of the ResNet-50 architecture, showing the input 224x224x3, the 7x7 convolution, the max pool, the 16 residual blocks RB1 to RB16 and the final average pool and softmax layer. Residual blocks are grouped into four colour-coded stages whose channel counts grow from 256 to 2048. The figure gives layer sizes and channel counts rather than numeric measurements, with projection shortcuts (dashed arcs) at the first block of each stage."
+  },
+  {
+   "label": "Figure 6",
+   "summary": "Figure 6 is a single bar chart of data size in bytes (B) on a logarithmic axis for the ResNet-50 input and the output feature tensor of each residual block. The input is about 150000 B, RB1 to RB3 reach about 802816 B, RB4 to RB7 about 401408 B, RB8 to RB13 about 200704 B, and RB14 to RB16 about 100352 B. Tensors are larger than the input up to RB14, after which they shrink below it."
+  }
+ ]
+}

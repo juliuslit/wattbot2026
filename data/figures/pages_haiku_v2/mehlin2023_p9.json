@@ -1,0 +1,78 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "mehlin2023",
+ "page": 9,
+ "seconds": 12.3,
+ "usage": {
+  "input": 7829,
+  "output": 2946,
+  "cost": 0.0022559,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "",
+ "inventory": [
+  {
+   "label": "Tab. 8",
+   "panel": "",
+   "kind": "table",
+   "caption": "Tab. 8: Efficient Inference",
+   "bbox": [
+    0.118,
+    0.145,
+    0.865,
+    0.774
+   ],
+   "description": "This table lists five model-compression and deployment techniques for efficient inference in deep neural networks: Pruning, Low-Rank Factorization, Quantization, Knowledge Distillation, and Deployment Sharing, each with a textual description and additional reference numbers. The descriptions state the goals and trade-offs of each technique, such as reducing parameters and computation, shrinking bit-width, or training a smaller student model from a teacher. The table contains no numeric measurements; its key content is the qualitative claims, such as pruning being very effective for reducing the number of parameters and quantization enabling fast inference with lower energy consumption. Reference citations range from [1] to [100], and Knowledge Distillation is cited as [98].",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Technique/ Approach",
+       "Description",
+       "Add. Ref."
+      ]
+     ],
+     "rows": [
+      [
+       "Pruning",
+       "Pruning can be used to remove redundant elements in neural networks to reduce the size of the model and the computational cost. The main idea is to create a smaller network by removing unimportant weights, filters, channels, or even layers from the original DNN while keeping the accuracy ([9], [96]). Generally, network pruning can be divided into (1) pruning of connections (weights) (unstructured pruning) and (2) pruning of filters or channels (structural pruning) [96]. \u2022 Very effective for reducing the number of parameters in DNNs [5] \u2022 Requires iteratively scoring weights and re-training the network for many iterations [5] \u2022 Often leads to non-negligible performance drop when applied to powerful DNNs [5]",
+       "[19]"
+      ],
+      [
+       "Low-Rank Factorization",
+       "This techniques uses tensor/matrix decomposition to reduce the complexity of convolutional or fully connected layers in deep neural networks [10]. The aim of low rank factorization is to factorize a weight matrix into two matrices with low dimensions [1]. \u2022 Reduces memory storage and accelerates DNNs [1] \u2022 In comparison to other common compression methods, it can effectively reduce the size of models with a large compression ratio while maintaining good performance [9] \u2022 Computationally complicated [9] \u2022 Less effective in reducing computational cost and inference time than other common compression methods [9]",
+       "[18]"
+      ],
+      [
+       "Quantization",
+       "Quantization reduces computation by reducing the number of bits per weight. It minimizes the bit-width of data storage and flow through the DNN. Computing and storing data with a smaller bit-width enables fast inference with lower energy consumption [96]. \u2022 Can help significantly reduce model size and inference latency [5] \u2022 Easy to implement [9] \u2022 Post-training quantization often causes a non-negligible drop in performance, whereas quantization-sensitive training can effectively reduce the performance drop [9]",
+       "[97]"
+      ],
+      [
+       "Knowledge Distillation",
+       "The knowledge gained from a large-scale high performing model (teacher model), which generalizes well on unseen data, is transferred to a smaller and lighter network known as the student model [1]. \u2022 Improves resource efficiency [1] \u2022 Same/comparable performance as the larger model [1]",
+       "[98]"
+      ],
+      [
+       "Deployment Sharing",
+       "The optimal neural network architecture varies significantly with different hardware resources [14]. Therefore, developing elastic or dynamic models that meet different constraints is crucial for practical applications. During inference, the appropriate subnetwork is selected to satisfy the resource constraints from different devices. By amortization of the one-time training cost, the total cost of the specialized design can be reduced [9].",
+       "[99] [100]"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Tab. 8",
+   "summary": "Tab. 8, titled Efficient Inference, is a text table with three columns (Technique/Approach, Description, Add. Ref.) and five rows covering Pruning, Low-Rank Factorization, Quantization, Knowledge Distillation, and Deployment Sharing. It reports no measured values; the units are not applicable, and the content is qualitative claims with citation numbers. Pruning and Quantization are described with bullets about parameter reduction and inference latency, while Knowledge Distillation emphasises improved resource efficiency with comparable performance to the larger teacher model."
+  }
+ ]
+}

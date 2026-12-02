@@ -1,0 +1,390 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "dutt2025",
+ "page": 9,
+ "seconds": 32.5,
+ "usage": {
+  "input": 7830,
+  "output": 8303,
+  "cost": 0.0049345,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "5.3 Energy Prediction Results for Pipeline and Data Parallelism",
+ "inventory": [
+  {
+   "label": "Figure 3",
+   "panel": "",
+   "kind": "chart_panel",
+   "caption": "Figure 3: Predicted trade-off between inference time per token and energy per token (on log scale) for Vicuna under tensor parallelism.",
+   "bbox": [
+    0.56,
+    0.136,
+    0.82,
+    0.316
+   ],
+   "description": "This scatter chart shows predicted energy per token in 10^-3 Wh on a log scale against measured inference time per token in seconds for Vicuna 7B, 13B and 33B under tensor parallelism with 1, 2 and 4 GPUs. The points are labelled by model size and GPU count, and the 33B model on 2 GPUs sits furthest up and right. The largest value is about 28 x 10^-3 Wh at about 0.38 s for Vic.33B-2GPU, while the smallest is about 1 x 10^-3 Wh at about 0.02 s for Vic.7B-4GPU.",
+   "notes": "Y axis is logarithmic with ticks at 1, 2, 4, 10 and 21 (10^-3 Wh). X axis is Inference Time per Token (s), 0.00 to 0.40. Cell values are estimated from point positions against the axis ticks.",
+   "charts": [
+    {
+     "chart_type": "scatter",
+     "x_axis": {
+      "name": "Inference Time per Token",
+      "unit": "s",
+      "range": "0.00 to 0.40"
+     },
+     "y_axis": {
+      "name": "Pred. Energy/Token",
+      "unit": "10^-3 Wh",
+      "range": "1 to 21 (log scale)"
+     },
+     "categories": [
+      "Vic.7B - 1GPU",
+      "Vic.7B - 2GPU",
+      "Vic.7B - 4GPU",
+      "Vic.13B - 1GPU",
+      "Vic.13B - 2GPU",
+      "Vic.13B - 4GPU",
+      "Vic.33B - 2GPU",
+      "Vic.33B - 4GPU"
+     ],
+     "series": [
+      "Predicted energy per token"
+     ],
+     "grid": [
+      {
+       "series": "Predicted energy per token",
+       "category": "Vic.7B - 1GPU",
+       "value": "3.2",
+       "unit": "10^-3 Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Predicted energy per token",
+       "category": "Vic.7B - 2GPU",
+       "value": "2.5",
+       "unit": "10^-3 Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Predicted energy per token",
+       "category": "Vic.7B - 4GPU",
+       "value": "1",
+       "unit": "10^-3 Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Predicted energy per token",
+       "category": "Vic.13B - 1GPU",
+       "value": "14",
+       "unit": "10^-3 Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Predicted energy per token",
+       "category": "Vic.13B - 2GPU",
+       "value": "10",
+       "unit": "10^-3 Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Predicted energy per token",
+       "category": "Vic.13B - 4GPU",
+       "value": "4.4",
+       "unit": "10^-3 Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Predicted energy per token",
+       "category": "Vic.33B - 2GPU",
+       "value": "28",
+       "unit": "10^-3 Wh",
+       "source": "estimated"
+      },
+      {
+       "series": "Predicted energy per token",
+       "category": "Vic.33B - 4GPU",
+       "value": "9.5",
+       "unit": "10^-3 Wh",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 4",
+   "panel": "",
+   "kind": "chart_panel",
+   "caption": "Figure 4: MAPE results for Vicuna under pipeline and data parallelism.",
+   "bbox": [
+    0.529,
+    0.382,
+    0.818,
+    0.543
+   ],
+   "description": "This grouped bar chart shows MAPE in percent for prediction error of PIE-P, CodeCarbon and IrEne on Vicuna 7b, 13b and 33b under pipeline parallelism and Vicuna 7b and 13b under data parallelism, each at 2GPU and 4GPU. PIE-P has the lowest error in every case, between 12% and 17%. CodeCarbon and IrEne reach 44% and 49% under pipeline parallelism, and the gap is smaller under data parallelism, where IrEne peaks at 32%.",
+   "notes": "Printed values sit above each bar. The two groups are separated by a dashed vertical line and labelled Pipeline Parallelism and Data Parallelism. Category labels repeat across groups (2GPU and 4GPU for 7b and 13b appear in both groups). Legend in upper right: PIE-P (black), CodeCarbon (orange), IrEne (green). Y axis is MAPE (%), 0 to 60.",
+   "charts": [
+    {
+     "chart_type": "grouped bar",
+     "x_axis": {
+      "name": "Configuration (GPUs and model size)",
+      "unit": "",
+      "range": "2GPU to 4GPU per model size"
+     },
+     "y_axis": {
+      "name": "MAPE",
+      "unit": "%",
+      "range": "0 to 60"
+     },
+     "categories": [
+      "2GPU 7b",
+      "4GPU 7b",
+      "2GPU 13b",
+      "4GPU 13b",
+      "2GPU 33b",
+      "4GPU 33b",
+      "2GPU 7b",
+      "4GPU 7b",
+      "2GPU 13b",
+      "4GPU 13b"
+     ],
+     "series": [
+      "PIE-P",
+      "CodeCarbon",
+      "IrEne"
+     ],
+     "grid": [
+      {
+       "series": "PIE-P",
+       "category": "2GPU 7b",
+       "value": "12",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "CodeCarbon",
+       "category": "2GPU 7b",
+       "value": "40",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "IrEne",
+       "category": "2GPU 7b",
+       "value": "45",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "PIE-P",
+       "category": "4GPU 7b",
+       "value": "15",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "CodeCarbon",
+       "category": "4GPU 7b",
+       "value": "44",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "IrEne",
+       "category": "4GPU 7b",
+       "value": "49",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "PIE-P",
+       "category": "2GPU 13b",
+       "value": "14",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "CodeCarbon",
+       "category": "2GPU 13b",
+       "value": "35",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "IrEne",
+       "category": "2GPU 13b",
+       "value": "42",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "PIE-P",
+       "category": "4GPU 13b",
+       "value": "16",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "CodeCarbon",
+       "category": "4GPU 13b",
+       "value": "38",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "IrEne",
+       "category": "4GPU 13b",
+       "value": "40",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "PIE-P",
+       "category": "2GPU 33b",
+       "value": "15",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "CodeCarbon",
+       "category": "2GPU 33b",
+       "value": "30",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "IrEne",
+       "category": "2GPU 33b",
+       "value": "42",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "PIE-P",
+       "category": "4GPU 33b",
+       "value": "17",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "CodeCarbon",
+       "category": "4GPU 33b",
+       "value": "34",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "IrEne",
+       "category": "4GPU 33b",
+       "value": "48",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "PIE-P",
+       "category": "2GPU 7b",
+       "value": "13",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "CodeCarbon",
+       "category": "2GPU 7b",
+       "value": "30",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "IrEne",
+       "category": "2GPU 7b",
+       "value": "25",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "PIE-P",
+       "category": "4GPU 7b",
+       "value": "17",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "CodeCarbon",
+       "category": "4GPU 7b",
+       "value": "29",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "IrEne",
+       "category": "4GPU 7b",
+       "value": "28",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "PIE-P",
+       "category": "2GPU 13b",
+       "value": "13",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "CodeCarbon",
+       "category": "2GPU 13b",
+       "value": "30",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "IrEne",
+       "category": "2GPU 13b",
+       "value": "27",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "PIE-P",
+       "category": "4GPU 13b",
+       "value": "17",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "CodeCarbon",
+       "category": "4GPU 13b",
+       "value": "27",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "IrEne",
+       "category": "4GPU 13b",
+       "value": "32",
+       "unit": "%",
+       "source": "printed"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 3",
+   "summary": "Figure 3 is a log-scale scatter plot of predicted energy per token (10^-3 Wh) against measured inference time per token (s) for Vicuna 7B, 13B and 33B under tensor parallelism with 1, 2 and 4 GPUs. Energy rises with model size, and for a given model, more GPUs lower both time and energy. Vic.33B-2GPU is the highest point at about 28 x 10^-3 Wh and 0.38 s, while Vic.7B-4GPU is the lowest at about 1 x 10^-3 Wh."
+  },
+  {
+   "label": "Figure 4",
+   "summary": "Figure 4 is a grouped bar chart of MAPE (%) for PIE-P, CodeCarbon and IrEne on Vicuna under pipeline parallelism (7b, 13b, 33b) and data parallelism (7b, 13b), each at 2GPU and 4GPU. PIE-P stays between 12% and 17% in every configuration, while CodeCarbon and IrEne reach up to 44% and 49% under pipeline parallelism. The gap shrinks under data parallelism, where the baselines range from about 25% to 32%."
+  }
+ ]
+}

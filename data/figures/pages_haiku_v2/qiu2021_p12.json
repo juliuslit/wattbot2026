@@ -1,0 +1,348 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "qiu2021",
+ "page": 12,
+ "seconds": 17.6,
+ "usage": {
+  "input": 7830,
+  "output": 4516,
+  "cost": 0.003041,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "",
+ "inventory": [
+  {
+   "label": "Table 1",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 1: Energy consumption of centralized training using GPUs against FL settings where each client trains on a small dataset partition using low-power GPU-enabled edge devices. For FL rows, each strategy reports the lowest total energy among 1 and 5 local epochs for non-IID partitions. For centralized setting, one \"Local Epoch\" is one standard epoch using the entire dataset and, \"Power Usage\" is reported as GPU+CPU. The \"Time\" column reports the total training time required, which is calculated by multiplying the \"Time per Epoch\" and the \"Number of Rounds\". For FL rows, the \"Total Energy\" is obtained by multiplying the \"Energy per Device\" by the number of clients participating in each round. Despite edge devices consuming an order of magnitude less power, the total energy required for FL is often greater (but of the same order of magnitude) than centralized training. For Speech Commands, a very lightweight workload, FL can reach the target accuracy while requiring little energy. For datasets with variable amount of data per client (e.g. FEMNIST, CV Italian), we report the time taken to train a client that contains the average data samples observed in the whole dataset.",
+   "bbox": [
+    0.15,
+    0.11,
+    0.85,
+    0.8
+   ],
+   "description": "This table lists the energy in watt-hours and training time in seconds needed to reach threshold accuracy for centralized GPU training (V100) versus federated learning (FedAVG and FedAdam) on edge devices (TX2 and NX) across CIFAR10, ImageNet, FEMNIST, Speech Commands and CV Italian datasets. Power usage is given in watts, time per epoch in seconds, and total energy in Wh. The largest total energy is the ImageNet FedAdam TX2 value of 5,049 Wh, and the smallest is the FEMNIST FedADAM NX value of 0.2 Wh. Centralized training uses 971 Wh on ImageNet and 0.6 Wh on FEMNIST, while FedAVG on ImageNet needs 2,901 Wh on TX2.",
+   "notes": "Column group \"Costs to Reach Threshold Accuracy\" spans Num. Rounds, Time(s), Energy per device (Wh) and Total Energy (Wh). Bold marks the lowest total energy per dataset. Merged cells (dataset, strategy, local epochs, rounds) are shown only on the first row of each group; the second row of each FL group is the NX device.",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "Costs to Reach Threshold Accuracy",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Dataset",
+       "Training Strategy",
+       "HW",
+       "Power Usage (W)",
+       "Local Epochs",
+       "Time per Epoch(s)",
+       "Num. Rounds",
+       "Time(s)",
+       "Energy per device (Wh)",
+       "Total Energy (Wh)"
+      ]
+     ],
+     "rows": [
+      [
+       "CIFAR10",
+       "Centralized",
+       "V100",
+       "160+42",
+       "1",
+       "24",
+       "2",
+       "48",
+       "2.7",
+       "2.7"
+      ],
+      [
+       "CIFAR10",
+       "FedAVG",
+       "TX2",
+       "4.7",
+       "5",
+       "0.8",
+       "580",
+       "2320",
+       "3.03",
+       "30.3"
+      ],
+      [
+       "",
+       "",
+       "NX",
+       "6.3",
+       "",
+       "0.6",
+       "",
+       "1740",
+       "3.05",
+       "30.5"
+      ],
+      [
+       "",
+       "FedAdam",
+       "TX2",
+       "4.7",
+       "1",
+       "0.8",
+       "1800",
+       "1440",
+       "1.88",
+       "18.8"
+      ],
+      [
+       "",
+       "",
+       "NX",
+       "6.3",
+       "",
+       "0.6",
+       "",
+       "1080",
+       "1.89",
+       "18.9"
+      ],
+      [
+       "ImageNet",
+       "Centralized",
+       "V100",
+       "220+84",
+       "1",
+       "1,440",
+       "8",
+       "11,520",
+       "973",
+       "971"
+      ],
+      [
+       "ImageNet",
+       "FedAVG",
+       "TX2",
+       "6.5",
+       "1",
+       "474",
+       "339",
+       "160,686",
+       "290",
+       "2,901"
+      ],
+      [
+       "",
+       "",
+       "NX",
+       "9.7",
+       "",
+       "273",
+       "",
+       "92,547",
+       "249",
+       "2,494"
+      ],
+      [
+       "ImageNet",
+       "FedAdam",
+       "TX2",
+       "6.5",
+       "1",
+       "474",
+       "590",
+       "279,660",
+       "504",
+       "5,049"
+      ],
+      [
+       "",
+       "",
+       "NX",
+       "9.7",
+       "",
+       "273",
+       "",
+       "161,070",
+       "434",
+       "4,340"
+      ],
+      [
+       "FEMNIST",
+       "Centralized",
+       "V100",
+       "96+20",
+       "1",
+       "19",
+       "1",
+       "19",
+       "0.6",
+       "0.6"
+      ],
+      [
+       "FEMNIST",
+       "FedAVG",
+       "TX2",
+       "2.4",
+       "1",
+       "0.24",
+       "205",
+       "29",
+       "0.03",
+       "1.1"
+      ],
+      [
+       "",
+       "",
+       "NX",
+       "2.7",
+       "",
+       "0.15",
+       "",
+       "18",
+       "0.02",
+       "0.8"
+      ],
+      [
+       "FEMNIST",
+       "FedADAM",
+       "TX2",
+       "2.4",
+       "1",
+       "0.24",
+       "60",
+       "14",
+       "0.01",
+       "0.3"
+      ],
+      [
+       "",
+       "",
+       "NX",
+       "2.7",
+       "",
+       "0.15",
+       "",
+       "9",
+       "0.007",
+       "0.2"
+      ],
+      [
+       "Speech Commands",
+       "Centralized",
+       "V100",
+       "68+56",
+       "1",
+       "52",
+       "6",
+       "312",
+       "10.7",
+       "10.7"
+      ],
+      [
+       "Speech Commands",
+       "FedAVG",
+       "TX2",
+       "5.7",
+       "5",
+       "1.6",
+       "140",
+       "1,120",
+       "1.8",
+       "17.7"
+      ],
+      [
+       "",
+       "",
+       "NX",
+       "7.9",
+       "",
+       "0.9",
+       "",
+       "630",
+       "1.4",
+       "13.8"
+      ],
+      [
+       "Speech Commands",
+       "FedAdam",
+       "TX2",
+       "5.7",
+       "1",
+       "1.6",
+       "193",
+       "309",
+       "0.5",
+       "4.9"
+      ],
+      [
+       "",
+       "",
+       "NX",
+       "7.9",
+       "",
+       "0.9",
+       "",
+       "174",
+       "0.4",
+       "3.8"
+      ],
+      [
+       "CV Italian",
+       "Centralized",
+       "V100",
+       "170 + 48",
+       "1",
+       "509",
+       "10",
+       "5090",
+       "308.2",
+       "308"
+      ],
+      [
+       "CV Italian",
+       "FedAVG",
+       "TX2",
+       "6.7",
+       "5",
+       "76",
+       "50",
+       "19,000",
+       "35.4",
+       "354"
+      ],
+      [
+       "",
+       "",
+       "NX",
+       "9.8",
+       "",
+       "48",
+       "",
+       "12,000",
+       "32.7",
+       "327"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Table 1",
+   "summary": "Table 1 compares the energy (Wh), power (W), per-epoch time (s) and time to threshold accuracy (s) of centralized V100 GPU training with FedAVG and FedAdam federated learning on TX2 and NX edge devices, across CIFAR10, ImageNet, FEMNIST, Speech Commands and CV Italian. Centralized training is lowest in total energy for CIFAR10, ImageNet, FEMNIST and CV Italian, while FedAdam on NX for Speech Commands (3.8 Wh) is lowest overall versus centralized 10.7 Wh. The largest FL totals occur on ImageNet, where FedAdam on TX2 reaches 5,049 Wh compared with 971 Wh for centralized training."
+  }
+ ]
+}

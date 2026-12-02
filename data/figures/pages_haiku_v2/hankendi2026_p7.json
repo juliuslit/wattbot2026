@@ -1,0 +1,102 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "hankendi2026",
+ "page": 7,
+ "seconds": 10.2,
+ "usage": {
+  "input": 7831,
+  "output": 2028,
+  "cost": 0.0017970999999999998,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "3.3 Runtime Control Policy",
+ "inventory": [
+  {
+   "label": "Algorithm 1",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Algorithm 1 PALS Runtime Control",
+   "bbox": [
+    0.516,
+    0.095,
+    0.906,
+    0.385
+   ],
+   "description": "Algorithm 1 is the PALS Runtime Control pseudocode, a numbered 18-line loop that runs at every control interval to choose a configuration c from the feasible set C_t. It takes inputs C, T_target and epsilon, measures throughput T_meas, and computes the error e = T_target minus T_meas. It picks c* as the argmax of T(c)/P(c) over configurations with predicted throughput T(c) at or above T_target, and falls back to the argmax of T(c) when no configuration qualifies. The rule is to apply c* only when the absolute error exceeds epsilon for sustained intervals, so the throughput target and power efficiency are balanced in the runtime control policy.",
+   "notes": "Numbered line markers 1 to 18 run down the left margin. No legend, footnotes or units are printed.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Input: C, T_target, epsilon",
+     "status": ""
+    },
+    {
+     "name": "while every control interval do",
+     "status": ""
+    },
+    {
+     "name": "Measure throughput T_meas",
+     "status": ""
+    },
+    {
+     "name": "e \u2190 T_target \u2212 T_meas",
+     "status": ""
+    },
+    {
+     "name": "C_t \u2190 feasible configurations",
+     "status": ""
+    },
+    {
+     "name": "for all c \u2208 C_t do",
+     "status": ""
+    },
+    {
+     "name": "(T(c), P(c)) \u2190 Model(c)",
+     "status": ""
+    },
+    {
+     "name": "C_ok \u2190 {c | T(c) \u2265 T_target}",
+     "status": ""
+    },
+    {
+     "name": "if C_ok \u2260 \u2205 then",
+     "status": ""
+    },
+    {
+     "name": "c* \u2190 argmax over C_ok of T(c)/P(c)",
+     "status": ""
+    },
+    {
+     "name": "else",
+     "status": ""
+    },
+    {
+     "name": "c* \u2190 argmax over C_t of T(c)",
+     "status": ""
+    },
+    {
+     "name": "if |e| > epsilon for sustained intervals then",
+     "status": ""
+    },
+    {
+     "name": "Apply c*",
+     "status": ""
+    },
+    {
+     "name": "end while",
+     "status": ""
+    }
+   ]
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Algorithm 1",
+   "summary": "Algorithm 1 gives the PALS runtime decision loop as numbered pseudocode with 18 lines. At each control interval it predicts throughput T(c) and power P(c) for feasible configurations, keeps those meeting the throughput target, and chooses the one with the highest T(c)/P(c) ratio, which is measured in tokens per joule. If no configuration meets the target, it falls back to the highest predicted throughput in tokens per second."
+  }
+ ]
+}

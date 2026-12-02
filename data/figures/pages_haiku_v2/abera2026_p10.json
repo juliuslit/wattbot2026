@@ -1,0 +1,165 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "abera2026",
+ "page": 10,
+ "seconds": 13.9,
+ "usage": {
+  "input": 7829,
+  "output": 2424,
+  "cost": 0.0019949,
+  "stop": "end_turn"
+ },
+ "section_heading": "VI. Conclusion",
+ "inventory": [
+  {
+   "label": "TABLE V",
+   "panel": "",
+   "kind": "table",
+   "caption": "TABLE V: TP configuration across five-minute windows under hierarchical control (LLaMA-2-7B).",
+   "bbox": [
+    0.505,
+    0.066,
+    0.914,
+    0.147
+   ],
+   "description": "This table lists the tensor-parallelism (TP) mode, TP2, TP4 or TP8, chosen in each of twelve five-minute windows (W1 to W12) under hierarchical control for LLaMA-2-7B. Each cell is a count of how many times that TP mode was selected in that window. TP8 is active in W1 to W3 only, TP4 peaks at 2 in W6 to W8, and TP2 appears only in W11 and W12 with a count of 2. The pattern shows the optimizer stepping down from TP8 to TP4 and then TP2 as workload intensity falls.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "TP Mode",
+       "W1",
+       "W2",
+       "W3",
+       "W4",
+       "W5",
+       "W6",
+       "W7",
+       "W8",
+       "W9",
+       "W10",
+       "W11",
+       "W12"
+      ]
+     ],
+     "rows": [
+      [
+       "TP2",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "2",
+       "2"
+      ],
+      [
+       "TP4",
+       "0",
+       "0",
+       "0",
+       "1",
+       "1",
+       "2",
+       "2",
+       "2",
+       "1",
+       "1",
+       "0",
+       "0"
+      ],
+      [
+       "TP8",
+       "1",
+       "1",
+       "1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "TABLE VI",
+   "panel": "",
+   "kind": "table",
+   "caption": "TABLE VI: Performance Comparison Between Baseline and Controlled Systems.",
+   "bbox": [
+    0.505,
+    0.158,
+    0.924,
+    0.276
+   ],
+   "description": "This table compares the baseline system with the controlled system on four metrics: computing energy in Wh/GPU, cooling energy in Wh/GPU, temperature in \u00b0C, and latency in seconds. Cooling energy falls from 291 to 202.2 Wh/GPU, a 31.2% improvement, which is the largest gain. Computing energy falls from 54.8 to 41.6 Wh/GPU (24.2%), temperature drops from 50.1 to 41.6 \u00b0C (17.0%), and latency stays essentially unchanged at 2.31 s versus 2.28 s (approximately 0).",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Metric",
+       "Baseline",
+       "Controlled",
+       "Improvement"
+      ]
+     ],
+     "rows": [
+      [
+       "Computing energy (Wh/GPU)",
+       "54.8",
+       "41.6",
+       "24.2%"
+      ],
+      [
+       "Cooling energy (Wh/GPU)",
+       "291",
+       "202.2",
+       "31.2%"
+      ],
+      [
+       "Temperature (\u00b0C)",
+       "50.1",
+       "41.6",
+       "17.0%"
+      ],
+      [
+       "Latency (s)",
+       "2.31",
+       "2.28",
+       "\u2248 0"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "TABLE V",
+   "summary": "Table V gives the number of five-minute windows, out of twelve (W1 to W12), in which each tensor-parallelism mode (TP2, TP4, TP8) was selected for LLaMA-2-7B under hierarchical control. The values are unitless counts. TP8 dominates the early windows, TP4 peaks at 2 in the middle windows, and TP2 appears only in the last two windows."
+  },
+  {
+   "label": "TABLE VI",
+   "summary": "Table VI compares baseline and controlled systems on computing energy (Wh/GPU), cooling energy (Wh/GPU), temperature (\u00b0C) and latency (s). The controlled system lowers computing energy from 54.8 to 41.6 Wh/GPU (24.2%) and cooling energy from 291 to 202.2 Wh/GPU (31.2%). Temperature falls from 50.1 to 41.6 \u00b0C (17.0%), while latency stays about the same, 2.31 s versus 2.28 s."
+  }
+ ]
+}

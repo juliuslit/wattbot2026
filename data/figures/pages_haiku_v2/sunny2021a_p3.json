@@ -1,0 +1,490 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "sunny2021a",
+ "page": 3,
+ "seconds": 22.3,
+ "usage": {
+  "input": 7831,
+  "output": 5870,
+  "cost": 0.0037181,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "C. Architecture design",
+ "inventory": [
+  {
+   "label": "Fig. 3",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Fig. 3: An overview of CrossLight, showing dedicated vector dot product (VDP) units for CONV and FC layer acceleration, and the internal architecture.",
+   "bbox": [
+    0.084,
+    0.059,
+    0.442,
+    0.373
+   ],
+   "description": "This block diagram shows the CrossLight photonic neural network accelerator, with an Electronic Control Unit (preprocessing, mapping and post-processing units), DAC arrays for activations (A) and weights (W), an ADC array, and VCSEL-driven photonic summation. It details the convolution (CONV) layer accelerator built from N\u00d7N VDP units and the fully connected (FC) layer accelerator built from KxK VDP units, each made of activation and weight banks of microring resonators (MRs). The diagram has no numeric values; its key content is the architecture topology, with the CONV accelerator in the upper block and the FC accelerator in the lower block.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Electronic Control Unit",
+     "status": ""
+    },
+    {
+     "name": "Preprocessing unit (Decomposing matrices)",
+     "status": ""
+    },
+    {
+     "name": "Mapping unit (Generating tuning values and mapping vectors)",
+     "status": ""
+    },
+    {
+     "name": "Post-processing unit (Buffering and non-linear activations)",
+     "status": ""
+    },
+    {
+     "name": "DNN/CNN parameters from global memory",
+     "status": ""
+    },
+    {
+     "name": "DAC Array (A)",
+     "status": ""
+    },
+    {
+     "name": "DAC Array (W)",
+     "status": ""
+    },
+    {
+     "name": "ADC Array",
+     "status": ""
+    },
+    {
+     "name": "A1",
+     "status": ""
+    },
+    {
+     "name": "A2",
+     "status": ""
+    },
+    {
+     "name": "An",
+     "status": ""
+    },
+    {
+     "name": "W1",
+     "status": ""
+    },
+    {
+     "name": "W2",
+     "status": ""
+    },
+    {
+     "name": "Wn",
+     "status": ""
+    },
+    {
+     "name": "PS",
+     "status": ""
+    },
+    {
+     "name": "A1c",
+     "status": ""
+    },
+    {
+     "name": "W1c",
+     "status": ""
+    },
+    {
+     "name": "PS1c",
+     "status": ""
+    },
+    {
+     "name": "PSnc",
+     "status": ""
+    },
+    {
+     "name": "Activation Bank",
+     "status": ""
+    },
+    {
+     "name": "Weight Bank",
+     "status": ""
+    },
+    {
+     "name": "N\u00d7N VDP unit #1",
+     "status": ""
+    },
+    {
+     "name": "N\u00d7N VDP unit #n",
+     "status": ""
+    },
+    {
+     "name": "Convolution (CONV) layer accelerator",
+     "status": ""
+    },
+    {
+     "name": "A1FC",
+     "status": ""
+    },
+    {
+     "name": "W1FC",
+     "status": ""
+    },
+    {
+     "name": "AnFC",
+     "status": ""
+    },
+    {
+     "name": "WnFC",
+     "status": ""
+    },
+    {
+     "name": "PS1FC",
+     "status": ""
+    },
+    {
+     "name": "PSnFC",
+     "status": ""
+    },
+    {
+     "name": "KxK VDP unit #1",
+     "status": ""
+    },
+    {
+     "name": "KxK VDP unit #m",
+     "status": ""
+    },
+    {
+     "name": "Fully Connected (FC) layer accelerator",
+     "status": ""
+    },
+    {
+     "name": "VCSEL",
+     "status": ""
+    },
+    {
+     "name": "Photonic summation",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 4",
+   "panel": "",
+   "kind": "chart_panel",
+   "caption": "Fig. 4: Phase crosstalk ratio and tuning power consumption in a block of 10 fabricated MRs with variable distance between adjacent pair of MRs.",
+   "bbox": [
+    0.512,
+    0.402,
+    0.935,
+    0.58
+   ],
+   "description": "This dual-axis line chart plots the phase crosstalk ratio (unitless, left axis, 0 to 1.2) and the tuning power consumption in mW (right axis, 5 to 20) against the distance between a pair of MRs in micrometres, from 3 to 25 \u00b5m, for a block of 10 fabricated MRs. It compares phase crosstalk ratio, power without TED (dotted line, flat near 19.3 mW) and power with TED (solid line, Thermal Eigen Decomposition). Phase crosstalk falls from about 0.81 at 3 \u00b5m to about 0.02 at 25 \u00b5m, while tuning power with TED is lowest near 5 \u00b5m at about 5.8 mW and rises to about 18.8 mW at 25 \u00b5m, close to the flat no-TED level.",
+   "notes": "Two y-axes: left axis Phase crosstalk ratio (0 to 1.2); right axis Tuning power consumption (mW) with ticks at 5, 10, 15, 20. Values are estimated from the curves against the gridlines.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Distance between a pair of MRs",
+      "unit": "\u03bcm",
+      "range": "3 to 25"
+     },
+     "y_axis": {
+      "name": "Phase crosstalk ratio",
+      "unit": "ratio",
+      "range": "0 to 1.2"
+     },
+     "categories": [
+      "3",
+      "5",
+      "7",
+      "9",
+      "11",
+      "13",
+      "15",
+      "17",
+      "19",
+      "21",
+      "23",
+      "25"
+     ],
+     "series": [
+      "Phase crosstalk ratio",
+      "Power without TED",
+      "Power with TED"
+     ],
+     "grid": [
+      {
+       "series": "Phase crosstalk ratio",
+       "category": "3",
+       "value": "0.81",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "Phase crosstalk ratio",
+       "category": "5",
+       "value": "0.55",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "Phase crosstalk ratio",
+       "category": "7",
+       "value": "0.37",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "Phase crosstalk ratio",
+       "category": "9",
+       "value": "0.25",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "Phase crosstalk ratio",
+       "category": "11",
+       "value": "0.18",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "Phase crosstalk ratio",
+       "category": "13",
+       "value": "0.12",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "Phase crosstalk ratio",
+       "category": "15",
+       "value": "0.09",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "Phase crosstalk ratio",
+       "category": "17",
+       "value": "0.07",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "Phase crosstalk ratio",
+       "category": "19",
+       "value": "0.05",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "Phase crosstalk ratio",
+       "category": "21",
+       "value": "0.04",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "Phase crosstalk ratio",
+       "category": "23",
+       "value": "0.03",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "Phase crosstalk ratio",
+       "category": "25",
+       "value": "0.02",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "Power without TED",
+       "category": "3",
+       "value": "19.3",
+       "unit": "mW",
+       "source": "estimated"
+      },
+      {
+       "series": "Power without TED",
+       "category": "5",
+       "value": "19.3",
+       "unit": "mW",
+       "source": "estimated"
+      },
+      {
+       "series": "Power without TED",
+       "category": "7",
+       "value": "19.3",
+       "unit": "mW",
+       "source": "estimated"
+      },
+      {
+       "series": "Power without TED",
+       "category": "9",
+       "value": "19.3",
+       "unit": "mW",
+       "source": "estimated"
+      },
+      {
+       "series": "Power without TED",
+       "category": "11",
+       "value": "19.3",
+       "unit": "mW",
+       "source": "estimated"
+      },
+      {
+       "series": "Power without TED",
+       "category": "13",
+       "value": "19.3",
+       "unit": "mW",
+       "source": "estimated"
+      },
+      {
+       "series": "Power without TED",
+       "category": "15",
+       "value": "19.3",
+       "unit": "mW",
+       "source": "estimated"
+      },
+      {
+       "series": "Power without TED",
+       "category": "17",
+       "value": "19.3",
+       "unit": "mW",
+       "source": "estimated"
+      },
+      {
+       "series": "Power without TED",
+       "category": "19",
+       "value": "19.3",
+       "unit": "mW",
+       "source": "estimated"
+      },
+      {
+       "series": "Power without TED",
+       "category": "21",
+       "value": "19.3",
+       "unit": "mW",
+       "source": "estimated"
+      },
+      {
+       "series": "Power without TED",
+       "category": "23",
+       "value": "19.3",
+       "unit": "mW",
+       "source": "estimated"
+      },
+      {
+       "series": "Power without TED",
+       "category": "25",
+       "value": "19.3",
+       "unit": "mW",
+       "source": "estimated"
+      },
+      {
+       "series": "Power with TED",
+       "category": "3",
+       "value": "8.7",
+       "unit": "mW",
+       "source": "estimated"
+      },
+      {
+       "series": "Power with TED",
+       "category": "5",
+       "value": "5.8",
+       "unit": "mW",
+       "source": "estimated"
+      },
+      {
+       "series": "Power with TED",
+       "category": "7",
+       "value": "7.5",
+       "unit": "mW",
+       "source": "estimated"
+      },
+      {
+       "series": "Power with TED",
+       "category": "9",
+       "value": "9.3",
+       "unit": "mW",
+       "source": "estimated"
+      },
+      {
+       "series": "Power with TED",
+       "category": "11",
+       "value": "10.4",
+       "unit": "mW",
+       "source": "estimated"
+      },
+      {
+       "series": "Power with TED",
+       "category": "13",
+       "value": "13.5",
+       "unit": "mW",
+       "source": "estimated"
+      },
+      {
+       "series": "Power with TED",
+       "category": "15",
+       "value": "15.1",
+       "unit": "mW",
+       "source": "estimated"
+      },
+      {
+       "series": "Power with TED",
+       "category": "17",
+       "value": "16.5",
+       "unit": "mW",
+       "source": "estimated"
+      },
+      {
+       "series": "Power with TED",
+       "category": "19",
+       "value": "17.4",
+       "unit": "mW",
+       "source": "estimated"
+      },
+      {
+       "series": "Power with TED",
+       "category": "21",
+       "value": "18.2",
+       "unit": "mW",
+       "source": "estimated"
+      },
+      {
+       "series": "Power with TED",
+       "category": "23",
+       "value": "18.6",
+       "unit": "mW",
+       "source": "estimated"
+      },
+      {
+       "series": "Power with TED",
+       "category": "25",
+       "value": "18.8",
+       "unit": "mW",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Fig. 3",
+   "summary": "This block diagram of the CrossLight accelerator has no numeric values, showing the electronic control unit, DAC and ADC arrays, and photonic summation. It contrasts the CONV layer accelerator built from N\u00d7N VDP units with the fully connected layer accelerator built from KxK VDP units. Both accelerators use activation and weight banks of microring resonators."
+  },
+  {
+   "label": "Fig. 4",
+   "summary": "Phase crosstalk ratio (unitless, left axis) and tuning power in mW (right axis) are plotted against MR pair distance from 3 to 25 \u00b5m. Phase crosstalk falls from about 0.81 at 3 \u00b5m to about 0.02 at 25 \u00b5m, while tuning power without TED stays flat near 19.3 mW. With TED, tuning power dips to about 5.8 mW at 5 \u00b5m and rises to about 18.8 mW at 25 \u00b5m, approaching the no-TED level."
+  }
+ ]
+}

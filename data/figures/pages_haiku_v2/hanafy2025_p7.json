@@ -1,0 +1,118 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "hanafy2025",
+ "page": 7,
+ "seconds": 13.5,
+ "usage": {
+  "input": 7831,
+  "output": 2932,
+  "cost": 0.0022491,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "4.3 Run-time Provisioning and Scheduling",
+ "inventory": [
+  {
+   "label": "Table 2",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 2. State representations and output decisions collected by CarbonFlex from the offline Oracle.",
+   "bbox": [
+    0.087,
+    0.09,
+    0.476,
+    0.276
+   ],
+   "description": "Table 2 lists the state representation and output decision variables that CarbonFlex collects from the offline Oracle. The state rows give carbon intensity CI_t in g\u00b7CO2eq/kWh, the carbon intensity gradient CI_t^G, the day-ahead rank CI_t^R, queue length as the number of paused plus running jobs per queue, and average elasticity across all jobs in the system. The decision rows give the cluster capacity m_t at time t and the minimum used marginal throughput \u03c1.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "State",
+       "Explanation"
+      ]
+     ],
+     "rows": [
+      [
+       "CI_t",
+       "Carbon Intensity in g\u00b7CO2eq/kWh."
+      ],
+      [
+       "CI_t^G",
+       "Gradient of the CI curve at t."
+      ],
+      [
+       "CI_t^R",
+       "Rank of slot t compared to day-ahead CI."
+      ],
+      [
+       "Queue Length",
+       "Number of jobs (paused + running) per queue."
+      ],
+      [
+       "Elasticity",
+       "Average elasticity across all jobs in the system."
+      ],
+      [
+       "Decision",
+       "Explanation"
+      ],
+      [
+       "m_t",
+       "The cluster capacity at time t."
+      ],
+      [
+       "\u03c1",
+       "The minimum used marginal throughput."
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Algorithm 2",
+   "panel": "",
+   "kind": "image",
+   "caption": "Algorithm 2: CarbonFlex Provisioning \u03c6(.)",
+   "bbox": [
+    0.515,
+    0.092,
+    0.906,
+    0.233
+   ],
+   "description": "Algorithm 2 is the pseudocode for the CarbonFlex provisioning function \u03c6, which sets the cluster capacity m_t for the next time slot. It takes the current STATE, the top-k knowledge base K, delay violations v, expected distance \u03b4 and violation tolerance \u03b5, then matches the state against the knowledge base. If the distance exceeds \u03b4 and violations exceed \u03b5 it returns the maximum capacity M, otherwise it returns the maximum or the mean of the matched provisioned capacities m_t.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Algorithm 3",
+   "panel": "",
+   "kind": "image",
+   "caption": "Algorithm 3: CarbonFlex Scheduling \u03c8(.)",
+   "bbox": [
+    0.515,
+    0.256,
+    0.906,
+    0.45
+   ],
+   "description": "Algorithm 3 is the pseudocode for the CarbonFlex scheduling function \u03c8, which allocates the available resources m_t among current jobs N_t at time t. It initializes an allocation S and a sorted list L of candidate jobs with marginal throughput p_j(k) above the threshold \u03c1, then repeatedly increases the allocation of the job with the highest p_j(k) while capacity remains. The function returns the resource allocation S_t.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Table 2",
+   "summary": "Table 2 has two parts: the state representation with five state attributes (carbon intensity CI_t in g\u00b7CO2eq/kWh, CI gradient, day-ahead rank CI_t^R, queue length in jobs, and average elasticity) and the decision outputs (cluster capacity m_t and minimum used marginal throughput \u03c1). Its state rows use units of g\u00b7CO2eq/kWh for carbon intensity and counts of jobs for queue length, while the other attributes are ranks, gradients and elasticities. The two parts are separated by a rule and each has its own Explanation column."
+  }
+ ]
+}

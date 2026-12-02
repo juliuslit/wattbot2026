@@ -1,0 +1,126 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "crop",
+ "dpi": 300,
+ "doc": "anthony2020",
+ "page": 8,
+ "idx": 0,
+ "item": "Figure 6",
+ "panel": "",
+ "kind": "diagram",
+ "bbox_page": [
+  0.088,
+  0.085,
+  0.88,
+  0.537
+ ],
+ "crop_rect": [
+  43.9,
+  56.1,
+  548.6,
+  435.3
+ ],
+ "crop_png": "data/figures/crops/haiku_v2/anthony2020_p8_i0_figure6.png",
+ "seconds": 4.5,
+ "usage": {
+  "input": 7053,
+  "output": 970,
+  "cost": 0.0011903000000000003,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "read": {
+  "label": "Figure 6",
+  "panel": "",
+  "kind": "diagram",
+  "caption": "Figure 6. A visualization of the carbontracker control flow. The main thread instantiates the CarbonTracker class which then spawns the carbontracker and carbonintensity daemon threads. The carbontracker thread continuously collects power measurements for available devices. The carbonintensity thread fetches the current carbon intensity every 900 s. When the specified epochs before predicting have passed, the total predicted consumption is reported to stdout and optional log files. Similarly, when the specified amount of epochs have been monitored, the actual measured consumption is reported, after which the carbontracker and carbonintensity threads join the main thread. Finally, the carbontracker object runs the cleanup routine delete() which releases all used resources.",
+  "bbox": [
+   0.02,
+   0.0,
+   0.98,
+   0.97
+  ],
+  "description": "This sequence diagram shows the control flow of the carbontracker software as a timeline of three threads: the main thread, the carbontracker thread and the carbonintensity thread. The main thread calls tracker.__init__(), spawns both daemon threads, runs a training loop that signals start and stop measuring at each epoch_start() and epoch_end(), then sends signal stop and calls delete(). The carbonintensity thread repeatedly calls fetch_carbon_intensity() with a printed interval of 900 s, while the carbontracker thread loops over collect_measurements() and sleep(update_interval). The diagram is a qualitative control-flow chart with no numeric data values, and its only printed quantity is the 900 s carbon intensity fetch interval.",
+  "notes": "Printed interval marker: { 900 s } between the two fetch_carbon_intensity() calls in the carbonintensity loop. Boxes labelled 'training loop' (main thread, epoch_start to epoch_end) and 'loop' (carbontracker thread and carbonintensity thread) mark repeated sections.",
+  "charts": [],
+  "tables": [],
+  "labels": [
+   {
+    "name": ": main thread",
+    "status": ""
+   },
+   {
+    "name": ": carbontracker thread",
+    "status": ""
+   },
+   {
+    "name": ": carbonintensity thread",
+    "status": ""
+   },
+   {
+    "name": "tracker.__init__()",
+    "status": ""
+   },
+   {
+    "name": "spawn",
+    "status": ""
+   },
+   {
+    "name": "training loop",
+    "status": ""
+   },
+   {
+    "name": "epoch_start()",
+    "status": ""
+   },
+   {
+    "name": "signal start measuring",
+    "status": ""
+   },
+   {
+    "name": "loop",
+    "status": ""
+   },
+   {
+    "name": "collect_measurements()",
+    "status": ""
+   },
+   {
+    "name": "sleep(update_interval)",
+    "status": ""
+   },
+   {
+    "name": "fetch_carbon_intensity()",
+    "status": ""
+   },
+   {
+    "name": "{ 900 s }",
+    "status": ""
+   },
+   {
+    "name": "fetch_carbon_intensity()",
+    "status": ""
+   },
+   {
+    "name": "epoch_end()",
+    "status": ""
+   },
+   {
+    "name": "signal stop measuring",
+    "status": ""
+   },
+   {
+    "name": "signal stop",
+    "status": ""
+   },
+   {
+    "name": "set stop flag",
+    "status": ""
+   },
+   {
+    "name": "delete()",
+    "status": ""
+   }
+  ]
+ }
+}

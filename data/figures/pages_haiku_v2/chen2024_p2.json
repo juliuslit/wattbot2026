@@ -1,0 +1,186 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "chen2024",
+ "page": 2,
+ "seconds": 7.2,
+ "usage": {
+  "input": 7829,
+  "output": 1647,
+  "cost": 0.0016064,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "1.2 Our Contributions",
+ "inventory": [
+  {
+   "label": "Table 1",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 1: H100, H20, and TPU v6e specifications.",
+   "bbox": [
+    0.085,
+    0.09,
+    0.495,
+    0.245
+   ],
+   "description": "Table 1 lists hardware specifications of the H100, H20 and TPU v6e accelerators, including BF16 TFLOPs, memory capacity in GB, memory bandwidth in TB/s, power rating in W, inter-chip bandwidth in GB/s, network bandwidth in Gbps, and price per chip in dollars per hour. The H100 offers 989 BF16 TFLOPs, 80 GB memory and a 3.35 TB/s bandwidth at 700 W, priced at $11.06/hr. The H20 has the lowest compute at 148 TFLOPs but the most memory at 96 GB with 4.0 TB/s bandwidth, and its price of $4.63/hr is estimated from relative system cost. The TPU v6e costs $2.70/hr, the cheapest per chip, with 918 TFLOPs, 32 GB and 1.64 TB/s.",
+   "notes": "*: As H20 is not readily available on cloud service providers, the listed price is estimated using the relative complete system cost against H100.",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "",
+       "H100",
+       "H20",
+       "TPU v6e [7]"
+      ]
+     ],
+     "rows": [
+      [
+       "BF16 TFLOPs",
+       "989",
+       "148",
+       "918"
+      ],
+      [
+       "Memory capacity",
+       "80 GB",
+       "96 GB",
+       "32 GB"
+      ],
+      [
+       "Memory bandwidth",
+       "3.35 TB/s",
+       "4.0 TB/s",
+       "1.64 TB/s"
+      ],
+      [
+       "Power rating",
+       "700 W",
+       "400 W",
+       "unlisted"
+      ],
+      [
+       "Inter-chip bandwidth",
+       "450 GB/s",
+       "450 GB/s",
+       "448 GB/s"
+      ],
+      [
+       "Network bandwidth",
+       "400 Gbps",
+       "400 Gbps",
+       "200 Gbps"
+      ],
+      [
+       "Price per chip [2]",
+       "$11.06/hr",
+       "$4.63/hr *",
+       "$2.70/hr"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Figure 1",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Figure 1: The disaggregated architecture of LLM serving.",
+   "bbox": [
+    0.518,
+    0.09,
+    0.912,
+    0.35
+   ],
+   "description": "Figure 1 is a architecture diagram of LLM serving showing prefill/decode disaggregation and the proposed model/attention disaggregation. Prefill workers and model workers are compute-optimized GPUs, while attention workers are memory-optimized GPUs that store the KV cache. A global scheduler connects to a local scheduler containing a request manager, continuous batching and a PagedCache manager. No numeric values are plotted; the arrows show KV cache transfer and QKV and attention output exchange.",
+   "notes": "Arrow 1 labelled KV Cache; arrow 2 labelled QKV in one direction and Attn Out in the other direction. Red dashed box marks the Model/Attention Disaggregation region.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Prefill/Decode Disaggreagtion",
+     "status": ""
+    },
+    {
+     "name": "Model/Attention Disaggregation",
+     "status": ""
+    },
+    {
+     "name": "\u2460 KV Cache",
+     "status": ""
+    },
+    {
+     "name": "\u2461 QKV",
+     "status": ""
+    },
+    {
+     "name": "Attn Out",
+     "status": ""
+    },
+    {
+     "name": "Model Weights",
+     "status": ""
+    },
+    {
+     "name": "KV Cache",
+     "status": ""
+    },
+    {
+     "name": "Compute-Optimized GPU",
+     "status": ""
+    },
+    {
+     "name": "Memory-Optimized GPU",
+     "status": ""
+    },
+    {
+     "name": "Prefill Workers",
+     "status": ""
+    },
+    {
+     "name": "Model Workers",
+     "status": ""
+    },
+    {
+     "name": "Attention Workers",
+     "status": ""
+    },
+    {
+     "name": "Global Scheduler",
+     "status": ""
+    },
+    {
+     "name": "Local Scheduler",
+     "status": ""
+    },
+    {
+     "name": "Request Manager",
+     "status": ""
+    },
+    {
+     "name": "Continuous Batching",
+     "status": ""
+    },
+    {
+     "name": "PagedCache Manager",
+     "status": ""
+    }
+   ]
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Table 1",
+   "summary": "Table 1 compares H100, H20 and TPU v6e accelerators across compute, memory, bandwidth, power, network and price. The H100 has 989 BF16 TFLOPs versus 148 for the H20 and 918 for the TPU v6e, while the H20 has the largest memory at 96 GB. Prices per chip are $11.06/hr for H100, $4.63/hr for H20 (estimated), and $2.70/hr for TPU v6e."
+  },
+  {
+   "label": "Figure 1",
+   "summary": "Figure 1 is a schematic of LLM serving with prefill/decode disaggregation and model/attention disaggregation, with no plotted numeric values. It shows compute-optimized GPUs for prefill and model workers and memory-optimized GPUs for attention workers holding the KV cache. Arrows indicate KV cache transfer and QKV and attention output exchange between model and attention workers."
+  }
+ ]
+}

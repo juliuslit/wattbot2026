@@ -1,0 +1,454 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "griggs2024",
+ "page": 4,
+ "seconds": 24.2,
+ "usage": {
+  "input": 7830,
+  "output": 6246,
+  "cost": 0.003906,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "4 GPU Cost Efficiency Analysis",
+ "inventory": [
+  {
+   "label": "Figure 3",
+   "panel": "(a) Equivalent input and output lengths",
+   "kind": "chart_panel",
+   "caption": "(a) Equivalent input and output lengths",
+   "bbox": [
+    0.2,
+    0.09,
+    0.5,
+    0.265
+   ],
+   "description": "This bar chart shows the A100 tokens-per-dollar (T/$) relative to the A10G, as a ratio (A100 T/$ w.r.t. A10G), for Llama2-7b across request sizes with equal input and output lengths from [25, 25] to [2k, 2k]. The A10G baseline is a dashed red line at 1.0, and A100 is the blue bar series, with the conditions printed in the subtitle as size varies, rate at saturation, and no SLO. The smallest value is about 0.38 for [25, 25], the largest is about 1.38 for [2k, 2k], and the bars cross the A10G line between [250, 250] and [500, 500].",
+   "notes": "Subtitle printed above the plot: {size: varies, rate: saturation, SLO: none}. The dashed red line marks A10G at 1.0; bars below 1.0 mean A10G is more cost efficient and bars above 1.0 mean A100 is more cost efficient. Values are estimated from bar tops against the 0.0 to 1.6 axis ticks.",
+   "charts": [
+    {
+     "chart_type": "bar chart with reference line",
+     "x_axis": {
+      "name": "Request Size [in tokens, out tokens]",
+      "unit": "tokens",
+      "range": "[25, 25] to [2k, 2k]"
+     },
+     "y_axis": {
+      "name": "A100 T/$ w.r.t. A10G",
+      "unit": "ratio",
+      "range": "0 to 1.6"
+     },
+     "categories": [
+      "[25, 25]",
+      "[100, 100]",
+      "[250, 250]",
+      "[500, 500]",
+      "[1k, 1k]",
+      "[2k, 2k]"
+     ],
+     "series": [
+      "A100",
+      "A10G"
+     ],
+     "grid": [
+      {
+       "series": "A100",
+       "category": "[25, 25]",
+       "value": "0.38",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "A100",
+       "category": "[100, 100]",
+       "value": "0.75",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "A100",
+       "category": "[250, 250]",
+       "value": "0.99",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "A100",
+       "category": "[500, 500]",
+       "value": "1.06",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "A100",
+       "category": "[1k, 1k]",
+       "value": "1.18",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "A100",
+       "category": "[2k, 2k]",
+       "value": "1.38",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "A10G",
+       "category": "[25, 25]",
+       "value": "1.0",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "A10G",
+       "category": "[100, 100]",
+       "value": "1.0",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "A10G",
+       "category": "[250, 250]",
+       "value": "1.0",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "A10G",
+       "category": "[500, 500]",
+       "value": "1.0",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "A10G",
+       "category": "[1k, 1k]",
+       "value": "1.0",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "A10G",
+       "category": "[2k, 2k]",
+       "value": "1.0",
+       "unit": "ratio",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 3",
+   "panel": "(b) Input and output lengths vary independently",
+   "kind": "chart_panel",
+   "caption": "(b) Input and output lengths vary independently",
+   "bbox": [
+    0.5,
+    0.09,
+    0.8,
+    0.265
+   ],
+   "description": "This heatmap grid shows the percent increase in tokens per dollar (T/$) of the more cost efficient GPU over the less efficient one for Llama2-7b, with input length across the columns and output length down the rows, both in tokens from 25 to 2k. Red tiles mean A10G has the higher T/$ (A10G T/$ relative increase) and blue tiles mean A100 has the higher T/$ (A100 T/$ relative increase), under the conditions size varies, rate at saturation and no SLO. The largest value is 72% for input 25 with output 25, the smallest is 1% at several cells, and the largest blue value is 38% for input 2k with output 2k.",
+   "notes": "Subtitle printed above the grid: {size: varies, rate: saturation, SLO: none}. Colour bar on the right runs from 80% (red, A10G T/$ relative increase) through 0% (white) to 40% (blue, A100 T/$ relative increase). Each value is the percent increase of T/$ relative to the less cost efficient GPU. Rows are output length (tokens) from 2k at top to 25 at bottom; columns are input length (tokens) from 25 to 2k.",
+   "charts": [
+    {
+     "chart_type": "heatmap",
+     "x_axis": {
+      "name": "Input Length",
+      "unit": "tokens",
+      "range": "25 to 2k"
+     },
+     "y_axis": {
+      "name": "Output Length",
+      "unit": "tokens",
+      "range": "25 to 2k"
+     },
+     "categories": [
+      "25",
+      "100",
+      "250",
+      "500",
+      "1k",
+      "2k"
+     ],
+     "series": [
+      "output 2k",
+      "output 1k",
+      "output 500",
+      "output 250",
+      "output 100",
+      "output 25"
+     ],
+     "grid": [
+      {
+       "series": "output 2k",
+       "category": "25",
+       "value": "8",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 2k",
+       "category": "100",
+       "value": "10",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 2k",
+       "category": "250",
+       "value": "13",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 2k",
+       "category": "500",
+       "value": "17",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 2k",
+       "category": "1k",
+       "value": "18",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 2k",
+       "category": "2k",
+       "value": "38",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 1k",
+       "category": "25",
+       "value": "6",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 1k",
+       "category": "100",
+       "value": "10",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 1k",
+       "category": "250",
+       "value": "11",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 1k",
+       "category": "500",
+       "value": "11",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 1k",
+       "category": "1k",
+       "value": "18",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 1k",
+       "category": "2k",
+       "value": "20",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 500",
+       "category": "25",
+       "value": "12",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 500",
+       "category": "100",
+       "value": "2",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 500",
+       "category": "250",
+       "value": "1",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 500",
+       "category": "500",
+       "value": "4",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 500",
+       "category": "1k",
+       "value": "17",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 500",
+       "category": "2k",
+       "value": "21",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 250",
+       "category": "25",
+       "value": "28",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 250",
+       "category": "100",
+       "value": "11",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 250",
+       "category": "250",
+       "value": "2",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 250",
+       "category": "500",
+       "value": "1",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 250",
+       "category": "1k",
+       "value": "8",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 250",
+       "category": "2k",
+       "value": "13",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 100",
+       "category": "25",
+       "value": "52",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 100",
+       "category": "100",
+       "value": "25",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 100",
+       "category": "250",
+       "value": "15",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 100",
+       "category": "500",
+       "value": "1",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 100",
+       "category": "1k",
+       "value": "1",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 100",
+       "category": "2k",
+       "value": "4",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 25",
+       "category": "25",
+       "value": "72",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 25",
+       "category": "100",
+       "value": "52",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 25",
+       "category": "250",
+       "value": "20",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 25",
+       "category": "500",
+       "value": "17",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 25",
+       "category": "1k",
+       "value": "13",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "output 25",
+       "category": "2k",
+       "value": "11",
+       "unit": "%",
+       "source": "printed"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 3",
+   "summary": "Panel (a) plots the A100 tokens-per-dollar ratio relative to A10G (unitless ratio) for equal input and output lengths from [25, 25] to [2k, 2k], showing A10G is more cost efficient for short requests (about 0.38 for [25, 25]) and A100 for long ones (about 1.38 for [2k, 2k]). Panel (b) expands this into input and output lengths varied independently, with values as percent increase in T/$ (%) of the more efficient GPU over the less efficient one, coloured red where A10G wins and blue where A100 wins. Across panel (b) the largest red value is 72% (input 25, output 25) and the largest blue value is 38% (input 2k, output 2k)."
+  }
+ ]
+}

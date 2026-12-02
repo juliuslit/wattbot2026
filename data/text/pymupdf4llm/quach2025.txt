@@ -1,0 +1,350 @@
+# ECLIP: <u>Energy-efficient</u> and Practical <u>Co-Location</u> of ML <u>Inference</u> on Spatially <u>Partitioned</u> GPUs 
+
+Ryan Quach<sup>_∗_</sup> , Yidi Wang<sup>_†_</sup> , Ali Jahanshahi<sup>_∗_</sup> , Daniel Wong<sup>_∗_</sup> , Hyoseung Kim<sup>_∗_</sup> 
+
+_∗_ University of California, Riverside 
+
+{rquac004, ajaha004, danwong, hyoseung}@ucr.edu 
+
+_†_ Santa Clara University 
+
+ywang49@scu.edu 
+
+**_Abstract_ —As AI inference becomes mainstream, research has begun to focus on improving the energy consumption of inference servers. Inference kernels commonly underutilize a GPU’s compute resources and waste power from idling components. To improve utilization and energy efficiency, multiple models can co-locate and share the GPU. However, typical GPU spatial partitioning techniques often experience significant overheads when reconfiguring spatial partitions, which can waste additional energy through repartitioning overheads or non-optimal partition configurations. In this paper, we present ECLIP, a framework to enable low-overhead energy-efficient kernel-wise resource partitioning between co-located inference kernels. ECLIP minimizes repartitioning overheads by pre-allocating pools of CU masked streams and assigns optimal CU assignments to groups of kernels through our resource allocation optimizer. Overall, ECLIP achieves an average of 13% improvement to throughput and 25% improvement to energy efficiency.** 
+
+## I. INTRODUCTION 
+
+Inference servers have emerged as a critical component as ML/AI becomes increasingly prevalent in IoT applications from smartphones to self-driving vehicles. While these systems rely heavily on GPUs to execute inference computations of ML models, individual inference requests often do not utilize all GPU compute resources, e.g., Compute Units (CU) in an AMD GPU [1] and Streaming Multiprocessors (SM) in an Nvidia GPU [2], [3]. Therefore, underutilized GPUs waste energy by having many idling CUs or SMs that cannot be power-gated due to architectural constraints [4]–[8]. This offers an opportunity for significant energy and performance optimizations by sharing a GPU among concurrent ML models. 
+
+The effectiveness of an inference server is primarily assessed by its ability to meet Quality of Service (QoS), such as throughput and tail latency. When multiple requests are scheduled concurrently on a GPU for throughput, tail latency may increase significantly due to interference of shared compute and memory resources. To improve QoS of co-locating models, spatial partitioning allocates distinct portions of GPU internal compute resources to kernels within a request, lessening contention. However, even the state-of-the-art inference servers employing spatial partitioning [3], [9]–[12] still suffer from the following key limitations. 
+
+Prior works trade-off the granularity of spatial partitions with the overheads of partition reconfiguration. Due to high overheads of Nvidia’s MPS and MIG spatial partitioning, many prior works partition at the coarse granularity of entire models [2], [13], [14]. However, this approach leaves significant GPU under-utilization since compute resource requirements vary kernel-by-kernel within an inference request. To address this, kernel-grain spatial partitioning was proposed with architectural extensions to avoid overhead of repartitioning at every kernel [12]. However, it requires hardware 
+
+modifications that are impractical in real GPUs, leading to significant energy and performance overheads. 
+
+**Our Contribution.** This paper introduces ECLIP, a framework for _energy-efficient_ and _practical_ co-location of ML inference on spatially partitioned GPUs. ECLIP introduces both _scheduling_ and _resource allocation_ approaches to achieve effective kernel-wise spatial partitioning with minimal spatial repartitioning overheads on realworld GPUs. 
+
+We first characterize the overheads of CU masking and model co-location through carefully designed experiments on an AMD GPU. Based on these observations, we propose a lightweight runtime scheduler that achieves kernel-grain partitioning without substantial overhead, by creating pools of pre-allocated CU mask streams. To guide scheduling decisions, we formulate a resource allocation model that determines energy-cognizant CU allocation for _groups of kernels_ within an inference request while accounting for co-located ML model scenarios and their associated slowdowns. By limiting repartitioning events and making allocation decisions at kernel group granularity, we achieve the benefits of per-kernel repartitioning with minimal energy waste on real GPU systems. 
+
+Experimental results demonstrate that ECLIP can achieve up to 21% increase in throughput and on average a 25% improvement in energy efficiency, while maintaining tail latency in an acceptable range. ECLIP is integrated into the AMD ROCm runtime, remaining transparent to PyTorch and other ML inference backends, enabling energy and performance benefits without any model or PyTorch modifications. 
+
+## II. BACKGROUND 
+
+## _A. AMD GPU Hardware_ 
+
+AMD GPUs consist of multiple Compute Units (CUs) [15], which are equivalent to Streaming Multiprocessors (SMs) in Nvidia terminology. Multiple CUs are organized into Shader Engines (SEs), typically in clusters of 15 CUs for the MI50 architecture. Unlike Nvidia’s MPS or MIG, which applies spatial partitions at the process level, AMD’s _CU Masking_ feature within the ROCm runtime enables spatial partitioning at a finer granularity of streams by specifying which CUs to execute kernels on. This provides more flexible resource allocations for inference servers. 
+
+Additional architectural details on AMD GPUs can be found in technical whitepapers [16]–[18] and academic papers [19]. AMD’s ROCm documentation [20] and the HSA Foundation’s Programmer Manual [21] provide essential information about AMD’s runtime backend. 
+
+979-8-3315-2710-5/25/$31.00 ©2025 IEEE 
+
+## _B. GPU Energy-efficiency Techniques_ 
+
+GPUs can save power through DVFS and resource scaling techniques. While DVFS can scale frequency and voltage to save dynamic power, its impact is limited by underutilization of idle resources which typically suffer from leakage power. Resource scaling, such as limiting workload to a subset of CUs, can in theory save power by allowing unused resources to be power-gated to save leakage power. However, power gating techniques in production GPUs are limited to clock-gating or gating of the entire GPU [4], [6], [8], [22], [23]. Hence, CU masking alone does not lead to significant energy-efficiency gains. To address under-utilization, it is favorable to co-locate and increase the utilization of the GPU to improve energy efficiency. 
+
+## _C. Limitations of GPU Partitioning for ML Inference_ 
+
+ML inference tends to underutilize GPUs [2], [3], [6], [12]–[14], [24], [25]. To improve utilization, spatial co-location of ML models allow concurrent ML inference requests to compute on different GPU resources. However, there are two challenges. First, ML models must be right-sized in order to use the minimal amount of resources while maintaining performance. Second, GPU spatial partitioning mechanisms can incur high overhead. 
+
+_1) Model-grain Right-Sizing:_ ML models are typically sized to use minimal resources while meeting a certain quality-of-service target, typically 3x the tail latency when running in isolation [2], [14]. The amount of resources dedicated to an ML model is generally identified at the “knee” of the resource vs. latency curve. Since GPU spatial partitioning incurs high overhead, many prior works perform right-sizing ML models at the granularity of the entire model. However, individual kernels within an inference request require different amounts of resources, resulting in idling CUs that waste energy. Prior works like PARIS+ELSA [14], GPUlet [2], and GSlice [13] all rely on model-grain right-sizing for GPU partitions through MPS or MIG on Nvidia GPUs. These approaches create shadow partitions in the background and hot-swap the ML inference once it completes loading. 
+
+_2) Kernel-grain Right-Sizing:_ At finer granularities, ML models can be right-sized at the kernel level [3], [12], requiring per-kernel spatial repartitioning. However, with ML inference kernels often lasting as little as microseconds, the spatial repartitioning overhead can exceed the kernel’s actual runtime. Furthermore, while AMD GPUs contain a mechanism for CU masking, applying CU masks every kernel requires code modifications to Pytorch. To get around this, ElasticRoom [3] employs compiler code-generation of an array of GEMM kernels with varying resource requirements. Then at runtime, a scheduler selects appropriately sized kernels to run. However, this approach is limited to only GEMM kernels and requires significant runtime modifications that are not compatible with ML frameworks like PyTorch. KRISP [12] proposes microarchitectural extensions to support kernel-level CU masking with low-overheads. This enables kernel-wise right-sizing of kernels without any code modification of ML frameworks. However, such mechanisms cannot be used for existing GPU hardware due to the lack of microarchitectural extensions, as seen from their evaluation in an emulation environment. 
+
+A recent work proposed libsmctrl [26], a library that enables SM Masking on Nvidia GPUs using undocumented CUDA debugging callback API to modify hardware resource mask associated with each kernel. libsmctrl is able to enforce a SM Mask globally, for specific streams, or for individual kernels. This would incur a libsmctrl API call before every kernel launch and would require modifications to 
+
+
+
+<!-- Start of picture text -->
+With CU IOCTL<br>120<br>10 2 Without CU IOCTL<br>100<br>80<br>10 1 60<br>40<br>20<br>0 1 2 3 4 5 6 7 0 2 4 6 8 10 12 14<br>Kernels Number of CU Masked Streams<br>(a) Latency of 8 longest albert (b) Number of CU-masked Streams<br>kernels. vs. Inference Latency.<br>Execution time (s)<br>Inference latency (ms)<br><!-- End of picture text -->
+
+Figure 1: CU masking timing characteristics. 
+
+existing ML frameworks to support this, which again is not very practical. 
+
+_D. Challenges towards practical kernel-level spatial partitioning of ML inference_ 
+
+Existing GPU spatial partitioning support for ML inference servers are currently limited by the overheads of spatial partitioning or by the impracticalities of program changes to ML frameworks and custom microarchitectural changes. Therefore, a key to providing _practical_ spatial partitioning for co-located ML inference servers is to carefully manage the overheads of spatial partitioning. In order to do so, we need to deeply understand the intricacies between workload latency, co-location and hardware CU masking overheads. 
+
+In this work, we build off AMD CU masking mechanism to provide a practical spatially partitioned ML inference server, called ECLIP. Our insight is that while partitioning on a per-kernel basis is extremely costly, we aim to limit the amount of spatial partitioning overhead by partitioning at _groups of kernels_ . To achieve this, we characterize CU masking properties in AMD GPUs to build analytical models (for inference latency and overheads) and resource allocation optimization to achieve practical kernel-wise co-location of ML inference on real GPUs. 
+
+## III. ANALYZING HARDWARE CHARACTERISTICS 
+
+Our analysis is based on an AMD Radeon Instinct MI50 GPU, containing 60 CUs, organized as 4 SEs of 15 CUs each. We investigate AMD CU masking due to enforcing partitions at the granularity of streams and unlocks repartitioning _within_ model inference. Our experiments aim to investigate overheads of resource partitioning, which can lead to subpar performance and energy efficiency. 
+
+The first experiment is to examine the CU mask API overhead. This is done by instrumenting ROCm [20], which is AMD’s runtime stack equivalent to Nvidia’s CUDA, binding the user space kernel code with the device driver. Within ROCm, a runtime API sets the hardware queue’s CU mask through an IOCTL system call. Specifically, this IOCTL call accounts for the majority of CU masking repartitioning overhead and leads to wasteful GPU idling time. To examine this overhead, we update the CU mask of every single kernel within an inference pass for the albert model [27]. 
+
+**Observation 1.** CU masking IOCTL calls have high and unpredictable timing overheads. 
+
+We observed a significant slowdown from calling the CU mask IOCTL call every kernel. In Figure 1a, we show the 8 longest running kernels averaged over 100 inference requests, and compare their latency with or without per-kernel CU masking. In the worst scenario, 
+
+2 
+
+
+
+<!-- Start of picture text -->
+User Programs ROCm Runtime GPU Hardware<br>User Stream 1 2 Default Stream 3 HW Queue 1<br>Kd Kc Kb Ka Kc Kb Ka Kc Kb Ka<br>User Stream 2 15 CU Stream HW Queue 2<br>KC KB KA K3 K2 KA K3 K2 Br. KA<br>User Stream 3 1 30 CU Stream Injected Barrier 4<br>K3 K2 K1 Kd KC KB K1 Kd KC KB Br. K1<br>HW Queue 3<br>Allocation Lookup Table Allocation OptimizerResource  Dependency Tracker Completion Signals<br>App 1 ECLIP Scheduler<br>Dependency Enforcer<br>App 2<br><!-- End of picture text -->
+
+Figure 2: ECLIP Overview. Additions to ROCm in blue. 
+
+the CU IOCTL overhead is 55.4 µs, over 2x the kernel execution time of 19.8 µs. 
+
+The next experiment explores whether the number of CU masked streams introduce additional overheads. This is important since model co-location requires multiple concurrent streams, each with unique CU masks. We create an increasing number of CU masked streams (each with 3 unique CUs) and distribute inference kernels across these streams in a round-robin fashion. HSA barrier packets in ROCm are used to ensure that kernels execute in correct sequence to maintain their data dependencies (see Sec. IV-A for details). 
+
+**Observation 2.** The GPU can accommodate a finite number of CU masked streams before experiencing slowdown due to queue oversubscription. 
+
+As shown in Figure 1b, with up to 7 CU masked streams, there is relatively stable performance. However, latency significantly and unpredictably rises with each subsequent CU masked stream. 
+
+This likely stems from the GPU’s limited number of hardware queues. Whenever a CU masked stream is created, there is a corresponding command queue created within the software runtime, i.e., HSA queues in ROCm. While these queues help the concurrency of multiple kernels, performance issues arise once the number of HSA queues exceeds the number of physical hardware queues. In such cases, the GPU must _oversubscribe_ HSA queues to hardware queues, where the hardware periodically switches between all allocated HSA queues [28], resulting in longer latencies. Similar performance issues have been reported on the latest generations of GPUs, including AMD RX9700 XT. 
+
+The above experiment informs our design decision. Including a default stream in ROCm, the total number of streams we can support on our GPU is 8, matching the number of hardware queues [29], [30]. Therefore, to prevent significant oversubscription overheads, we need to limit our creation of CU masked streams to 7. 
+
+## IV. ECLIP FRAMEWORK 
+
+Based on the observations made in Section III, we propose ECLIP, a framework for _practical_ and _energy-efficient_ co-location of inference kernels. ECLIP aims to trade off spatial repartitioning granularity with repartitioning overheads. ECLIP achieves effective kernel-granular spatial partitioning by (i) creating pools of streams with pre-defined CU masks, (ii) a runtime scheduler that intercepts and redirects kernels to appropriate CU-masked streams while maintaining inter-kernel data dependencies, and (iii) a resource allocation optimizer that assigns optimal CU assignments for _groups of kernels_ while considering co-location scenarios, and other hardware constraints. Figure 2 shows an overview of ECLIP, with require modifications to the ROCm runtime in blue boxes. 
+
+## _A. Runtime Scheduler_ 
+
+**Pre-allocated CU Masked Streams:** ECLIP pre-allocates _seven_ CU-masked streams in the HIP (Heterogeneous-Compute Interface for Portability) backend, ROCm’s user-facing layers. This approach avoids costly CU masking IOCTL calls at runtime, as previously shown in Obs. 1. The number of CU-masked streams is determined based on Obs. 2, which shows that creating more than 7 streams would introduce significant performance degradation. 
+
+ECLIP follows the common ML inference server architecture where each distinct ML model is processed by a designated worker thread that handles all inference requests for its model.<sup>1</sup> For these workers, streams are created with CU increments of 15, as each Shader Engine (SE) on the GPU has exactly 15 CUs. This ensures that CUs are assigned in complete SE units, thereby minimizing interference between co-located workers. This also prevents performance loss when CUs are unevenly distributed across SEs [31]. For example, if we have 2 workers, each worker will have their own set of CU masked streams with 15, 30, and 45 CUs. Worker 1’s CUs are allocated to the following SEs: 15 CU (SE 1), 30 CU (SE 1, 3), 45 CU (SE 1, 2, 3). Worker 2 will be assigned with: 15 CU (SE 4), 30 CU (SE 2, 4), 45 CU (SE 2, 3, 4). In both workers, the 60 CU allocation is the default stream, which keeps us below the hardware queue limit. For 3 co-located workers, each worker has their own set of 30 and 45 CU masked streams, with a default shared stream of 60 CUs. 
+
+**Redirecting Kernel Dispatch to Pre-allocated CU Masked Streams** : As shown in Figure 2, ECLIP modifies the HIP backend’s kernel dispatch process ( 2 ). It intercepts kernels and uses a lookup table to determine which CU-masked stream each kernel should use. The incoming kernel ( 1 ) is then removed from its original stream and redirected to the selected CU-masked stream. This lookup table is generated by our resource allocation optimizer (Sec. IV-B), which aims to maintain exclusive streams with minimal sharing. 
+
+**Enforcing Data Dependencies:** By default, data dependency between kernels is enforced within a user stream since kernels are executed one-by-one in FIFO order. However, when ECLIP redirects kernels to different pre-allocated CU masked streams, we need an additional mechanism to enforce the data dependencies between kernels in different pre-allocated CU masked streams. To address this issue, ECLIP introduces a dependency enforcement mechanism in the ROCclr library’s dispatch process (Figure 2 3 ). Hence, we dynamically inject HSA barrier packets to enforce dependencies between kernels that originate from the same user stream but are assigned to different CU-masked streams (and therefore, dispatched to different hardware queues). A barrier packet is required when (i) the kernel has a dependency on a previous kernel from the same stream, and (ii) that previous kernel has not yet completed execution. 
+
+To implement this, our dependency enforcer maintains a twodimensional vector tracking kernel execution status: one dimension for user streams and the other for kernel completion signals.<sup>2</sup> For each incoming kernel, the enforcer checks the completion signal of the previous kernel from the same stream. If that kernel is still running, the enforcer creates and dispatches a barrier packet dependent on its completion signal, followed by the new kernel ( 4 ). Otherwise, the new kernel is dispatched immediately. In both cases, the new kernel’s completion signal is logged for future reference. 
+
+> 1In the rest of the paper, we use models and workers interchangeably. 
+
+> 2A completion signal is the runtime’s way to determine whether a kernel has finished. If it is 0, it is still running. If it is 1, the old kernel was completed. We also use this same signal for profiling. 
+
+3 
+
+
+
+Figure 3: CU allocations for albert by ECLIP’s optimizer 
+
+Although barriers are necessary for dependency management, they can introduce significant overhead as the command processor must track dependency signals for each barrier and only release blocked kernels once these signals are satisfied. The excessive use of barriers can also lead to unpredictable slowdown. In our tests, the overhead could exceed the actual kernel execution time. We address this challenge through barrier packet budgeting in our resource allocation modeling and optimization. 
+
+## _B. Resource Allocation Optimizer_ 
+
+To further minimize the impact of fine-grain spatial partitioning, ECLIP assigns resources to _groups of kernels_ . ECLIP introduces a resource allocation optimizer that determines _how many_ CUs a group of kernels will be allocated, and _when_ to switch CU partitions (which determine how kernels are grouped). 
+
+**Minimum CU Threshold Profiling:** We profile each kernel’s _independent_ execution time with a single request on the GPU and identify a “threshold” per kernel that is the minimum number of CUs needed without experiencing noticeable slowdown. As shown in Figure 3 (light blue line), different kernels within a request can have widely varying minimum CU thresholds, creating opportunities for efficient resource sharing. 
+
+**CU Switching Overhead:** Frequent switches between CU configurations introduce significant overhead, as explained in Sec. IV-A. Each switch requires a barrier packet to maintain data dependencies, but excessive barrier packets can significantly degrade performance. Therefore, our optimizer must balance the benefits of fine-grained CU allocation against the overhead of configuration switches by considering _groups of kernels_ together rather than optimizing each kernel’s CU configuration independently. Figure 3 (blue boxes) shows an illustrative example of how our optimizer performs CU allocation to groups of kernels. 
+
+**Fairness among Workers for Energy Efficiency:** In co-located scenarios where multiple workers handle inference requests concurrently, our optimizer must ensure fairness while maximizing overall GPU utilization. This fairness is critical because disparate completion times among workers lead to idling CUs, wasting energy due to the lack of CU-level power gating as explained in Sec. II-B. To address this issue, we associate one identically weighted objective function per worker, where each objective function aims to minimize the execution time of that worker’s kernels. 
+
+**Optimization Formulation:** Our optimization goal is to minimize execution time across all workers while maintaining fairness and minimizing slowdowns. For each kernel, the model must select a CU configuration from a predefined set of configurations that align with the SE organization (increment of 15 CUs. Kernel execution time is influenced by three factors: (i) the number of CUs allocated 
+
+to it, (ii) the slowdown from co-location with other workers’ kernels, and (iii) the overhead of CU configuration switches. 
+
+Factor (i) is directly determined from profiling data. Factor (ii) is modeled based on CU sharing because the slowdown experienced by workers tends to be proportional to their CU overlap, e.g., higher slowdown with more shared CUs. Hence, we compute this by tracking the average number of CUs used by each worker and determining potential overlap between workers. To minimize factor (iii), we introduce _barrier packet budget_ that constrains the total number of CU configuration switches allowed within each worker’s request. 
+
+The mathematical formulation of our model is as follows. The model’s objective function is to minimize the summation of kernel execution time for all kernels in each worker, with equal weights for all workers for fairness: 
+
+
+
+<!-- Start of picture text -->
+∀w,  minimize � k∈w ek<br><!-- End of picture text -->
+
+where _w_ is a worker and _ek_ is the estimated execution time of a kernel _k_ in co-located scenarios. 
+
+Let _xk,c_ be the main decision variable representing whether the CU configuration _c ∈_ configs is selected for the kernel _k_ , where configs = _{_ 15 _,_ 30 _,_ 45 _,_ 60 _}_ is the set of available CU configurations. _xk,c_ = 1 if _k_ uses the configuration _c_ , and _xk,c_ = 0 otherwise. With _xk,c_ , we introduce the following constraints for configuration selection: 
+
+- _∀k ∈ w,_<sup>�</sup> _c∈_ configs<sup>_xk,c_= 1:Thisforcesthemodeltoassignonly</sup> one configuration to each kernel. 
+
+- switchTotal _w_ =<sup>�</sup> _k∈w_ � _c∈_ configs<sup>_|xk,c−xk−_1</sup><sup>_,c|/_2:Thiscounts</sup> the total number of switches occured for a worker _w_ . The term _|xk,c − xk−_ 1 _,c|_ detects a switch between consecutive kernels as their _x_ values differ when using different configurations. Division by 2 is to correct for double counting. 
+
+- switchTotal _w ≤_ switchMax: Barrier packet budget constraint limiting the number of switches per worker. 
+
+The execution time _ek_ is calculated by: 
+
+- _ek_ = _βk ∗_ (1 + _αk_ ): This is the final estimated execution time for a kernel _k_ accounting for slowdown and CU selection. 
+
+- _βk_ = profile[<sup>�</sup> _c_<sup>_xk,c∗c_]: Base solo execution time from profiling.</sup> Since _xk,c_ = 1 for only one configuration _c_ ,<sup>�</sup> _c_<sup>_xk,c ∗c_givesthe</sup> selected CU count for kernel _k_ . 
+
+- _αk_ = CUOverlap _w/_ (total # of CUs): Co-location slowdown factor considering CU overlaps with other workers. Previous experiments informed this approach: two identical kernels sharing the same CUs both took twice as long.<sup>3</sup> 
+
+The CU overlap between workers is tracked by: 
+
+- CUAverage _w_ =<sup>�</sup> _k∈w_ � _c_<sup>_xk,c∗c/_(#ofkernelsin</sup><sup>_w_):Average</sup> number of CUs per kernel for the worker _w_ . 
+
+- CUOverlap _w_ = CUAverage _w_ +<sup>�</sup> _∀w_<sup>_′_</sup> : _w_<sup>_′̸_</sup> = _w_<sup>CUAverage</sup> _w_<sup>_′_:Total</sup> number of CUs overlapping with other workers. 
+
+The above formulation is an Integer Linear Programming (ILP) problem which can be solved using ILP solvers like Gurobi. Since the solution time of ILP can be long, we solve this offline for different colocation scenarios and store the results in a lookup table. At runtime, our scheduler simply references this table to get pre-computed CU configurations and assign kernels to the corresponding CU-masked streams. 
+
+> 3This approach is generalized, but because it is difficult to model we could not resort to a more precise approach. 
+
+4 
+
+
+
+<!-- Start of picture text -->
+Baseline Model-Wise Kernel-Wise Prealloc ECLIP<br>1.0 1.0 1.140.881.14 1.0 1.030.841.09 1.0 0.970.961.16 1.0 0.911.071.12 1.0 0.88 1.08 1.0 1.01 1.07 1.0 1.080.961.21 1.0 1.000.821.13<br>0.62<br>0.5 0.43<br>0.0<br>Mix 1 Mix 2 Mix 3 Mix 4 Mix 5 Mix 6 Mix 7 Average<br>Figure 4: Normalized Throughput (RPS). Each gradient within the bar represent a different worker.<br>3.24<br>3<br>2.4 2.47 2.32 2.52<br>2 1.71 2.02 2.04<br>1 1 0.941.510.94 1 1.13 1.11 1 1.09 1 1.38 1 1.29 1.2 1 1.11 1.05 1 1 0.830.79 1 1.46 1.08<br>0<br>Mix 1 Mix 2 Mix 3 Mix 4 Mix 5 Mix 6 Mix 7 Average<br>Figure 5: Normalized 95th Percentile Tail Latency<br>1.5<br>1.0 1 1.3 0.921.33 1 1.08 1.16 1 1.011.041.27 1 1.081.24 1.3 1 1.21 1 1.07 1.13 1 1.171.111.35 1 1.081.021.25<br>0.8 0.83<br>0.66<br>0.5<br>0.3<br>0.0<br>Mix 1 Mix 2 Mix 3 Mix 4 Mix 5 Mix 6 Mix 7 Average<br> RPS<br>Normalized<br>Normalized  Tail Latency<br>Normalized<br> Requests per Watt<br><!-- End of picture text -->
+
+Figure 6: Normalized Energy Efficiency 
+
+V. EVALUATION 
+
+## _A. Experimental Methodology_ 
+
+Our server consists of two AMD EPYC 7302 16-core CPUs, 512GB memory, and an AMD MI50 GPU. The GPU consists of 60 CUs, arranged as 4 SEs of 15 CUs each. The server runs Ubuntu 20.04 with ROCm 5.2.0 and PyTorch 1.12.0a0. 
+
+We used the rocm-smi library to take power consumption measurements. 
+
+**Inference Models.** We evaluate with 7 inference models: albert [27], densenet201 [32], alexnet [33], resnet15 [34], resnext101 [35], shufflenet [36], and vgg19 [37]. To stress co-locating ML inference, we test the models at their maximum supported RPS (Requests Per Second). We study 7 co-location workload mixes as follows: Mix 1 (2 albert, 1 densenet201), Mix 2 (1 albert, 1 densenet201), Mix 3 (1 albert, 1 densenet201, 1 vgg19), Mix 4 (1 alexnet, 1 resnet15, 1 vgg19), Mix 5 (1 resnext101, 1 shufflenet), Mix 6 (2 densenet201), and Mix 7 (3 alexnet). We targeted feasible combinations with models of high CU right-sizes [12] matched with models of low CU rightsizes. 
+
+**Spatial Partitioning Scenarios** We evaluate four spatial partitioning scenarios as follows: 
+
+- _Baseline_ : Unmodified ROCm runtime with no spatial partitioning. Co-located models send all incoming kernels to the default stream that uses all 60 CUs. 
+
+- _Model-Wise_ : This approach implements model-wise rightsizing [2], [13], [14]. Through profiling, we find each model’s minimum number of CUs that satisfies tail latency, and allocate that to each worker for the entire ML inference. 
+
+- _Kernel-Wise_<sup>_IOCT L_</sup> (KW<sup>_IOCT L_</sup> ): This scenario uses CU masking IOCTL to switch CU allocations at _every_ kernel, similar to KRISP [12]. 
+
+- _Kernel-Wise_<sup>_P realloc_</sup> (KW<sup>_P realloc_</sup> ): This scenario switch between pre-allocated CU workers (using ECLIP’s mechanisms) for nearly _every_ kernel.<sup>4</sup> 
+
+- _ECLIP_ : Our full ECLIP implementation. This configuration accounts for overheads of barrier packets and partitioning, and uses a maximum of 14 partitioning switches per inference request. 14 was selected as it demonstrates a balance between partitioning overhead and co-location efficiency. It is difficult for the model to solve for the number of partitioning switches, so profiling was used to determine this number.<sup>5</sup> 
+
+As shown in Table I, the number of CU configuration switches done by Kernel-Wise<sup>_IOCT L_</sup> is very high, and results in extremely large slowdowns without the custom miroarchitectural support presented in [12]. Therefore, opted to not graph the results of KernelWise<sup>_IOCT L_</sup> . 
+
+4Adjacent kernels often require similar CU counts, not resulting in a switch. 
+
+> 5We experienced diminishing returns with more than around 14 switches, but experienced slowdown with fewer switches. 
+
+5 
+
+Table I: Sum of per-request CU switches for all workers 
+
+|Workload|Workers|KW<sup>_IOCT L_</sup>|KW<sup>_P realloc_</sup>|ECLIP|
+|---|---|---|---|---|
+|Mix1|3|1319|413|42|
+|Mix2|2|1015|755|23|
+|Mix3|3|1077|538|28|
+|Mix4|3|613|330|10|
+|Mix5|2|728|166|12|
+|Mix6|2|1422|695|20|
+|Mix7|3|102|72|30|
+
+
+
+## _B. Throughput Results_ 
+
+Figure 4 represents the normalized throughput results of the various partitioning scenarios across workload mixes. Clearly, across all scenarios, ECLIP achieves the best overall throughput, with a maximum improvement of 21% for Mix 7 and an average improvement of 13%. Kernel-Wise<sup>_P realloc_</sup> achieves the lowest throughput due to the overheads of CU switching, as shown in Table I. 
+
+_ECLIP_ ’s fairness modeling attempts to treat each worker with fairness, by not prioritizing the speedup of any one worker. This is best shown with Mix 7 in Figure 4, where the baseline method allows some kernels to cut ahead and finish early despite the workload containing three identical models. 
+
+## _C. Latency Results_ 
+
+Figure 5 shows the normalized 95th percentile tail latency of requests under various spatial partitioning scenarios and workload mixes. In general, fine grain partitioning approaches result in higher tail latencies. This is most clearly shown by Kernel-Wise<sup>_P realloc_</sup> ’s significant increase in tail latency relative to baseline. By limiting the number of switches, our implementation ensures that the tail latency does not rise uncontrollably. On the other hand, Model-Wise’s increase in tail latency occurs from overly coarse grain resource sharing. This is shown best by Mix 3, where the vgg19 worker’s kernels typically require all 60 CUs before experiencing slowdown. By forcing the two other workers to constantly contend with vgg19’s kernels, all kernels experience slowdown. 
+
+## _D. Energy Efficiency Results_ 
+
+Figure 6 shows the normalized energy efficiency. Because of the significant increase in tail latency and switching overheads, KernelWise<sup>_P realloc_</sup> ’s energy efficiency fails to measurably surpass the baseline. Model-Wise’s approach leads to inconsistent improvements due to varying levels of latency and throughput improvements, while ECLIP consistently is able to improve upon the baseline energy efficiency across all mixes by better utilizing the available GPU resources and minimizing switching overheads. ECLIP achieves a maximum energy efficiency improvement of 35% for Mix 7 with an average of 25% energy efficiency improvement across all workload mixes. 
+
+## VI. OTHER RELATED WORK 
+
+Previously, we discussed the most relevant work in ML inference servers in Section II. Here, we focus on generic GPU spatial partitioning approaches. Early work on GPU partitioning [9]–[11], [38] focused primarily on spatial resource allocation strategies. Later works began to consider partitioning overheads, but with limited depth. [39] acknowledged partitioning overhead without detailed analysis of performance implications. [40] models partitioning overhead by adding a static slowdown cost in their simulator, but fails to capture the complex behaviors we observed in real systems. While [41] recognized hardware context switching overhead, it did 
+
+not provide detailed analysis of performance impacts or propose solutions to mitigate these overheads. In contrast, our work provides detailed characterization of partitioning overheads on real AMD GPU hardware and presents practical solutions to manage these overheads for ML inference servers. 
+
+## VII. CONCLUSION 
+
+This paper demonstrated the drawbacks of current GPU spatial partitioning methodologies and how overly aggressive partitioning leads to severe hardware overhead. Through the use of model-informed compute resource partitioning, our framework, ECLIP, overcomes this issue and significantly improves ML inference throughput and energy efficiency by an average of 13% and 25%, respectively, and up to 21% and 35%, respectively, while satisfying latency constraints. 
+
+## ACKNOWLEDGMENT 
+
+This work is supported by the National Science Foundation (NSF) grants 1943265, 1955650, 2312395, 2324940, 2324941, and 2047521. 
+
+## REFERENCES 
+
+- [1] A. Jahanshahi, M. Chow, and D. Wong, “Scaleserve: a scalable multi-gpu machine learning inference system and benchmarking suite,” in _Proceedings of the 14th Workshop on General Purpose Processing Using GPU_ , ser. GPGPU ’22. New York, NY, USA: Association for Computing Machinery, 2022. [Online]. Available: https://doi.org/10.1145/3530390.3532735 
+
+- [2] S. Choi, S. Lee, Y. Kim, J. Park, Y. Kwon, and J. Huh, “Serving heterogeneous machine learning models on Multi-GPU servers with Spatio-Temporal sharing,” in _2022 USENIX Annual Technical Conference (USENIX ATC 22)_ . Carlsbad, CA: USENIX Association, 2022, pp. 199–216. [Online]. Available: https://www. usenix.org/conference/atc22/presentation/choi-seungbeom 
+
+- [3] L. Ma, H. Chen, E. Shao, L. Wang, Q. Chen, and G. Tan, “Elasticroom: Multi-tenant dnn inference engine via co-design with resource-constrained compilation and strong priority scheduling,” in _Proceedings of the 33rd International Symposium on High-Performance Parallel and Distributed Computing_ , ser. HPDC ’24. New York, NY, USA: Association for Computing Machinery, 2024, p. 1–14. [Online]. Available: https://doi.org/10.1145/3625549.3658654 
+
+- [4] V. Kandiah, S. Peverelle, M. Khairy, J. Pan, A. Manjunath, T. G. Rogers, T. M. Aamodt, and N. Hardavellas, “Accelwattch: A power modeling framework for modern gpus,” in _MICRO-54: 54th Annual IEEE/ACM International symposium on microarchitecture_ , 2021, pp. 738–753. 
+
+- [5] Y. Wang, M. Karimi, Y. Xiang, and H. Kim, “Balancing energy efficiency and real-time performance in gpu scheduling,” in _2021 IEEE Real-Time Systems Symposium (RTSS)_ , 2021, pp. 110–122. 
+
+- [6] M. Chow and D. Wong, “Cofris: Coordinated frequency and resource scaling for gpu inference servers,” in _Proceedings of the 14th International Green and Sustainable Computing Conference_ , ser. IGSC ’23. New York, NY, USA: Association for Computing Machinery, 2024, p. 45–51. [Online]. Available: https://doi.org/10.1145/3634769.3634808 
+
+- [7] H. Zamani, D. Tripathy, A. Jahanshahi, and D. Wong, “Icap: Designing inrush current aware power gating switch for gpgpu,” in _2021 IEEE International Conference on Networking, Architecture and Storage (NAS)_ . IEEE, 2021, pp. 1–8. 
+
+- [8] A. Jahanshahi, H. Z. Sabzi, C. Lau, and D. Wong, “Gpu-nest: Characterizing energy efficiency of multi-gpu inference servers,” _IEEE Computer Architecture Letters_ , vol. 19, no. 2, pp. 139–142, 2020. 
+
+- [9] X. Zhao, Z. Wang, and L. Eeckhout, “Classification-driven search for effective sm partitioning in multitasking gpus,” in _Proceedings of the 2018 International Conference on Supercomputing_ , ser. ICS ’18. New York, NY, USA: Association for Computing Machinery, 2018, p. 65–75. [Online]. Available: https://doi.org/10.1145/3205289.3205311 
+
+- [10] Q. Xu, H. Jeon, K. Kim, W. W. Ro, and M. Annavaram, “Warped-slicer: Efficient intra-sm slicing through dynamic resource partitioning for gpu multiprogramming,” in _2016 ACM/IEEE 43rd Annual International Symposium on Computer Architecture (ISCA)_ , 2016, pp. 230–242. 
+
+- [11] J. Janzén, D. Black-Schaffer, and A. Hugo, “Partitioning gpus for improved scalability,” in _2016 28th International Symposium on Computer Architecture and High Performance Computing (SBAC-PAD)_ , 2016, pp. 42–49. 
+
+6 
+
+- [12] M. Chow, A. Jahanshahi, and D. Wong, “Krisp: Enabling kernel-wise right-sizing for spatial partitioned gpu inference servers,” in _2023 IEEE International Symposium on High-Performance Computer Architecture (HPCA)_ , 2023, pp. 624–637. 
+
+- [13] A. Dhakal, S. G. Kulkarni, and K. K. Ramakrishnan, “Gslice: controlled spatial sharing of gpus for a scalable inference platform,” in _Proceedings of the 11th ACM Symposium on Cloud Computing_ , ser. SoCC ’20. New York, NY, USA: Association for Computing Machinery, 2020, p. 492–506. [Online]. Available: https://doi.org/10.1145/3419111.3421284 
+
+- [14] Y. Kim, Y. Choi, and M. Rhu, “Paris and elsa: An elastic scheduling algorithm for reconfigurable multi-gpu inference servers,” 2022. [Online]. Available: https://arxiv.org/abs/2202.13481 
+
+- [15] “Amd gpu hardware basics.” [Online]. Available: https://www.olcf.ornl.gov/wp-content/uploads/2019/10/ORNL_ Application_Readiness_Workshop-AMD_GPU_Basics.pdf 
+
+- [16] AMD, “AMD Graphics Core Next (GCN) Architecture.” [Online]. Available: https://web.archive.org/web/20170722063801/https: //www.amd.com/Documents/GCN_Architecture_whitepaper.pdf 
+
+- [17] ——, “Dissecting the polaris architecture.” [Online]. Available: https://web.archive.org/web/20160920143439/http: //radeon.wpengine.netdna-cdn.com/wp-content/uploads/2016/08/ Polaris-Architecture-Whitepaper-Final-08042016.pdf 
+
+- [18] ——, “Introducing AMD CDNA 2 Architecture.” [Online]. Available: https://www.amd.com/content/dam/amd/en/documents/ instinct-business-docs/white-papers/amd-cdna2-white-paper.pdf 
+
+- [19] N. Otterness and J. H. Anderson, “AMD GPUs as an Alternative to NVIDIA for Supporting Real-Time Workloads,” in _32nd Euromicro Conference on Real-Time Systems (ECRTS 2020)_ , ser. Leibniz International Proceedings in Informatics (LIPIcs), M. Völp, Ed., vol. 165. Dagstuhl, Germany: Schloss Dagstuhl – Leibniz-Zentrum für Informatik, 2020, pp. 10:1–10:23. [Online]. Available: https: //drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ECRTS.2020.10 
+
+- [20] AMD, “Amd rocm documentation.” [Online]. Available: https://rocm. docs.amd.com/ 
+
+- [21] H. Foundation, “Heterogeneous system architecture runtime programmer’s reference manual.” [Online]. Available: https:// hsafoundation.com/wp-content/uploads/2021/02/HSA-Runtime-1.2.pdf 
+
+      - for Computing Machinery, 2021, p. 24–34. [Online]. Available: https://doi.org/10.1145/3453417.3453432 
+
+   - [32] G. Huang, Z. Liu, L. van der Maaten, and K. Q. Weinberger, “Densely connected convolutional networks,” 2018. [Online]. Available: https://arxiv.org/abs/1608.06993 
+
+   - [33] A. Krizhevsky, “One weird trick for parallelizing convolutional neural networks,” 2014. [Online]. Available: https://arxiv.org/abs/1404.5997 
+
+   - [34] K. He, X. Zhang, S. Ren, and J. Sun, “Deep residual learning for image recognition,” 2015. [Online]. Available: https://arxiv.org/abs/1512.03385 
+
+   - [35] S. Xie, R. Girshick, P. Dollár, Z. Tu, and K. He, “Aggregated residual transformations for deep neural networks,” 2017. [Online]. Available: https://arxiv.org/abs/1611.05431 
+
+   - [36] N. Ma, X. Zhang, H.-T. Zheng, and J. Sun, “Shufflenet v2: Practical guidelines for efficient cnn architecture design,” 2018. [Online]. Available: https://arxiv.org/abs/1807.11164 
+
+   - [37] K. Simonyan and A. Zisserman, “Very deep convolutional networks for large-scale image recognition,” 2015. [Online]. Available: https: //arxiv.org/abs/1409.1556 
+
+   - [38] S. K. Saha, Y. Xiang, and H. Kim, “Stgm: Spatio-temporal gpu management for real-time tasks,” in _2019 IEEE 25th International Conference on Embedded and Real-Time Computing Systems and Applications (RTCSA)_ . IEEE, 2019, pp. 1–6. 
+
+   - [39] Z. Wang, J. Yang, R. Melhem, B. Childers, Y. Zhang, and M. Guo, “Simultaneous multikernel: Fine-grained sharing of gpus,” _IEEE Computer Architecture Letters_ , vol. 15, no. 2, pp. 113–116, 2016. 
+
+   - [40] J. J. K. Park, Y. Park, and S. Mahlke, “Dynamic resource management for efficient utilization of multitasking gpus,” in _Proceedings of the Twenty-Second International Conference on Architectural Support for Programming Languages and Operating Systems_ , ser. ASPLOS ’17. New York, NY, USA: Association for Computing Machinery, 2017, p. 527–540. [Online]. Available: https://doi.org/10.1145/3037697.3037707 
+
+   - [41] Z. Wang, J. Yang, R. Melhem, B. Childers, Y. Zhang, and M. Guo, “Simultaneous multikernel gpu: Multi-tasking throughput processors via fine-grained sharing,” in _2016 IEEE International Symposium on High Performance Computer Architecture (HPCA)_ , 2016, pp. 358–369. 
+
+- [22] Y. Wang, M. Karimi, and H. Kim, “Towards energy-efficient real-time scheduling of heterogeneous multi-gpu systems,” in _2022 IEEE RealTime Systems Symposium (RTSS)_ , 2022, pp. 409–421. 
+
+- [23] M. Abdel-Majeed, D. Wong, and M. Annavaram, “Warped gates: Gating aware scheduling and power gating for gpgpus,” in _Proceedings of the 46th Annual IEEE/ACM International Symposium on Microarchitecture_ , 2013, pp. 111–122. 
+
+- [24] A. Jahanshahi, M. Rezvani, and D. Wong, “Wattwiser: Power & resource-efficient scheduling for multi-model multi-gpu inference servers,” in _Proceedings of the 14th International Green and Sustainable Computing Conference_ , 2023, p. 39–44. 
+
+- [25] Y. Xiang and H. Kim, “Pipelined data-parallel cpu/gpu scheduling for multi-dnn real-time inference,” in _2019 IEEE Real-Time Systems Symposium (RTSS)_ . IEEE, 2019, pp. 392–405. 
+
+- [26] J. Bakita and J. H. Anderson, “Hardware compute partitioning on nvidia gpus,” in _2023 IEEE 29th Real-Time and Embedded Technology and Applications Symposium (RTAS)_ , 2023, pp. 54–66. 
+
+- [27] Z. Lan, M. Chen, S. Goodman, K. Gimpel, P. Sharma, and R. Soricut, “Albert: A lite bert for self-supervised learning of language representations,” 2020. [Online]. Available: https://arxiv.org/abs/1909. 11942 
+
+- [28] S. Puthoor, X. Tang, J. Gross, and B. M. Beckmann, “Oversubscribed command queues in gpus,” in _Proceedings of the 11th Workshop on General Purpose GPUs_ , ser. GPGPU-11. New York, NY, USA: Association for Computing Machinery, 2018, p. 50–60. [Online]. Available: https://doi.org/10.1145/3180270.3180271 
+
+- [29] Y. Luo, “Issue: Performance panelty caused by separated hsa queues in hip and openmp implementations.” [Online]. Available: https://github.com/ROCm/ROCm/issues/2705 
+
+- [30] AMD, “Oversubscription of hardware resources in amd instinct accelerators.” [Online]. Available: https://rocm.docs.amd.com/en/latest/ conceptual/oversubscription.html 
+
+- [31] N. Otterness and J. H. Anderson, “Exploring amd gpu scheduling details by experimenting with “worst practices”,” in _Proceedings of the 29th International Conference on Real-Time Networks and Systems_ , ser. RTNS ’21. New York, NY, USA: Association 
+
+7 
+

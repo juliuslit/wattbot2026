@@ -1,0 +1,2134 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "husom2024",
+ "page": 7,
+ "seconds": 84.0,
+ "usage": {
+  "input": 7460,
+  "output": 26363,
+  "cost": 0.0139275,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "4.3.3 RQ3 (predictive model for LLM energy consumption)",
+ "inventory": [
+  {
+   "label": "TABLE 6",
+   "panel": "",
+   "kind": "table",
+   "caption": "TABLE 6: Correlations between text features and energy consumption per response across all samples. Features are derived from the prompt unless marked with (*), which indicates response-based features.",
+   "bbox": [
+    0.044,
+    0.04,
+    0.506,
+    0.222
+   ],
+   "description": "Table of Pearson correlations between text features and energy consumption per response across all samples, for LLM inference energy. Two side-by-side columns list each feature and its correlation value. The strongest correlations are the response-based features *response_duration (0.770), *total_duration (0.766) and *response_token_length (0.755), while the largest prompt-derived feature is prompt_duration (0.129). Most prompt complexity features such as sentence_count (0.058) and char_count (0.076) are weak.",
+   "notes": "Features marked with (*) are response-based; all others are derived from the prompt.",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Feature",
+       "Correlation",
+       "Feature",
+       "Correlation"
+      ]
+     ],
+     "rows": [
+      [
+       "*response_duration",
+       "0.770",
+       "reading_time",
+       "0.076"
+      ],
+      [
+       "*total_duration",
+       "0.766",
+       "lexicon_count",
+       "0.075"
+      ],
+      [
+       "*response_token_length",
+       "0.755",
+       "adverb_count",
+       "0.073"
+      ],
+      [
+       "prompt_duration",
+       "0.129",
+       "prompt_token_length",
+       "0.073"
+      ],
+      [
+       "adj_count",
+       "0.101",
+       "stop_word_count",
+       "0.070"
+      ],
+      [
+       "polysyllabcount",
+       "0.087",
+       "noun_count",
+       "0.070"
+      ],
+      [
+       "long_word_count",
+       "0.085",
+       "verb_count",
+       "0.068"
+      ],
+      [
+       "syllable_count",
+       "0.079",
+       "monosyllabcount",
+       "0.067"
+      ],
+      [
+       "letter_count",
+       "0.079",
+       "word_count",
+       "0.065"
+      ],
+      [
+       "char_count",
+       "0.076",
+       "sentence_count",
+       "0.058"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Fig. 5",
+   "panel": "",
+   "kind": "chart_panel",
+   "caption": "Fig. 5: R\u00b2 scores across different ML algorithms, using only response length for forecasting energy consumption per response. Negative R\u00b2 scores are clipped at -1.0.",
+   "bbox": [
+    0.518,
+    0.052,
+    0.947,
+    0.325
+   ],
+   "description": "Horizontal bar chart of R\u00b2 scores in units of R2 score for six ML algorithms (GB, RF, DT, LR, XGB, SVM) forecasting energy consumption per response from response length only, across 20 LLM datasets. Most models reach R\u00b2 near 1.0 on the alpaca and codefeedback datasets, while SVM is clipped at -1.0 on several datasets. The best R\u00b2 values are about 0.99, and the lowest clipped values are -1.00 for SVM on codefeedback_codellama_7b_laptop1 and several others.",
+   "notes": "Negative R\u00b2 scores are clipped at -1.0 as stated in the caption.",
+   "charts": [
+    {
+     "chart_type": "horizontal bar chart",
+     "x_axis": {
+      "name": "R2 score",
+      "unit": "",
+      "range": "-1.0 to 1.0"
+     },
+     "y_axis": {
+      "name": "Energy consumption dataset",
+      "unit": "",
+      "range": "20 datasets listed top to bottom"
+     },
+     "categories": [
+      "alpaca_gemma_2b_workstation",
+      "alpaca_phi_2b_workstation",
+      "alpaca_gemma_7b_laptop2",
+      "alpaca_gemma_2b_laptop2",
+      "codefeedback_codellama_7b_workstation",
+      "alpaca_qwen2_72b_workstation",
+      "alpaca_llama3_8b_laptop2",
+      "alpaca_gemma_7b_workstation",
+      "codefeedback_codellama_70b_workstation",
+      "alpaca_qwen2_7b_workstation",
+      "codefeedback_gemma_2b_laptop2",
+      "codefeedback_gemma_2b_workstation",
+      "codefeedback_codellama_7b_laptop2",
+      "codefeedback_gemma_7b_laptop2",
+      "codefeedback_gemma_7b_workstation",
+      "alpaca_llama3_70b_server",
+      "alpaca_qwen2_7b_laptop2",
+      "alpaca_phi_2b_laptop2",
+      "codefeedback_codellama_7b_laptop1",
+      "alpaca_gemma_2b_laptop1"
+     ],
+     "series": [
+      "GB",
+      "RF",
+      "DT",
+      "LR",
+      "XGB",
+      "SVM"
+     ],
+     "grid": [
+      {
+       "series": "GB",
+       "category": "alpaca_gemma_2b_workstation",
+       "value": "1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "alpaca_gemma_2b_workstation",
+       "value": "1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "alpaca_gemma_2b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "alpaca_gemma_2b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "alpaca_gemma_2b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "alpaca_gemma_2b_workstation",
+       "value": "0.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "alpaca_phi_2b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "alpaca_phi_2b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "alpaca_phi_2b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "alpaca_phi_2b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "alpaca_phi_2b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "alpaca_phi_2b_workstation",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "alpaca_gemma_7b_laptop2",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "alpaca_gemma_7b_laptop2",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "alpaca_gemma_7b_laptop2",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "alpaca_gemma_7b_laptop2",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "alpaca_gemma_7b_laptop2",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "alpaca_gemma_7b_laptop2",
+       "value": "0.97",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "alpaca_gemma_2b_laptop2",
+       "value": "0.93",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "alpaca_gemma_2b_laptop2",
+       "value": "0.94",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "alpaca_gemma_2b_laptop2",
+       "value": "0.97",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "alpaca_gemma_2b_laptop2",
+       "value": "0.73",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "alpaca_gemma_2b_laptop2",
+       "value": "0.70",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "alpaca_gemma_2b_laptop2",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "codefeedback_codellama_7b_workstation",
+       "value": "0.44",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "codefeedback_codellama_7b_workstation",
+       "value": "0.44",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "codefeedback_codellama_7b_workstation",
+       "value": "0.46",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "codefeedback_codellama_7b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "codefeedback_codellama_7b_workstation",
+       "value": "0.33",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "codefeedback_codellama_7b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "alpaca_qwen2_72b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "alpaca_qwen2_72b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "alpaca_qwen2_72b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "alpaca_qwen2_72b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "alpaca_qwen2_72b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "alpaca_qwen2_72b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "alpaca_llama3_8b_laptop2",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "alpaca_llama3_8b_laptop2",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "alpaca_llama3_8b_laptop2",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "alpaca_llama3_8b_laptop2",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "alpaca_llama3_8b_laptop2",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "alpaca_llama3_8b_laptop2",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "alpaca_gemma_7b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "alpaca_gemma_7b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "alpaca_gemma_7b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "alpaca_gemma_7b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "alpaca_gemma_7b_workstation",
+       "value": "0.80",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "alpaca_gemma_7b_workstation",
+       "value": "-0.60",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "codefeedback_codellama_70b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "codefeedback_codellama_70b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "codefeedback_codellama_70b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "codefeedback_codellama_70b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "codefeedback_codellama_70b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "codefeedback_codellama_70b_workstation",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "alpaca_qwen2_7b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "alpaca_qwen2_7b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "alpaca_qwen2_7b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "alpaca_qwen2_7b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "alpaca_qwen2_7b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "alpaca_qwen2_7b_workstation",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "codefeedback_gemma_2b_laptop2",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "codefeedback_gemma_2b_laptop2",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "codefeedback_gemma_2b_laptop2",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "codefeedback_gemma_2b_laptop2",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "codefeedback_gemma_2b_laptop2",
+       "value": "0.70",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "codefeedback_gemma_2b_laptop2",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "codefeedback_gemma_2b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "codefeedback_gemma_2b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "codefeedback_gemma_2b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "codefeedback_gemma_2b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "codefeedback_gemma_2b_workstation",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "codefeedback_gemma_2b_workstation",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "codefeedback_codellama_7b_laptop2",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "codefeedback_codellama_7b_laptop2",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "codefeedback_codellama_7b_laptop2",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "codefeedback_codellama_7b_laptop2",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "codefeedback_codellama_7b_laptop2",
+       "value": "0.99",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "codefeedback_codellama_7b_laptop2",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "codefeedback_gemma_7b_laptop2",
+       "value": "0.97",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "codefeedback_gemma_7b_laptop2",
+       "value": "0.97",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "codefeedback_gemma_7b_laptop2",
+       "value": "0.97",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "codefeedback_gemma_7b_laptop2",
+       "value": "0.96",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "codefeedback_gemma_7b_laptop2",
+       "value": "0.90",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "codefeedback_gemma_7b_laptop2",
+       "value": "0.97",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "codefeedback_gemma_7b_workstation",
+       "value": "0.95",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "codefeedback_gemma_7b_workstation",
+       "value": "0.95",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "codefeedback_gemma_7b_workstation",
+       "value": "0.95",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "codefeedback_gemma_7b_workstation",
+       "value": "0.95",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "codefeedback_gemma_7b_workstation",
+       "value": "0.60",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "codefeedback_gemma_7b_workstation",
+       "value": "0.95",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "alpaca_llama3_70b_server",
+       "value": "0.92",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "alpaca_llama3_70b_server",
+       "value": "0.93",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "alpaca_llama3_70b_server",
+       "value": "0.94",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "alpaca_llama3_70b_server",
+       "value": "0.96",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "alpaca_llama3_70b_server",
+       "value": "0.95",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "alpaca_llama3_70b_server",
+       "value": "0.92",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "alpaca_qwen2_7b_laptop2",
+       "value": "0.80",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "alpaca_qwen2_7b_laptop2",
+       "value": "0.80",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "alpaca_qwen2_7b_laptop2",
+       "value": "0.86",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "alpaca_qwen2_7b_laptop2",
+       "value": "0.75",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "alpaca_qwen2_7b_laptop2",
+       "value": "0.62",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "alpaca_qwen2_7b_laptop2",
+       "value": "-0.30",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "alpaca_phi_2b_laptop2",
+       "value": "0.28",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "alpaca_phi_2b_laptop2",
+       "value": "0.25",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "alpaca_phi_2b_laptop2",
+       "value": "0.31",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "alpaca_phi_2b_laptop2",
+       "value": "0.23",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "alpaca_phi_2b_laptop2",
+       "value": "0.10",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "alpaca_phi_2b_laptop2",
+       "value": "-0.02",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "codefeedback_codellama_7b_laptop1",
+       "value": "0.79",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "codefeedback_codellama_7b_laptop1",
+       "value": "0.79",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "codefeedback_codellama_7b_laptop1",
+       "value": "0.80",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "codefeedback_codellama_7b_laptop1",
+       "value": "0.78",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "codefeedback_codellama_7b_laptop1",
+       "value": "0.78",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "codefeedback_codellama_7b_laptop1",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "alpaca_gemma_2b_laptop1",
+       "value": "0.77",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "alpaca_gemma_2b_laptop1",
+       "value": "0.77",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "alpaca_gemma_2b_laptop1",
+       "value": "0.77",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "alpaca_gemma_2b_laptop1",
+       "value": "0.77",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "alpaca_gemma_2b_laptop1",
+       "value": "0.77",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "alpaca_gemma_2b_laptop1",
+       "value": "0.77",
+       "unit": "R2",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 6",
+   "panel": "",
+   "kind": "chart_panel",
+   "caption": "Fig. 6: R\u00b2 scores across different ML algorithms, using prompt characteristics for forecasting energy consumption per response. Negative R\u00b2 scores are clipped at -1.0.",
+   "bbox": [
+    0.518,
+    0.343,
+    0.957,
+    0.617
+   ],
+   "description": "Horizontal bar chart of R\u00b2 scores in units of R2 score for six ML algorithms (RF, GB, LR, XGB, DT, SVM) forecasting energy consumption per response from prompt characteristics only, across 20 LLM datasets. Overall performance is low, with the best R\u00b2 near 0.49 on codefeedback_gemma_7b_laptop2 and most datasets below 0.25. Many alpaca and codefeedback datasets fall to -1.00 for several models, the clipped floor.",
+   "notes": "Negative R\u00b2 scores are clipped at -1.0 as stated in the caption.",
+   "charts": [
+    {
+     "chart_type": "horizontal bar chart",
+     "x_axis": {
+      "name": "R2 score",
+      "unit": "",
+      "range": "-1.00 to 0.50"
+     },
+     "y_axis": {
+      "name": "Energy consumption dataset",
+      "unit": "",
+      "range": "20 datasets listed top to bottom"
+     },
+     "categories": [
+      "codefeedback_gemma_7b_laptop2",
+      "codefeedback_gemma_7b_workstation",
+      "codefeedback_gemma_2b_laptop2",
+      "codefeedback_gemma_2b_workstation",
+      "alpaca_llama3_8b_laptop2",
+      "alpaca_gemma_7b_laptop2",
+      "alpaca_gemma_2b_laptop2",
+      "alpaca_llama3_70b_server",
+      "alpaca_gemma_7b_workstation",
+      "alpaca_qwen2_7b_laptop2",
+      "alpaca_gemma_2b_workstation",
+      "codefeedback_codellama_70b_workstation",
+      "alpaca_qwen2_72b_workstation",
+      "codefeedback_codellama_7b_workstation",
+      "alpaca_phi_2b_workstation",
+      "alpaca_phi_2b_laptop2",
+      "codefeedback_codellama_7b_laptop2",
+      "codefeedback_codellama_7b_laptop1",
+      "alpaca_qwen2_7b_workstation",
+      "alpaca_gemma_2b_laptop1"
+     ],
+     "series": [
+      "RF",
+      "GB",
+      "LR",
+      "XGB",
+      "DT",
+      "SVM"
+     ],
+     "grid": [
+      {
+       "series": "RF",
+       "category": "codefeedback_gemma_7b_laptop2",
+       "value": "0.49",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "codefeedback_gemma_7b_laptop2",
+       "value": "0.47",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "codefeedback_gemma_7b_laptop2",
+       "value": "0.44",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "codefeedback_gemma_7b_laptop2",
+       "value": "0.38",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "codefeedback_gemma_7b_laptop2",
+       "value": "0.30",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "codefeedback_gemma_7b_laptop2",
+       "value": "-0.20",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "codefeedback_gemma_7b_workstation",
+       "value": "0.46",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "codefeedback_gemma_7b_workstation",
+       "value": "0.45",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "codefeedback_gemma_7b_workstation",
+       "value": "0.43",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "codefeedback_gemma_7b_workstation",
+       "value": "0.34",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "codefeedback_gemma_7b_workstation",
+       "value": "0.25",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "codefeedback_gemma_7b_workstation",
+       "value": "0.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "codefeedback_gemma_2b_laptop2",
+       "value": "0.46",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "codefeedback_gemma_2b_laptop2",
+       "value": "0.45",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "codefeedback_gemma_2b_laptop2",
+       "value": "0.43",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "codefeedback_gemma_2b_laptop2",
+       "value": "0.36",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "codefeedback_gemma_2b_laptop2",
+       "value": "0.34",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "codefeedback_gemma_2b_laptop2",
+       "value": "0.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "codefeedback_gemma_2b_workstation",
+       "value": "0.45",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "codefeedback_gemma_2b_workstation",
+       "value": "0.44",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "codefeedback_gemma_2b_workstation",
+       "value": "0.41",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "codefeedback_gemma_2b_workstation",
+       "value": "0.35",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "codefeedback_gemma_2b_workstation",
+       "value": "-0.03",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "codefeedback_gemma_2b_workstation",
+       "value": "-0.05",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "alpaca_llama3_8b_laptop2",
+       "value": "0.24",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "alpaca_llama3_8b_laptop2",
+       "value": "0.22",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "alpaca_llama3_8b_laptop2",
+       "value": "0.19",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "alpaca_llama3_8b_laptop2",
+       "value": "-0.70",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "alpaca_llama3_8b_laptop2",
+       "value": "-0.10",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "alpaca_llama3_8b_laptop2",
+       "value": "0.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "alpaca_gemma_7b_laptop2",
+       "value": "0.22",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "alpaca_gemma_7b_laptop2",
+       "value": "0.21",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "alpaca_gemma_7b_laptop2",
+       "value": "0.16",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "alpaca_gemma_7b_laptop2",
+       "value": "0.12",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "alpaca_gemma_7b_laptop2",
+       "value": "-0.36",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "alpaca_gemma_7b_laptop2",
+       "value": "0.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "alpaca_gemma_2b_laptop2",
+       "value": "0.25",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "alpaca_gemma_2b_laptop2",
+       "value": "0.23",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "alpaca_gemma_2b_laptop2",
+       "value": "0.20",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "alpaca_gemma_2b_laptop2",
+       "value": "0.14",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "alpaca_gemma_2b_laptop2",
+       "value": "-0.52",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "alpaca_gemma_2b_laptop2",
+       "value": "-0.20",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "alpaca_llama3_70b_server",
+       "value": "0.16",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "alpaca_llama3_70b_server",
+       "value": "0.15",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "alpaca_llama3_70b_server",
+       "value": "0.10",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "alpaca_llama3_70b_server",
+       "value": "0.08",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "alpaca_llama3_70b_server",
+       "value": "-0.15",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "alpaca_llama3_70b_server",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "alpaca_gemma_7b_workstation",
+       "value": "0.13",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "alpaca_gemma_7b_workstation",
+       "value": "0.12",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "alpaca_gemma_7b_workstation",
+       "value": "0.10",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "alpaca_gemma_7b_workstation",
+       "value": "-0.20",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "alpaca_gemma_7b_workstation",
+       "value": "-0.70",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "alpaca_gemma_7b_workstation",
+       "value": "-0.04",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "alpaca_qwen2_7b_laptop2",
+       "value": "0.16",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "alpaca_qwen2_7b_laptop2",
+       "value": "0.15",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "alpaca_qwen2_7b_laptop2",
+       "value": "0.12",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "alpaca_qwen2_7b_laptop2",
+       "value": "0.05",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "alpaca_qwen2_7b_laptop2",
+       "value": "-0.55",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "alpaca_qwen2_7b_laptop2",
+       "value": "-0.10",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "alpaca_gemma_2b_workstation",
+       "value": "0.08",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "alpaca_gemma_2b_workstation",
+       "value": "0.07",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "alpaca_gemma_2b_workstation",
+       "value": "0.04",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "alpaca_gemma_2b_workstation",
+       "value": "-0.02",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "alpaca_gemma_2b_workstation",
+       "value": "-0.58",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "alpaca_gemma_2b_workstation",
+       "value": "-0.60",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "codefeedback_codellama_70b_workstation",
+       "value": "0.07",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "codefeedback_codellama_70b_workstation",
+       "value": "0.06",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "codefeedback_codellama_70b_workstation",
+       "value": "0.03",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "codefeedback_codellama_70b_workstation",
+       "value": "0.02",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "codefeedback_codellama_70b_workstation",
+       "value": "-0.05",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "codefeedback_codellama_70b_workstation",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "alpaca_qwen2_72b_workstation",
+       "value": "0.02",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "alpaca_qwen2_72b_workstation",
+       "value": "0.01",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "alpaca_qwen2_72b_workstation",
+       "value": "-0.03",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "alpaca_qwen2_72b_workstation",
+       "value": "-0.07",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "alpaca_qwen2_72b_workstation",
+       "value": "-0.92",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "alpaca_qwen2_72b_workstation",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "codefeedback_codellama_7b_workstation",
+       "value": "0.01",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "codefeedback_codellama_7b_workstation",
+       "value": "0.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "codefeedback_codellama_7b_workstation",
+       "value": "0.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "codefeedback_codellama_7b_workstation",
+       "value": "0.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "codefeedback_codellama_7b_workstation",
+       "value": "0.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "codefeedback_codellama_7b_workstation",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "alpaca_phi_2b_workstation",
+       "value": "-0.03",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "alpaca_phi_2b_workstation",
+       "value": "-0.03",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "alpaca_phi_2b_workstation",
+       "value": "-0.05",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "alpaca_phi_2b_workstation",
+       "value": "-0.05",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "alpaca_phi_2b_workstation",
+       "value": "-0.10",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "alpaca_phi_2b_workstation",
+       "value": "-0.12",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "alpaca_phi_2b_laptop2",
+       "value": "-0.03",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "alpaca_phi_2b_laptop2",
+       "value": "-0.04",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "alpaca_phi_2b_laptop2",
+       "value": "-0.05",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "alpaca_phi_2b_laptop2",
+       "value": "-0.07",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "alpaca_phi_2b_laptop2",
+       "value": "-0.10",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "alpaca_phi_2b_laptop2",
+       "value": "-0.52",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "codefeedback_codellama_7b_laptop2",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "codefeedback_codellama_7b_laptop2",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "codefeedback_codellama_7b_laptop2",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "codefeedback_codellama_7b_laptop2",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "codefeedback_codellama_7b_laptop2",
+       "value": "-0.27",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "codefeedback_codellama_7b_laptop2",
+       "value": "-0.20",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "codefeedback_codellama_7b_laptop1",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "codefeedback_codellama_7b_laptop1",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "codefeedback_codellama_7b_laptop1",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "codefeedback_codellama_7b_laptop1",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "codefeedback_codellama_7b_laptop1",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "codefeedback_codellama_7b_laptop1",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "alpaca_qwen2_7b_workstation",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "alpaca_qwen2_7b_workstation",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "alpaca_qwen2_7b_workstation",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "alpaca_qwen2_7b_workstation",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "alpaca_qwen2_7b_workstation",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "alpaca_qwen2_7b_workstation",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "RF",
+       "category": "alpaca_gemma_2b_laptop1",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "GB",
+       "category": "alpaca_gemma_2b_laptop1",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "LR",
+       "category": "alpaca_gemma_2b_laptop1",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "XGB",
+       "category": "alpaca_gemma_2b_laptop1",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "DT",
+       "category": "alpaca_gemma_2b_laptop1",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "SVM",
+       "category": "alpaca_gemma_2b_laptop1",
+       "value": "-1.00",
+       "unit": "R2",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 7",
+   "panel": "",
+   "kind": "chart_panel",
+   "caption": "Fig. 7: R\u00b2 scores of GB models using prompt characteristics for forecasting energy consumption per response.",
+   "bbox": [
+    0.518,
+    0.634,
+    0.957,
+    0.789
+   ],
+   "description": "Horizontal bar chart of R\u00b2 scores in units of R2 score for GB (gradient boosting) models forecasting energy consumption per response from prompt characteristics, across 20 datasets coloured by LLM type (gemma, llama3, qwen2, codellama, phi). Most gemma codefeedback datasets reach about 0.43 to 0.49, the best values in the chart. Several codellama and gemma alpaca bars are heavily negative, with codefeedback_codellama_7b_laptop2 printed as clipped at -2632.82.",
+   "notes": "Bars labelled Clipped (-2.24), Clipped (-5.54), Clipped (-26.41), Clipped (-30.52) and Clipped (-2632.82) are printed on the chart; the x-axis is clipped at -1.00.",
+   "charts": [
+    {
+     "chart_type": "horizontal bar chart",
+     "x_axis": {
+      "name": "R2 score",
+      "unit": "",
+      "range": "-1.00 to 0.50"
+     },
+     "y_axis": {
+      "name": "Energy consumption dataset",
+      "unit": "",
+      "range": "20 datasets listed top to bottom"
+     },
+     "categories": [
+      "codefeedback_gemma_7b_laptop2",
+      "codefeedback_gemma_2b_laptop2",
+      "codefeedback_gemma_7b_workstation",
+      "codefeedback_gemma_2b_workstation",
+      "alpaca_llama3_8b_laptop2",
+      "alpaca_gemma_7b_laptop2",
+      "alpaca_gemma_2b_laptop2",
+      "alpaca_llama3_70b_server",
+      "alpaca_gemma_7b_workstation",
+      "alpaca_qwen2_7b_laptop2",
+      "alpaca_gemma_2b_workstation",
+      "codefeedback_codellama_70b_workstation",
+      "alpaca_qwen2_72b_workstation",
+      "alpaca_phi_2b_laptop2",
+      "alpaca_phi_2b_workstation",
+      "alpaca_gemma_2b_laptop1",
+      "codefeedback_codellama_7b_laptop1",
+      "alpaca_qwen2_7b_workstation",
+      "codefeedback_codellama_7b_workstation",
+      "codefeedback_codellama_7b_laptop2"
+     ],
+     "series": [
+      "gemma",
+      "llama3",
+      "qwen2",
+      "codellama",
+      "phi"
+     ],
+     "grid": [
+      {
+       "series": "gemma",
+       "category": "codefeedback_gemma_7b_laptop2",
+       "value": "0.49",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "gemma",
+       "category": "codefeedback_gemma_2b_laptop2",
+       "value": "0.46",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "gemma",
+       "category": "codefeedback_gemma_7b_workstation",
+       "value": "0.44",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "gemma",
+       "category": "codefeedback_gemma_2b_workstation",
+       "value": "0.43",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "llama3",
+       "category": "alpaca_llama3_8b_laptop2",
+       "value": "0.25",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "gemma",
+       "category": "alpaca_gemma_7b_laptop2",
+       "value": "0.23",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "gemma",
+       "category": "alpaca_gemma_2b_laptop2",
+       "value": "0.23",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "llama3",
+       "category": "alpaca_llama3_70b_server",
+       "value": "0.20",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "gemma",
+       "category": "alpaca_gemma_7b_workstation",
+       "value": "0.18",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "qwen2",
+       "category": "alpaca_qwen2_7b_laptop2",
+       "value": "0.15",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "gemma",
+       "category": "alpaca_gemma_2b_workstation",
+       "value": "0.12",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "codellama",
+       "category": "codefeedback_codellama_70b_workstation",
+       "value": "0.10",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "qwen2",
+       "category": "alpaca_qwen2_72b_workstation",
+       "value": "-0.02",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "phi",
+       "category": "alpaca_phi_2b_laptop2",
+       "value": "-0.10",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "phi",
+       "category": "alpaca_phi_2b_workstation",
+       "value": "-0.13",
+       "unit": "R2",
+       "source": "estimated"
+      },
+      {
+       "series": "gemma",
+       "category": "alpaca_gemma_2b_laptop1",
+       "value": "-2.24",
+       "unit": "R2",
+       "source": "printed"
+      },
+      {
+       "series": "codellama",
+       "category": "codefeedback_codellama_7b_laptop1",
+       "value": "-5.54",
+       "unit": "R2",
+       "source": "printed"
+      },
+      {
+       "series": "qwen2",
+       "category": "alpaca_qwen2_7b_workstation",
+       "value": "-26.41",
+       "unit": "R2",
+       "source": "printed"
+      },
+      {
+       "series": "codellama",
+       "category": "codefeedback_codellama_7b_workstation",
+       "value": "-30.52",
+       "unit": "R2",
+       "source": "printed"
+      },
+      {
+       "series": "codellama",
+       "category": "codefeedback_codellama_7b_laptop2",
+       "value": "-2632.82",
+       "unit": "R2",
+       "source": "printed"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "TABLE 6",
+   "summary": "Table 6 lists Pearson correlations between text features and energy consumption per response across all samples. Response-based features marked with (*) reach 0.755 to 0.770, while prompt-derived features are mostly below 0.13. Prompt_duration (0.129) is the highest prompt feature, and sentence_count (0.058) the lowest."
+  },
+  {
+   "label": "Fig. 5",
+   "summary": "Fig. 5 shows R\u00b2 scores (unitless, R2 score) for six ML algorithms forecasting energy per response from response length alone, across 20 datasets. Most GB, RF, DT, LR and XGB models reach values near 0.95 to 1.00, and SVM is the most often clipped at -1.00. The codefeedback_codellama_7b_workstation and XGB on gemma_7b_workstation show the weakest non-clipped values."
+  },
+  {
+   "label": "Fig. 6",
+   "summary": "Fig. 6 shows R\u00b2 scores (R2 score) for the same six ML algorithms using only prompt characteristics, across the same 20 datasets. Scores are much lower than in Fig. 5, with the best around 0.49 on codefeedback_gemma_7b_laptop2 and many datasets at or near -1.00. The codefeedback_gemma datasets perform best, while several codellama and qwen2 datasets fall to the clipped floor."
+  },
+  {
+   "label": "Fig. 7",
+   "summary": "Fig. 7 shows R\u00b2 scores (R2 score) for GB models only, using prompt characteristics, with bars coloured by LLM type. Gemma codefeedback datasets reach about 0.43 to 0.49, the highest values. Several alpaca and codefeedback codellama bars fall far below -1.00, with printed values down to -2632.82 for codefeedback_codellama_7b_laptop2."
+  }
+ ]
+}

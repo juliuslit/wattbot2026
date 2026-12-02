@@ -1,0 +1,156 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "wang2019",
+ "page": 5,
+ "seconds": 12.6,
+ "usage": {
+  "input": 7829,
+  "output": 2826,
+  "cost": 0.0021959,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "2.3 Training Pipeline",
+ "inventory": [
+  {
+   "label": "Figure 3",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Figure 3: The comparison between bfloat16 and float16.",
+   "bbox": [
+    0.19,
+    0.17,
+    0.81,
+    0.275
+   ],
+   "description": "This diagram shows the bit layout of bfloat16 and float16 numbers, with sign, exponent and fraction (mantissa) fields drawn as coloured boxes. bfloat16 has 1 sign bit, 8 exponent bits and 7 fraction bits, while float16 has 1 sign bit, 5 exponent bits and 10 fraction bits. The printed value ranges are about 1e-38 to 3e38 for bfloat16 and about 5.9e-8 to 6.5e4 for float16, so bfloat16 has the much wider range.",
+   "notes": "Printed on the figure: bfloat16 range ~1e-38 to ~3e38; float16 range ~5.9e-8 to ~6.5e4. Field widths are printed as 8 bits (exponent) and 7 bits (fraction) for bfloat16, and 5 bits (exponent) and 10 bits (fraction) for float16.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "sign",
+     "status": ""
+    },
+    {
+     "name": "exponent 8 bits",
+     "status": ""
+    },
+    {
+     "name": "fraction 7 bits",
+     "status": ""
+    },
+    {
+     "name": "bfloat16 range:~1e-38 to ~3e38",
+     "status": ""
+    },
+    {
+     "name": "5 bits",
+     "status": ""
+    },
+    {
+     "name": "10 bits",
+     "status": ""
+    },
+    {
+     "name": "float16 range:~5.9e-8 to ~6.5e4",
+     "status": ""
+    },
+    {
+     "name": "S",
+     "status": ""
+    },
+    {
+     "name": "E",
+     "status": ""
+    },
+    {
+     "name": "M",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Figure 4",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Figure 4: The training pipeline of deep neural networks. Note that FP16 will be replaced by bfloat16 when training DNNs on TPUs.",
+   "bbox": [
+    0.26,
+    0.545,
+    0.73,
+    0.857
+   ],
+   "description": "This flow diagram shows the steps of one mini-batch SGD training iteration, from reading a mini-batch from disk into CPU memory to updating the model's gradients and weights, with a loop back to the start. A side branch for mixed precision shows which values are transformed from float2half, sent as FP16 weights, activations and activation gradients, and returned in FP16 or FP32. The diagram has no numeric values; its key terms are mini-batch, CPU memory, AI Accelerator memory, FP16, FP32 and mixed precision.",
+   "notes": "Arrow labels FP16 and FP32 mark the data type passed along each arrow. The dashed vertical line separates the main training steps from the mixed-precision steps. The caption states that FP16 is replaced by bfloat16 when training on TPUs.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Read a mini-batch of data from the disk into CPU memory",
+     "status": ""
+    },
+    {
+     "name": "Feed data from CPU's memory to AI Accelerator's memory",
+     "status": ""
+    },
+    {
+     "name": "Launch kernels for calculation",
+     "status": ""
+    },
+    {
+     "name": "Forward Propagation and Calculation",
+     "status": ""
+    },
+    {
+     "name": "Backward Propagation, calculating gradients under the chain rule.",
+     "status": ""
+    },
+    {
+     "name": "Update the model's gradients and weights",
+     "status": ""
+    },
+    {
+     "name": "Loop with iterations",
+     "status": ""
+    },
+    {
+     "name": "Mixed Precision",
+     "status": ""
+    },
+    {
+     "name": "Transform weights from float2half",
+     "status": ""
+    },
+    {
+     "name": "Gather and send FP16 weights, activations, and activation grads for calculation",
+     "status": ""
+    },
+    {
+     "name": "FP16",
+     "status": ""
+    },
+    {
+     "name": "FP16",
+     "status": ""
+    },
+    {
+     "name": "FP32",
+     "status": ""
+    }
+   ]
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 3",
+   "summary": "Figure 3 compares the bit layouts of bfloat16 and float16 as a single diagram with two rows. bfloat16 uses 1 sign bit, 8 exponent bits and 7 fraction bits, and its printed range is about 1e-38 to 3e38. Float16 uses 1 sign bit, 5 exponent bits and 10 fraction bits, and its printed range is about 5.9e-8 to 6.5e4, so bfloat16 covers a much wider range of values."
+  },
+  {
+   "label": "Figure 4",
+   "summary": "Figure 4 is a single flow diagram of the training pipeline for deep neural networks, with no numeric values and no units. It shows the main steps of one iteration (reading data, feeding it to the accelerator, forward and backward propagation, and updating weights) and a mixed-precision side branch marked FP16 and FP32. The caption notes that FP16 is replaced by bfloat16 when training DNNs on TPUs."
+  }
+ ]
+}

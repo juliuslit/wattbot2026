@@ -1,0 +1,181 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "meulemeester2022",
+ "page": 5,
+ "seconds": 18.3,
+ "usage": {
+  "input": 7830,
+  "output": 4132,
+  "cost": 0.002849,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "2.6.3. Measurements of advanced data science",
+ "inventory": [
+  {
+   "label": "Table 1",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 1: Hyperparameter grids for the two gridsearches performed during the task Gridsearch & fit.",
+   "bbox": [
+    0.177,
+    0.128,
+    0.805,
+    0.299
+   ],
+   "description": "Table 1 lists the hyperparameter grids searched in two gridsearches for each of three models: Random Forest, KNN and Logistic Regression. It gives the values tried for n_estimators, max_depth, min_samples_split, n_neighbors, p, penalty, C and max_iter in Gridsearch #1 and Gridsearch #2. The largest grids are Random Forest n_estimators up to 2000 in Gridsearch #1 and max_iter up to 3000 for Logistic Regression in Gridsearch #2.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Model",
+       "Gridsearch #1",
+       "Gridsearch #2"
+      ]
+     ],
+     "rows": [
+      [
+       "Random Forest",
+       "n_estimators: [100, 500, 1000, 2000], max_depth: [2, 10, 50, 100], min_samples_split: [2, 5, 10, 50]",
+       "n_estimators: [2000, 3000], max_depth: [30, 50, 70], min_samples_split: [2]"
+      ],
+      [
+       "KNN",
+       "n_neighbors: [20, 100, 500, 1000], p: [1, 2]",
+       "n_neighbors: [10, 20, 50], p: [1]"
+      ],
+      [
+       "Logistic Regression",
+       "penalty: [l2, l1, elasticnet], C: [0.1, 1, 10, 100, 1000], max_iter: [100, 1000, 2000]",
+       "penalty: [l2], C: [80, 100, 200, 300, 400], max_iter: [1500, 2000, 3000]"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Figure 1",
+   "panel": "",
+   "kind": "chart_panel",
+   "caption": "Figure 1: Power consumption distributions of working on common computer tasks and data science, measured by CarbonTracker (dark blue) and sampling the RAPL interface (light teal). RAPL samples are taken every 10 seconds, while CarbonTracker samples are taken every successful run of a piece of code.",
+   "bbox": [
+    0.512,
+    0.425,
+    0.874,
+    0.761
+   ],
+   "description": "Figure 1 shows violin plots of power usage in watts for seven common computer tasks and data science jobs, sampled by RAPL (light teal) and by CarbonTracker (dark blue). The x-axis runs from 0 to 50 W and the tasks range from Baseline (idle) at about 2 W to Teams call at about 12 W. The largest distribution is Gridsearch & fit, with a RAPL median near 26 W and a CarbonTracker value near 22 W, while Exploration & processing is about 9 W on RAPL and 23 W on CarbonTracker.",
+   "notes": "Sample counts printed per task as RAPL samples \u2014 CarbonTracker samples: Gridsearch & fit 466 \u2014 2 samples; Exploration & processing 2810 \u2014 76 samples; Working in Excel 140 samples; Normal usage 360 samples; Baseline (idle) 360 samples; Teams call 30 samples; Streaming a movie 360 samples. CarbonTracker violins appear only for Gridsearch & fit and Exploration & processing. Legend: RAPL (light teal), CarbonTracker (dark blue). Values are estimated from the tick positions at 0, 10, 20, 30, 40 and 50 W.",
+   "charts": [
+    {
+     "chart_type": "violin plot",
+     "x_axis": {
+      "name": "Power usage",
+      "unit": "W",
+      "range": "0 to 50"
+     },
+     "y_axis": {
+      "name": "Task",
+      "unit": "",
+      "range": "Gridsearch & fit to Streaming a movie"
+     },
+     "categories": [
+      "Gridsearch & fit",
+      "Exploration & processing",
+      "Working in Excel",
+      "Normal usage",
+      "Baseline (idle)",
+      "Teams call",
+      "Streaming a movie"
+     ],
+     "series": [
+      "RAPL",
+      "CarbonTracker"
+     ],
+     "grid": [
+      {
+       "series": "RAPL",
+       "category": "Gridsearch & fit",
+       "value": "26",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "RAPL",
+       "category": "Exploration & processing",
+       "value": "9",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "RAPL",
+       "category": "Working in Excel",
+       "value": "5",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "RAPL",
+       "category": "Normal usage",
+       "value": "4",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "RAPL",
+       "category": "Baseline (idle)",
+       "value": "2",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "RAPL",
+       "category": "Teams call",
+       "value": "12",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "RAPL",
+       "category": "Streaming a movie",
+       "value": "4",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "CarbonTracker",
+       "category": "Gridsearch & fit",
+       "value": "22",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "CarbonTracker",
+       "category": "Exploration & processing",
+       "value": "23",
+       "unit": "W",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Table 1",
+   "summary": "Table 1 gives the hyperparameter grids for two gridsearches over Random Forest, KNN and Logistic Regression. Gridsearch #1 uses broader ranges, such as n_estimators up to 2000 and n_neighbors up to 1000, while Gridsearch #2 narrows or shifts them, such as n_estimators 2000 to 3000 and C from 80 to 400. The table has no numeric units beyond the parameter values themselves."
+  },
+  {
+   "label": "Figure 1",
+   "summary": "Figure 1 plots power usage in watts (0 to 50 W) for seven computer tasks, comparing RAPL samples (light teal) with CarbonTracker samples (dark blue). Only Gridsearch & fit and Exploration & processing have CarbonTracker distributions, and for both CarbonTracker reads higher than RAPL, at about 22 to 23 W versus 26 W and 9 W respectively. Idle and streaming tasks sit near 2 to 4 W, while Teams call is about 12 W."
+  }
+ ]
+}

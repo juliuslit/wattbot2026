@@ -1,0 +1,560 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "selvam2021",
+ "page": 4,
+ "seconds": 24.8,
+ "usage": {
+  "input": 7828,
+  "output": 5383,
+  "cost": 0.0034743,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "C. Proposed Hardware Architecture and Mapping",
+ "inventory": [
+  {
+   "label": "Fig. 4",
+   "panel": "(a)",
+   "kind": "diagram",
+   "caption": "Fig. 4: Transformation of a depthwise separable convolution layer into a FuSeConv layer",
+   "bbox": [
+    0.09,
+    0.06,
+    0.47,
+    0.245
+   ],
+   "description": "Diagram of a depthwise separable convolution layer shown as 3D tensor blocks with symbolic dimensions (H, W, C, K, M, N, C') and no numeric values, so the quantity is tensor shape rather than a measured unit. Panel (a) shows the original depthwise separable convolution: K x K depthwise filters over C input channels, followed by C' pointwise filters producing N x M output maps. Headline features: the depthwise filter block is the smallest element and the C' pointwise filters form the largest set of filter slices.",
+   "notes": "Dimension symbols are printed on the blocks and are not numeric. The tensors are labelled in panel (a) only; panel (b) below shows the FuSeConv result.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "C",
+     "status": ""
+    },
+    {
+     "name": "W",
+     "status": ""
+    },
+    {
+     "name": "H",
+     "status": ""
+    },
+    {
+     "name": "C",
+     "status": ""
+    },
+    {
+     "name": "K",
+     "status": ""
+    },
+    {
+     "name": "K",
+     "status": ""
+    },
+    {
+     "name": "C",
+     "status": ""
+    },
+    {
+     "name": "1",
+     "status": ""
+    },
+    {
+     "name": "C'",
+     "status": ""
+    },
+    {
+     "name": "N",
+     "status": ""
+    },
+    {
+     "name": "M",
+     "status": ""
+    },
+    {
+     "name": "C'",
+     "status": ""
+    },
+    {
+     "name": "N",
+     "status": ""
+    },
+    {
+     "name": "M",
+     "status": ""
+    },
+    {
+     "name": "(a)",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 4",
+   "panel": "(b)",
+   "kind": "diagram",
+   "caption": "Fig. 4: Transformation of a depthwise separable convolution layer into a FuSeConv layer",
+   "bbox": [
+    0.08,
+    0.13,
+    0.47,
+    0.245
+   ],
+   "description": "Diagram of the FuSeConv layer that replaces the depthwise separable convolution in Fig. 4, drawn as 3D tensor blocks with symbolic dimensions (W, H, C, C/D, K, 1, 2*C/D, M, N, C'). It shows 1D row filters of size K x 1 x C/D and 1D column filters of size 1 x K x C/D, followed by C' pointwise filters. Headline features: the row and column filter groups are each C/D deep, and the pointwise stage keeps the C' output channels.",
+   "notes": "Dimension symbols are printed on the blocks and are not numeric. The large downward arrow between (a) and (b) marks the transformation.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "C",
+     "status": ""
+    },
+    {
+     "name": "W",
+     "status": ""
+    },
+    {
+     "name": "H",
+     "status": ""
+    },
+    {
+     "name": "C/D",
+     "status": ""
+    },
+    {
+     "name": "1",
+     "status": ""
+    },
+    {
+     "name": "K",
+     "status": ""
+    },
+    {
+     "name": "C/D",
+     "status": ""
+    },
+    {
+     "name": "K",
+     "status": ""
+    },
+    {
+     "name": "1",
+     "status": ""
+    },
+    {
+     "name": "2*C/D",
+     "status": ""
+    },
+    {
+     "name": "2*C/D",
+     "status": ""
+    },
+    {
+     "name": "N",
+     "status": ""
+    },
+    {
+     "name": "M",
+     "status": ""
+    },
+    {
+     "name": "1",
+     "status": ""
+    },
+    {
+     "name": "C'",
+     "status": ""
+    },
+    {
+     "name": "C'",
+     "status": ""
+    },
+    {
+     "name": "N",
+     "status": ""
+    },
+    {
+     "name": "M",
+     "status": ""
+    },
+    {
+     "name": "(b)",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 5",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Fig. 5: Overview of systolic array with the proposed dataflow",
+   "bbox": [
+    0.56,
+    0.06,
+    0.94,
+    0.195
+   ],
+   "description": "Diagram of a systolic array of PEs with scratchpad buffers on the top, bottom and left, and a zoomed PE showing a multiplexer, a register, a multiplier, an adder and an accumulator register. The quantity is data flow and hardware structure rather than a numeric value. Compared are systolic movement links (solid black arrows) and row broadcast links (dashed orange lines); the grid shows a 4 by 4 array of PEs.",
+   "notes": "Legend under the array: solid black arrow is Systolic movement; dashed orange line is Broadcast. The DataEn signal feeds the MUX.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Scratchpad Buffer",
+     "status": ""
+    },
+    {
+     "name": "Scratchpad Buffer",
+     "status": ""
+    },
+    {
+     "name": "Scratchpad Buffer",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "DataEn",
+     "status": ""
+    },
+    {
+     "name": "MUX",
+     "status": ""
+    },
+    {
+     "name": "Reg",
+     "status": ""
+    },
+    {
+     "name": "Reg",
+     "status": ""
+    },
+    {
+     "name": "X",
+     "status": ""
+    },
+    {
+     "name": "+",
+     "status": ""
+    },
+    {
+     "name": "AccReg",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "Systolic movement",
+     "status": "solid black arrow"
+    },
+    {
+     "name": "Broadcast",
+     "status": "dashed orange line"
+    }
+   ]
+  },
+  {
+   "label": "Fig. 6",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Fig. 6: Mapping FuSe layers to the proposed systolic-array architecture",
+   "bbox": [
+    0.5,
+    0.195,
+    0.92,
+    0.335
+   ],
+   "description": "Diagram of how a FuSeConv layer is mapped onto a systolic array, showing the input volume sliced into rows A1 to A4, weight slices K1 to Kc/2, rows of PEs, and the output volume. The quantity is data-slice mapping rather than a numeric value. Compared are the row slices A1 to A4 with their channel halves A1,c/2 to A4,c/2 and the output slices, with the yellow path showing output routing.",
+   "notes": "Labels in the diagram include C/2 and c/2 subscripts for half-channel slices; no numeric values are printed.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Input",
+     "status": ""
+    },
+    {
+     "name": "Weight",
+     "status": ""
+    },
+    {
+     "name": "K1",
+     "status": ""
+    },
+    {
+     "name": "Kc/2",
+     "status": ""
+    },
+    {
+     "name": "K1",
+     "status": ""
+    },
+    {
+     "name": "Kc/2",
+     "status": ""
+    },
+    {
+     "name": "K1",
+     "status": ""
+    },
+    {
+     "name": "Kc/2",
+     "status": ""
+    },
+    {
+     "name": "K1",
+     "status": ""
+    },
+    {
+     "name": "Kc/2",
+     "status": ""
+    },
+    {
+     "name": "K1",
+     "status": ""
+    },
+    {
+     "name": "A1",
+     "status": ""
+    },
+    {
+     "name": "A2",
+     "status": ""
+    },
+    {
+     "name": "A3",
+     "status": ""
+    },
+    {
+     "name": "A4",
+     "status": ""
+    },
+    {
+     "name": "A1,c/2",
+     "status": ""
+    },
+    {
+     "name": "A1",
+     "status": ""
+    },
+    {
+     "name": "A2,c/2",
+     "status": ""
+    },
+    {
+     "name": "A2",
+     "status": ""
+    },
+    {
+     "name": "A3,c/2",
+     "status": ""
+    },
+    {
+     "name": "A3",
+     "status": ""
+    },
+    {
+     "name": "A4,c/2",
+     "status": ""
+    },
+    {
+     "name": "A4",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "A1,c/2",
+     "status": ""
+    },
+    {
+     "name": "A1",
+     "status": ""
+    },
+    {
+     "name": "A2,c/2",
+     "status": ""
+    },
+    {
+     "name": "A2",
+     "status": ""
+    },
+    {
+     "name": "A3,c/2",
+     "status": ""
+    },
+    {
+     "name": "A3",
+     "status": ""
+    },
+    {
+     "name": "A4,c/2",
+     "status": ""
+    },
+    {
+     "name": "A4",
+     "status": ""
+    },
+    {
+     "name": "C/2",
+     "status": ""
+    },
+    {
+     "name": "Output",
+     "status": ""
+    },
+    {
+     "name": "A1",
+     "status": ""
+    },
+    {
+     "name": "A2",
+     "status": ""
+    },
+    {
+     "name": "A3",
+     "status": ""
+    },
+    {
+     "name": "A4",
+     "status": ""
+    }
+   ]
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Fig. 4",
+   "summary": "Fig. 4 has two panels that show tensor shapes as symbolic dimensions, not numeric values. Panel (a) shows a depthwise separable convolution with K x K filters over C channels followed by C' pointwise filters, while panel (b) shows the FuSeConv replacement with K x 1 x C/D row filters and 1 x K x C/D column filters. The values are symbolic, so no measured unit is given."
+  },
+  {
+   "label": "Fig. 5",
+   "summary": "Fig. 5 is a single diagram of a systolic array of PEs with scratchpad buffers and a zoomed PE, with no numeric values. It contrasts systolic movement links with row broadcast links, which carry weights across all PEs in a row. The legend identifies the two link types by marker."
+  },
+  {
+   "label": "Fig. 6",
+   "summary": "Fig. 6 is a single diagram of how FuSe layers are mapped to the systolic array, with no numeric values. It compares the input row slices A1 to A4 and their half-channel slices with the weight slices K1 to Kc/2 and the output slices. The panels are not separated, so the comparison is between the input, weight and output stages of one mapping."
+  }
+ ]
+}

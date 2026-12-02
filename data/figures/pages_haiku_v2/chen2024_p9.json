@@ -1,0 +1,265 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "chen2024",
+ "page": 9,
+ "seconds": 18.0,
+ "usage": {
+  "input": 7829,
+  "output": 4287,
+  "cost": 0.0029264,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "6 Evaluation",
+ "inventory": [
+  {
+   "label": "Figure 9",
+   "panel": "(a) Request-level partition",
+   "kind": "diagram",
+   "caption": "Figure 9: Work partition methods of the attention operator. (a) Request-level partition.",
+   "bbox": [
+    0.088,
+    0.089,
+    0.25,
+    0.252
+   ],
+   "description": "Diagram of work partition methods for the attention operator, showing request-level partitioning where each request's KV cache block is assigned whole to a memory device. Four requests (Request 1 to Request 4) are drawn as grids of heads by tokens, with shaded and unshaded cells marking different devices, and no unit or numeric values are printed. The headline point is that Request 1 is the largest block with four heads by five tokens, while Request 3 is the smallest with two heads by four tokens.",
+   "notes": "Subcaption '(a) Request-level partition.' printed below the panel; no legend or unit printed on this panel.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Request 1",
+     "status": ""
+    },
+    {
+     "name": "Request 2",
+     "status": ""
+    },
+    {
+     "name": "Request 3",
+     "status": ""
+    },
+    {
+     "name": "Request 4",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Figure 9",
+   "panel": "(b) Head-level partition",
+   "kind": "diagram",
+   "caption": "Figure 9: Work partition methods of the attention operator. (b) Head-level partition.",
+   "bbox": [
+    0.265,
+    0.089,
+    0.471,
+    0.252
+   ],
+   "description": "Diagram of head-level work partition for the attention operator, where attention heads of each request are split across device 1 and device 2 instead of assigning whole requests. Four requests (Request 1 to Request 4) are drawn as grids with head rows and token columns, with a legend marking device 1 as grey shading and device 2 as white. Headline feature: every request is split across both devices, so the head-level split balances load regardless of request length.",
+   "notes": "Annotations 'head' and 'token' explain a single cell with a bracket; legend lists device 1 (grey) and device 2 (white).",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Request 1",
+     "status": ""
+    },
+    {
+     "name": "Request 2",
+     "status": ""
+    },
+    {
+     "name": "Request 3",
+     "status": ""
+    },
+    {
+     "name": "Request 4",
+     "status": ""
+    },
+    {
+     "name": "head",
+     "status": ""
+    },
+    {
+     "name": "token",
+     "status": ""
+    },
+    {
+     "name": "device 1",
+     "status": "device 1"
+    },
+    {
+     "name": "device 2",
+     "status": "device 2"
+    }
+   ]
+  },
+  {
+   "label": "Table 3",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 3: Large language models used for evaluation.",
+   "bbox": [
+    0.515,
+    0.089,
+    0.879,
+    0.195
+   ],
+   "description": "Table of large language models used for evaluation, listing parameter size in GB, number of layers L, hidden dimension d, and group count G for LLaMA-33B, LLaMA-65B, and LLaMA3-70B. Parameter sizes are 64.7 GB, 130.1 GB, and 137.5 GB. The largest hidden dimension is 8192 for both LLaMA-65B and LLaMA3-70B, and the smallest model LLaMA-33B has 60 layers and 6656 dimensions.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Model",
+       "Parameters",
+       "L",
+       "d",
+       "G"
+      ]
+     ],
+     "rows": [
+      [
+       "LLaMA-33B",
+       "64.7 GB",
+       "60",
+       "6656",
+       "1"
+      ],
+      [
+       "LLaMA-65B",
+       "130.1 GB",
+       "80",
+       "8192",
+       "1"
+      ],
+      [
+       "LLaMA3-70B",
+       "137.5 GB",
+       "80",
+       "8192",
+       "8"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Table 4",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 4: Request traces used for evaluation.",
+   "bbox": [
+    0.515,
+    0.264,
+    0.879,
+    0.383
+   ],
+   "description": "Table of request traces used for evaluation, giving the number of requests and the average prompt tokens l_p and average generated tokens l_g for Azure-Conv, Azure-Code, Kimi-Conv, and Kimi-TA. Request counts range from 8819 for Azure-Code to 23608 for Kimi-TA. The largest average prompt length is 12035.1 tokens for Kimi-Conv, and the smallest average generated length is 27.9 tokens for Azure-Code.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Trace",
+       "# Requests",
+       "l_p",
+       "l_g"
+      ]
+     ],
+     "rows": [
+      [
+       "Azure-Conv",
+       "19366",
+       "1154.7",
+       "211.1"
+      ],
+      [
+       "Azure-Code",
+       "8819",
+       "2047.8",
+       "27.9"
+      ],
+      [
+       "Kimi-Conv",
+       "12031",
+       "12035.1",
+       "342.6"
+      ],
+      [
+       "Kimi-TA",
+       "23608",
+       "8560.0",
+       "182.1"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Table 5",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 5: Equal-cost hardware configurations for evaluation.",
+   "bbox": [
+    0.515,
+    0.697,
+    0.909,
+    0.816
+   ],
+   "description": "Table of equal-cost hardware configurations for evaluation, comparing Lamina and vLLM for LLaMA-33B and for LLaMA-65B and LLaMA3-70B, with prices in dollars per hour. Lamina uses DOP=(1,2) at $20.32/hr for LLaMA-33B and DOP=(2,4) at $40.64/hr for the larger models, while vLLM uses 2\u00d7H100 at $22.12/hr and 4\u00d7H100 at $44.24/hr. The highest hourly cost is $44.24/hr for vLLM on 4\u00d7H100, and the lowest is $20.32/hr for Lamina on LLaMA-33B.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Model",
+       "Lamina",
+       "vLLM"
+      ]
+     ],
+     "rows": [
+      [
+       "LLaMA-33B",
+       "DOP=(1,2) ($20.32/hr)",
+       "2\u00d7H100 ($22.12/hr)"
+      ],
+      [
+       "LLaMA-65B, LLaMA3-70B",
+       "DOP=(2,4) ($40.64/hr)",
+       "4\u00d7H100 ($44.24/hr)"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 9",
+   "summary": "Figure 9 has two diagram panels showing how attention operator work is partitioned across memory devices. Panel (a) assigns whole requests to devices, so loads differ with sequence length, while panel (b) splits the heads of every request across device 1 and device 2. The panels have no numeric units; they are schematic grids of heads and tokens."
+  },
+  {
+   "label": "Table 3",
+   "summary": "Table 3 lists three evaluated models with parameter sizes in GB and architecture values L, d and G. Parameter sizes are 64.7 GB for LLaMA-33B, 130.1 GB for LLaMA-65B and 137.5 GB for LLaMA3-70B. LLaMA3-70B uses G=8 while the other two use G=1."
+  },
+  {
+   "label": "Table 4",
+   "summary": "Table 4 reports request counts and average token lengths for four traces, with lp and lg in tokens. Kimi-Conv has the longest average prompt at 12035.1 tokens, and Azure-Code has the shortest average generation at 27.9 tokens. Request counts range from 8819 to 23608."
+  },
+  {
+   "label": "Table 5",
+   "summary": "Table 5 compares equal-cost configurations in dollars per hour for Lamina and vLLM. Lamina costs $20.32/hr for LLaMA-33B and $40.64/hr for LLaMA-65B and LLaMA3-70B, while vLLM costs $22.12/hr and $44.24/hr respectively. The costs are close between systems for each model."
+  }
+ ]
+}

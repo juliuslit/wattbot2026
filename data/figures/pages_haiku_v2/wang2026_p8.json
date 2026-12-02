@@ -1,0 +1,234 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "wang2026",
+ "page": 8,
+ "seconds": 16.5,
+ "usage": {
+  "input": 7829,
+  "output": 3704,
+  "cost": 0.0026349,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "6.2.2 KV Cache Access Interface",
+ "inventory": [
+  {
+   "label": "Figure 12",
+   "panel": "(a) Operations in feed-forward network (FFN)",
+   "kind": "diagram",
+   "caption": "Figure 12. Proposed prefetch mechanism. (a) Modification to original compute kernels after introducing prefetch. (b) Kernel launch order and prefetch queue. (c) Overlap of prefetch and computation.",
+   "bbox": [
+    0.515,
+    0.09,
+    0.905,
+    0.302
+   ],
+   "description": "This diagram shows the feed-forward network (FFN) operations Gate, UP, SiLU, Dot and Down, and how the Up Matrix is modified after introducing prefetch. The Up Matrix is split into three tiles, labeled #0, #1 and #2, with the computation split into three parts. Each tile is handled by Prefetch, Partial GEMM and Release steps, and the figure shows no numeric values. The headline point is that one large weight matrix is split into three tiles that each fit in SRAM.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Operations in feed-forward network (FFN)",
+     "status": ""
+    },
+    {
+     "name": "Gate",
+     "status": ""
+    },
+    {
+     "name": "UP",
+     "status": ""
+    },
+    {
+     "name": "SiLU",
+     "status": ""
+    },
+    {
+     "name": "Dot",
+     "status": ""
+    },
+    {
+     "name": "Down",
+     "status": ""
+    },
+    {
+     "name": "Up Matrix",
+     "status": ""
+    },
+    {
+     "name": "Split into 3 tiles",
+     "status": ""
+    },
+    {
+     "name": "Prefetch",
+     "status": ""
+    },
+    {
+     "name": "Partial GEMM",
+     "status": ""
+    },
+    {
+     "name": "Release",
+     "status": ""
+    },
+    {
+     "name": "Computation split into #0/#1/#2 three parts",
+     "status": ""
+    },
+    {
+     "name": "#0",
+     "status": ""
+    },
+    {
+     "name": "#1",
+     "status": ""
+    },
+    {
+     "name": "#2",
+     "status": ""
+    },
+    {
+     "name": "(a)",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Figure 12",
+   "panel": "(b) Kernel launch order and prefetch queue",
+   "kind": "diagram",
+   "caption": "Figure 12. Proposed prefetch mechanism. (a) Modification to original compute kernels after introducing prefetch. (b) Kernel launch order and prefetch queue. (c) Overlap of prefetch and computation.",
+   "bbox": [
+    0.515,
+    0.157,
+    0.905,
+    0.302
+   ],
+   "description": "This diagram shows the kernel launch order and the prefetch queue for the Gate and Up matrix operations, each split into tiles #0, #1 and #2. The kernel launch order lists Gate GEMM, then Up GEMM, each with tiles #0, #1 and #2, followed by ellipses. The prefetch queue lists Gate Prefetch, then Up Prefetch, with the same tile sequence. No numeric values are printed; the key point is that prefetch requests follow the topological order of the compute graph.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "(b)",
+     "status": ""
+    },
+    {
+     "name": "Kernel Launch Order",
+     "status": ""
+    },
+    {
+     "name": "Gate GEMM",
+     "status": ""
+    },
+    {
+     "name": "Up GEMM",
+     "status": ""
+    },
+    {
+     "name": "#0",
+     "status": ""
+    },
+    {
+     "name": "#1",
+     "status": ""
+    },
+    {
+     "name": "#2",
+     "status": ""
+    },
+    {
+     "name": "...",
+     "status": ""
+    },
+    {
+     "name": "Prefetch Queue",
+     "status": ""
+    },
+    {
+     "name": "Gate Prefetch",
+     "status": ""
+    },
+    {
+     "name": "Up Prefetch",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Figure 12",
+   "panel": "(c) Overlap of prefetch and computation",
+   "kind": "diagram",
+   "caption": "Figure 12. Proposed prefetch mechanism. (a) Modification to original compute kernels after introducing prefetch. (b) Kernel launch order and prefetch queue. (c) Overlap of prefetch and computation.",
+   "bbox": [
+    0.515,
+    0.193,
+    0.905,
+    0.302
+   ],
+   "description": "This timeline diagram compares the Prefetch Operation row with the Compute Kernel row over Time, arranged left to right. The prefetch row runs Gate #0, Gate #1, Gate #2, Up #0 and Up #1, while the compute row runs Other, Gate #0, Gate #1, Gate #2, Up #0 and Down #2. Each prefetch is shown one step ahead of the kernel that consumes it, so the two rows overlap. No numeric values are printed, and the key point is that Flash access latency is hidden behind computation.",
+   "notes": "The arrow at right is labeled Time and the ellipses (...) mark omitted kernels.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "(c)",
+     "status": ""
+    },
+    {
+     "name": "Prefetch Operation",
+     "status": ""
+    },
+    {
+     "name": "Compute Kernel",
+     "status": ""
+    },
+    {
+     "name": "Gate #0",
+     "status": ""
+    },
+    {
+     "name": "Gate #1",
+     "status": ""
+    },
+    {
+     "name": "Gate #2",
+     "status": ""
+    },
+    {
+     "name": "Up #0",
+     "status": ""
+    },
+    {
+     "name": "Up #1",
+     "status": ""
+    },
+    {
+     "name": "...",
+     "status": ""
+    },
+    {
+     "name": "Other",
+     "status": ""
+    },
+    {
+     "name": "Down #2",
+     "status": ""
+    },
+    {
+     "name": "Time",
+     "status": ""
+    }
+   ]
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 12",
+   "summary": "Figure 12 illustrates the proposed prefetch mechanism for FlashAccel, with three panels that show no numeric values. Panel (a) shows the FFN operations and how the Up Matrix is split into three tiles, while panel (b) lists the kernel launch order and prefetch queue for Gate and Up tiles #0 to #2. Panel (c) is a timeline over Time in which Prefetch Operation and Compute Kernel rows overlap, so Flash access latency is hidden behind computation."
+  }
+ ]
+}

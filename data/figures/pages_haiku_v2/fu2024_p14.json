@@ -1,0 +1,192 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "fu2024",
+ "page": 14,
+ "seconds": 14.7,
+ "usage": {
+  "input": 7829,
+  "output": 2538,
+  "cost": 0.0020519,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "Kernels in attention",
+ "inventory": [
+  {
+   "label": "Table 6",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 6: The computation, memory access, and network transfer of kernels with flash attention.",
+   "bbox": [
+    0.188,
+    0.114,
+    0.805,
+    0.366
+   ],
+   "description": "Table 6 gives the computation (OPs), memory access and network transfer of each kernel with flash attention, split into prefill and decode phases, with each entry written as the governing equation number rather than a numeric value. It covers the attention and MLP kernels (norm, Q, K, V, fuse, out, add, gate, up, act, down) plus an all reduce row. Most linear projection kernels map to Eq 15 (prefill OPs) and Eq 9 (decode OPs), and their network transfer is 0 in both phases. The all reduce row is the only one with non-zero network entries, Eq 7 for prefill and Eq 6 for decode.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "kernel",
+       "OPs",
+       "",
+       "memory",
+       "",
+       "network",
+       ""
+      ],
+      [
+       "",
+       "prefill",
+       "decode",
+       "prefill",
+       "decode",
+       "prefill",
+       "decode"
+      ]
+     ],
+     "rows": [
+      [
+       "norm_attn",
+       "Eq 51",
+       "Eq 43",
+       "Eq 57",
+       "Eq 49",
+       "0",
+       "0"
+      ],
+      [
+       "Q_proj",
+       "Eq 15",
+       "Eq 9",
+       "Eq 20",
+       "Eq 14",
+       "0",
+       "0"
+      ],
+      [
+       "K_proj",
+       "Eq 15",
+       "Eq 9",
+       "Eq 20",
+       "Eq 14",
+       "0",
+       "0"
+      ],
+      [
+       "V_proj",
+       "Eq 15",
+       "Eq 9",
+       "Eq 20",
+       "Eq 14",
+       "0",
+       "0"
+      ],
+      [
+       "fuse_attn",
+       "Eq 38",
+       "Eq 27",
+       "Eq 42",
+       "Eq 31",
+       "0",
+       "0"
+      ],
+      [
+       "out_proj",
+       "Eq 15",
+       "Eq 9",
+       "Eq 20",
+       "Eq 14",
+       "0",
+       "0"
+      ],
+      [
+       "add_attn",
+       "Eq 52",
+       "Eq 44",
+       "Eq 57",
+       "Eq 49",
+       "0",
+       "0"
+      ],
+      [
+       "norm_mlp",
+       "Eq 51",
+       "Eq 43",
+       "Eq 57",
+       "Eq 49",
+       "0",
+       "0"
+      ],
+      [
+       "gate_proj",
+       "Eq 15",
+       "Eq 9",
+       "Eq 20",
+       "Eq 14",
+       "0",
+       "0"
+      ],
+      [
+       "up_proj",
+       "Eq 15",
+       "Eq 9",
+       "Eq 20",
+       "Eq 14",
+       "0",
+       "0"
+      ],
+      [
+       "act_mlp",
+       "Eq 53",
+       "Eq 45",
+       "Eq 58",
+       "Eq 50",
+       "0",
+       "0"
+      ],
+      [
+       "down_proj",
+       "Eq 15",
+       "Eq 9",
+       "Eq 20",
+       "Eq 14",
+       "0",
+       "0"
+      ],
+      [
+       "add_mlp",
+       "Eq 52",
+       "Eq 44",
+       "Eq 57",
+       "Eq 49",
+       "0",
+       "0"
+      ],
+      [
+       "all reduce",
+       "Eq 3",
+       "Eq 2",
+       "Eq 5",
+       "Eq 4",
+       "Eq 7",
+       "Eq 6"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Table 6",
+   "summary": "Table 6 lists, for each flash-attention kernel, the equation used for its computation (OPs), memory access and network transfer in the prefill and decode phases, so the entries are equation numbers rather than values with units. Linear projection kernels such as Q_proj, K_proj, V_proj, out_proj, gate_proj, up_proj and down_proj share the same entries (Eq 15 and Eq 9 for OPs, Eq 20 and Eq 14 for memory). The all reduce row is the only kernel with non-zero network entries (Eq 7 prefill, Eq 6 decode), while every other kernel shows 0 for network in both phases."
+  }
+ ]
+}

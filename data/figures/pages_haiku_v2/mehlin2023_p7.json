@@ -1,0 +1,82 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "mehlin2023",
+ "page": 7,
+ "seconds": 11.6,
+ "usage": {
+  "input": 7829,
+  "output": 2736,
+  "cost": 0.0021509000000000003,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "",
+ "inventory": [
+  {
+   "label": "",
+   "panel": "",
+   "kind": "table",
+   "caption": "",
+   "bbox": [
+    0.118,
+    0.083,
+    0.866,
+    0.897
+   ],
+   "description": "This continuation table from page 7 of the Mehlin 2023 review lists efficient-deep-learning techniques with their reference numbers, covering compact NLP embeddings, assembling, memory sharing, static and dynamic weight sharing, automation and neural architecture search (NAS). It is a text-only table with no energy, water or carbon values, and no units. The citations run from [9] for the general overview to [86] for the NAS methods, with the largest bracket group being [80] to [86] for NAS.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [],
+     "rows": [
+      [
+       "",
+       "o Hashing-based softmax o Normalization-based softmax",
+       ""
+      ],
+      [
+       "Compact Embedding (NLP)",
+       "The first step for NLP tasks is building token embeddings. Reducing the parameters of these embeddings to make them compacter is an important topic. There are several approaches to compress neural networks such as pruning, knowledge distillation, low-rank approximation, and quantization. Xu et al. [9] divided approaches for compact embeddings into four categories: Reuse-based approaches; Knowledge-distillation-based approaches; Low-rank-based approaches; Fine-grained vocabularies",
+       "[57] [58] [59] [60] [61] [62]"
+      ],
+      [
+       "Assembling",
+       "Component assembling solutions aim for efficient architecture design. The key idea of efficient component assembling lies in sharing [9].",
+       ""
+      ],
+      [
+       "Memory Sharing",
+       "Memory sharing is a technique for storing large models on devices with limited memories (IoT). The idea is to share the same storage among intermediate forward vectors [63] or backward vectors [64] to reduce memory requirements [9].",
+       "[65] [66]"
+      ],
+      [
+       "Static Weight Sharing",
+       "Static weight sharing aims to explore how weights can be reused for a neural network. The weights are fixed during inference and shared among all samples. To save memory, many models choose to reuse parameters across different layers or different tasks (dealing with problems involving multiple tasks, multiple domains, or multilingual problems) [9].",
+       "[67] [68] [69] [70]"
+      ],
+      [
+       "Dynamic Weight Sharing",
+       "Static parameter sharing usually fails when dealing with tasks that are not closely related. To decide which layers/components should be shared by different input samples dynamic solutions can be used. Dynamic networks are neural networks with dynamic computational graphs in which the computational topology or parameters are spontaneously determined to reduce computation costs and improve the adaptiveness of networks [9]. Xu et al. [9] provided an overview of general dynamic architectures. Within the cascading-style network architectures, for example, first smaller networks and then larger ones are executed. If a smaller network can already process the input sample, the model stops the execution process and does not execute any further models. Skipping-style networks speed up inference by either skipping certain layers or omitting unimportant input spans in the entire input sequence. Other general dynamic architectures are early-exit-style networks and mixture-of-experts-style networks [9].",
+       "[71] [72] [73] [74] [75] [76] [77] [78]"
+      ],
+      [
+       "Automation",
+       "Automated approaches can automatically search for ways to train more efficient models. The downside is that these methods may require large computational resources [5]. However, while the initial effort can be computationally intensive, the resulting efficient models can significantly reduce the computational effort required in downstream production, resulting in lower overall energy consumption [24].",
+       ""
+      ],
+      [
+       "Neural Architecture Search (NAS)",
+       "NAS is a technique to search automatically for a global optimal efficient DNN model. But it is very time-consuming and computationally expensive [79]. To solve this problem, some new NAS algorithms are proposed [5]: Evolution based search reduces the search costs. It is a two-stage search approach, where several well-functioning parent architectures are selected in the first stage. In the second stage mutations are applied on these architectures to select the best one. For this stage pre-trained parent networks which does not require too many computations to train child networks are used. This method requires validation accuracy as search criterion, which still makes it computationally expensive. Differentiable search: This method is proposed to completely eliminate the dependency on validation accuracy with re-formulating the task in a differentiable manner and allowing efficient search using gradient descent. Another research direction aims to represent a model in a continuous space where there is a mapping between structures and outcomes. By doing so, the model only learns how to predict the performance of architectures based on their continuous representations where the downstream training is not needed. Training-free NAS approaches: These approaches directly extract features from randomly-initialized models and use these features as evaluation criterion to select optimal networks.",
+       "[80] [81] [82] [83] [84] [85] [86] [17]"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  }
+ ],
+ "figure_summaries": []
+}

@@ -1,0 +1,925 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "griggs2024",
+ "page": 6,
+ "seconds": 46.8,
+ "usage": {
+  "input": 7830,
+  "output": 12246,
+  "cost": 0.006906,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "4.3 SLO and Cost Efficiency",
+ "inventory": [
+  {
+   "label": "Fig. 6",
+   "panel": "",
+   "kind": "chart_panel",
+   "caption": "Figure 6: T/$ comparison between A10G and A100 across a range of TPOT SLO parameters.",
+   "bbox": [
+    0.18,
+    0.19,
+    0.47,
+    0.35
+   ],
+   "description": "Bar chart of A100 T/$ relative to A10G (ratio, w.r.t. A10G) for Llama2-7b across TPOT SLO values from 40 to 160 ms, with size [64, 64] and rate at saturation. The A10G baseline is drawn as a dashed line at 1.0. The largest value is about 2.0 at the 40 ms SLO, and the values fall to about 0.7 to 0.8 at 120 to 160 ms, so A10G gains a cost advantage as the SLO loosens.",
+   "notes": "Printed title above the plot: {size: [64, 64], rate: saturation, SLO: varies}. Legend: A100 (blue bars), A10G (red dashed line at 1.0). Values are estimated from bar heights against the 0.8, 1.2, 1.6 and 2.0 ticks.",
+   "charts": [
+    {
+     "chart_type": "bar chart with reference line",
+     "x_axis": {
+      "name": "SLO: Time Per Output Token",
+      "unit": "ms",
+      "range": "40 to 160"
+     },
+     "y_axis": {
+      "name": "A100 T/$ w.r.t. A10G",
+      "unit": "ratio",
+      "range": "0.6 to 2.0"
+     },
+     "categories": [
+      "40",
+      "60",
+      "80",
+      "100",
+      "120",
+      "140",
+      "160"
+     ],
+     "series": [
+      "A100",
+      "A10G"
+     ],
+     "grid": [
+      {
+       "series": "A100",
+       "category": "40",
+       "value": "2.0",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "A100",
+       "category": "60",
+       "value": "1.1",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "A100",
+       "category": "80",
+       "value": "0.95",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "A100",
+       "category": "100",
+       "value": "0.83",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "A100",
+       "category": "120",
+       "value": "0.75",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "A100",
+       "category": "140",
+       "value": "0.70",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "A100",
+       "category": "160",
+       "value": "0.72",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "A10G",
+       "category": "40",
+       "value": "1.0",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "A10G",
+       "category": "60",
+       "value": "1.0",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "A10G",
+       "category": "80",
+       "value": "1.0",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "A10G",
+       "category": "100",
+       "value": "1.0",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "A10G",
+       "category": "120",
+       "value": "1.0",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "A10G",
+       "category": "140",
+       "value": "1.0",
+       "unit": "ratio",
+       "source": "estimated"
+      },
+      {
+       "series": "A10G",
+       "category": "160",
+       "value": "1.0",
+       "unit": "ratio",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 7",
+   "panel": "",
+   "kind": "chart_panel",
+   "caption": "Figure 7: Relative increase in T/$ when combining SLO and request size.",
+   "bbox": [
+    0.48,
+    0.18,
+    0.81,
+    0.35
+   ],
+   "description": "Heatmap of the relative increase in T/$ in percent for Llama2-7b, comparing A10G and A100 across TPOT SLO values from 40 to 160 ms and request sizes from [25, 25] to [500, 500] tokens. Blue cells mean A100 gives the higher T/$ (the relative increase reaches 119% at [25, 25] and 40 ms), and red cells mean A10G is better (the largest is 46% at [64, 64] and 140 ms). Most cells at 100 to 160 ms for small requests fall between 19% and 46%, while the 40 ms column is 91% to 119% for every request size.",
+   "notes": "Printed title: {size: varies, rate: saturation, SLO: varies}. Colour bar: red top labelled A10G T/$ relative increase with 40% at top; 0% in white; blue bottom labelled A100 T/$ relative increase with 50% and 100% marks. Rows are request sizes [500, 500] to [25, 25] (tokens in, tokens out). Series are the rows in the printed order.",
+   "charts": [
+    {
+     "chart_type": "heatmap",
+     "x_axis": {
+      "name": "SLO: Time per Output Token",
+      "unit": "ms",
+      "range": "40 to 160"
+     },
+     "y_axis": {
+      "name": "Request Size [in tokens, out tokens]",
+      "unit": "tokens",
+      "range": "[25, 25] to [500, 500]"
+     },
+     "categories": [
+      "40",
+      "60",
+      "80",
+      "100",
+      "120",
+      "140",
+      "160"
+     ],
+     "series": [
+      "[500, 500]",
+      "[250, 250]",
+      "[100, 100]",
+      "[64, 64]",
+      "[25, 25]"
+     ],
+     "grid": [
+      {
+       "series": "[500, 500]",
+       "category": "40",
+       "value": "109",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[500, 500]",
+       "category": "60",
+       "value": "60",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[500, 500]",
+       "category": "80",
+       "value": "61",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[500, 500]",
+       "category": "100",
+       "value": "61",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[500, 500]",
+       "category": "120",
+       "value": "61",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[500, 500]",
+       "category": "140",
+       "value": "61",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[500, 500]",
+       "category": "160",
+       "value": "61",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[250, 250]",
+       "category": "40",
+       "value": "91",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[250, 250]",
+       "category": "60",
+       "value": "22",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[250, 250]",
+       "category": "80",
+       "value": "26",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[250, 250]",
+       "category": "100",
+       "value": "24",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[250, 250]",
+       "category": "120",
+       "value": "24",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[250, 250]",
+       "category": "140",
+       "value": "24",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[250, 250]",
+       "category": "160",
+       "value": "24",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[100, 100]",
+       "category": "40",
+       "value": "99",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[100, 100]",
+       "category": "60",
+       "value": "8",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[100, 100]",
+       "category": "80",
+       "value": "14",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[100, 100]",
+       "category": "100",
+       "value": "20",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[100, 100]",
+       "category": "120",
+       "value": "20",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[100, 100]",
+       "category": "140",
+       "value": "19",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[100, 100]",
+       "category": "160",
+       "value": "19",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[64, 64]",
+       "category": "40",
+       "value": "97",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[64, 64]",
+       "category": "60",
+       "value": "11",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[64, 64]",
+       "category": "80",
+       "value": "6",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[64, 64]",
+       "category": "100",
+       "value": "21",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[64, 64]",
+       "category": "120",
+       "value": "38",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[64, 64]",
+       "category": "140",
+       "value": "46",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[64, 64]",
+       "category": "160",
+       "value": "41",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[25, 25]",
+       "category": "40",
+       "value": "119",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[25, 25]",
+       "category": "60",
+       "value": "11",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[25, 25]",
+       "category": "80",
+       "value": "5",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[25, 25]",
+       "category": "100",
+       "value": "27",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[25, 25]",
+       "category": "120",
+       "value": "32",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[25, 25]",
+       "category": "140",
+       "value": "44",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "[25, 25]",
+       "category": "160",
+       "value": "42",
+       "unit": "%",
+       "source": "printed"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 8",
+   "panel": "",
+   "kind": "chart_panel",
+   "caption": "Figure 8: T/$ comparison between H100x2 and A100x2 serving Llama2-70b.",
+   "bbox": [
+    0.18,
+    0.73,
+    0.5,
+    0.91
+   ],
+   "description": "Heatmap of the relative increase in T/$ in percent for Llama2-70b, comparing H100x2 (green) and A100x2 (blue) across input lengths from 25 to 2k tokens and output lengths from 25 to 2k tokens. Blue cells mean A100x2 has the higher T/$ (up to 43% at input 25 and output 25), and green cells mean H100x2 is better (up to 55% at input 2k and output 2k). The lowest green value is 1% at input 2k and output 25, and the 2k output row is mostly green.",
+   "notes": "Printed title: {size: varies, rate: saturation, SLO: none}. Colour bar: top labelled A100 T/$ relative increase with 40% and 20% marks, 0% in white, and green side labelled H100 T/$ relative increase with 20%, 40% and 60% marks. Rows are output lengths 2k down to 25 tokens; columns are input lengths 25 to 2k tokens.",
+   "charts": [
+    {
+     "chart_type": "heatmap",
+     "x_axis": {
+      "name": "Input Length",
+      "unit": "tokens",
+      "range": "25 to 2k"
+     },
+     "y_axis": {
+      "name": "Output Length",
+      "unit": "tokens",
+      "range": "25 to 2k"
+     },
+     "categories": [
+      "25",
+      "100",
+      "250",
+      "500",
+      "1k",
+      "2k"
+     ],
+     "series": [
+      "2k",
+      "1k",
+      "500",
+      "250",
+      "100",
+      "25"
+     ],
+     "grid": [
+      {
+       "series": "2k",
+       "category": "25",
+       "value": "9",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "2k",
+       "category": "100",
+       "value": "6",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "2k",
+       "category": "250",
+       "value": "6",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "2k",
+       "category": "500",
+       "value": "24",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "2k",
+       "category": "1k",
+       "value": "27",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "2k",
+       "category": "2k",
+       "value": "55",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "1k",
+       "category": "25",
+       "value": "16",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "1k",
+       "category": "100",
+       "value": "8",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "1k",
+       "category": "250",
+       "value": "5",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "1k",
+       "category": "500",
+       "value": "7",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "1k",
+       "category": "1k",
+       "value": "11",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "1k",
+       "category": "2k",
+       "value": "52",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "500",
+       "category": "25",
+       "value": "23",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "500",
+       "category": "100",
+       "value": "15",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "500",
+       "category": "250",
+       "value": "8",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "500",
+       "category": "500",
+       "value": "9",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "500",
+       "category": "1k",
+       "value": "8",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "500",
+       "category": "2k",
+       "value": "47",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "250",
+       "category": "25",
+       "value": "35",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "250",
+       "category": "100",
+       "value": "26",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "250",
+       "category": "250",
+       "value": "16",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "250",
+       "category": "500",
+       "value": "15",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "250",
+       "category": "1k",
+       "value": "8",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "250",
+       "category": "2k",
+       "value": "34",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "100",
+       "category": "25",
+       "value": "39",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "100",
+       "category": "100",
+       "value": "35",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "100",
+       "category": "250",
+       "value": "33",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "100",
+       "category": "500",
+       "value": "18",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "100",
+       "category": "1k",
+       "value": "16",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "100",
+       "category": "2k",
+       "value": "7",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "25",
+       "category": "25",
+       "value": "43",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "25",
+       "category": "100",
+       "value": "40",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "25",
+       "category": "250",
+       "value": "32",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "25",
+       "category": "500",
+       "value": "32",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "25",
+       "category": "1k",
+       "value": "33",
+       "unit": "%",
+       "source": "printed"
+      },
+      {
+       "series": "25",
+       "category": "2k",
+       "value": "1",
+       "unit": "%",
+       "source": "printed"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 9",
+   "panel": "",
+   "kind": "chart_panel",
+   "caption": "Figure 9: GPU on-demand cost for three GPU provisioning strategies.",
+   "bbox": [
+    0.51,
+    0.73,
+    0.8,
+    0.91
+   ],
+   "description": "Step line chart of GPU on-demand rental cost in dollars per hour against request rate in requests per second, for three provisioning strategies: A10G, A100 and Mix, for size [1k, 500] with SLO 120 ms. The A10G cost rises steadily to about 22 dollars per hour at 8 req/s, while the Mix line reaches about 14.8 dollars per hour at 8 req/s. At 4 req/s the Mix strategy of 2xA100 with 1xA10G shows a 24% cost savings.",
+   "notes": "Printed title: {size: [1k, 500], rate: varies, SLO: 120ms}. Legend: A10G (red), A100 (blue), Mix (purple). Annotation in purple: {2xA100,1xA10G} with arrow pointing to the Mix step near 4.4 req/s, and in bold black: 24% cost savings. Values are estimated from the step heights against the 0, 5, 10, 15 and 20 $/hr gridlines; the A100 line ends near 7.1 req/s so its 8 req/s value is extrapolated.",
+   "charts": [
+    {
+     "chart_type": "step line chart",
+     "x_axis": {
+      "name": "Request Rate",
+      "unit": "req/s",
+      "range": "0 to 8"
+     },
+     "y_axis": {
+      "name": "Rental Cost",
+      "unit": "$/hr",
+      "range": "0 to 22"
+     },
+     "categories": [
+      "0",
+      "2",
+      "4",
+      "6",
+      "8"
+     ],
+     "series": [
+      "A10G",
+      "A100",
+      "Mix"
+     ],
+     "grid": [
+      {
+       "series": "A10G",
+       "category": "0",
+       "value": "3.8",
+       "unit": "$/hr",
+       "source": "estimated"
+      },
+      {
+       "series": "A10G",
+       "category": "2",
+       "value": "6.5",
+       "unit": "$/hr",
+       "source": "estimated"
+      },
+      {
+       "series": "A10G",
+       "category": "4",
+       "value": "10.9",
+       "unit": "$/hr",
+       "source": "estimated"
+      },
+      {
+       "series": "A10G",
+       "category": "6",
+       "value": "17.0",
+       "unit": "$/hr",
+       "source": "estimated"
+      },
+      {
+       "series": "A10G",
+       "category": "8",
+       "value": "22.2",
+       "unit": "$/hr",
+       "source": "estimated"
+      },
+      {
+       "series": "A100",
+       "category": "0",
+       "value": "3.8",
+       "unit": "$/hr",
+       "source": "estimated"
+      },
+      {
+       "series": "A100",
+       "category": "2",
+       "value": "7.5",
+       "unit": "$/hr",
+       "source": "estimated"
+      },
+      {
+       "series": "A100",
+       "category": "4",
+       "value": "11.0",
+       "unit": "$/hr",
+       "source": "estimated"
+      },
+      {
+       "series": "A100",
+       "category": "6",
+       "value": "14.8",
+       "unit": "$/hr",
+       "source": "estimated"
+      },
+      {
+       "series": "A100",
+       "category": "8",
+       "value": "14.8",
+       "unit": "$/hr",
+       "source": "estimated"
+      },
+      {
+       "series": "Mix",
+       "category": "0",
+       "value": "1.0",
+       "unit": "$/hr",
+       "source": "estimated"
+      },
+      {
+       "series": "Mix",
+       "category": "2",
+       "value": "4.8",
+       "unit": "$/hr",
+       "source": "estimated"
+      },
+      {
+       "series": "Mix",
+       "category": "4",
+       "value": "8.2",
+       "unit": "$/hr",
+       "source": "estimated"
+      },
+      {
+       "series": "Mix",
+       "category": "6",
+       "value": "12.0",
+       "unit": "$/hr",
+       "source": "estimated"
+      },
+      {
+       "series": "Mix",
+       "category": "8",
+       "value": "14.8",
+       "unit": "$/hr",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Fig. 6",
+   "summary": "Bar chart of A100 T/$ relative to A10G (ratio) for Llama2-7b at size [64, 64], across TPOT SLO values 40 to 160 ms. A100 is about 2.0 times A10G at 40 ms and falls to about 0.7 to 0.8 at 120 to 160 ms, where A10G is better. The A10G reference is the dashed line at 1.0."
+  },
+  {
+   "label": "Fig. 7",
+   "summary": "Heatmap of relative increase in T/$ (percent) for A10G and A100 over TPOT SLO 40 to 160 ms and request sizes [25, 25] to [500, 500]. Blue cells (A100 ahead) peak at 119% at 40 ms with request size [25, 25], and red cells (A10G ahead) peak at 46% at 140 ms with request size [64, 64]. The 40 ms column is 91% to 119% for every request size, while most 100 to 160 ms cells for small requests are 19% to 46%."
+  },
+  {
+   "label": "Fig. 8",
+   "summary": "Heatmap of relative increase in T/$ (percent) for H100x2 versus A100x2 serving Llama2-70b across input lengths 25 to 2k and output lengths 25 to 2k tokens. Blue cells (A100x2 ahead) reach 43% at input 25 and output 25, while green cells (H100x2 ahead) reach 55% at input 2k and output 2k. Values fall to 1% at input 2k and output 25."
+  },
+  {
+   "label": "Fig. 9",
+   "summary": "Step line chart of rental cost in $/hr against request rate in req/s for A10G, A100 and Mix provisioning at size [1k, 500] and SLO 120 ms. A10G cost rises to about 22 $/hr at 8 req/s, above the Mix line at about 14.8 $/hr, and Mix is the cheapest option at high rates. The annotation marks a 24% cost saving for the 2xA100 plus 1xA10G mix near 4 req/s."
+  }
+ ]
+}

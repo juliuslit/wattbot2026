@@ -1,0 +1,452 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "husom2024",
+ "page": 10,
+ "seconds": 26.2,
+ "usage": {
+  "input": 7460,
+  "output": 6659,
+  "cost": 0.0040755,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "4.4 Threats to validity",
+ "inventory": [
+  {
+   "label": "Table 8",
+   "panel": "",
+   "kind": "table",
+   "caption": "TABLE 8: Comparison of energy measurement tools for LLM deployments.",
+   "bbox": [
+    0.13,
+    0.04,
+    0.87,
+    0.115
+   ],
+   "description": "Table 8 compares four energy measurement tools for LLM deployments (MELODI, PyJoules, CodeCarbon, EnergyMeter) on CPU tracking method, GPU tracking method, and default sampling frequency. MELODI uses RAPL via Scaphandre for CPU and NVIDIA-SMI via NVML for GPU at 10 Hz. CodeCarbon samples at 1/15 Hz, PyJoules has hardware-dependent sampling, and EnergyMeter does not specify a sampling frequency.",
+   "notes": "",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Criteria",
+       "MELODI",
+       "PyJoules",
+       "CodeCarbon",
+       "EnergyMeter"
+      ]
+     ],
+     "rows": [
+      [
+       "CPU Tracking",
+       "RAPL (via Scaphandre)",
+       "RAPL",
+       "RAPL",
+       "RAPL (via pyRAPL)"
+      ],
+      [
+       "GPU Tracking",
+       "NVIDIA-SMI (via NVML)",
+       "NVML",
+       "pynvml (NVML)",
+       "NVIDIA-SMI (via NVML)"
+      ],
+      [
+       "Default sampling freq.",
+       "10 Hz",
+       "Hardware-dependent",
+       "1/15 Hz",
+       "Not specified"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  },
+  {
+   "label": "Fig. 9",
+   "panel": "CPU",
+   "kind": "chart_panel",
+   "caption": "Fig. 9: Comparison of the energy consumption per token, as measured by four different monitoring frameworks.",
+   "bbox": [
+    0.52,
+    0.13,
+    0.73,
+    0.36
+   ],
+   "description": "Box plots of energy consumption per token in kWh for the phi_2.7b model on the CPU, comparing the CodeCarbon, EnergyMeter, MELODI and PyJoules monitoring frameworks. Values are in units of 1e-7 kWh and the y-axis runs from 0.0 to 2.0. PyJoules has the highest median (about 1.36) and MELODI is near zero, while EnergyMeter has the lowest non-zero median (about 0.61).",
+   "notes": "Y-axis scale factor 1e-7 kWh printed above the axis. Box plot with no legend; the series are the box-plot statistics (whisker min, Q1, median, Q3, whisker max) estimated from geometry. Red lines mark medians. Subtitle phi_2.7b printed below the x-axis.",
+   "charts": [
+    {
+     "chart_type": "box plot",
+     "x_axis": {
+      "name": "monitoring framework",
+      "unit": "",
+      "range": "codecarbon, energymeter, melodi, pyjoules"
+     },
+     "y_axis": {
+      "name": "energy_per_token",
+      "unit": "kWh",
+      "range": "0.0 to 2.0"
+     },
+     "categories": [
+      "codecarbon",
+      "energymeter",
+      "melodi",
+      "pyjoules"
+     ],
+     "series": [
+      "whisker min",
+      "Q1",
+      "median",
+      "Q3",
+      "whisker max"
+     ],
+     "grid": [
+      {
+       "series": "whisker min",
+       "category": "codecarbon",
+       "value": "1.00",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Q1",
+       "category": "codecarbon",
+       "value": "1.07",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "median",
+       "category": "codecarbon",
+       "value": "1.19",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Q3",
+       "category": "codecarbon",
+       "value": "1.44",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "whisker max",
+       "category": "codecarbon",
+       "value": "2.00",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "whisker min",
+       "category": "energymeter",
+       "value": "0.48",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Q1",
+       "category": "energymeter",
+       "value": "0.57",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "median",
+       "category": "energymeter",
+       "value": "0.61",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Q3",
+       "category": "energymeter",
+       "value": "0.84",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "whisker max",
+       "category": "energymeter",
+       "value": "1.22",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "whisker min",
+       "category": "melodi",
+       "value": "0.00",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Q1",
+       "category": "melodi",
+       "value": "0.00",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "median",
+       "category": "melodi",
+       "value": "0.00",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Q3",
+       "category": "melodi",
+       "value": "0.00",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "whisker max",
+       "category": "melodi",
+       "value": "0.00",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "whisker min",
+       "category": "pyjoules",
+       "value": "1.16",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Q1",
+       "category": "pyjoules",
+       "value": "1.28",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "median",
+       "category": "pyjoules",
+       "value": "1.36",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Q3",
+       "category": "pyjoules",
+       "value": "1.53",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "whisker max",
+       "category": "pyjoules",
+       "value": "1.86",
+       "unit": "kWh",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 9",
+   "panel": "GPU",
+   "kind": "chart_panel",
+   "caption": "Fig. 9: Comparison of the energy consumption per token, as measured by four different monitoring frameworks.",
+   "bbox": [
+    0.74,
+    0.13,
+    0.95,
+    0.36
+   ],
+   "description": "Box plots of energy consumption per token in kWh for the phi_2.7b model on the GPU, comparing the CodeCarbon, EnergyMeter, MELODI and PyJoules monitoring frameworks. Values are in units of 1e-7 kWh and the y-axis runs from 0 to 3. CodeCarbon has the highest median (about 2.20) and MELODI is slightly lower (about 1.99), while PyJoules is near zero.",
+   "notes": "Y-axis scale factor 1e-7 kWh printed above the axis. Box plot with no legend; the series are the box-plot statistics (whisker min, Q1, median, Q3, whisker max) estimated from geometry. Red lines mark medians. Subtitle phi_2.7b printed below the x-axis.",
+   "charts": [
+    {
+     "chart_type": "box plot",
+     "x_axis": {
+      "name": "monitoring framework",
+      "unit": "",
+      "range": "codecarbon, energymeter, melodi, pyjoules"
+     },
+     "y_axis": {
+      "name": "energy_per_token",
+      "unit": "kWh",
+      "range": "0 to 3"
+     },
+     "categories": [
+      "codecarbon",
+      "energymeter",
+      "melodi",
+      "pyjoules"
+     ],
+     "series": [
+      "whisker min",
+      "Q1",
+      "median",
+      "Q3",
+      "whisker max"
+     ],
+     "grid": [
+      {
+       "series": "whisker min",
+       "category": "codecarbon",
+       "value": "1.89",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Q1",
+       "category": "codecarbon",
+       "value": "2.13",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "median",
+       "category": "codecarbon",
+       "value": "2.20",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Q3",
+       "category": "codecarbon",
+       "value": "2.52",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "whisker max",
+       "category": "codecarbon",
+       "value": "3.06",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "whisker min",
+       "category": "energymeter",
+       "value": "1.96",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Q1",
+       "category": "energymeter",
+       "value": "2.18",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "median",
+       "category": "energymeter",
+       "value": "2.20",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Q3",
+       "category": "energymeter",
+       "value": "2.41",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "whisker max",
+       "category": "energymeter",
+       "value": "2.75",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "whisker min",
+       "category": "melodi",
+       "value": "1.62",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Q1",
+       "category": "melodi",
+       "value": "1.92",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "median",
+       "category": "melodi",
+       "value": "1.99",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Q3",
+       "category": "melodi",
+       "value": "2.09",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "whisker max",
+       "category": "melodi",
+       "value": "2.35",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "whisker min",
+       "category": "pyjoules",
+       "value": "0.00",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Q1",
+       "category": "pyjoules",
+       "value": "0.00",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "median",
+       "category": "pyjoules",
+       "value": "0.00",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "Q3",
+       "category": "pyjoules",
+       "value": "0.00",
+       "unit": "kWh",
+       "source": "estimated"
+      },
+      {
+       "series": "whisker max",
+       "category": "pyjoules",
+       "value": "0.00",
+       "unit": "kWh",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Fig. 9",
+   "summary": "Fig. 9 shows per-token energy consumption in kWh (scaled by 1e-7) for phi_2.7b, with separate CPU and GPU panels comparing CodeCarbon, EnergyMeter, MELODI and PyJoules. On the CPU, PyJoules has the highest median (about 1.36) and MELODI reads near zero, while EnergyMeter is lowest among the non-zero tools (about 0.61). On the GPU, CodeCarbon and EnergyMeter medians are about 2.20 and MELODI is slightly lower (about 1.99), whereas PyJoules reads near zero."
+  },
+  {
+   "label": "Table 8",
+   "summary": "Table 8 compares MELODI, PyJoules, CodeCarbon and EnergyMeter on CPU tracking, GPU tracking and default sampling frequency. MELODI samples at 10 Hz, CodeCarbon at 1/15 Hz, PyJoules is hardware-dependent and EnergyMeter does not specify a rate. No energy values are given in the table itself."
+  }
+ ]
+}

@@ -1,0 +1,240 @@
+# Hardware Acceleration of Fully Quantized BERT for Efficient Natural Language Processing 
+
+Zejian Liu<sup>1</sup><sup>_,_2</sup> , Gang Li<sup>1</sup> , Jian Cheng<sup>1</sup><sup>_,_2</sup> 
+
+> 1National Laboratory of Pattern Recognition, Institute of Automation, Chinese Academy of Sciences 
+
+> 2School of Future Technology, University of Chinese Academy of Sciences 
+
+Beijing, China 
+
+liuzejian2018@ia.ac.cn, _{_ gang.li, jcheng _}_ @nlpr.ia.ac.cn 
+
+**_Abstract_ —BERT is the most recent Transformer-based model that achieves state-of-the-art performance in various NLP tasks. In this paper, we investigate the hardware acceleration of BERT on FPGA for edge computing. To tackle the issue of huge computational complexity and memory footprint, we propose to fully quantize the BERT (FQ-BERT), including weights, activations, softmax, layer normalization, and all the intermediate results. Experiments demonstrate that the FQ-BERT can achieve 7.94** _×_ **compression for weights with negligible performance loss. We then propose an accelerator tailored for the FQ-BERT and evaluate on Xilinx ZCU102 and ZCU111 FPGA. It can achieve a performance-per-watt of 3.18 fps/W, which is 28.91** _×_ **and 12.72** _×_ **over Intel(R) Core(TM) i7-8700 CPU and NVIDIA K80 GPU, respectively.** 
+
+## I. INTRODUCTION 
+
+In recent years, transformer-based models [1] have been ubiquitous in various natural language processing (NLP) applications, including machine translation [2], question answering and document analysis [3]. Compared with traditional recurrent neural network (RNN) and long short-term memory (LSTM) [4], transformer-based model uses multi-head selfattention mechanism to encode and decode the information of input sentence to achieve better representative ability, and the Bidirectional Encoder Representations from Transformers (BERT) [5] is the state-of-the-art transformer-based model. 
+
+- The architecture of BERT is depicted in Figure 1. Different 
+
+- from the original transformer, BERT only consists of stacked encoder layers as it focuses on learning language representations, which is similar to convolutional neural network for computer vision. The building block of self-attention is essentially matrix-matrix multiplication, which is suitable for massive parallel computing, therefore high-performance GPUs are preferred to accelerate the training and inference in the cloud. However, the vast computational complexity ( _>_ 20GFLOPs) and memory requirement ( _>_ 320MB floating-point parameters) of BERT poses a significant challenge for resource-constraint platforms, which hinders the applications on edge devices. 
+
+- In this paper, we investigate the acceleration of BERT 
+
+- on resource-constraint FPGAs through algorithm/hardware codesign. Specifically, to reduce memory footprint, we adopt quantization to compress the original model. Different from Q8BERT [6] and Q-BERT [7], which only quantize part of parameters, we propose a fully quantized BERT (FQBERT). FQ-BERT represents weights, activations, scale factors, softmax, layer normalization, and all the other intermediate 
+
+
+
+<!-- Start of picture text -->
+Task Layer<br>Add & LN<br>Linear<br>FFN2 MatMul<br>Concat<br>FFN1 & GeLU Softmax<br>× N<br>Add & LN Scaled Dot-Product Attention Scale<br>Multi-head<br>Self-attention Linear Linear Linear MatMul<br>LN<br>𝑸 𝐾 𝑉 𝑄 𝐾 𝑉<br>Embedding<br><!-- End of picture text -->
+
+Fig. 1. Left: the overall BERT architecture; middle: the architecture of multi-head self-attention module; right: the architecture of scaled dot-product attention layer. 
+
+results with integer or fixed-point format. Then we present an accelerator tailored for the proposed FQ-BERT and evaluate on two separate FPGAs. Experiments demonstrate that the proposed accelerator outperforms CPU and GPU by a large margin in terms of performance-per-watt with less than 1% accuracy degradation on SST-2 dataset. The main contributions of this paper can be summarized as follows: 
+
+- We propose an efficient FPGA-based BERT accelerator via algorithm/hardware co-design. On the algorithm side, we propose a hardware-friendly FQ-BERT that represents all parameters and intermediate results with integer or fixedpoint data type. On the hardware side, to support different operations during inference, we present an accelerator with dot-product based PE and bit-level reconfigurable multiplier for 8/4-bit and 8/8-bit multiplication at run-time. 
+
+- We evaluate 8/4-bit FQ-BERT on SST-2 and MNLI dataset, which achieve a compression ratio of 7.94 _×_ , with 0.7% and 3.5% accuracy drop respectively. Then we implement accelerator on Xilinx ZCU102 and ZCU111 MPSoC. Experiments demonstrate that our accelerator can achieve a performance-per-watt of 3.18 fps/W, which is 28.91 _×_ and 12.72 _×_ over Intel(R) Core(TM) i7-8700 CPU and NVIDIA K80 GPU, respectively. 
+
+
+
+<!-- Start of picture text -->
+Controller Weight  Buf Bias  Buf Scale  Buf<br>buf buf<br>CPU<br>K Attn · PU_H<br>· ·<br>PU_1<br>W PU_0<br>Q ·<br>V · · PE_N<br>Input/ PE_1 Q Buf<br>Off-chip  Output  PE_0 K Buf<br>Buf BIM Accu Psum Buf<br>Memory V Buf<br>X << X buf buf<br>Attn Buf<br>Layer Norm<br>LN core Softmax Core<br>Param Buf<br>Quant Output Buf<br>Format Change Format Change<br><!-- End of picture text -->
+
+Fig. 2. The overall architecture of the proposed accelerator for fully quantized BERT. 
+
+II. FULLY QUANTIZED BERT 
+
+In this section, we introduce the methods and tricks that we used for quantizing parameters (weights, activations, biases and others) of the original BERT to obtain FQ-BERT. 
+
+## _A. Weights and Activations_ 
+
+To reduce the computational complexity and memory footprint, we adopt quantization to compress the BERT. In this work, we use symmetric linear quantization strategy for both weights and activations, because symmetric quantization is more hardware friendly for the lack of zero-point. Specifically, for each element _x_ of an input tensor, the _k_ -bit quantization function is: 
+
+
+
+<!-- Start of picture text -->
+xc =  clamp ( x, MIN, MAX )<br>s  =  scale ( xc, k )<br>xI =  ⌊xc × s⌉ (1)<br>xq =  xI /s<br>clamp ( x, a, b ) =  min ( max ( x, a ) , b )<br><!-- End of picture text -->
+
+Figure 3 shows the quantization bitwidth of weights and corresponding accuracy on two document clssification datasets. It can be seen that when the bitwidth of weights is lower than 4, the classification accuracy drops dramatically, which indicates that 4-bit quantization for weights is a reasonable trade-off to maintain accuracy and considerable compression ratio. _MIN_ and _MAX_ are clip thresholds, which need to be carefully tuned during training. Its impact on performance is also depicted in Figure 3. Note that for symmetric quantization, _MIN_ = _−MAX_ . _s_ is a scaling factor, which is determined by the value of weights or activations and the quantization bitwidth _k_ . For weights, the scaling factor is calculated according to: 
+
+
+
+<!-- Start of picture text -->
+sw =  scale ( W, k ) = 2 k− 1  − 1 (2)<br>max ( |W | )<br><!-- End of picture text -->
+
+
+
+<!-- Start of picture text -->
+32 8 6 4 2 32 8 6 4 2<br>95 90<br>90 80<br>85 70<br>80 60<br>75 50<br>70 40<br>CLIP NO_CLIP CLIP NO_CLIP<br>(a) SST-2 (b) MNLI<br>92.32 91.74 92.09 91.63 92.32 91.28 91.86 84.19 83.11 82.89 83.21 84.19 83.51 82.8<br>89.33 79.91<br>71.9<br>Accuracy 83.26 77.64 Accuracy<br>48.58<br><!-- End of picture text -->
+
+Fig. 3. Impact of different quantization bitwidth of weights on accuracy. 
+
+We use exponential moving average (EMA) to collect the statistics of activations to determine scaling factor during inference: 
+
+
+
+<!-- Start of picture text -->
+2 k− 1 − 1<br>sa =  scale ( A, k ) = (3)<br>EMA ( max ( |A| ))<br><!-- End of picture text -->
+
+## _B. Biases and Others_ 
+
+Different from previous work that only weights and activations are quantized, our goal is to obtain a hardware-friendly BERT that can facilitate the deployment on hardware and improve the utilization of computing units. To this end, we further quantize all the biases to 32-bit integers with the help of weights’ and activations’ scaling factors: 
+
+
+
+<!-- Start of picture text -->
+biasq =  ⌊bias × sbias⌉/sbias<br>(4)<br>sbias =  sa × sw<br><!-- End of picture text -->
+
+As weights, activations and biases are all quantized, the calculation of the output can be rewritten as: 
+
+
+
+<!-- Start of picture text -->
+yI =  ⌊y × sy⌉ = (� aI × wI +  bI )  × sf<br>sy (5)<br>sf =<br>sa × sw<br><!-- End of picture text -->
+
+where _sa_ , _sw_ and _sy_ are quantized to 8-bit values, and _sf_ is a 32-bit integer. In addition, we also quantize the numerator and output of softmax module, and parameters of layer normalization to 8-bit fixed-point values. 
+
+
+
+<!-- Start of picture text -->
+𝒔𝟎 𝒔𝟎 Load 𝑿 𝟎 𝑾 𝑸 𝑾 𝑲 𝑾 𝑽 𝑾 𝒔 𝑾 𝒇𝒇𝒏𝟏 𝑾 𝒇𝒇𝒏𝟐 𝑾 𝑸<br>8b 8b<br>4b X 4b X << Com. 𝑿𝑾 𝑸 𝑿𝑾 𝑲 𝑿𝑾 𝑽 𝑸𝑲 𝑻 𝑨𝒕𝒕. 𝑽 𝑶𝑨𝐖 𝐬 𝑶𝑳𝑾 𝒇𝒇𝒏𝟏 𝑶𝒇𝟏𝑾 𝒇𝒇𝒏𝟐<br>𝒔𝟏 + << 𝒔𝟏 + 𝑺𝒐𝒇𝒕𝒎𝒂𝒙 𝑨𝒅𝒅&𝑳𝑵 𝑨𝒅𝒅&𝑳𝑵<br>8b 8b<br>4b X 4b X Save 𝑸 𝑲 𝑽 𝑨𝒕𝒕. 𝑶𝑨 𝑶𝑺 𝑶𝑳 𝑶𝒇𝟏 𝑶𝒇𝟐 𝑿 𝟏<br>𝒔𝟐 + 𝒔𝟐 +<br>4b8b X 4b8b X <<<br>𝒔𝟑 + 𝒔𝟑 + Fig. 5. The dataflow of proposed accelerator.<br>4b8b X 4b8b X<br>(a) Type A (b) Type B sums this input and previous data and send the results to the<br><!-- End of picture text -->
+
+sums this input and previous data and send the results to the Psum Buf. When the calculation is completed, the results will be sent to quantization module to get final value incorporating with biases and scaling factors. Since the quantization process spends more than one cycle to complete, the Psum Buf is double buffered to ensure the calculation can be pipelined. 
+
+
+
+<!-- Start of picture text -->
+Fig. 4. Two type of BIM. M = 4.<br><!-- End of picture text -->
+
+III. ACCELERATOR 
+
+## _A. System Overview_ 
+
+**Softmax Core** . BERT utilizes the softmax function to convert _QK_<sup>_T_</sup> to attention matrix, the expression of softmax is: 
+
+The overall architecture of our proposed accelerator is shown in Figure 2. It can be divided into two parts: the software program on CPU and the hardware accelerator on FPGA. 
+
+
+
+<!-- Start of picture text -->
+exp ( xi )<br>Softmax ( x ) i = (6)<br>� j exp ( xj )<br><!-- End of picture text -->
+
+As shown in Figure 1, the whole model consists of embedding layers, encoder layers and task-specific layers. Different from encoder layers, the computation cost of other layers is small, but the memory cost is large, so these computations are completed on CPU, and the results are sent to FPGA. The weights are stored in off-chip memory and sent to FPGA through AXI4 interface. 
+
+whele **_x_** is a row vector of _QK_<sup>_T_</sup> matrix. As the exponential function _exp_ ( _xi_ ) is very expensive in terms of resource consumption, we use a lookup table instead. However, it is difficult to determine the number of entries of lookup table as the range of exponential function is very large and sensitive to input value. Fortunately, softmax is invariant to subtraction, i.e. subtract a constant for all the elements in the vector will not change the final results. If all the elements subtract the maximum value of the input vector, the output of exponential function will always be limited between 0 and 1. What’s more, as we quantize _exp_ ( _xi_ ) to 8-bit, only 256 sampling points are needed. 
+
+On the FPGA side, the accelerator consists of Processing Units (PUs), Layer Normalization (LN) Core, Softmax Core and On-chip Buffers. Each PU contains multiple Processing Elements (PEs), which is used for variable bitwidth matrixvector multiplication. The On-chip Buffers include input/output buffer, weight buffer, parameter buffer and intermediate buffer. Specifically, the weight buffer is double buffered to overlap offchip data transfer. The intermediate buffer is used for storing all the intermediate data, including _Q_ , _K_ , _V_ and attention matrix. The parameter buffer is used for caching data for special computation, such as scaling factors and softmax lookup table values. These data are loaded in the initialization procedure. 
+
+**LN Core** . As most operations in layer normalization are element-wise multiplications and additions, with some nonlinear operations, PE arrays are unsuitable for this computation pattern. We design a coarse-grained 3-stage pipelined SIMD unit to fully utilize its parallelism. The first stage consumes two input vectors with two scaling factors and generates one vector and a mean value. The second stage subtracts the mean value from each element in the input and calculates variance value. The third stage finish the element-wise multiplication. 
+
+## _B. Computing Unit_ 
+
+**PE** . As different part of FQ-BERT has different bitwidth, the input bitwidth of multiplication has different combinations, such as 8-bit _×_ 4-bit for _XW_<sup>_Q_</sup> and 8-bit _×_ 8-bit for _QK_<sup>_T_</sup> . In order to reuse the same module to support different operations, we design a Bit-split Inner-product Module (BIM), which is similar to Bit-fusion [8], as depicted in Figure 4. Each BIM contains _M_ = 2 _m_ 8-bit _×_ 4-bit multipliers, two _m_ -adder tree and several shift-add logic. Each multiplier has a sign signal to indicate the input number is signed or unsigned. The shift-add logic is used for shifting the partial sum when the bitwidth of input is larger than 4 bits. The position of shift-add logic has two choices, as shown in Fig.4, and using shift logic at adder tree’s output (Type A) can save more resources, though this need to rearrange the input data. 
+
+## _C. Scheduling_ 
+
+The dataflow of the accelerator is shown in Figure 5. According to different computation units and required weights, the computing process can be divide into several stages. Although the weights have been quantized to 4-bit, loading all the weights that needed per stage is still unpractical. So we further divide each stage into several sub-stages, and only load part of weights that will be used in next sub-stage. Through task-level scheduling, the off-chip transfer can be completely overlapped by computing. 
+
+## IV. EVALUATION 
+
+In this section, we evaluate the performance of proposed accelerator. First, we introduce the software and hardware 
+
+The output of BIM is a signed partial sum, which will be sent to an accumulator, as shown in Figure 2. The accumulator 
+
+### TABLE III 
+
+### TABLE I 
+
+ACCURACY OF FQ-BERT AND BASELINE BERT. 
+
+RESOURCE CONSUMPTION AND LATENCY FOR DIFFERENT NUMBER OF PES AND MULTIPLIERS IN BIM. THE NUMBER OF PUS IS 12. 
+
+||**w/a**|**SST-2**|**MNLI**|**MNLI-m**|**Comp. Ratio**|||||||
+|---|---|---|---|---|---|---|---|---|---|---|---|
+|**BERT**|32/32|92.32|84.19|83.97|1_×_|**(N, M)**|**BRAM18K**|**DSP48E**|**FF**|**LUT**|**Latency(ms)**|
+|**FQ-BERT**|4/8|91.51|81.11|80.36|7.94_×_|**ZCU102**|1824|2520|548160|274080|-|
+|||||||**(8, 16)**|838|1751|124433|123157|43.89|
+|||||||**(16, 8)**|877|1671|151010|154192|45.35|
+|||T|ABLE II|||**ZCU111**|2160|4272|850560|425280|-|
+|ABLATION S|TUDY OF|QUANTIZA|TION FOR D|IFFERENT PA|RTS OFBERT.|**(16, 16)**|679<sup>_∗_</sup>|3287|201469|189724|23.79|
+
+
+
+ABLATION STUDY OF QUANTIZATION FOR DIFFERENT PARTS OF BERT. 
+
+> _<u>∗</u>_ Some memory are implemented using URAM, which are not reported 
+
+|**w/a**|**scale**|**softmax**|**layer norm**|**accuracy**|
+|---|---|---|---|---|
+|-|-|-|-|92.32|
+|✓|-|-|-|91.63|
+|✓|✓|-|-|91.28|
+|✓|✓|✓|-|91.86|
+|✓|✓|✓|✓|91.51|
+
+
+
+environment setup of our experiments. Then, the performance of FQ-BERT is given. Finally, hardware resource utilization, latency and power consumption are provided. 
+
+TABLE IV 
+
+PERFORMANCE COMPARISON ON CPU, GPU AND FPGA. 
+
+||**CPU**|**GPU**|**ZCU102**|**ZCU111**|
+|---|---|---|---|---|
+|**Latency(ms)**|145.06|27.84|43.89|23.79|
+|**Power(W)**|65|143|9.8|13.2|
+|**fps/W**|0.11|0.25|2.32|3.18|
+
+
+
+## _D. Performance and Energy Efficiency_ 
+
+## _A. Experimental Setup_ 
+
+We implement the FQ-BERT using PyTorch and evaluate on two tasks, SST-2 and MNLI, of GLUE benchmark [9]. To get the quantized model, we first train the original model for 3 epochs with default hyper-parameters. Then we fine-tune the model with quantization function. 
+
+The proposed hardware accelerator is built on Xilinx ZCU102 FPGA and ZCU111 MPSoC, and the frequency of FPGA part is set to 214 MHz. We implement the accelerator using High Level Synthesis. Vivado HLS 2019.1 is used for compiling the C++ code to generate synthesizable RTL. 
+
+The baseline program runs on Intel(R) Core(TM) i7-8700 CPU @ 3.2GHz and NVIDIA K80 GPU with CUDA 10.1. As we only consider the latency, all the experiments are running with batch size of 1, and the length of sentence is set to 128. 
+
+## _B. Accuracy_ 
+
+The accuracy of FQ-BERT is shown in Table I. For SST2 task, the accuracy drop is 0.81%, and for MNLI task, the accuracy drop is 3.08% and 3.61%, respectively. The accuracy loss on MNLI is larger than SST-2 as it is a more difficult task. After quantization, the model size is compressed 7.94 _×_ . We also investigate the impact of different parts of BERT when they are quantized, the results are shown in Table II. We observe that the accuracy drop is not always increasing when more parameters are quantized, as quantizing softmax can improve the accuracy from 91.28% to 91.86%. 
+
+## _C. Resource Consumption_ 
+
+Table III shows the resource consumption of the proposed accelerator for different configurations. Specifically, the number of PEs _N_ and the number of multipliers in BIM _M_ are examined. We can see that the DSP usage is very high for the targeted FPGA. To demonstrate the scalability of our accelerator, we double the number of total multipliers and implement it on ZCU111, and we get nearly twice the performance improvement. 
+
+We further compare the performance and energy efficiency of our accelerator with CPU and GPU, results are shown in Table IV. Compared with CPU, our accelerator achieves 6.10 _×_ and 28.91 _×_ improvement in latency and energy efficiency. For GPU, our accelerator achieves 1.17 _×_ and 12.72 _×_ improvement. 
+
+## V. CONCLUSION 
+
+In this paper, we investigate the acceleration of BERT on FPGAs. To reduce memory footprint, we propose to fully quantize all parameters of BERT, including weights, activations, scale factors, softmax, layer normalization and other intermediate results. Then we present an energy-efficient accelerator and evaluate it on two separate FPGAs. Experiments show that our accelerator outperforms CPU and GPU by factors of 28.91 _×_ and 12.72 _×_ on performance-per-watt respectively. 
+
+## VI. ACKNOWLEDGMENT 
+
+This work was supported in part by National Natural Science Foundation of China (No.61972396, 61876182, 61906193), National Key Research and Development Program of China (No. 2020AAA0103402), the Strategic Priority Research Program of Chinese Academy of Sciences (No. XDB32050200). 
+
+## REFERENCES 
+
+- [1] A. Vaswani _et al._ , “Attention is all you need,” in _NeurIPS_ , 2017. 
+
+- [2] Q. Wang _et al._ , “Learning deep transformer models for machine translation,” in _ACL_ , 2019. 
+
+- [3] B. van Aken _et al._ , “How does bert answer questions? a layer-wise analysis of transformer representations,” in _CIKM_ , 2019. 
+
+- [4] S. Hochreiter _et al._ , “Long short-term memory,” _Neural Computation_ , vol. 9, no. 8, pp. 1735–1780, 1997. 
+
+- [5] J. Devlin _et al._ , “BERT: Pre-training of deep bidirectional transformers for language understanding,” in _NAACL_ , 2019. 
+
+- [6] O. Zafrir _et al._ , “Q8BERT: Quantized 8Bit BERT,” in _NIPS workshop_ , 2019. 
+
+- [7] S. Shen _et al._ , “Q-BERT: Hessian Based Ultra Low Precision Quantization of BERT,” in _AAAI_ , 2019. 
+
+- [8] H. Sharma _et al._ , “Bit fusion: Bit-level dynamically composable architecture for accelerating deep neural networks,” in _ISCA_ , 2018. 
+
+- [9] A. Wang _et al._ , “GLUE: A multi-task benchmark and analysis platform for natural language understanding,” in _ICLR_ , 2019. 
+

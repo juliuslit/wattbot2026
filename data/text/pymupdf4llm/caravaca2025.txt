@@ -1,0 +1,811 @@
+1 
+
+# From Prompts to Power: Measuring the Energy Footprint of LLM Inference 
+
+Francisco Caravaca<sup>_∗_</sup> , Angel<sup>´</sup> Cuevas<sup>_∗†_</sup> , Rub´en Cuevas<sup>_∗†‡_</sup> 
+
+> _∗_ Universidad Carlos III de Madrid _†_ Hiili S.L. _‡_ UC3M-Santander Big Data Institute 
+
+**_Abstract_ —The rapid expansion of Large Language Models (LLMs) has introduced unprecedented energy demands, extending beyond training to large-scale inference workloads that often dominate total lifecycle consumption. Deploying these models requires energy-intensive GPU infrastructure, and in some cases has even prompted plans to power data centers with nuclear energy. Despite this growing relevance, systematic analyses of inference energy consumption remain limited. In this work, we present a large-scale measurement-based study comprising over 32,500 measurements across 21 GPU configurations and 155 model architectures, from small open-source models to frontier systems. Using the vLLM inference engine, we quantify energy usage at the prompt level and identify how architectural and operational factors shape energy demand. Building on these insights, we develop a predictive model that accurately estimates inference energy consumption across unseen architectures and hardware, and implement it as a browser extension to raise awareness of the environmental impact of generative AI.** 
+
+**_Index Terms_ —Large language models, Energy measurement, Sustainability, Predictive models, Carbon Footprint** 
+
+## I. INTRODUCTION 
+
+Generative Artificial Intelligence (AI) has profoundly reshaped the landscape of modern technology and research, driving advances across science, industry, and everyday life. At the core of this transformation lies the Transformer architecture [69], a foundational innovation that redefined how machines process and generate language. By introducing the concept of self-attention and enabling large-scale parallelization, Transformers overcame the limitations of earlier recurrent and convolutional models, unlocking new levels of scalability and efficiency. This breakthrough paved the way for the development of Large Language Models (LLMs), which have since achieved remarkable performance across an expanding range of tasks. Beyond natural language understanding and generation, LLMs now demonstrate strong capabilities in specialized domains such as code synthesis [22], text classification [79], and mathematical reasoning [36], illustrating their growing versatility and impact. 
+
+However, the rapid expansion of model size and deployment scale has introduced significant operational challenges. Beyond the computational cost of training and storage, practical concerns such as inference latency, model serving efficiency, and overall sustainability have become increasingly pressing for both AI researchers and industry practitioners. Among these issues, energy consumption has emerged as a particularly critical factor due to its direct environmental and economic implications. Large-scale AI facilities are highly dependent on stable and continuous power supplies, and the growing energy 
+
+demands of modern LLM deployments have even sparked discussions of using nuclear energy. For instance, companies like Amazon and Google have announced plans to employ Small Modular Reactors (SMRs) to power portions of their data centers [60, 50]. This trend highlights the unprecedented influence that LLMs now exert on global energy consumption. 
+
+While most discussions have traditionally focused on the energy required for model training, we argue that inference deserves greater attention. In practice, inference can account for up to 90% of the total energy consumed over a model’s lifecycle [6, 71, 75]. Understanding and accurately quantifying inference energy consumption is therefore essential. Existing research in this area remains limited: many studies examine only a narrow set of models, fail to consider variations in architectural characteristics, or overlook the differences between GPU types and multi-node deployments. As a result, substantial gaps persist in our understanding of the energy footprint of real-world LLM deployment. Addressing these gaps requires large-scale, systematic measurements across diverse hardware configurations and model architectures. 
+
+In this work, we present a comprehensive study comprising more than 32,500 measurements across nearly one million prompts. Our evaluation covers 21 distinct GPU configurations and 155 model architectures, including some of the largest open-source models such as Llama 3.1 405B and DeepSeek V3/R1 (685B), thus we cover an unprecedented range of models. All experiments were conducted in cloud-based environments using the state-of-the-art inference engine vLLM, thereby closely mirroring real-world LLM serving conditions. This setup enables us to measure the energy consumption of individual prompts with high granularity. 
+
+To this end, we adopt a fine-grained approach to analyzing how architectural factors affect energy usage. Specifically, we estimate the energy consumed per prompt, accounting for the fact that prompts are often processed in batches. This allows us to model consumption at the prompt level while also incorporating prompt-specific characteristics, such as input and output length, which strongly influence energy demand. In addition to these factors, energy consumption is also influenced by the underlying hardware and specific architectural details of the deployed model. 
+
+Finally, we introduce a predictive model that accurately estimates inference energy consumption across a wide range of architectures, including those not seen during training. Our results demonstrate that the model generalizes effectively, providing a practical tool for anticipating the energy requirements of future LLM deployments and supporting informed design 
+
+2 
+
+and operational decisions. 
+
+As a practical demonstration, we implemented this model as a browser extension that estimates the energy usage of online LLM services such as ChatGPT, DeepSeek, and Gemini. The tool is publicly available, helping users understand the energy footprint of their interactions with AI systems and raising awareness about the environmental implications of generative AI. By bridging the gap between empirical measurement and predictive modeling, this study contributes not only to the growing field of sustainable AI but also to the broader effort of building scalable, responsible, and environmentally conscious AI infrastructure, raising awareness about the tangible environmental impact of everyday AI usage and encouraging more sustainable interaction with intelligent systems. 
+
+## II. RELATED WORK 
+
+A significant body of literature has been dedicated to analyzing the energy consumption of computing systems [42], mobile devices [11], and data center clusters [9]. Various software tools have been developed to measure energy consumption across these platforms, including Codecarbon [23], Carbontracker [7], and Eco2AI [16]. Some of these tools specifically target the measurement of GPU energy consumption in deep neural networks [77]. 
+
+Large Language Models have gained substantial traction in natural language processing tasks; however, their inference and training incur considerable carbon costs. Training alone can require vast amounts of energy, for example, training the Llama 3.1 models consumed approximately 27.51 GWh, resulting in an estimated 11,390 tons of CO2 equivalent emissions [46]. 
+
+In response to these environmental concerns, researchers have begun systematically investigating the carbon footprint of LLMs during both training and inference phases [58, 45, 55]. For instance, Nguyen et al. [51] explored both operational and embodied emissions across LLaMA models (1B, 3B, and 7B) deployed on different GPUs, focusing on energy usage during the prefill and decode phases. Similarly, Patel et al. [54] analyzed power usage patterns during LLM training and inference in cloud environments. Their study spans a range of model sizes, from a few million parameters to 176B, and architectures, including encoder-decoder models like T5. They highlight the strong correlation between GPU peak power and cluster-wide peak consumption, emphasizing that GPUs are the dominant contributors to overall energy use in such systems. 
+
+Stojkovic et al. [61] examined how different operational factors, such as tensor parallelism, GPU frequency scaling, batch sizes, and prompt characteristics, affect energy consumption. Adamska et al. [3] focused on the inference energy cost of 7Bsized models, identifying output length as the most influential factor, and also investigated the impact of various prompt keywords on energy usage. 
+
+Chien et al. [19] develop a workload model and predictive framework to assess the compute, energy, and carbon impacts of generative AI inference systems. However, it is important to note that they do not analyse the inherent energy consumption 
+
+characteristics of specific LLMs, but rather focus on the carbon footprint of the entire inference process by leveraging dynamic power grid carbon information and intelligent request direction algorithms to reduce emissions. Wilkins et al. [73] also proposed a workload-based energy models tailored to LLM inference on heterogeneous systems. Although their method does involves profiling energy consumption and building accurate runtime and energy models for various LLMs. Although they do not create a generalistic model, rather a regression model for each LLM. In contrast, Faiz et al. [27] introduced an end-to-end carbon modeling framework for both training and inference. However, their inference experiments were constrained to a single GPU configuration, fixed batch size, and a constant number of input tokens, limiting their applicability to more dynamic real-world settings. Addressing these limitations, Fu et al. [30] proposed LLMCO2, a graph neural network (GNN)-based model designed to predict the carbon footprint of LLM inference more accurately. Their approach considers variables such as prompt length and hardware specifications. Nonetheless, their dataset focuses on inference scenarios with batch sizes under two. 
+
+There are some commercial solutions, such as the Carbon Footprint Calculator [35]. However, these tools are limited, as they do not account for batch size in their calculations, and they assign the same carbon footprint to different models, even when the models vary substantially in size but appear similar. 
+
+Table I presents a summary of existing academic studies that analyze the energy consumption of large language models, highlighting their key features and comparing them with our work. A common limitation among these studies is their narrow focus on a small number of models, often limited to a single family. This poses a challenge, as different architectures can lead to significantly different energy usage patterns. Additionally, to the best of our knowledge, previous research has not explored how specific architectural aspects of LLMs, such as the number of layers, affect energy consumption, which limits the ability to generalize findings or build predictive models. Our approach supports improved generalization and enables extrapolation to newer or unseen models. 
+
+## III. METHODOLOGY 
+
+This paper aims to understand what defines the energy cost of an LLM inference, given that in a production setting, the cluster will attend to several concurrent prompts simultaneously. In particular, we will focus on the decoder-only (or causal decoder) architecture [49], as this is the most common architecture in newly trained models, as they are easier to train unsupervisedly, as well as having better throughput than encoder-decoder models. 
+
+One key element of this study is that we focus on power consumption, not the inferring process’s speed performance. Although both of them are very related, i.e., a faster LLM with the same accelerator will require less energy than a slower one, it is essential to consider that there are some scenarios in which, for example, a GPU will not be working to its maximum capacity (i.e., not reaching their max TDP). Therefore, our focus in this study is not on how fast a particular 
+
+3 
+
+TABLE I 
+
+COMPARISON WITH OTHER STUDIES 
+
+|Paper|Pred. model|HW Features|Batch size|+30 LLMs|100B+ LLMs|Different GPUs|Multi-node GPU|Impact LLM Structure|
+|---|---|---|---|---|---|---|---|---|
+|Samsi et al. [58]||✓|✓|||✓|||
+|Luccioni et al. [45]||✓<br>|✓||✓<br>|✓<br>|✓<br>||
+|Patterson et al. [55]||✓|||✓|✓|✓||
+|Nguyen et al. [51]|||✓|||✓|||
+|Patel et al. [54]|||✓||✓||✓||
+|Stojkovic et al. [61]||✓|✓||||||
+|Adamska et al. [3]|||||||||
+|Chien et al. [19]|✓(*)|✓|||✓|✓|✓||
+|Wilkins et al. [73]|✓||||||||
+|Faiz et al. [27]|✓||||||||
+|Fu et al. [30]|✓|✓|✓(**)|||✓|||
+|Ours|✓|✓|✓|✓|✓|✓|✓|✓|
+
+
+
+(*) Request direction optimization model. 
+
+(**) Their model allows batch size but their data collection focuses on batches sizes under two. 
+
+model is (e.g., token speed or Time to First Token) but more on how energy-efficient the different models we have studied are. As there is a limited number of LLMs, we will also modify the structure of some of them to see better the effect of changing some characteristics, such as the number of layers or their dimensionality. 
+
+Thus, we will test a wide range of scenarios of prompts of the same size (i.e., with number of input and output tokens), measuring that energy consumption for a particular GPU configuration (i.e., the model and the number of GPU). Knowing the batch size, we can derive the energy cost of a single prompt. We assume this particular scenario, as the number of operations is the same for each of the prompts, i.e., all prompts go through the LLM layers the same amount of time, generates the same amounts of tokens. 
+
+Therefore, our goal is to gather as many measurements as possible in order to build a model that estimates energy consumption based on the structure of a model and the prompts with their responses. This task is not straightforward, as it involves several challenges. For example, not all models can be used with every GPU configuration. Naturally, if a model requires more memory than what is available on a given GPU, we cannot load that model (we also do not use CPU offloading). In cases where a model exceeds the maximum memory capacity of a single server node, such as with models like deepseek-ai/DeepSeek-V3 or meta-llama/Llama-3.1-405B, we deploy multiple servers in order to leverage multi-node configurations. 
+
+For each of the models, we gather some information about their structure. This includes a different range of parameters: model size (in number of parameters), embedding, selfattention, FFN parameters, number of layers, dimensionality of the model, attention heads, mechanism used for self-attention, or whether the model is a Mixture of Experts (MoE). 
+
+For the GPUs, we also collect different metrics: GPU memory, TFLOPS (depending on the precision of the model), CUDA Cores, GPU Bandwidth, TDP. But also other aspects, such as the amount of memory free once the model has been loaded, or the size that a prompt can take up in the KV cache. 
+
+It is also relevant to consider that when using several GPUs, we are not considering Data Parallelism but rather Model parallelism. 
+
+## _A. Inference Engine_ 
+
+The models are being run using the vLLM library [43], a state-of-the-art inference engine which is widely used for its memory management that leverages high speed token generation. We decided to use vLLM to measure energy consumption as: (i) it is widely used in production settings; (ii) it provides support for a great number of model archiectures; (iii) it provides PagedAttention which optimizes inferences as it manages better memory. Furthermore, there are some models which even recommended to be deployed using vLLM (e.g., Qwen2.5-72B [66], DeepSeek-V3 [24]). 
+
+There is also the advantage of allowing continuous batching, i.e., the prefill stage can happen while the decoding phase of previous prompts takes place. This allows faster processing, as the engine attends to a different number of requests simultaneously, which can vary over time or as the prompts are processed, this functionality is key in high-load scenarios. 
+
+However, there are other libraries such as SGLang [80] or TensorRT-LLM [53], which can perform at the same level or faster than vLLM for some models but under specific scenarios. 
+
+## _B. Energy Measurement_ 
+
+For our measurements, we focus exclusively on the GPU’s energy impact for two main reasons. First, the GPU is by far the most energy-demanding component during inference. A previous study showed that the CPU, RAM, and disk together account for only about 12% of total energy consumption [8]. Second, we conduct our measurements using virtual machine instances on Google Cloud. Running on these virtualized servers allows us to evaluate different GPUs cost-effectively. However, this setup comes with some limitations: (i) we do not have access to the physical hardware, which prevents us from directly measuring components such as RAM or disks; and (ii) RAPL files are not available on virtualized servers, so we cannot obtain accurate CPU energy measurements using this method either. 
+
+We carry out the measurements using Codecarbon [23], which uses the NVIDIA Management Library (NVML). This library provides an interface for monitoring some features of NVIDIA GPUs, in particular Power Draw. We will periodically sample the power used by the GPUs, to then have an energy measurement. 
+
+4 
+
+These measurements focus on the total energy consumed throughout the entire inference process. As such, we do not analyze token generation speed or break down the energy consumption by individual phases of inference. Specifically, we do not measure the energy used during the prefill and decode phases separately. Our reasoning is based on the continuous batching mechanism used by vLLM, where a query can enter the prefill stage while another is in the decode stage. However, by designing specific scenarios, we can still gain insight into each phase: when using inputs with many tokens and few outputs, we primarily capture the energy usage of the prefill stage; conversely, when using minimal input and generating many output tokens, we effectively capture the energy consumption of the decode phase. 
+
+## _C. LLM Selection_ 
+
+In this paper, we aimed for a comprehensive selection of LLMs to support the development of a generalist model that performs reliably across diverse architectures. We focused on state-of-the-art open-source models, prioritizing popularity and coverage across different model sizes. This process resulted in a set of 55 root LLMs, listed in Annex A. 
+
+To further investigate how specific architectural factors, such as the number of layers, affect energy consumption, we created additional model variants by systematically modifying one characteristic at a time. This allowed us to (i) analyze the impact of individual features on energy usage and (ii) refine our estimation model to better capture architectural effects. Through this procedure, the total number of evaluated models increased to 155. 
+
+## _D. Experiment design_ 
+
+For each selected LLM, we performed measurements across a grid of input and output token sizes, enabling us to capture their interaction effects. These measurements were conducted for both single prompts and batched prompts, with all prompts in a batch configured to the same input and output lengths to ensure accurate per-prompt comparisons. 
+
+The grid was limited to token values below 1,000, following Perez-Ramirez et al. [56], who showed that publicly available datasets of open-ended instructions, problem-solving tasks, and code generation rarely exceed 1,000 tokens—even at the 99th percentile. Similar patterns were observed for average response lengths. We therefore consider this threshold sufficient to capture the majority of common LLM usage scenarios. 
+
+This setup does not cover all possible use cases. To address this, we conducted additional inference experiments using a broader range of batch sizes with a reduced token grid. Since some applications require longer context windows, we also included experiments with input lengths extending to tens of thousands of tokens, allowing us to capture such scenarios more accurately. These complementary tests provide a broader view of LLM behavior. 
+
+We further repeated measurements across different GPU configurations, specifically NVIDIA V100, T4, L4, A100, and H100. These GPUs vary in capabilities, memory, bandwidth, 
+
+and computational power (TFLOPs). Incorporating this diversity enables us to model LLM energy consumption while accounting for the impact of underlying hardware. 
+
+## _E. Elements to Evaluate_ 
+
+Based on our experimental design, we aim to examine several features and factors that may influence energy consumption. 
+
+- 1) Content length: Includes both input and output tokens. The amount of text processed or generated can have a significant impact. 
+
+- 2) Batch size: Refers to the number of samples processed simultaneously, which can affect efficiency and resource usage. 
+
+- 3) Architectural details: Covers model size as well as more specific aspects such as the number of layers, hidden dimensions, and other structural properties. 
+
+- 4) Quantized models: Models that use reduced precision representations to lower computational demands. 
+
+- 5) Hardware differences: Considers the impact of using different types of GPUs, as well as the effect of scaling the number of devices. 
+
+## IV. DATA EXPLORATION AND VARIABLES EXPLAINABILITY 
+
+In this section, we explore some of the metrics of the dataset we have collected, which already gives an idea on how the architecture of these models and the selected hardware defines how these models consume energy. 
+
+We have made more than 32,500 different measurements which accounts for almost one million prompts, using 21 different GPU configurations, with a total of 149 different models. 
+
+## _A. Content length: Input and Output Tokens_ 
+
+Due to the transformers’ nature, it is clear that the amount of tokens generated will determine the energy consumed, i.e., the inferring process is repeated for each token. However, also having longer prompts fed into the transformer means that bigger matrix operations need to be performed. 
+
+In Figure 1, we show how input and output tokens affect the GPU’s energy consumption per prompt across nine models using an NVIDIA A100 80GB accelerator. The results reveal two key points: (i) both input tokens ( _Tinput_ ) and output tokens ( _Tout_ ) contribute to energy consumption in a linear or nearlinear manner, and (ii) output tokens have a much stronger impact than input tokens. Although the figure presents only nine models, the same patterns are observed across all other models we evaluated. 
+
+Using the model facebook/opt-30b as a reference, we observe that a prompt _P_ with 100 input and 100 output tokens, denoted as _P_ 1(100 _Tinput_ , 100 _Tout_ ), consumes approximately 0.0137 Wh of energy. When the prompt length increases to 900 input tokens while maintaining 100 output tokens ( _P_ 2(900 _Tinput_ , 100 _Tout_ )), the energy consumption rises to 0.08 Wh. Conversely, with a short input and a much longer 
+
+5 
+
+
+
+<!-- Start of picture text -->
+bavest/fin−llama−33b−merged facebook/opt−13b facebook/opt−30b<br>0.9 0.15 0.6<br>0.6 0.10 0.4<br>0.3 0.05 0.2<br>0.0 0.00 0.0<br>0 250 500 750 0 250 500 750 0 250 500 750<br>FelixChao/Magician−MoE−4x7B meta−llama/Llama−2−13b−chat−hf microsoft/Phi−3−medium−4k−instruc<br>0.15 0.15 0.075<br>0.10 0.10 0.050<br>0.05 0.05 0.025<br>0.00 0.00 0.000<br>0 250 500 750 0 250 500 750 0 250 500 750<br>PygmalionAI/mythalion−13b Qwen/Qwen1.5−MoE−A2.7B Vezora/Mistral−22B−v0.2<br>0.150.10 0.04 0.090.06<br>0.05 0.02 0.03<br>0.00 0.00 0.00<br>0 250 500 750 0 250 500 750 0 250 500 750<br>Number of Output Tokens<br>10 50 199 500 700<br>Number of Input Tokens<br>25 100 300 699 900<br>GPU energy consumed by prompt (Wh)<br><!-- End of picture text -->
+
+Fig. 1. The effect of increasing the amount of input and output tokens in different models using an NVIDIA A100 80GB as accelerator. 
+
+output ( _P_ 3(100 _Tinput_ , 900 _Tout_ )), the consumption reaches 0.3 Wh, more than three times that of _P_ 2. 
+
+To provide some context for these prompts: _P_ 1 could represent a short translation task, _P_ 2 might correspond to a summarization task, and _P_ 3 could reflect a generative task, such as open-ended text generation or question answering. 
+
+Across all models using this GPU configuration, _P_ 2 prompts consume 2.19 times more energy than _P_ 1, while _P_ 3 prompts consume 11.00 times more. These results demonstrate that the number of output tokens has a significantly greater impact on the energy consumption of large language models compared to the number of input tokens. 
+
+_1) Long context:_ Long context capabilities are crucial for diverse applications, ranging from analyzing extensive documents to engaging in extended chatbot conversations. However, managing long context presents significant challenges. Computationally, methods like sliding windows exist, but they often compromise performance. Memory management is also a key concern, particularly regarding the Key-Value (KV) cache. Longer prompts demand more KV cache memory, which can strain systems with limited resources and increase energy consumption. 
+
+To illustrate this, we measured the energy consumption of the Phi-3 mini model with a 128k context window, deployed on a system with two NVIDIA L4 GPUs (Figure 2). After loading the model, we observed that we could effectively work with context lengths exceeding 50k tokens, the limit imposed by the KV cache capacity. This memory demand directly impacts the number of concurrent prompts the system can handle, ultimately increasing energy consumption. 
+
+A key observation is that once the context length reaches the KV cache’s capacity, the energy consumption for processing a single request becomes nearly indistinguishable from that of processing multiple requests. 
+
+However, processing very long context inputs with only one request at a time does not lead to as drastic an increase in energy consumption as one might anticipate. For example, a prompt with 50,000 input tokens consumes only 3.25 times more energy than a prompt with 300 input tokens. 
+
+The most significant conclusion is that it becomes crucial to consider whether the KV cache will be fully utilized. Ulti- 
+
+
+
+<!-- Start of picture text -->
+microsoft/Phi−3−mini−128k−instruct<br>1.25<br>1.00<br># Requests<br>0.75 1<br>50<br>0.50 Output tokens<br>100<br>300<br>0.25<br>0.00<br>0 10000 20000 30000 40000 50000<br>Input tokens<br>GPU energy per Prompt (Wh)<br><!-- End of picture text -->
+
+Fig. 2. Energy consumption with long context. Measurements done with 2 NVIDIA L4 GPUs with the Phi-3 mini 128k context size. 
+
+mately, the primary bottleneck for LLM inference in current systems is available memory. 
+
+## _B. Batch size_ 
+
+Modern hardware accelerators are designed to efficiently process multiple prompts in parallel, significantly reducing energy consumption. When a system handles several prompts at once, the total inference time can remain nearly the same as processing a single prompt. For instance, if one prompt takes as long as a batch of ten, the energy used per prompt is effectively reduced by a factor of ten. 
+
+The continuous batching capability of vLLM enables dynamic adjustment of batch sizes based on prompt characteristics. More importantly, this feature increases throughput and lowers energy usage per generation. However, in real-world scenarios, latency is often prioritized. As a result, systems may operate below their maximum batch size potential, limiting the efficiency gains typically seen in offline generation. 
+
+Figure 3 shows how energy consumption per prompt varies as the number of prompts increases, across different models and accelerators. Note that the effective batch size used by vLLM depends on the characteristics of the prompts, so the actual number of processed prompts may differ based on how the vLLM engine allocates resources. In this figure, we report the number of prompts supplied simultaneously. 
+
+
+
+<!-- Start of picture text -->
+Qwen/Qwen1.5−MoE−A2.7B facebook/opt−6.7b meta−llama/Llama−3.1−405B<br>0.4<br>20<br>0.3<br>0.3<br>15<br>0.2<br>0.2<br>10<br>0.1<br>0.1 5<br>0.0 0.0 0<br>0 50 100 150 200 0 50 100 150 200 0 50 100 150 200<br>Batch Size / Number of prompts<br>GPU Energy per prompt (Wh)<br><!-- End of picture text -->
+
+Fig. 3. **Energy consumption by number of prompts** . The plot shows how GPU energy per prompt decreases with increasing batch size. Each prompt contains 300 _Tinput_ and 300 _Tout_ . 
+
+6 
+
+All scenarios use prompts and responses of equal size _P_ (300 _Tinput_ , 300 _Tout_ ). The models Qwen/Qwen1.5-MoE-A2.7B and facebook/opt-6.7b were tested using two NVIDIA L4 GPUs, while meta-llama/Llama-3.1-405B ran on a cluster of 2 x 8 NVIDIA A100 80GB GPUs. As shown in the figure, using a single prompt per batch is inefficient both in energy usage and performance. For instance, the Llama 405B model takes 15.4 seconds and consumes 21.7Wh for a single prompt. In contrast, processing a batch of 100 prompts takes only 29.4 seconds and consumes 60.4Wh, which results in significantly lower energy consumption per prompt. This pattern is present for all the studied LLMs. 
+
+This demonstrates that maximizing batch size not only improves throughput but also enables large-scale models to operate more sustainably and cost-effectively in real-world applications. 
+
+## _C. LLMs’ Architectural Details_ 
+
+Typically, the model size or number of parameters is widely used to define how “big” a LLM is. With these models we see models which varies from the hundreds millions of parameters (e.g., facebook/opt-125m with 125.2M parameters) to the few hundreds of billions (e.g., meta-llama/Llama-3.1-405B with 405.8B parameters). Although this size may indicate the accelerators needed (in terms of memory), to run these models, it does not necessarily explains the amount of time of execution (which can be an indicative of the power consumption). 
+
+At the end these parameters, may be encoded in different parts of the transformer, e.g., two different models may have the same size, but the distribution of these differs. For instance, facebook/opt-2.7b and google/gemma-2b both have a similar number of parameters, 2.65B and 2.51B respectively. Whereas the former has more layers (32) than the Gemma model (18). But in contraposition the Gemma model has 110M parameters per layers against the 79M of the OPT, with 4 time more embedding parameters (524M against the 133M). And more remarkable, although the both of them have the same size, this is not translated in the same energy consumption, for a _P_ (500 _Tinput_ , 500 _Tout_ ), the OTP model consumes 18.5mW, whereas the Gemma consumes 8.6mW (more than twice the energy), both with the same number prompts and accelerator (1 NVIDIA L4). 
+
+There are also models that use Mixture of Experts (MoE), which does not activate all of its weights during the inference of a single token, therefore although they are bigger models their inference may be equivalent to the one of a smaller model. 
+
+_1) Model Size:_ Figure 4 shows the energy consumed by prompt per model according to their model size. As it can be observed, the number of parameters is not a direct proxy to energy consumption, while it clearly gives the idea of bigger models consuming more, there are more nuances to consider in a model. 
+
+If we fit a linear regressor using only the number of parameters in the LLM, we obtain an _R_<sup>2</sup> of 0.49. This suggests 
+
+
+
+<!-- Start of picture text -->
+1.00 Input tokens = 300  DeepSeek V2<br>Tokens output = 300 Qwen 2.5 72B<br>Llama 3 70B<br>0.10<br>Llama 3.1 405B<br>DeepSeek V3/R1<br>0.01<br>Mistral Small<br>Llama 3.1 8B<br>100M 1B 10B 100B 1T<br>Number of parameters<br>NVIDIA A100−SXM4−40GB NVIDIA L4 1 8<br>GPU NVIDIA A100−SXM4−80GB Tesla T4 Number of GPUs 2 16<br>NVIDIA H100 80GB HBM3 Tesla V100−SXM2−16GB 4 32<br>GPU Energy per prompt (Wh)<br><!-- End of picture text -->
+
+Fig. 4. **Model Parameters against energy consumed.** This plot shows the energy consumed using LLMs by prompt using prompts with 500 input and output tokens. 
+
+that model size alone does not fully account for energy consumption, as models with the same number of parameters can differ significantly: some consuming nearly an order of magnitude more than others. That said, as a general rule of thumb, larger models do tend to consume several orders of magnitude more energy than smaller ones. 
+
+_2) Number of Layers:_ Transformers are composed of a series of consecutive layers, in which each of them relies on the result of the previous layer. Therefore to process a single token, it has to ”travel through” all layers of the LLM, thus meaning that increasing the size of layers will definitely impact the energy consumed. 
+
+The main load while generating a new token is found in the layers of the decoder. Although the design or architecture of these layers may vary from LLM to LLM, they should remain the same within the model, although there are some novel mechanism such as layer skip or early exiting [37, 17], although they are not widely implemented. This means that all layers will perform the same number operations, therefore is expected that the energy of a model with _N/_ 2 layers will be the half of a model with _N_ layers. 
+
+We have observed the expected linearity (with some caveats) with both Gemma and Llama 3 models, as seen in Figure 5. Specifically we used the Gemma 7B and the Llama 3 70B models for this experiment, these models originally have 28 and 80 layers, the rest of the values remains unchanged. For the Gemma Model, we explored with up to 84 layers. Whereas is the case of the Llama 3 70B, we explored lower values. And for the most part, the layer effect remains linear as expected, with the exception of the original Llama 3 models. The reason this happens is by the low amount of VRAM free for the KV cache, in particular as we used 2 A100 80GB, having the default values in vLLM (gpu usage is 0.9), the majority of the memory will be used by the model weights. The KV cache, therefore only have a few GB allocated, in particular in this scenario it can only allocated around 18,000 tokens, which is not enough for all the requests. 
+
+Obviously, the design of the layer will heavily impact the consumption of the LLM, therefore in the following subsections, we will dive deeper into some of the aspects to 
+
+7 
+
+
+
+<!-- Start of picture text -->
+Parameters Parameters<br>4.7B 8.5B 16.3B 24B 10.7B 19.2B 27.8B 36.3B 44.9B 53.4B 62B 70.6B<br>0.3<br>1.0<br>0.2<br>0.5<br>0.1<br>0.0 0.0<br>14 28 56 84 10 20 30 40 50 60 70 80<br>Number of Layers Number of Layers<br>Input: 100 Output: 100 Input: 900 Output: 100<br>Number of tokens<br>Input: 100 Output: 900 Input: 900 Output: 900<br>GPU energy by prompt (Wh) GPU energy by prompt (Wh)<br><!-- End of picture text -->
+
+Fig. 5. **Energy consumption by number of layers in the Gemma 7B model** . We selected two models and modified the amount of layers, these experiments were run in 2 NVIDIA A100 80GB running the models with BF16. 
+
+## consider with different models. 
+
+_3) Dimensionality of the models:_ While referring to the dimensionality of the LLMs, we may refer to two different aspects of one layer. On the one hand we have the model dimension: _dmodel_<sup>1</sup> or hidden_size<sup>2</sup> , which is the dimension of the embedding and the input and outputs of the layers. This dimension is key for performance, as from it depends the operations for the Self-Attention blocks and the MLP. But for the MLP or FFN it is also necessary to consider the intermediate size, which is the dimensionality inside the FFN blocks. This is usually bigger than the hidden size. 
+
+In here we have to consider a lot of things, even the vocab size, the hidden size, size of the MLP. 
+
+In this case we have experimented with the Gemma 7B and a A100 80GB, with different hidden sizes, we used values derived from the original value (3072), all of other parameters of the model remain the same. This experiment can be seen in the left side of Figure 6. With lower values (from 384 to 1536), the energy consumed remains relatively similar: however, this modification in the hidden size obliviously reduces the number of parameters of the model, for instance, the smallest model (i.e., 384 of hidden size and 1.1B parameters), consumes almost the same energy than the one with 2.8B: this is a clear indication that relying only on the parameter count is not feasible to understand the energy consumption of a certain model. Although this is out of the scope of this paper, it is reasonable to acknowledge that reducing this hidden size so much (e.g., 384), will not be very productive, as the energy impact will be almost the same, but one could expect that the quality of the responses to be much worse. 
+
+Regarding the Feed Forward Network (FNN), typically it has a higher dimensionality than the hidden size due to the use of intermediate projection layers that expand and contract the representation space, which enhances the model’s capacity to learn complex patterns [69]. This FNN block is usually have an up projection (increasing the dimensionality from the hidden size), and the down projection (i.e., returning the hidden size 
+
+> 1As used in [69] 
+
+> 2As typically used in model cards in HuggingFace 
+
+
+
+<!-- Start of picture text -->
+Parameters Parameters<br>1.1B 1.4B 2.1B 2.8B 4.3B 8.5B 12.8B 17.1B 25.6B 3B 3.8B 4.3B 5.4B 8.5B 11.7B 14.9B 21.2B 27.6B<br>0.20 0.3<br>0.15<br>0.2<br>0.10<br>0.1<br>0.05<br>0.00 0.0<br>384 512 768 1024 1536 3072 4608 6144 9216 3072 6144 8192 12288 24576 36864 49152 73728 98304<br>Hidden size Intermidiate size<br>Input: 100 Output: 100 Input: 900 Output: 100<br>Number of tokens<br>Input: 100 Output: 900 Input: 900 Output: 900<br>GPU energy by prompt (Wh) GPU energy by prompt (Wh)<br><!-- End of picture text -->
+
+Fig. 6. Energy consumption by the hidden size and the intermediate size in the Gemma 7B model 
+
+dimensionality). For instance, in the Gemma 7B, the hidden size is 3072, but the intermediate size is 24576 (which is exactly 8 times more). 
+
+These features and the number of layers of a model are critical architectural features that significantly influence the model’s performance in generating high-quality responses [76]. 
+
+_4) Self-Attention Mechanism:_ The attention in LLM is an essential part of the transformer architecture, which allows the model to focus on the relevant parts of a sequence. Although how this attention is computed can vary from LLM to LLM. For instance, one thing to consider is how the attention is computed. Generally, attention is divided into multiple heads to be able to focus on different parts of the input, therefore having an LLM with very few heads will not allow the model to fully grasp the text, for all models we have made measurements the median value are 32 different attention heads. 
+
+There are multiple ways to implement the self-attention mechanism, for instance, the base case of Multi Head Attention, where each head computes its own query, value, and key. But there is also the case where all heads share the same value and key (Multi Query Attention or MQA) [59], which improves the inferring speed but sacrifices some of the performance of the model. In between, there is the Group Query Attention (GQA) [4], in each a key value pair is shared by several heads. 
+
+Obviously it is clear that MHA is the option that requires more time to process, therefore it will consume the most power. The consumed energy will also depend on the number of heads 
+
+As seen in figure 7, we have modified the Gemma 7B model, which by default uses MHA and has 16 Attention Heads (and therefore 16 key/value heads). On the left side, we depict the change of attention heads (and parameters) of such model with the MHA mechanism. Whereas on the right side of the chart, we see the variation of KV Heads with 16 Attention Heads, therefore we can see MHA (16 KV Heads), MQA (only one key value head), and GQA (the intermediate values). MQA provides the best energy performance, but GQA seems to have a better trafe-off between energy and model performance, and it is a more preferred approach than both MHA and MQA. 
+
+8 
+
+
+
+<!-- Start of picture text -->
+Parameters Parameters<br>7.3 B7.5 B 7.8 B 8.2 B 8.5 B 9.2 B 9.9 B 7.9 B7.9 B 8 B 8.2 B 8.5 B<br>0.004<br>0.006 0.003<br>0.004 0.002<br>0.002 0.001<br>0.000<br>2 4 8 12 16 24 32 1 2 4 8 16<br>Attention Heads (MHA) Key/Value Heads<br>Input: 100 Output: 100 Input: 900 Output: 100<br>Number of tokens<br>Input: 100 Output: 900 Input: 900 Output: 900<br>GPU energy by prompt (Wh) GPU energy by prompt (Wh)<br><!-- End of picture text -->
+
+Fig. 7. Energy consumption by modifying attributes of the Self-Attention mechanism of Gemma 7B model. Left side chart shows the variation of Attention heads (original model has 16). Right side shows the variation of KV Heads, showing MQA, GQA and MHA energy usage. 
+
+higher compared to quantized versions. This can be attributed to the memory overhead required to load the full 8B model onto a single GPU, which pushes the hardware beyond its optimal operating range. In contrast, when two NVIDIA L4s are available, the system has sufficient memory for the model and the KV cache. In this case, the energy savings provided by quantization become less substantial, while potential losses in model quality due to reduced precision may outweigh the benefits. 
+
+Thus, quantization proves to be an effective strategy for reducing energy consumption in resource-constrained environments. However, it is important to recognize the trade-off between energy efficiency and output quality, which depends on the quantization method used. In scenarios where memory is not a bottleneck, the benefits of quantization may be minimal and not justify the potential degradation in performance. 
+
+## _E. Hardware Effect_ 
+
+
+
+<!-- Start of picture text -->
+1xNVIDIA L4 2xNVIDIA L4<br>0.04<br>0.02<br>0.00<br>250 500 750 250 500 750<br>Output Tokens<br>hugging−quants/Meta−Llama−3.1−8B−Instruct−AWQ−INT4<br>hugging−quants/Meta−Llama−3.1−8B−Instruct−GPTQ−INT4<br>Model Name meta−llama/Llama−3.1−8B<br>neuralmagic/Meta−Llama−3.1−8B−FP8<br>neuralmagic/Meta−Llama−3.1−8B−quantized.w8a8<br>GPU Energy (Wh)<br><!-- End of picture text -->
+
+Fig. 8. Quantization Experiment 
+
+## _D. Quantified models: different dtypes_ 
+
+Model precision is one of the most critical factors influencing the performance of transformer-based computations. This is primarily due to two reasons: (i) hardware accelerators achieve significantly higher throughput with lower-precision data types (for example, the NVIDIA L4 delivers 120 TFLOPS for FP32, 242 TFLOPS for FP16, and 485 TFLOPS for FP8); and (ii) lower-precision formats require less memory, enabling more efficient utilization of hardware resources. 
+
+Quantization is a widely used technique that reduces the precision of model parameters to improve inference speed and reduce memory usage. By lowering memory requirements, quantization enables large models to run on low-resource systems. For instance, a 13B model in FP16 (such as OPT13B) cannot fit into a single NVIDIA L4 GPU, but a quantized version of the same model can be loaded and executed successfully. 
+
+Common quantization methods include AWQ [44], GGUF, BNB [26], and GPTQ [29]. 
+
+Figure 8 shows the energy consumption of various quantized versions of the LLaMA 3.1 8B model under two configurations: a single NVIDIA L4 and two NVIDIA L4s. 
+
+As shown in the figure, the unquantized model consumes the most energy. This is especially evident when using a single NVIDIA L4, where energy consumption is significantly 
+
+As previously mentioned, we conducted experiments using a range of GPU configurations, from a single NVIDIA T4 to clusters with up to 4×8 A100 GPUs, to run large models such as LLaMA 3 405B and DeepSeek V3. Each hardware setup has a distinct energy usage profile, shaped by factors such as GPU performance, memory bandwidth, and thermal design power (TDP). Since these parameters vary depending on the GPU in use, understanding their impact is essential for accurately estimating energy consumption and evaluating the efficiency of a given configuration. 
+
+_1) Different GPUs:_ Figure 9 presents an experiment involving at least five distinct GPU configurations, illustrating GPU energy consumption per prompt across various language models and output token lengths. Each subplot corresponds to a different model, including Facebook’s OPT series, Google’s Gemma, Meta’s LLaMA, Microsoft’s Phi-2, and Qwen’s MoEA2.7B. 
+
+For these particular models, the configuration using four A100 80GB GPUs consistently results in the highest energy consumption. This is likely because the models are relatively small and cannot fully utilize the large memory capacity and compute resources of this setup. A more detailed analysis of when using multiple GPUs becomes beneficial is provided in Section IV-E2. 
+
+While the 4xA100-80GB setup is generally less efficient, there are exceptions. For example, in the case of the google/gemma-7b model, configurations such as 2xV100 or 2xT4 exhibit even higher energy consumption. In contrast, running these models on a single H100 or A100 GPU often delivers the best energy efficiency. For instance, the facebook/opt-13b model consumes 0.18 Wh with 2xL4 but only 0.08 Wh with a single H100. 
+
+These variations can be attributed to a combination of GPU-specific factors, including available memory, memory bandwidth, thermal design power (TDP), which ranges from 70W for the T4 to 700W for the H100, and raw computational throughput (TFLOPS). 
+
+Selecting the optimal GPU configuration is therefore critical for energy-efficient model execution. When combined with 
+
+9 
+
+
+
+<!-- Start of picture text -->
+facebook/opt−1.3b facebook/opt−13b facebook/opt−2.7b<br>0.06 0.15 0.080.06<br>0.04 0.10 0.04<br>0.02 0.05 0.02<br>0.00 0.00<br>facebook/opt−6.7b google/gemma−2b google/gemma−7b<br>0.09 0.050.04 0.15<br>0.06 0.03 0.10<br>0.03 0.020.01 0.05<br>0.00 0.00<br>meta−llama/Llama−2−7b−hf microsoft/phi−2 Qwen/Qwen1.5−MoE−A2.7B<br>0.09 0.080.06 0.075<br>0.06 0.04 0.050<br>0.03 0.02 0.025<br>0.00<br>250 500 750 250 500 750 250 500 750<br>Output Tokens<br>1 NVIDIA A100−SXM4−40GB NVIDIA L4<br>GPU Count 2 GPU Model NVIDIA A100−SXM4−80GB Tesla T4<br>4 NVIDIA H100 80GB HBM3 Tesla V100−SXM2−16GB<br>GPU Energy per prompt (Wh)<br><!-- End of picture text -->
+
+Fig. 9. Energy consumption of different model with different GPUs configurations. All prompts had 300 input tokens, and 50 inputs were batched together, the results shows the average energy cost per prompt. 
+
+
+
+<!-- Start of picture text -->
+0.100 google/gemma−7b mistralai/Mistral−7B−v0.3 facebook/opt−66b 0.8 meta−llama/Meta−Llama−3−70B<br>0.08<br>0.075 0.06 1.0 0.6<br>0.050 0.04 0.4<br>0.5<br>0.025 0.02 0.2<br>0.000 0.00 0.0 0.0<br>0 250 500 750 0 250 500 750 0 250 500 750 0 250 500 750<br>Output Tokens Output Tokens<br>1xNVIDIA A100−SXM4−80GB 2xNVIDIA A100−SXM4−80GB<br>GPUs GPUs<br>4xNVIDIA A100−SXM4−80GB 4xNVIDIA A100−SXM4−80GB<br>(a) More efficient with fewer GPUs (b) More efficient with more GPUs<br>GPU Energy per prompt (Wh)<br><!-- End of picture text -->
+
+Fig. 10. Energy consumption depending on the number of GPUs. Subfigure (a) shows two examples in which, with fewer GPUs, the system is more efficient, whereas (b) shows the opposite case in which having more GPUs is more energy efficient. Batch size: 50 
+
+cost considerations, this selection can lead to substantial improvements in overall efficiency 
+
+_2) Varying the amount of GPUs:_ Figure 10 presents two representative cases. In subfigure 10 (a), fewer GPUs lead to a more energy-efficient deployment. Our results indicate that over-provisioning GPUs within the same node for a small model does not typically yield energy savings, unless the system is subject to very high traffic demands, where such configurations might be justified. 
+
+In contrast, subfigure 10 (b) illustrates a scenario where a larger number of GPUs is actually more energy efficient for bigger models. This behavior is mainly due to limitations such as the available KV cache memory, which can become a bottleneck when deploying large models. In such cases, distributing the workload across more GPUs alleviates memory constraints and reduces energy inefficiencies caused by cache thrashing or data movement overhead. 
+
+_3) Acceleration with CUDAGraphs:_ PyTorch offers the capability to construct CUDA graphs, which can significantly benefit smaller LLMs. These graphs mitigate the performance bottleneck caused by repeated CPU-to-GPU synchronization by pre-capturing the sequence of GPU operations and executing them as a single unit. This synchronization overhead can be particularly detrimental to the performance of smaller 
+
+## LLMs. 
+
+We investigated the impact of using a hybrid approach (enabling CUDA graph construction) compared to disabling CUDA graphs entirely. Disabling CUDA graphs reduces the vRAM footprint associated with graph management, potentially freeing up more memory for the KV cache. 
+
+Figure 11 illustrates the energy consumption of various models with and without CUDA graphs enabled. 
+
+
+
+<!-- Start of picture text -->
+facebook/opt−125m facebook/opt−350m Qwen/Qwen1.5−0.5B<br>0.010 0.020 0.04<br>0.015 0.03<br>0.005 0.010 0.02<br>0.005 0.01<br>0.000 0.000<br>google/gemma−7b google/gemma−2−27b Qwen/Qwen2.5−72B<br>1.25<br>0.2 0.2 1.00<br>0.75<br>0.1 0.1 0.50<br>0.25<br>0.0<br>250 500 750 250 500 750 250 500 750<br>Tokens output<br>FALSE 100 900 1 NVIDIA A100−SXM4−80GB<br>Eager mode<br>TRUE 300 2 Tesla T4<br>Input tokens GPU config<br>500 4 Tesla T4<br>700 8 NVIDIA L4<br>GPU Energy per propmt (Wh)<br><!-- End of picture text -->
+
+Fig. 11. Energy consumption using CUDAGraphs 
+
+The results demonstrate that enabling CUDA graphs (i.e., deactivating eager mode) yields energy benefits for smaller models. However, with larger models like google/gemma-7b, the advantage of using CUDA graphs diminishes. With sufficient available vRAM, CUDA graphs can still be advantageous even for larger models, as observed with gemma-2-27b (which was run on eight NVIDIA L4 GPUs). For even larger models, the energy performance becomes less distinguishable between the two approaches. 
+
+## V. PREDICTION MODEL 
+
+This section presents the performance of the developed energy estimation models. 
+
+## _A. Generalist Model_ 
+
+This section focuses on the development of a generalist model designed to estimate the energy cost of a single inference. This estimation considers factors such as prompt and response length, model architecture, hardware capabilities, and current batch size. 
+
+A key requirement for this generalist model is its ability to handle batches with varying numbers and sizes of prompts. Therefore, a dedicated validation section will assess its performance under these diverse scenarios. 
+
+_1) Model Evaluation and Setup:_ To evaluate the performance of the trained models, we employ repeated crossvalidation. This procedure yields cross-validated R-squared ( _R_<sup>2</sup> ), Root Mean Squared Error (RMSE), and Mean Absolute Error (MAE) metrics for each model type. 
+
+Our evaluation methodology involves isolating measurements from a specific model during the training loop. This held-out data serves as a test set to assess the model’s generalization capabilities on unseen data. 
+
+10 
+
+TABLE II 
+
+MODEL REPEATED CROSS VALIDATION PERFORMANCE SUMMARY. THIS REPORTS THE BEST MODELS PERFORMANCE ERROR AND THEIR STANDARD 
+
+DEVIATION. 
+
+|model|RMSE|RMSESD|R2|R2SD|MAE|MAESD|MAPE|MAPESD|
+|---|---|---|---|---|---|---|---|---|
+|Linear Model|0.1342|0.0181|0.8326|0.0886|0.0536|0.0019|198.8234|9.3276|
+|XGB Linear|**0.0581**|0.0185|0.9710|**0.0189**|**0.0090**|0.0013|9.4908|**0.3558**|
+|XGB|0.0737|0.0359|0.9661|0.0214|0.0206|0.0018|93.0194|1.7550|
+|Random Forest|0.0634|**0.0173**|**0.9746**|0.0214|0.0091|**0.0010**|**8.033**|0.3814|
+|SVM Linear|0.1553|0.0218|0.8375|0.0544|0.0432|0.0012|146.2591|3.3791|
+|Glmnet|0.1325|0.0179|0.8524|0.0601|0.0538|0.0011|201.8731|4.8401|
+
+
+
+The variables evaluated and used in the models are detailed in Annex A and are categorized into three groups: (i) model architecture; (ii) deployment hardware; and (iii) model usage (e.g., prompt length). 
+
+The models are designed to capture interactions between these variable groups. For this generalist model, we do not explicitly consider quantization due to the multitude of available methods and the lack of sufficient data to ensure accurate and specific predictions. Regarding inference quantity or batch size, we restrict this model to batches containing more than five prompts to mitigate potential overfitting. 
+
+_2) Cross-Validation Results:_ Table II presents a comparison of the performance of six different regression models: Linear Model, XGBoost with a linear base learner (XGB Linear), standard XGBoost (XGB), Random Forest, SVM Linear, and Glmnet. The evaluation metrics used are Root Mean Squared Error (RMSE), R-squared (R2), Mean Absolute Error (MAE) and Mean Absolute Percentage Error (MAPE), as well as their standard deviations (RMSESD, R2SD, MAESD and MAPESD respectively). These metrics provide insights into the accuracy and stability of the models’ predictions. We train the models with Repeated Cross Validation, with 5 folds and 5 repetitions, to find the best hyper parameters for each model. 
+
+As shown in the table, both the XGB Linear and Random Forest models demonstrate the best overall performance. XGB achieves the lowest RMSE (0.0581) and MAE (0.0090), indicating higher accuracy. Whereas Random Forest boasts the highest R-squared value (0.9746), suggesting that it explains a larger proportion of the variance in the data. Furthermore, it provides the lowest MAPE (8.033%). Although the Random Forest Approach also provides small errors in each of the four categories, including the most stability if terms of the Stander Deviation in MAPE (0.0980). 
+
+In summary, the results clearly favor the XGB Linear model and Random Forest, which demonstrates superior accuracy and stability compared to all other models for this task. 
+
+_3) Validation with held-out LLM measurement:_ To evaluate the generalization capabilities of our models, we held out a medium-sized LLM, Qwen/Qwen2.5-14B, which was excluded from the training dataset. This allowed us to assess how well the models predict energy consumption for a previously unseen LLM. The ground truth energy measurements for Qwen/Qwen2.5-14B have a median of 0.056 Wh, with a 25th percentile of 0.031 Wh and a 75th percentile of 0.094 Wh. The maximum observed energy consumption was 0.514 Wh. 
+
+Table III presents the validation results for the generalist models when predicting the energy consumption of Qwen/Qwen2.5-14B. 
+
+### TABLE III 
+
+VALIDATION REWULTS WITH THE GENERALIST MODEL ESTIMATING THE ENERGY CONSUMPTION OF THE MODEL QWEN2.5 14B 
+
+|Model|R2|RMSE|MAE|MAPE|
+|---|---|---|---|---|
+|Linear Model|0.7465|0.0457|0.0378|158.5005|
+|XGB Linear|0.9113|0.0103|0.0070|17.0922|
+|XGB|**0.9337**|0.0110|0.0093|35.0943|
+|Random Forest|0.9203|**0.0102**|**0.0057**|**10.4842**|
+|SVM Linear|0.8542|0.0278|0.0228|92.1262|
+|Glmnet|0.7570|0.0454|0.0346|94.2163|
+
+
+
+The results clearly demonstrate the superior performance of the Random Forest model, which achieves the lowest errors RMSE (0.0102), MAE(0.0057), and more remarkable the lowest MAPE with 10.48%. It also shows a high _R_<sup>2</sup> of 0.9203, indicating a strong fit to the validation data and explaining a large proportion of the variance in energy consumption. 
+
+In contrast, the other models exhibit considerably higher errors, with RMSE values ranging from 0.0103 to 0.0457 and MAPE values ranging from 17.09% to 158.50%. 
+
+While the XGB Linear model also performs strongly, achieving an _R_<sup>2</sup> of 0.9113 and a low RMSE of 0.0103, it does not surpass the accuracy and consistency of the Random Forest model for this validation task. 
+
+In terms of feature importance, we found that the number of GPUs, memory bandwidth, KV cache size, and the number of tokens (both input and output) are among the most influential variables in both the Random Forest and XGBoost Linear models. There are also other relevant variables such as the number of prompts (batch size), the number of parameters for the embedding or attention part of the model, as well as the number of attention heads or the number of layers, which are also relevant for understanding energy consumption. 
+
+## _B. Validation with Varying Prompt Sizes_ 
+
+While our model performs well when all prompts within a measurement have consistent input and output token lengths, we also evaluated its performance in a more realistic setting—batches containing prompts of varying sizes. This scenario better reflects real-world usage patterns, where prompt and response lengths can vary significantly, sometimes ranging from just a few tokens to several thousand within the same batch. 
+
+To assess this, we applied the model individually to each prompt, estimating energy consumption based on its input and output token lengths. We then summed these predicted energy values and compared them to the total measured energy consumption of the entire batch. This methodology 
+
+11 
+
+
+
+<!-- Start of picture text -->
+LLM<br>75 BSC−LT/salamandra−7b<br>facebook/opt−30b<br>google/gemma−2−27b<br>google/gemma−2−9b<br>google/gemma−7b<br>50 meta−llama/Llama−3.1−8B<br>Qwen/Qwen2.5−14B<br>Qwen/Qwen2.5−7B<br>Qwen/QwQ−32B<br>25 GPU<br>NVIDIA A100−SXM4−80GB<br>NVIDIA H100 80GB HBM3<br>NVIDIA L4<br>0<br>0 25 50 75<br>Ground Truth (Wh)<br>Prediction with Generalist Model<br><!-- End of picture text -->
+
+Fig. 12. Validation of Energy Predictions with Varying Prompt Sizes 
+
+allows us to evaluate the model’s ability to generalize across heterogeneous prompt distributions. 
+
+We conducted 125 experiments involving a variety of prompt and response lengths, batch sizes, GPU configurations, and across 9 different language models. The results, shown in Figure 12, plot the measured (ground truth) total energy consumption on the x-axis and the corresponding sum of the predicted energy values on the y-axis. 
+
+The model achieved a global RMSE of 3.798 Wh when aggregating all prompts across experiments. However, normalizing this value by the number of prompts per batch reduces the RMSE to 0.0397 Wh. The corresponding _R_<sup>2</sup> value is 0.980, indicating a strong correlation between predicted and actual energy usage, even under significant variability in prompt sizes. Notably, the mean absolute percentage error (MAPE) remains low at 13.63%, highlighting our approach’s robustness and strong generalization capabilities. 
+
+## VI. PERFORMANCE VS. ENERGY 
+
+While the energy consumption of Large Language Models is a critical concern, it is equally important to evaluate the quality of their responses. Choosing a model solely based on its energy efficiency is of little use if it cannot fulfill its intended task. Ideally, one should aim for a model that offers strong task performance while minimizing energy consumption. 
+
+To assess performance, various benchmarking strategies have been developed to evaluate LLMs across domains such as expert knowledge, reasoning, and general conversation quality [12, 39]. Popular benchmarks include the Massive Multitask Language Understanding (MMLU) dataset and its PRO version [38, 72], WinoGrande for commonsense reasoning [57], the AI2 Reasoning Challenge for scientific question answering [20], and Chatbot Arena for crowdsourced comparisons of conversational agents [18]. Additionally, the LM Evaluation Harness [31] supports over 60 academic benchmarks, enabling broad performance evaluations. 
+
+It is important to note that there is no single benchmark that comprehensively evaluates all capabilities of LLMs. Models may perform well in benchmarked settings but fail to generalize in real-world applications [13]. This reinforces the need to evaluate models along multiple dimensions, including energy cost. 
+
+To explore the performance-energy trade-off, we evaluated various models on three distinct benchmarks: Chatbot Arena 
+
+
+
+<!-- Start of picture text -->
+Chatbot Arena LLM Score MMLU Pro Winogrande<br>1.00<br>0.10<br>0.01<br>1000 1100 1200 1300 20 40 60 60 70 80<br>Score<br>Model size (#parameters)0.1B 1B 10B 100B<br>GPU Energy per prompt (Wh)<br><!-- End of picture text -->
+
+Fig. 13. Performance vs. energy usage per prompt 
+
+(human preference), MMLU PRO (expert knowledge), and WinoGrande (commonsense reasoning). Results are shown in Figure 13, where energy usage per prompt is plotted on a logarithmic scale. 
+
+As shown in the figure, better performance typically requires greater energy expenditure. However, this trade-off is not strict. Some newer, smaller models outperform much larger ones while consuming significantly less energy. For instance, in Chatbot Arena, the Phi-4 model surpasses the Qwen2-72B model despite using roughly one-tenth the energy. This emphasizes the importance of selecting models that are not only accurate but also energy-efficient. But this trend also shows that newer, smaller models may perform better than bigger, older ones, suggesting a shift toward efficiency-oriented model design rather than unbounded scaling. 
+
+In summary, evaluating models through the lens of both performance and energy use is essential for sustainable AI. While we present initial findings here, future work should investigate these trade-offs more systematically across a wider range of tasks and deployment conditions. 
+
+## VII. CARBON-AWARE BROWSER PLUGIN 
+
+To complement this research, we have developed and released a browser extension that estimates the energy consumption of conversations across various LLM platforms. The goal of the plugin is to help users understand the environmental impact, both in terms of energy use and CO2 emissions, associated with interactions on platforms such as ChatGPT, Gemini, and DeepSeek. There are other alternatives such as GPTFootprint [34], although they have a fixed average perquery of 2.9Wh of energy, which does not acknowledge for different models neither content length. 
+
+The plugin works by automatically detecting the exchanged text between the user and the models, identifying which LLM is being used. Using this information, we estimate the energy consumption based on several factors: the model’s approximate size (inferred from benchmarks and open-source equivalents), the number of input and output tokens, and general computational intensity. This enables us to provide a rough but informative estimate of the energy used per interaction. 
+
+This tool is designed to raise awareness of the environmental cost of AI usage. For example, in Figure 14, we present a screenshot of the plugin after it has been installed and used 
+
+12 
+
+
+
+Fig. 14. Screenshot of the plugin, showing how many tokens has been processed and how much energy has been consumed. 
+
+across multiple conversations. As shown, it displays the total number of tokens exchanged. Additionally, the plugin offers energy consumption data for each individual conversation and tags the respective platform. 
+
+While raw energy and emission numbers may not be immediately meaningful to all users, we’ve included an Insights tab to put the data into context. This tab translates energy use into more relatable comparisons—such as the equivalent time a light bulb or television would be on, or the approximate distance one could travel by air for the same emissions. These comparisons aim to make the environmental impact more tangible and relatable. 
+
+The plugin is publicly available in the chrome store in the following URL: https://chromewebstore.google.com/detail/ carbon-ai-extension/clffbmdchmecickkojbefnjklbhdmmcp 
+
+## VIII. DISCUSSION 
+
+The growing adoption of generative AI raises pressing concerns regarding sustainability. Accurately estimating the energy consumption of LLMs is a necessary step toward quantifying their broader environmental impact. 
+
+Our findings suggest that multiple factors influence the energy footprint of LLMs, even when using the same underlying model. A first consideration is usage patterns. The number of input tokens and the length of the generated output strongly affect energy requirements, as longer sequences demand more computation. Batch size also plays a crucial role: supplying a single prompt to a production system can lead to underutilized hardware resources, thereby increasing the per-prompt energy cost. 
+
+Hardware configuration is another determinant. The number and type of GPUs employed may improve or worsen energy efficiency, depending on the specific model and its memory requirements. For example, limited availability of KV cache 
+
+memory can create bottlenecks, resulting in significant inefficiencies once the model is loaded. Thus, in those cases the number of prompts that can be processed simultaneously is reduced. 
+
+Model quantization offers another dimension of variability. Quantized versions may substantially reduce energy consumption in GPU memory–constrained environments. However, these benefits are not guaranteed: in some cases, performance degradation offsets potential energy savings. 
+
+Finally, architectural differences across LLMs must be taken into account. While model size correlates with energy use, it does not fully explain the disparities observed among models of similar scale. Our analysis indicates that model dimensionality influences energy consumption quadratically, whereas the number of layers contributes linearly. This underscores the need to consider not only model size but also structural design choices. Moreover, as highlighted earlier, sufficient memory availability for KV cache operations remains essential; without it, energy consumption rises sharply. 
+
+## IX. CONCLUSIONS 
+
+This work presented an extensive measurement-based study on the energy consumption of large language model inference. By systematically evaluating 155 models across 21 GPU configurations and nearly one million prompts, we provided a fine-grained understanding of how architectural features, hardware choices, and workload parameters shape energy usage. Our analysis showed that output tokens, batch size, and GPU provisioning are among the strongest determinants of energy efficiency. 
+
+Building on these findings, we introduced a predictive model that generalizes effectively across unseen architectures and diverse usage patterns. This model enables accurate estimation of per-prompt energy costs and offers practitioners actionable guidance for optimizing deployment strategies. We also explored the trade-offs between performance and energy consumption. To demonstrate practical impact, we released a publicly available browser extension that raises user awareness of the hidden energy implications of everyday LLM interactions. 
+
+Looking ahead, future work should move beyond GPU-only measurements to encompass full system-level energy profiling: a research direction we have already begun to explore, as well as deeper integration of performance metrics into sustainability assessments. As demand for LLM-based services continues to grow, our results highlight the urgency of designing systems that balance accuracy, efficiency, and sustainability. Treating energy consumption as a first-class concern will be essential to achieving more responsible and scalable AI deployments. 
+
+## ACKNOWLEDGMENTS 
+
+## APPENDIX 
+
+## ENERGY CONSUMPTION PER MODEL 
+
+Table IV shows a table, with some of the models we have tested, showing our optimal deployment (which which GPU, number of GPUs), as well as how many parameters and energy 
+
+13 
+
+TABLE IV 
+
+SUMMARY OF MODELS TESTED 
+
+|Model<br>deepseek-ai/DeepSeek-V3[24]|GPU<br>NVIDIAA100-SXM4-80GB|GPU Count<br>32|# Params<br>678|Energy<br>06912|Energy1<br>569348|
+|---|---|---|---|---|---|
+|<br>meta-llama/Llama-3.1-405B [33]|<br>NVIDIA H100 80GB HBM3|16|405.85|.<br>0.3542|.<br>21.6722|
+|deepseek-ai/DeepSeek-V2 [25]|NVIDIA A100-SXM4-80GB|8|235.74|0.5320|11.5938|
+|Qwen/Qwen2.5-72B [66]|NVIDIA H100 80GB HBM3|4|72.71|0.0870||
+|meta-llama/Meta-Llama-3-70B [33]|NVIDIA H100 80GB HBM3|4|70.55|0.0835||
+|facebook/opt-66b [78]|NVIDIA H100 80GB HBM3|4|65.72|0.1038||
+|mistralai/Mixtral-8x7B-v0.1 [41]|NVIDIA A100-SXM4-80GB|2|46.70|0.0485|1.1308|
+|microsoft/Phi-3.5-MoE-instruct [1]|NVIDIA A100-SXM4-80GB|2|41.87|0.0700||
+|Qwen/QwQ-32B [67]|NVIDIA H100 80GB HBM3|1|32.76|0.0361|1.0753|
+|bavest/fin-llama-33b-merged [74]|NVIDIA H100 80GB HBM3|2|32.53|0.0576|1.4693|
+|Qwen/Qwen1.5-32B-Chat [10]|NVIDIA H100 80GB HBM3|1|32.51|0.0356|1.0757|
+|facebook/opt-30b [78]|NVIDIA H100 80GB HBM3|2|29.98|0.0519|1.3640|
+|mosaicml/mpt-30b [64]|NVIDIA H100 80GB HBM3|2|29.96|0.0464|1.2334|
+|google/gemma-2-27b [62]|NVIDIA H100 80GB HBM3|1|27.23|0.0289|0.9186|
+|mistralai/Mistral-Small-24B-Base-2501 [48]|NVIDIA H100 80GB HBM3|1|23.57|0.0231|0.7510|
+|Vezora/Mistral-22B-v0.2 [70]|NVIDIA A100-SXM4-80GB|1|22.24|0.0313|0.8120|
+|EleutherAI/gpt-neox-20b [15]|NVIDIA H100 80GB HBM3|1|20.55|0.0358|0.7666|
+|FelixChao/Magician-MoE-4x7B [28]|NVIDIA A100-SXM4-80GB|1|19.73|0.0313|0.5528|
+|deepseek-ai/DeepSeek-V2-Lite [25]|NVIDIA L4|2|15.71|0.0363|0.4613|
+|Qwen/Qwen2.5-14B [66]|NVIDIA H100 80GB HBM3|1|14.77|0.0187|0.5544|
+|microsoft/phi-4 [2]|NVIDIA H100 80GB HBM3|1|14.66|0.0172|0.4940|
+|Qwen/Qwen1.5-MoE-A2.7B [65]|NVIDIA H100 80GB HBM3|1|14.32|0.0152|0.2542|
+|Qwen/Qwen1.5-14B-Chat|NVIDIA H100 80GB HBM3|1|14.17|0.0238|0.4929|
+|microsoft/Phi-3-medium-4k-instruct [1]|NVIDIA H100 80GB HBM3|1|13.96|0.0148|0.4851|
+|meta-llama/Llama-2-13b-chat-hf [68]|NVIDIA A100-SXM4-80GB|1|13.02|0.0253|0.4966|
+|PygmalionAI/mythalion-13b [5]|NVIDIA H100 80GB HBM3|1|13.02|0.0240|0.4442|
+|cloudyu/Mixtral<br>7Bx2<br>MoE<br>13B [21]|NVIDIA A100-SXM4-80GB|1|12.88|0.0235|0.5768|
+|facebook/opt-13b [78]|NVIDIA H100 80GB HBM3|1|12.85|0.0235|0.5143|
+|google/gemma-2-9b [62]|NVIDIA H100 80GB HBM3|1|9.24|0.0147||
+|google/gemma-7b [63]|NVIDIA H100 80GB HBM3|1|8.54|0.0133||
+|meta-llama/Llama-3.1-8B [33]|NVIDIA H100 80GB HBM3|1|8.03|0.0075|0.2788|
+|BSC-LT/salamandra-7b [32]|NVIDIA H100 80GB HBM3|1|7.77|0.0084|0.2410|
+|Qwen/Qwen1.5-7B [10]|NVIDIA A100-SXM4-40GB|1|7.72|0.0133|0.2923|
+|Qwen/Qwen2.5-7B [66]|NVIDIA H100 80GB HBM3|1|7.62|0.0078||
+|mistralai/Mistral-7B-v0.3 [40]|NVIDIA H100 80GB HBM3|1|7.25|0.0074|0.2575|
+|bertin-project/Gromenauer-7B [14]|NVIDIA H100 80GB HBM3|1|7.24|0.0091|0.2645|
+|NousResearch/Yarn-Mistral-7b-128k [52]|NVIDIA H100 80GB HBM3|1|7.24|0.0092|0.2528|
+|meta-llama/Llama-2-7b-hf [68]|NVIDIA A100-SXM4-40GB|1|6.74|0.0145|0.2595|
+|facebook/opt-6.7b [78]|NVIDIA A100-SXM4-40GB|1|6.66|0.0147|0.2792|
+|Qwen/Qwen1.5-4B [10]|NVIDIA A100-SXM4-40GB|1|3.95|0.0095|0.1749|
+|microsoft/Phi-3-mini-128k-instruct [1]|NVIDIA L4|2|3.82|0.0137|0.3764|
+|meta-llama/Llama-3.2-3B [33]|NVIDIA H100 80GB HBM3|1|3.21|0.0047|0.1669|
+|Qwen/Qwen2.5-3B [66]|NVIDIA A100-SXM4-40GB|1|3.09|0.0050|0.1567|
+|microsoft/phi-2 [47]|NVIDIA A100-SXM4-40GB|1|2.78|0.0074|0.1744|
+|facebook/opt-2.7b [78]|NVIDIA A100-SXM4-40GB|1|2.65|0.0073|0.1767|
+|google/gemma-2-2b [63]|NVIDIA H100 80GB HBM3|1|2.61|0.0071|0.2101|
+|google/gemma-2b [63]|NVIDIA A100-SXM4-40GB|1|2.51|0.0048|0.1347|
+|Qwen/Qwen1.5-1.8B [10]|NVIDIA L4|1|1.84|0.0049|0.1066|
+|Qwen/Qwen2.5-1.5B [66]|NVIDIA L4|1|1.54|0.0035|0.1281|
+|facebook/opt-1.3b [78]|NVIDIA L4|1|1.32|0.0052|0.0854|
+|meta-llama/Llama-3.2-1B [33]|NVIDIA L4|1|1.24|0.0028|0.0698|
+|Qwen/Qwen2.5-0.5B [66]|NVIDIA L4|1|0.49|0.0021|0.0677|
+|Qwen/Qwen1.5-0.5B [10]|NVIDIA A100-SXM4-40GB|1|0.46|0.0027|0.0758|
+|facebook/opt-350m [78]|NVIDIA L4|1|0.33|0.0026|0.0533|
+|facebook/opt-125m [78]|NVIDIA L4|1|0.12|0.0015|0.0301|
+
+
+
+consumption is required in an optimized way with batching (Energy), and with only one prompt (Energy1) 
+
+Table V shows a summary of the variables used to study energy estimation inferences in LLMs. 
+
+## REFERENCES 
+
+- [1] Marah Abdin et al. “Phi-3 technical report: A highly capable language model locally on your phone”. In: _arXiv preprint arXiv:2404.14219_ (2024). 
+
+- [2] Marah Abdin et al. “Phi-4 technical report”. In: _arXiv preprint arXiv:2412.08905_ (2024). 
+
+- [3] Marta Adamska et al. _Green Prompting_ . Apr. 8, 2025. DOI: 10.48550/arXiv.2503.10666. arXiv: 2503.10666 [cs]. URL: http://arxiv.org/abs/2503.10666 (visited on 04/22/2025). Pre-published. 
+
+- [4] Joshua Ainslie et al. “Gqa: Training generalized multiquery transformer models from multi-head checkpoints”. In: _arXiv preprint arXiv:2305.13245_ (2023). 
+
+- [5] TearGosling & Alpin. _Pygmalion-2_ . Sept. 2, 2023. URL: https : / / blog . pygmalion . chat / posts / introducing pygmalion <u>2/</u> (visited on 04/22/2025). 
+
+14 
+
+TABLE V 
+
+VARIABLES USED TO EVALUATE ENERGY CONSUMPTION 
+
+|**Inference Related**|**Model Related**|**Infrastructure Related**|
+|---|---|---|
+|Input Tokens|Number of Layers|GPU Memory|
+|Output Tokens|Hidden Size|GPU Bandwidth|
+|Batch Size|Intermidiate Size|GPU Count|
+|Hybrid or eager mode|Key/Value Heads|GPU TDP|
+|KV Cache Size per prompt|Attention Heads|TFLOPs for current Precision|
+|Precision|MoE|Cuda Cores|
+||Local Experts|Free vRAM|
+||Experts per Token||
+||Layer Parameters||
+||Embedding Parameters||
+||Other Linear Parameters||
+||Attention Parameters||
+||FFN/MLP Parameters||
+||vRAM requiered||
+||Precision||
+||Quantization||
+||Activation Function||
+
+
+
+- [6] _Amazon EC2 Update – Inf1 Instances with AWS Inferentia Chips for High Performance Cost-Effective Inferencing — AWS News Blog_ . Dec. 3, 2019. URL: https : / / aws . amazon . com / blogs / aws / amazon - ec2 - update-inf1-instances-with-aws-inferentia-chips-forhigh- performance- cost- effective- inferencing/ (visited on 03/11/2025). 
+
+- [7] Lasse F. Wolff Anthony, Benjamin Kanding, and Raghavendra Selvan. _Carbontracker: Tracking and Predicting the Carbon Footprint of Training Deep Learning Models_ . ICML Workshop on Challenges in Deploying and monitoring Machine Learning Systems. arXiv:2007.03051. July 2020. 
+
+- [8] Mauricio Fadel Argerich and Marta Pati˜no-Mart´ınez. “Measuring and Improving the Energy Efficiency of Large Language Models Inference”. In: _IEEE Access_ 12 (2024), pp. 80194–80207. DOI: 10.1109/ACCESS. 2024.3409745. 
+
+- [9] Jordi Arjona Aroca et al. “A measurement-based characterization of the energy consumption in data center servers”. In: _IEEE Journal on selected areas in communications_ 33.12 (2015), pp. 2863–2877. 
+
+- [10] Jinze Bai et al. “Qwen Technical Report”. In: _arXiv preprint arXiv:2309.16609_ (2023). 
+
+- [11] Niranjan Balasubramanian, Aruna Balasubramanian, and Arun Venkataramani. “Energy consumption in mobile phones: a measurement study and implications for network applications”. In: _Proceedings of the 9th ACM SIGCOMM Conference on Internet Measurement_ . 2009, pp. 280–293. 
+
+- [12] Debarag Banerjee et al. _Benchmarking LLM Powered Chatbots: Methods and Metrics_ . Aug. 8, 2023. DOI: 
+
+   - 10.48550/arXiv.2308.04624. arXiv: 2308.04624 [cs]. URL: http : / / arxiv. org / abs / 2308 . 04624 (visited on 06/23/2025). Pre-published. 
+
+- [13] Sourav Banerjee, Ayushi Agarwal, and Eishkaran Singh. “The Vulnerability of Language Model Benchmarks: Do They Accurately Reflect True LLM Performance?” In: _arXiv preprint arXiv:2412.03597_ (2024). 
+
+- [14] _Bertin-Project/Gromenauer-7B · Hugging Face_ . May 14, 2024. URL: https://huggingface.co/bertinproject/Gromenauer-7B (visited on 04/22/2025). 
+
+- [15] Sid Black et al. _GPT-NeoX-20B: An Open-Source Autoregressive Language Model_ . 2022. DOI: 10.48550/ ARXIV.2204.06745. URL: https://arxiv.org/abs/2204. 06745. 
+
+- [16] S. A. Budennyy et al. “eco2AI: Carbon Emissions Tracking of Machine Learning Models as the First Step Towards Sustainable AI”. en. In: _Doklady Mathematics_ (Jan. 2023). DOI: 10.1134/S1064562422060230. URL: https://doi.org/10.1134/S1064562422060230. 
+
+- [17] Yanxi Chen et al. “Ee-llm: Large-scale training and inference of early-exit large language models with 3d parallelism”. In: _arXiv preprint arXiv:2312.04916_ (2023). 
+
+- [18] Wei-Lin Chiang et al. _Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference_ . 2024. arXiv: 2403.04132 [cs.AI]. 
+
+- [19] Andrew A Chien et al. “Reducing the Carbon Impact of Generative AI Inference (Today and in 2035)”. In: _Proceedings of the 2nd Workshop on Sustainable Computer Systems_ . HotCarbon ’23: 2nd Workshop on Sustainable Computer Systems. Boston MA USA: ACM, July 9, 2023, pp. 1–7. ISBN: 9798400702426. DOI: 10.1145/ 
+
+15 
+
+3604930.3605705. URL: https://dl.acm.org/doi/10.1145/ 3604930.3605705 (visited on 02/03/2025). 
+
+- [20] Peter Clark et al. “Think you have solved question answering? try arc, the ai2 reasoning challenge”. In: _arXiv preprint arXiv:1803.05457_ (2018). 
+
+- [21] _Cloudyu/Mixtral_ _<u>7Bx2 MoE 13B</u> · Hugging Face_ . URL: https://huggingface.co/cloudyu/Mixtral <u>7Bx2</u> MoE <u>13B</u> (visited on 04/22/2025). 
+
+- [22] Tristan Coignion, Cl´ement Quinton, and Romain Rouvoy. “A performance study of llm-generated code on leetcode”. In: _Proceedings of the 28th International Conference on Evaluation and Assessment in Software Engineering_ . 2024, pp. 79–89. 
+
+- [23] Benoit Courty et al. _mlco2/codecarbon: v2.4.1_ . Version v2.4.1. May 2024. DOI: 10.5281/zenodo.11171501. URL: https://doi.org/10.5281/zenodo.11171501. 
+
+- 
+
+- [24] DeepSeek-AI. _deepseek-ai/DeepSeek-V3 Hugging Face_ . Mar. 25, 2025. URL: https : / / huggingface . co / deepseek-ai/DeepSeek-V3 (visited on 04/28/2025). 
+
+- [25] DeepSeek-AI. _DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model_ . 2024. arXiv: 2405.04434 [cs.CL]. 
+
+- [26] Tim Dettmers et al. “Qlora: Efficient finetuning of quantized llms”. In: _Advances in neural information processing systems_ 36 (2023), pp. 10088–10115. 
+
+- [27] Ahmad Faiz et al. “LLMCARBON: MODELING THE END-TO-END CAR- BON FOOTPRINT OF LARGE LANGUAGE MODELS”. In: (2024). 
+
+- [28] _FelixChao/Magician-MoE-4x7B · Hugging Face_ . URL: https://huggingface.co/FelixChao/Magician-MoE-4x7B (visited on 04/22/2025). 
+
+- [29] Elias Frantar et al. “Gptq: Accurate post-training quantization for generative pre-trained transformers”. In: _arXiv preprint arXiv:2210.17323_ (2022). 
+
+- [30] Zhenxiao Fu et al. _LLMCO2: Advancing Accurate Carbon Footprint Prediction for LLM Inferences_ . Oct. 3, 2024. DOI: 10.48550/arXiv.2410.02950. arXiv: 2410. 02950 [cs]. URL: http://arxiv.org/abs/2410.02950 (visited on 01/16/2025). Pre-published. 
+
+- [31] Leo Gao et al. _The Language Model Evaluation Harness_ . Version v0.4.3. July 2024. DOI: 10.5281/zenodo. 12608602. URL: https://zenodo.org/records/12608602. 
+
+- [32] Aitor Gonzalez-Agirre et al. _Salamandra Technical Report_ . 2025. arXiv: 2502.08489 [cs.CL]. URL: https: //arxiv.org/abs/2502.08489. 
+
+- [33] Aaron Grattafiori et al. “The llama 3 herd of models”. In: _arXiv preprint arXiv:2407.21783_ (2024). 
+
+- [34] Nora Graves et al. “GPTFootprint: Increasing Consumer Awareness of the Environmental Impacts of LLMs”. In: _Proceedings of the Extended Abstracts of the CHI Conference on Human Factors in Computing Systems_ . 2025, pp. 1–16. 
+
+- [35] The Brandtech Group. _Carbon Footprint Calculator_ . URL: https : / / sustainability . thebrandtechgroup . com/ (visited on 09/22/2025). 
+
+- [36] Xinyu Guan et al. _rStar-Math: Small LLMs Can Master Math Reasoning with Self-Evolved Deep Thinking_ . 
+
+2025. arXiv: 2501.04519 [cs.CL]. URL: https://arxiv. org/abs/2501.04519. 
+
+- [37] Zhuomin He et al. “AdaSkip: Adaptive Sublayer Skipping for Accelerating Long-Context LLM Inference”. In: _arXiv preprint arXiv:2501.02336_ (2025). 
+
+- [38] Dan Hendrycks et al. “Measuring massive multitask language understanding”. In: _arXiv preprint arXiv:2009.03300_ (2020). 
+
+- [39] Todor Ivanov and Valeri Penchev. “AI Benchmarks and Datasets for LLM Evaluation”. In: _arXiv preprint arXiv:2412.01020_ (2024). 
+
+- [40] Albert Q. Jiang et al. _Mistral 7B_ . Oct. 10, 2023. DOI: 10.48550/arXiv.2310.06825. arXiv: 2310.06825 [cs]. URL: http : / / arxiv. org / abs / 2310 . 06825 (visited on 12/11/2024). Pre-published. 
+
+- [41] Albert Q. Jiang et al. _Mixtral of Experts_ . 2024. arXiv: 2401.04088 [cs.LG]. URL: https://arxiv.org/abs/2401. 04088. 
+
+- [42] Ah-Lian Kor et al. “Applications, energy consumption, and measurement”. In: _2015 International Conference on Information and Digital Technologies_ . IEEE. 2015, pp. 161–171. 
+
+- [43] Woosuk Kwon et al. “Efficient Memory Management for Large Language Model Serving with PagedAttention”. In: _Proceedings of the ACM SIGOPS 29th Symposium on Operating Systems Principles_ . 2023. 
+
+- [44] Ji Lin et al. “Awq: Activation-aware weight quantization for on-device llm compression and acceleration”. In: _Proceedings of Machine Learning and Systems_ 6 (2024), pp. 87–100. 
+
+- [45] Alexandra Sasha Luccioni, Sylvain Viguier, and AnneLaure Ligozat. “Estimating the Carbon Footprint of BLOOM, a 176B Parameter Language Model”. In: (). 
+
+- [46] _Meta-Llama/Llama-3.1-405B · Hugging Face_ . Dec. 6, 2024. URL: https://huggingface.co/meta-llama/Llama3.1-405B (visited on 01/21/2025). 
+
+- [47] _Microsoft/Phi-2 · Hugging Face_ . URL: https : / / huggingface.co/microsoft/phi-2 (visited on 04/22/2025). 
+
+- [48] _Mistral Small 3 — Mistral AI_ . URL: https://mistral.ai/ news/mistral-small-3 (visited on 08/26/2025). 
+
+- [49] Humza Naveed et al. _A Comprehensive Overview of Large Language Models_ . Feb. 20, 2024. arXiv: 2307. 06435 [cs]. URL: http://arxiv.org/abs/2307.06435 (visited on 03/04/2024). Pre-published. 
+
+- [50] _New Nuclear Clean Energy Agreement with Kairos Power_ . Google. Oct. 14, 2024. URL: https://blog.google/ outreach-initiatives/sustainability/google-kairos-powernuclear-energy-agreement/ (visited on 03/13/2025). 
+
+- [51] Sophia Nguyen et al. _Towards Sustainable Large Language Model Serving_ . Dec. 31, 2024. DOI: 10.48550/ arXiv.2501.01990. arXiv: 2501.01990 [cs]. URL: http: //arxiv.org/abs/2501.01990 (visited on 01/16/2025). Prepublished. 
+
+- [52] _NousResearch/Yarn-Mistral-7b-128k · Hugging Face_ . Oct. 11, 2023. URL: https : / / huggingface . co / NousResearch / Yarn - Mistral - 7b - 128k (visited on 04/22/2025). 
+
+16 
+
+- [53] _NVIDIA/TensorRT-LLM_ . NVIDIA Corporation, Mar. 12, 2025. URL: https://github.com/NVIDIA/TensorRT-LLM (visited on 03/12/2025). 
+
+- [54] Pratyush Patel et al. “Characterizing Power Management Opportunities for LLMs in the Cloud”. In: _Proceedings of the 29th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 3_ . ASPLOS ’24: 29th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 3. La Jolla CA USA: ACM, Apr. 27, 2024, pp. 207–222. ISBN: 9798400703867. DOI: 10 . 1145 / 3620666.3651329. URL: https://dl.acm.org/doi/10. 1145/3620666.3651329 (visited on 01/21/2025). 
+
+- [55] David Patterson et al. _Carbon Emissions and Large Neural Network Training_ . Apr. 23, 2021. DOI: 10 . 48550/arXiv.2104.10350. arXiv: 2104.10350 [cs]. URL: http : / / arxiv. org / abs / 2104 . 10350 (visited on 02/03/2025). Pre-published. 
+
+- [56] Daniel F. Perez-Ramirez, Dejan Kostic, and Magnus Boman. _CASTILLO: Characterizing Response Length Distributions of Large Language Models_ . 2025. arXiv: 2505.16881 [cs.CL]. URL: https://arxiv.org/abs/2505. 16881. 
+
+- [57] Keisuke Sakaguchi et al. “Winogrande: An adversarial winograd schema challenge at scale”. In: _Communications of the ACM_ 64.9 (2021), pp. 99–106. 
+
+- [58] Siddharth Samsi et al. “From Words to Watts: Benchmarking the Energy Costs of Large Language Model Inference”. In: _2023 IEEE High Performance Extreme Computing Conference (HPEC)_ . 2023 IEEE High Performance Extreme Computing Conference (HPEC). Sept. 2023, pp. 1–9. DOI: 10 . 1109 / HPEC58863 . 2023 . 10363447. URL: https : / / ieeexplore . ieee . org / document/10363447/?arnumber=10363447 (visited on 02/03/2025). 
+
+- [59] Noam Shazeer. “Fast transformer decoding: One write-head is all you need”. In: _arXiv preprint arXiv:1911.02150_ (2019). 
+
+- [60] Amazon Staff. _Amazon Signs Agreements for Innovative Nuclear Energy Projects to Address Growing Energy Demands_ . Oct. 16, 2024. URL: https://www. aboutamazon.com/news/sustainability/amazon-nuclearsmall - modular - reactor - net - carbon - zero (visited on 03/13/2025). 
+
+- [61] Jovan Stojkovic et al. _Towards Greener LLMs: Bringing Energy-Efficiency to the Forefront of LLM Inference_ . Mar. 29, 2024. DOI: 10.48550/arXiv.2403.20306. arXiv: 2403.20306 [cs]. URL: http://arxiv.org/abs/2403. 20306 (visited on 01/16/2025). Pre-published. 
+
+- [62] Gemma Team. “Gemma”. In: (2024). DOI: 10.34740/ KAGGLE/M/3301. URL: https://www.kaggle.com/m/ 3301. 
+
+- [63] Gemma Team et al. “Gemma: Open models based on gemini research and technology”. In: _arXiv preprint arXiv:2403.08295_ (2024). 
+
+- [64] MosaicML NLP Team. _Introducing MPT-30B: Raising the bar for open-source foundation models_ . Accessed: 
+
+2023-06-22. 2023. URL: www.mosaicml.com/blog/mpt30b (visited on 06/22/2023). 
+
+- [65] Qwen Team. _Qwen1.5-MoE: Matching 7B Model Performance with 1/3 Activated Parameters”_ . Feb. 2024. URL: https://qwenlm.github.io/blog/qwen-moe/. 
+
+- [66] Qwen Team. _Qwen2.5: A Party of Foundation Models_ . Sept. 2024. URL: https://qwenlm.github.io/blog/qwen2. 5/. 
+
+- [67] Qwen Team. _QwQ-32B: Embracing the Power of Reinforcement Learning_ . Mar. 2025. URL: https://qwenlm. github.io/blog/qwq-32b/. 
+
+- [68] Hugo Touvron et al. “Llama 2: Open foundation and fine-tuned chat models”. In: _arXiv preprint arXiv:2307.09288_ (2023). 
+
+- [69] A Vaswani. “Attention is all you need”. In: _Advances in Neural Information Processing Systems_ (2017). 
+
+- [70] _Vezora/Mistral-22B-v0.2 · Hugging Face_ . URL: https: //huggingface.co/Vezora/Mistral-22B-v0.2 (visited on 04/22/2025). 
+
+- [71] Noelle Walsh. _How Microsoft Measures Datacenter Water and Energy Use to Improve Azure Cloud Sustainability_ . Microsoft Azure Blog. Apr. 22, 2022. URL: https : / / azure . microsoft . com / en - us / blog / how - microsoft - measures - datacenter - water - and - energy - use-to-improve-azure-cloud-sustainability/ (visited on 03/13/2025). 
+
+- [72] Yubo Wang et al. “Mmlu-pro: A more robust and challenging multi-task language understanding benchmark”. In: _The Thirty-eight Conference on Neural Information Processing Systems Datasets and Benchmarks Track_ . 2024. 
+
+- [73] Grant Wilkins, Srinivasan Keshav, and Richard Mortier. _Offline Energy-Optimal LLM Serving: Workload-Based Energy Models for LLM Inference on Heterogeneous Systems_ . July 4, 2024. DOI: 10 . 48550 / arXiv. 2407 . 04014. arXiv: 2407.04014 [cs]. URL: http://arxiv.org/ abs/2407.04014 (visited on 01/16/2025). Pre-published. 
+
+- [74] Pedram Babaei William Todt Ramtin Babaei. _FinLLAMA: Efficient Finetuning of Quantized LLMs for Finance_ . https://github.com/Bavest/fin-llama. 2023. 
+
+- [75] Carole-Jean Wu et al. “Sustainable AI: Environmental Implications, Challenges and Opportunities”. In: (). 
+
+- [76] Chuhan Wu and Ruiming Tang. _Performance Law of Large Language Models_ . Version 2. Aug. 23, 2024. DOI: 10.48550/arXiv.2408.09895. arXiv: 2408.09895 [cs]. URL: http://arxiv.org/abs/2408.09895 (visited on 04/23/2025). Pre-published. 
+
+- [77] Jie You, Jae-Won Chung, and Mosharaf Chowdhury. “Zeus: Understanding and Optimizing GPU Energy Consumption of DNN Training”. In: _USENIX NSDI_ . 2023. 
+
+- [78] Susan Zhang et al. _OPT: Open Pre-trained Transformer Language Models_ . 2022. arXiv: 2205.01068 [cs.CL]. 
+
+- [79] Yazhou Zhang et al. “Pushing the limit of LLM capacity for text classification”. In: _Companion Proceedings of the ACM on Web Conference 2025_ . 2025, pp. 1524– 1528. 
+
+17 
+
+- [80] Lianmin Zheng et al. “Sglang: Efficient execution of structured language model programs”. In: _Advances in Neural Information Processing Systems_ 37 (2024), pp. 62557–62583. 
+

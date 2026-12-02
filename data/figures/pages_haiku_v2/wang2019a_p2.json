@@ -1,0 +1,294 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "wang2019a",
+ "page": 2,
+ "seconds": 18.7,
+ "usage": {
+  "input": 7830,
+  "output": 4087,
+  "cost": 0.0028265,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "IV. The Proposed Architecture",
+ "inventory": [
+  {
+   "label": "Fig. 2",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Fig. 2. An overview of our proposed architecture.",
+   "bbox": [
+    0.2,
+    0.065,
+    0.79,
+    0.298
+   ],
+   "description": "This diagram shows the block-level overview of the proposed accelerator for 2D and 3D deconvolution, including the DDR, memory controller, input buffer, weight buffer, computation engine with PE arrays, adder trees, output buffer and a zoomed view of a single processing element PE z x,y. The quantities are data paths and buffers rather than numeric values, and the legend defines register, multiplier, adder, FIFO and switch symbols. The PE detail contains Ra and Rw register files, overlap FIFOs, a result FIFO and switches that route results from neighbouring PEs.",
+   "notes": "Legend box at the bottom lists Register, multiplier, adder, FIFO and switch symbols. Tn*Tz, Tr, Tc and Tm give the PE group dimensions; PE z x,y denotes the processing element at position x,y in plane z.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "DDR",
+     "status": ""
+    },
+    {
+     "name": "Memory Controller",
+     "status": ""
+    },
+    {
+     "name": "Input Buffer",
+     "status": ""
+    },
+    {
+     "name": "Weight Buffer",
+     "status": ""
+    },
+    {
+     "name": "Computation Engine",
+     "status": ""
+    },
+    {
+     "name": "PE Arrays",
+     "status": ""
+    },
+    {
+     "name": "Tn*Tz",
+     "status": ""
+    },
+    {
+     "name": "Tr",
+     "status": ""
+    },
+    {
+     "name": "Tc",
+     "status": ""
+    },
+    {
+     "name": "Tm",
+     "status": ""
+    },
+    {
+     "name": "PE",
+     "status": ""
+    },
+    {
+     "name": "Adder Trees",
+     "status": ""
+    },
+    {
+     "name": "Output Buffer",
+     "status": ""
+    },
+    {
+     "name": "PE z x,y",
+     "status": ""
+    },
+    {
+     "name": "From PE z+1 x,y",
+     "status": ""
+    },
+    {
+     "name": "From PE z x,y+1",
+     "status": ""
+    },
+    {
+     "name": "From PE z x+1,y",
+     "status": ""
+    },
+    {
+     "name": "activations",
+     "status": ""
+    },
+    {
+     "name": "Ra",
+     "status": ""
+    },
+    {
+     "name": "weights",
+     "status": ""
+    },
+    {
+     "name": "Rw",
+     "status": ""
+    },
+    {
+     "name": "Overlaps FIFOs",
+     "status": ""
+    },
+    {
+     "name": "counter",
+     "status": ""
+    },
+    {
+     "name": "overlap?",
+     "status": ""
+    },
+    {
+     "name": "Yes",
+     "status": ""
+    },
+    {
+     "name": "No",
+     "status": ""
+    },
+    {
+     "name": "To PE z-1 x,y",
+     "status": ""
+    },
+    {
+     "name": "To PE z x-1,y",
+     "status": ""
+    },
+    {
+     "name": "To PE z x,y-1",
+     "status": ""
+    },
+    {
+     "name": "Result FIFO",
+     "status": ""
+    },
+    {
+     "name": "Register",
+     "status": "Register"
+    },
+    {
+     "name": "multiplier",
+     "status": "multiplier"
+    },
+    {
+     "name": "adder",
+     "status": "adder"
+    },
+    {
+     "name": "FIFO",
+     "status": "FIFO"
+    },
+    {
+     "name": "switch",
+     "status": "switch"
+    }
+   ]
+  },
+  {
+   "label": "Fig. 3",
+   "panel": "(a) 2D deconvolution",
+   "kind": "diagram",
+   "caption": "Fig. 3. Illustration of the process of 2D and 3D deconvolutions.",
+   "bbox": [
+    0.11,
+    0.31,
+    0.37,
+    0.44
+   ],
+   "description": "This diagram illustrates 2D deconvolution, showing an input activation grid C with K by K kernel and R by R' and C' output dimensions. Original activations are drawn as dark gray cells and inserted zeros as white cells, so the input is expanded before the kernel is applied. The panel contains no numeric values, but it gives the symbols K, R, C, R' and C' used to define the output size R' by C'.",
+   "notes": "Legend below both panels: dark gray square is Original activations, white square is zero. Panel titles (a) and (b) are printed below each panel.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "K",
+     "status": ""
+    },
+    {
+     "name": "R",
+     "status": ""
+    },
+    {
+     "name": "R'",
+     "status": ""
+    },
+    {
+     "name": "C",
+     "status": ""
+    },
+    {
+     "name": "C'",
+     "status": ""
+    },
+    {
+     "name": "Original activations",
+     "status": "Original activations"
+    },
+    {
+     "name": "zero",
+     "status": "zero"
+    },
+    {
+     "name": "(a)",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 3",
+   "panel": "(b) 3D deconvolution",
+   "kind": "diagram",
+   "caption": "Fig. 3. Illustration of the process of 2D and 3D deconvolutions.",
+   "bbox": [
+    0.31,
+    0.31,
+    0.46,
+    0.44
+   ],
+   "description": "This diagram illustrates 3D deconvolution, showing an input volume with C, R and Z dimensions, a K by K by K kernel, M1 and M2 zero planes inserted between 2D planes, and an output volume with R', C' and Z'. The panel contains no numeric values but shows the spatial sizes that define the 3D output map R' by C' by Z'. Zeros are inserted between rows, columns and planes before convolution.",
+   "notes": "Uses the same legend as panel (a): dark gray is Original activations and white is zero. M1 denotes zero planes between rows and columns, M2 denotes zero planes between 2D planes.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "M2",
+     "status": ""
+    },
+    {
+     "name": "M1",
+     "status": ""
+    },
+    {
+     "name": "K",
+     "status": ""
+    },
+    {
+     "name": "R",
+     "status": ""
+    },
+    {
+     "name": "R'",
+     "status": ""
+    },
+    {
+     "name": "C",
+     "status": ""
+    },
+    {
+     "name": "C'",
+     "status": ""
+    },
+    {
+     "name": "Z",
+     "status": ""
+    },
+    {
+     "name": "Z'",
+     "status": ""
+    },
+    {
+     "name": "(b)",
+     "status": ""
+    }
+   ]
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Fig. 2",
+   "summary": "Fig. 2 is a block diagram of the accelerator, with a computation engine of PE arrays, adder trees and three on-chip buffers connected to DDR, plus a detailed view of one processing element. The diagram has no numeric values, and its unit-bearing parameters are the group sizes Tn*Tz, Tr, Tc and Tm. The PE detail shows register files Ra and Rw, overlap FIFOs and a result FIFO that route partial results between neighbouring PEs."
+  },
+  {
+   "label": "Fig. 3",
+   "summary": "Fig. 3 compares 2D deconvolution in panel (a) with 3D deconvolution in panel (b) using grids of original activations and inserted zeros. Panel (a) inserts zeros only between rows and columns, giving an R' by C' output from a K by K kernel. Panel (b) also inserts zero planes M1 and M2 between 2D planes, giving an R' by C' by Z' output from a K by K by K kernel. The figure has no numeric values."
+  }
+ ]
+}

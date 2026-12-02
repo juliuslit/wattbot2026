@@ -1,0 +1,81 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "crop",
+ "dpi": 300,
+ "doc": "mehlin2023",
+ "page": 8,
+ "idx": 0,
+ "item": "Tab. 7",
+ "panel": "",
+ "kind": "table",
+ "bbox_page": [
+  0.117,
+  0.176,
+  0.866,
+  0.797
+ ],
+ "crop_rect": [
+  59.6,
+  138.2,
+  535.7,
+  694.1
+ ],
+ "crop_png": "data/figures/crops/haiku_v2/mehlin2023_p8_i0_tab7.png",
+ "seconds": 9.3,
+ "usage": {
+  "input": 7457,
+  "output": 2200,
+  "cost": 0.0018457,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "read": {
+  "label": "Tab. 7",
+  "panel": "",
+  "kind": "table",
+  "caption": "Tab. 7: Efficient Training",
+  "bbox": [
+   0.02,
+   0.02,
+   0.98,
+   0.99
+  ],
+  "description": "Table 7, titled Efficient Training, describes four techniques for reducing the computation needed to train neural networks: Initialization, Normalization, Progressive Training and Mixed-Precision Training, each with a description and additional references. The table is text only and gives no measured energy, time or hardware values, so its quantities are bit widths and step counts. The headline numbers in its text are FP32 at 32 bits versus FP16 at 16 bits, Ioffe & Szegedy 2015 reaching the same accuracy with 14 times fewer training steps using batch normalization, and mixed-precision training cutting memory requirements by almost half.",
+  "notes": "",
+  "charts": [],
+  "tables": [
+   {
+    "header": [
+     [
+      "Technique/ Approach",
+      "Description",
+      "Add. Ref."
+     ]
+    ],
+    "rows": [
+     [
+      "Initialization",
+      "Pre-trained models from other domains (or other tasks) can be used for initialization. It is generally assumed that initialization from existing models can improve the generalization ability with fewer training iterations [9]. Xu et al. [9] categorize these pre-training initialization approaches as follows: \u2022 Feature-based initialization: The parameters (usually from the lower or middle layers) are borrowed from other domains/tasks as initialization. \u2022 Fine-tuning-based initialization: Here the target data is used to train all parameters (including new parameters and borrowed parameters). It can further optimize the target objectives by fine-tuning all parameters to better fit the training data. \u2022 Supervised initialization: This approach is popular in low-resource environments and is extensively studied on domain adaptation/transfer learning. As a common solution, the target model is pre-trained using similar tasks/datasets and then the pre-trained parameters are used as initialization for the target task. \u2022 Self-supervised initialization: To reduce the requirements of supervised data, previous studies have dealt with self-supervised pre-training, which uses unlabeled data to construct supervision signals to learn representations. Since self-supervised pre-training does not require human annotated labels, it is easy to obtain sufficient training data.",
+      "[87] [88]"
+     ],
+     [
+      "Normalization",
+      "Normalization is based on a special component which can accelerate convergence and is used to normalize hidden outputs in deep neural networks. There are different normalization variants that have almost the same calculation process but are applied to different dimensions or objectives, such as batch normalization, layer normalization, group normalization and weight normalization. Ioffe & Szegedy 2015 [89] were able to perform 14 times fewer training steps with the same accuracy on a state-of-the-art image classification model when they used batch normalization. ([9], [90])",
+      "[90] [91]"
+     ],
+     [
+      "Progressive Training",
+      "The idea of progressive training is to add layers constructively. When compared to full training, progressive training does not require full gradients to all parameters and can therefore reduce the computations required for training. Furthermore, the well-trained lower layers also accelerate the training of the higher layers [9].",
+      "[92] [93]"
+     ],
+     [
+      "Mixed-Precision Training",
+      "A distinction can be made between a simple precision format (FP32), which requires 32 bits of memory, and lower precision format (FP16), which requires 16 bits of memory. The lower precision offers numerous advantages, such as the ability to train and deploy larger neural networks, the reduced load on memory, which speeds up data transfer operations, and finally, the acceleration of computations. However, training with low precision also affects the accuracy of the model: The fewer bits used, the lower the accuracy. Mixed precision training can be used as a solution. This approach can reduce the memory requirements by almost half while maintaining the model accuracy. This is achieved by identifying the steps that require full precision to use FP32 for them, while using FP16 for all other steps. ([12], [94])",
+      "[95]"
+     ]
+    ]
+   }
+  ],
+  "labels": []
+ }
+}

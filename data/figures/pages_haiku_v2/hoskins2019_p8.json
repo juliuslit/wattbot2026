@@ -1,0 +1,620 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "hoskins2019",
+ "page": 8,
+ "seconds": 28.5,
+ "usage": {
+  "input": 7831,
+  "output": 7960,
+  "cost": 0.0047631,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "SBE Update",
+ "inventory": [
+  {
+   "label": "Fig. 2",
+   "panel": "Stochastic Gradient Descent",
+   "kind": "diagram",
+   "caption": "Figure 2 Simplified comparison of the training algorithms for a) stochastic gradient descent (SGD), b) mini-batch gradient descent (MBGD), c) the singular value decomposition (SVD) approximation of the batch, and d) streaming batch eigenupdates (SBE). Both SGD and SBE are rank 1 and calculated on the fly, achieving the highest degree of acceleration.",
+   "bbox": [
+    0.11,
+    0.07,
+    0.3,
+    0.58
+   ],
+   "description": "This flowchart diagram compares training algorithms, showing the stochastic gradient descent (SGD) update loop for a single example, with feedforward, backpropagate and rank 1 weight update steps. It is one of four panels in Figure 2 that compare SGD, mini-batch gradient descent, singular value decomposition and streaming batch eigenupdates. The panel shows no numeric values; its key point is that SGD is rank 1 and calculated on the fly, the highest degree of acceleration.",
+   "notes": "Panel a) of Figure 2. Boxes are colour coded: blue feedforward, yellow backpropagate, green rank 1 update. No legend or footnotes.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "a)",
+     "status": ""
+    },
+    {
+     "name": "Stochastic Gradient Descent",
+     "status": ""
+    },
+    {
+     "name": "Feedforward: Calculate x^i",
+     "status": ""
+    },
+    {
+     "name": "Backpropagate: Calculate \u03b4^i",
+     "status": ""
+    },
+    {
+     "name": "Rank 1 Update: w^(i+1) = w^i \u2212 \u03b7 \u03b4^i [x^i]^T",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 2",
+   "panel": "Mini-batch Gradient Descent",
+   "kind": "diagram",
+   "caption": "Figure 2 Simplified comparison of the training algorithms for a) stochastic gradient descent (SGD), b) mini-batch gradient descent (MBGD), c) the singular value decomposition (SVD) approximation of the batch, and d) streaming batch eigenupdates (SBE). Both SGD and SBE are rank 1 and calculated on the fly, achieving the highest degree of acceleration.",
+   "bbox": [
+    0.31,
+    0.07,
+    0.5,
+    0.58
+   ],
+   "description": "This flowchart diagram shows the mini-batch gradient descent (MBGD) loop, which loops over a batch with feedforward, backpropagate, batch average update and an end of batch test before a serial weight update. It is panel b) of Figure 2 and gives no numeric values. Its headline point is that MBGD needs a full batch loop before one serial weight update, unlike the rank 1 SGD and SBE panels.",
+   "notes": "Panel b) of Figure 2. The end of batch diamond loops back to feedforward until the batch is complete. Boxes are colour coded: blue, yellow, light green, diamond grey, red serial weight update.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "b)",
+     "status": ""
+    },
+    {
+     "name": "Mini-batch Gradient Descent",
+     "status": ""
+    },
+    {
+     "name": "Feedforward: Calculate x^(i,j)",
+     "status": ""
+    },
+    {
+     "name": "Backpropagate: Calculate \u03b4^(i,j)",
+     "status": ""
+    },
+    {
+     "name": "Update Batch Average: \u0394\u0175^i \u2190 \u0394\u0175^i \u2212 (\u03b7/n) \u03b4^(i,j) [x^(i,j)]^T",
+     "status": ""
+    },
+    {
+     "name": "End of Batch?",
+     "status": ""
+    },
+    {
+     "name": "Serial Weight Update: w^(i+1) = w^i + \u0394\u0175^i",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 2",
+   "panel": "Singular Value Decomposition",
+   "kind": "diagram",
+   "caption": "Figure 2 Simplified comparison of the training algorithms for a) stochastic gradient descent (SGD), b) mini-batch gradient descent (MBGD), c) the singular value decomposition (SVD) approximation of the batch, and d) streaming batch eigenupdates (SBE). Both SGD and SBE are rank 1 and calculated on the fly, achieving the highest degree of acceleration.",
+   "bbox": [
+    0.5,
+    0.07,
+    0.7,
+    0.58
+   ],
+   "description": "This flowchart diagram shows the singular value decomposition (SVD) approximation of a batch, with a batch average update, an end of batch test, a Calculate SVD step and a rank 1 weight update. It is panel c) of Figure 2 and gives no numeric values. Its headline point is that the whole batch must be processed before the SVD step, in contrast to the on-the-fly SGD and SBE panels.",
+   "notes": "Panel c) of Figure 2. Boxes are colour coded: blue, yellow, light green, grey diamond, red SVD step, green rank 1 update.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "c)",
+     "status": ""
+    },
+    {
+     "name": "Singular Value Decomposition",
+     "status": ""
+    },
+    {
+     "name": "Feedforward: Calculate x^(i,j)",
+     "status": ""
+    },
+    {
+     "name": "Backpropagate: Calculate \u03b4^(i,j)",
+     "status": ""
+    },
+    {
+     "name": "Update Batch Average: \u0394\u0175^i \u2190 \u0394\u0175^i \u2212 (\u03b7/n) \u03b4^(i,j) [x^(i,j)]^T",
+     "status": ""
+    },
+    {
+     "name": "End of Batch?",
+     "status": ""
+    },
+    {
+     "name": "Calculate SVD: \u0394\u0174^i \u2248 \u2212\u03b7\u03c3^i\u00b2 \u0394^i [X^i]^T",
+     "status": ""
+    },
+    {
+     "name": "Rank 1 Update: w^(i+1) = w^i \u2212 \u03b7\u03c3^i\u00b2 \u0394^i [X^i]^T",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 2",
+   "panel": "Streaming Batch Eigenupdate",
+   "kind": "diagram",
+   "caption": "Figure 2 Simplified comparison of the training algorithms for a) stochastic gradient descent (SGD), b) mini-batch gradient descent (MBGD), c) the singular value decomposition (SVD) approximation of the batch, and d) streaming batch eigenupdates (SBE). Both SGD and SBE are rank 1 and calculated on the fly, achieving the highest degree of acceleration.",
+   "bbox": [
+    0.7,
+    0.07,
+    0.9,
+    0.58
+   ],
+   "description": "This flowchart diagram shows the streaming batch eigenupdate (SBE) algorithm, which updates singular vectors and singular values on the fly within each batch and ends with a rank 1 weight update. It is panel d) of Figure 2 and gives no numeric values. Its headline point is that SBE is rank 1 and calculated on the fly, achieving the highest degree of acceleration.",
+   "notes": "Panel d) of Figure 2. Boxes are colour coded: blue feedforward, yellow backpropagate, light green singular vector update, grey end of batch diamond, green rank 1 update.",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "d)",
+     "status": ""
+    },
+    {
+     "name": "Streaming Batch Eigenupdate",
+     "status": ""
+    },
+    {
+     "name": "Feedforward: Calculate x^(i,j)",
+     "status": ""
+    },
+    {
+     "name": "Backpropagate: Calculate \u03b4^(i,j)",
+     "status": ""
+    },
+    {
+     "name": "Update singular vectors: X^(i,j+1) \u2190 X^(i,j) + \u0394X^(i,j); \u0394^(i,j+1) \u2190 \u0394^(i,j) + \u0394\u0394^(i,j); \u03c3^(i,j+1)\u00b2 \u2190 \u03c3^(i,j)\u00b2 + \u0394\u03c3^(i,j)\u00b2",
+     "status": ""
+    },
+    {
+     "name": "End of Batch?",
+     "status": ""
+    },
+    {
+     "name": "Rank 1 Update: w^(i+1) = w^i \u2212 \u03b7 \u03c3^(i,n)\u00b2 \u0394^(i,n) [X^(i,n)]^T / (||\u0394^(i,n)|| ||X^(i,n)||)",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 3",
+   "panel": "a)",
+   "kind": "chart_panel",
+   "caption": "Figure 3 Difference between SBE values and the full SVD values for a) and c) singular vectors X^i and \u0394^i as calculated by \u03b5 = 1 \u2212 abs((X^i\u00b7X^(i,j))/||X^(i,j)||) and b) and d) singular values as calculated by \u03b5 = 1 \u2212",
+   "bbox": [
+    0.2,
+    0.62,
+    0.5,
+    0.91
+   ],
+   "description": "This line chart plots the vector error \u03b5 (unitless, 0 to 1.0) of the SBE singular vectors X^i (cyan) and \u0394^i (orange) against iteration from 0 to about 160 in panel a). Both series fluctuate widely between roughly 0.1 and 1.0, with \u0394^i staying in a narrower band near 0.2 to 0.8 than X^i. The largest errors are near 1.0 at the start and in the spikes, and the lowest are near 0.07 for X^i around iteration 50.",
+   "notes": "Vector error axis \u03b5 is unitless, range 0.0 to 1.0. Estimated values read against gridlines. Panel b) below shows the singular value error for the same run.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Iteration",
+      "unit": "",
+      "range": "0 to 150"
+     },
+     "y_axis": {
+      "name": "Vector Error (\u03b5)",
+      "unit": "",
+      "range": "0.0 to 1.0"
+     },
+     "categories": [
+      "0",
+      "50",
+      "100",
+      "150"
+     ],
+     "series": [
+      "\u0394^i",
+      "X^i"
+     ],
+     "grid": [
+      {
+       "series": "\u0394^i",
+       "category": "0",
+       "value": "0.95",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "X^i",
+       "category": "0",
+       "value": "0.75",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u0394^i",
+       "category": "50",
+       "value": "0.2",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "X^i",
+       "category": "50",
+       "value": "0.07",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u0394^i",
+       "category": "100",
+       "value": "0.6",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "X^i",
+       "category": "100",
+       "value": "0.7",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u0394^i",
+       "category": "150",
+       "value": "0.8",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "X^i",
+       "category": "150",
+       "value": "0.6",
+       "unit": "",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": [
+    {
+     "name": "\u0394^i",
+     "status": ""
+    },
+    {
+     "name": "X^i",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 3",
+   "panel": "b)",
+   "kind": "chart_panel",
+   "caption": "Figure 3 Difference between SBE values and the full SVD values for a) and c) singular vectors X^i and \u0394^i as calculated by \u03b5 = 1 \u2212 abs((X^i\u00b7X^(i,j))/||X^(i,j)||) and b) and d) singular values as calculated by \u03b5 = 1 \u2212",
+   "bbox": [
+    0.2,
+    0.62,
+    0.5,
+    0.91
+   ],
+   "description": "This line chart plots the singular value error \u03b5 (unitless, about \u22120.1 to 0.8) of the SBE estimate against iteration from 0 to about 160 in panel b). The purple error curve starts near 0.5, falls to about 0 near iteration 25, then repeatedly spikes to about 0.6 to 0.8, with the largest peak near 0.83 at iteration 60. Values fall below 0.2 in several stretches.",
+   "notes": "Singular value error axis \u03b5 is unitless. Values estimated from gridlines, with the axis running slightly below 0.0.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Iteration",
+      "unit": "",
+      "range": "0 to 150"
+     },
+     "y_axis": {
+      "name": "Singular Value Error (\u03b5)",
+      "unit": "",
+      "range": "0.0 to 0.8"
+     },
+     "categories": [
+      "0",
+      "50",
+      "100",
+      "150"
+     ],
+     "series": [
+      "Singular value error"
+     ],
+     "grid": [
+      {
+       "series": "Singular value error",
+       "category": "0",
+       "value": "0.52",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Singular value error",
+       "category": "50",
+       "value": "0.33",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Singular value error",
+       "category": "100",
+       "value": "0.37",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Singular value error",
+       "category": "150",
+       "value": "0.25",
+       "unit": "",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": [
+    {
+     "name": "b)",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 3",
+   "panel": "c)",
+   "kind": "chart_panel",
+   "caption": "Figure 3 Difference between SBE values and the full SVD values for a) and c) singular vectors X^i and \u0394^i as calculated by \u03b5 = 1 \u2212 abs((X^i\u00b7X^(i,j))/||X^(i,j)||) and b) and d) singular values as calculated by \u03b5 = 1 \u2212",
+   "bbox": [
+    0.51,
+    0.62,
+    0.79,
+    0.91
+   ],
+   "description": "This log-scale line chart plots the vector error \u03b5 (unitless, 10^-3 to 1) of the SBE singular vectors X^i (cyan) and \u0394^i (orange) against iteration from 0 to about 5000 in panel c). Errors decay with each restart at about 1000, 2000, 3000 and 4000, and jump back near 1 at each restart. The lowest values are around 0.001 near iteration 5000, and \u0394^i stays above X^i across most of the run.",
+   "notes": "Log scale on the vector error axis from 10^-3 to 1. Values estimated from the log gridlines. Panel d) below shows the singular value error for the same run.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Iteration",
+      "unit": "",
+      "range": "0 to 5000"
+     },
+     "y_axis": {
+      "name": "Vector Error (\u03b5)",
+      "unit": "",
+      "range": "10^-3 to 1 (log)"
+     },
+     "categories": [
+      "0",
+      "1000",
+      "2000",
+      "3000",
+      "4000",
+      "5000"
+     ],
+     "series": [
+      "\u0394^i",
+      "X^i"
+     ],
+     "grid": [
+      {
+       "series": "\u0394^i",
+       "category": "0",
+       "value": "0.6",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "X^i",
+       "category": "0",
+       "value": "0.2",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u0394^i",
+       "category": "1000",
+       "value": "0.01",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "X^i",
+       "category": "1000",
+       "value": "0.003",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u0394^i",
+       "category": "2000",
+       "value": "0.03",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "X^i",
+       "category": "2000",
+       "value": "0.005",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u0394^i",
+       "category": "3000",
+       "value": "0.01",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "X^i",
+       "category": "3000",
+       "value": "0.002",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u0394^i",
+       "category": "4000",
+       "value": "0.04",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "X^i",
+       "category": "4000",
+       "value": "0.02",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u0394^i",
+       "category": "5000",
+       "value": "0.002",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "X^i",
+       "category": "5000",
+       "value": "0.001",
+       "unit": "",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": [
+    {
+     "name": "\u0394^i",
+     "status": ""
+    },
+    {
+     "name": "X^i",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Fig. 3",
+   "panel": "d)",
+   "kind": "chart_panel",
+   "caption": "Figure 3 Difference between SBE values and the full SVD values for a) and c) singular vectors X^i and \u0394^i as calculated by \u03b5 = 1 \u2212 abs((X^i\u00b7X^(i,j))/||X^(i,j)||) and b) and d) singular values as calculated by \u03b5 = 1 \u2212",
+   "bbox": [
+    0.51,
+    0.72,
+    0.79,
+    0.91
+   ],
+   "description": "This line chart plots the singular value error \u03b5 (unitless, 0.0 to 0.8) of the SBE estimate against iteration from 0 to about 5000 in panel d). The purple error curve is mostly between 0.0 and 0.2, with sharp spikes to about 0.53, 0.7, 0.78 and 0.68 near each restart at about 1000, 2000, 3000 and 4000. The error drops close to 0 near iteration 3500 to 4000.",
+   "notes": "Singular value error axis \u03b5 is unitless. Values estimated from gridlines. Panel c) above shows the vector error for the same run.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Iteration",
+      "unit": "",
+      "range": "0 to 5000"
+     },
+     "y_axis": {
+      "name": "Singular Value Error (\u03b5)",
+      "unit": "",
+      "range": "0.0 to 0.8"
+     },
+     "categories": [
+      "0",
+      "1000",
+      "2000",
+      "3000",
+      "4000",
+      "5000"
+     ],
+     "series": [
+      "Singular value error"
+     ],
+     "grid": [
+      {
+       "series": "Singular value error",
+       "category": "0",
+       "value": "0.07",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Singular value error",
+       "category": "1000",
+       "value": "0.07",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Singular value error",
+       "category": "2000",
+       "value": "0.08",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Singular value error",
+       "category": "3000",
+       "value": "0.1",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Singular value error",
+       "category": "4000",
+       "value": "0.02",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Singular value error",
+       "category": "5000",
+       "value": "0.08",
+       "unit": "",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": [
+    {
+     "name": "d)",
+     "status": ""
+    }
+   ]
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Fig. 2",
+   "summary": "Figure 2 compares four training algorithms as flowcharts: stochastic gradient descent, mini-batch gradient descent, singular value decomposition of the batch, and streaming batch eigenupdates. The panels contain no numeric values, but they show that SGD and SBE are rank 1 and calculated on the fly, which gives the highest degree of acceleration."
+  },
+  {
+   "label": "Fig. 3",
+   "summary": "Figure 3 plots the unitless error \u03b5 between SBE values and full SVD values. Panels a) and c) show vector error for singular vectors X^i and \u0394^i, with a linear iteration axis in a) (0 to 150) and a log axis from 10^-3 to 1 in c) (0 to 5000). Panels b) and d) show singular value error, which stays mostly between 0.0 and 0.2 in d) but spikes to about 0.8 in b)."
+  }
+ ]
+}

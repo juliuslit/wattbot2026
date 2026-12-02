@@ -1,0 +1,242 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "arputharaj2025",
+ "page": 6,
+ "seconds": 19.1,
+ "usage": {
+  "input": 7832,
+  "output": 4956,
+  "cost": 0.0032611999999999997,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "C. Fine-Tuning under Temporal and Spatial Correlation",
+ "inventory": [
+  {
+   "label": "Fig. 6",
+   "panel": "",
+   "kind": "chart_panel",
+   "caption": "Fig. 6: Effect of heterogeneity and correlation on test accuracy, with and without fine-tuning (t_ft = 10). Client selection is either homogeneous (HO: \u03c1_H < 1) or heterogeneous (HE: \u03c1_H > 1.5); time uncorrelated (TU: \u03c1_T < 0.1) or time correlated (TC: \u03c1_T > 0.7); and space uncorrelated (SU: \u03c1_TS < 0.35) or space correlated (SC: \u03c1_TS > 0.45).",
+   "bbox": [
+    0.53,
+    0.06,
+    0.92,
+    0.32
+   ],
+   "description": "This grouped bar chart shows test accuracy (y-axis labelled Test Accuracy, no unit printed, on a 90 to 100 scale) for five levels of client-selection heterogeneity and correlation, each with and without fine-tuning. The compared settings are HE-TU-SU, HO-TU-SU, HE-TC-SU, HO-TC-SU and HO-TC-SC, with fine-tuning at t_ft = 10. The lowest accuracy is about 92.8 for HE-TC-SU without fine-tuning, and fine-tuning raises it to about 96.6 with a wide error bar; the highest values are about 98.1 with fine-tuning for HE-TU-SU and HO-TU-SU.",
+   "notes": "Error bars are drawn on each bar. The y-axis starts at 90, not zero. Values are estimated from bar tops against the 2-point gridlines. Legend: No fine-tuning (orange), Fine-tuning (blue).",
+   "charts": [
+    {
+     "chart_type": "grouped bar chart",
+     "x_axis": {
+      "name": "Levels of heterogeneity and correlation",
+      "unit": "",
+      "range": "HE-TU-SU to HO-TC-SC (categorical)"
+     },
+     "y_axis": {
+      "name": "Test Accuracy",
+      "unit": "",
+      "range": "90 to 100"
+     },
+     "categories": [
+      "HE-TU-SU",
+      "HO-TU-SU",
+      "HE-TC-SU",
+      "HO-TC-SU",
+      "HO-TC-SC"
+     ],
+     "series": [
+      "No fine-tuning",
+      "Fine-tuning"
+     ],
+     "grid": [
+      {
+       "series": "No fine-tuning",
+       "category": "HE-TU-SU",
+       "value": "94.6",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Fine-tuning",
+       "category": "HE-TU-SU",
+       "value": "98.1",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "No fine-tuning",
+       "category": "HO-TU-SU",
+       "value": "96.9",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Fine-tuning",
+       "category": "HO-TU-SU",
+       "value": "98.1",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "No fine-tuning",
+       "category": "HE-TC-SU",
+       "value": "92.8",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Fine-tuning",
+       "category": "HE-TC-SU",
+       "value": "96.6",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "No fine-tuning",
+       "category": "HO-TC-SU",
+       "value": "96.1",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Fine-tuning",
+       "category": "HO-TC-SU",
+       "value": "98.0",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "No fine-tuning",
+       "category": "HO-TC-SC",
+       "value": "95.2",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Fine-tuning",
+       "category": "HO-TC-SC",
+       "value": "98.0",
+       "unit": "",
+       "source": "estimated"
+      }
+     ]
+    },
+    {
+     "chart_type": "grouped bar chart",
+     "x_axis": {
+      "name": "Levels of heterogeneity and correlation",
+      "unit": "",
+      "range": "HE-TU-SU to HO-TC-SC (categorical)"
+     },
+     "y_axis": {
+      "name": "Test Accuracy",
+      "unit": "",
+      "range": "90 to 100"
+     },
+     "categories": [],
+     "series": [],
+     "grid": []
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Algorithm 1",
+   "panel": "",
+   "kind": "table",
+   "caption": "Algorithm 1: Carbon-Aware FL Algorithm",
+   "bbox": [
+    0.505,
+    0.335,
+    0.916,
+    0.628
+   ],
+   "description": "This algorithm box lists the steps of the Carbon-Aware FL Algorithm, which runs federated training for T + s rounds with a carbon-aware scheduler. Its inputs are the initial model \u03b8(1), client datasets D_c for K clients, local steps \u03c4, learning rate \u03b7, carbon intensity values g_c(t), and the parameters T, t_sl, t_ft and \u03b1. The update rule switches between FedAvg aggregation on scheduled rounds and U-FedAvg aggregation, weighted by the inverse selection frequency 1/\u03c0_c, on the other rounds.",
+   "notes": "Line numbers 1 to 14 are printed at the left of the box. Symbols are transcribed as printed in the algorithm.",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Line",
+       "Content"
+      ]
+     ],
+     "rows": [
+      [
+       "1",
+       "Input: \u03b8(1), {D_c} for c=1..K, \u03c4, \u03b7, (g_c(t))_{c,t}, T, t_sl, t_ft, \u03b1"
+      ],
+      [
+       "2",
+       "((a_c(t))_{c,t}, s) \u2190 CarbonScheduler((g_c(t))_{c,t}, t_sl, t_ft, \u03b1)"
+      ],
+      [
+       "3",
+       "for t = 1,...,T + s do"
+      ],
+      [
+       "4",
+       "for c = 1,...,K : a_c(t) = 1, in parallel do"
+      ],
+      [
+       "5",
+       "\u03b8_c(t,0) \u2190 \u03b8(t)"
+      ],
+      [
+       "6",
+       "for l = 0,1,...,\u03c4\u22121 do"
+      ],
+      [
+       "7",
+       "\u03b8_c(t,l+1) = \u03b8_c(t,l) \u2212 \u03b7\u2207F_c(\u03b8_c(t,l), B_c(t,l))"
+      ],
+      [
+       "8",
+       "\u0394_c(t) \u2190 (\u03b8(t) \u2212 \u03b8_c(t,\u03c4))"
+      ],
+      [
+       "9",
+       "if t \u2208 F(s) then"
+      ],
+      [
+       "10",
+       "\u0394_FedAvg(t) = (1/K) \u03a3_{c=1}^K \u0394_c(t)"
+      ],
+      [
+       "11",
+       "\u03b8(t+1) = \u03b8(t) \u2212 \u0394_FedAvg(t)"
+      ],
+      [
+       "12",
+       "else"
+      ],
+      [
+       "13",
+       "\u0394_U-FedAvg(t) = (1/K) \u03a3_{c=1}^K a_c(t) \u0394_c(t)/\u03c0_c"
+      ],
+      [
+       "14",
+       "\u03b8(t+1) = \u03b8(t) \u2212 \u0394_U-FedAvg(t)"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Fig. 6",
+   "summary": "Grouped bars compare test accuracy (percent scale, y-axis 90 to 100, no unit printed) for five heterogeneity and correlation settings, without and with fine-tuning at t_ft = 10. Fine-tuning raises accuracy in every setting, most strongly for HE-TC-SU, which rises from about 92.8 to about 96.6 with a wide error bar. The fine-tuned bars for HE-TU-SU, HO-TU-SU, HO-TC-SU and HO-TC-SC all sit near 98."
+  },
+  {
+   "label": "Algorithm 1",
+   "summary": "Algorithm 1 gives the carbon-aware federated learning procedure over T + s rounds, with the carbon scheduler setting the active-client indicators a_c(t). In scheduled rounds the server applies standard FedAvg, while in the other rounds it applies U-FedAvg, dividing each client update by its selection frequency \u03c0_c. No numerical values are printed in the algorithm."
+  }
+ ]
+}

@@ -1,0 +1,315 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "dutt2025",
+ "page": 5,
+ "seconds": 14.6,
+ "usage": {
+  "input": 7830,
+  "output": 3673,
+  "cost": 0.0026195,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "Fine-grained Measurement",
+ "inventory": [
+  {
+   "label": "Figure 1",
+   "panel": "",
+   "kind": "diagram",
+   "caption": "Figure 1: PIE-P architecture consisting of three main components: (1) Energy Measurement captures energy consumption during computation and synchronization phases through specialized profiling, (2) Model Tree Abstraction that abstracts the model into a model tree, and (3) Energy Prediction that uses the model tree abstraction to learn energy consumption of the total model and each module.",
+   "bbox": [
+    0.52,
+    0.145,
+    0.818,
+    0.414
+   ],
+   "description": "The diagram shows the PIE-P pipeline for predicting energy consumption of LLM inference across parallel GPUs, with no numeric values printed. It compares three stages: a fine-grained energy measurement panel listing runtime features (clock speed), structural features (feedforward layer), GPU energy and power monitor per GPU1 to GPUn, a model tree abstraction of a Vicuna decoder with embedding, decoder block, attention, LayerNorm, feedforward and AllReduce nodes, and an energy prediction stage using regression over c, w and b. Its key idea is that energy is measured per module and then predicted for the whole model; the diagram itself has no headline numbers.",
+   "notes": "",
+   "charts": [],
+   "tables": [],
+   "labels": [
+    {
+     "name": "Model",
+     "status": ""
+    },
+    {
+     "name": "Self-attention",
+     "status": ""
+    },
+    {
+     "name": "Add & Norm",
+     "status": ""
+    },
+    {
+     "name": "Feed Forward",
+     "status": ""
+    },
+    {
+     "name": "Add & Norm",
+     "status": ""
+    },
+    {
+     "name": "Parallel Compute",
+     "status": ""
+    },
+    {
+     "name": "JIT Trace",
+     "status": ""
+    },
+    {
+     "name": "PIE-P Model Tree Abstraction",
+     "status": ""
+    },
+    {
+     "name": "Model",
+     "status": ""
+    },
+    {
+     "name": "Module",
+     "status": ""
+    },
+    {
+     "name": "Vicuna Decoder",
+     "status": ""
+    },
+    {
+     "name": "Embedding",
+     "status": ""
+    },
+    {
+     "name": "Decoder Block",
+     "status": ""
+    },
+    {
+     "name": "Output Head",
+     "status": ""
+    },
+    {
+     "name": "AllReduce",
+     "status": ""
+    },
+    {
+     "name": "Self Attn",
+     "status": ""
+    },
+    {
+     "name": "Attention",
+     "status": ""
+    },
+    {
+     "name": "LayerNorm",
+     "status": ""
+    },
+    {
+     "name": "Feedforward",
+     "status": ""
+    },
+    {
+     "name": "Self Attn",
+     "status": ""
+    },
+    {
+     "name": "PIE-P Fine-grained Energy Measurement",
+     "status": ""
+    },
+    {
+     "name": "Runtime Features",
+     "status": ""
+    },
+    {
+     "name": "GPU1",
+     "status": ""
+    },
+    {
+     "name": "...GPUn",
+     "status": ""
+    },
+    {
+     "name": "Clock Speed",
+     "status": ""
+    },
+    {
+     "name": "Struct. Features",
+     "status": ""
+    },
+    {
+     "name": "Feedforward Layer...",
+     "status": ""
+    },
+    {
+     "name": "GPU Energy",
+     "status": ""
+    },
+    {
+     "name": "Power Monitor",
+     "status": ""
+    },
+    {
+     "name": "PIE-P Energy Prediction",
+     "status": ""
+    },
+    {
+     "name": "Data",
+     "status": ""
+    },
+    {
+     "name": "Regression",
+     "status": ""
+    },
+    {
+     "name": "c",
+     "status": ""
+    },
+    {
+     "name": "w",
+     "status": ""
+    },
+    {
+     "name": "b",
+     "status": ""
+    },
+    {
+     "name": "Predict",
+     "status": ""
+    },
+    {
+     "name": "Vicuna Decoder",
+     "status": ""
+    },
+    {
+     "name": "Embedding",
+     "status": ""
+    },
+    {
+     "name": "Decoder Block",
+     "status": ""
+    },
+    {
+     "name": "Output Head",
+     "status": ""
+    },
+    {
+     "name": "Attention",
+     "status": ""
+    },
+    {
+     "name": "LayerNorm",
+     "status": ""
+    },
+    {
+     "name": "Feedforward",
+     "status": ""
+    },
+    {
+     "name": "Self Attn",
+     "status": ""
+    }
+   ]
+  },
+  {
+   "label": "Table 1",
+   "panel": "",
+   "kind": "table",
+   "caption": "Table 1: Features used by PIE-P for prediction; * denotes new features added for PIE-P.",
+   "bbox": [
+    0.618,
+    0.545,
+    0.818,
+    0.916
+   ],
+   "description": "This table lists the input features PIE-P uses to predict energy consumption, grouped into resource utilization features, execution features and model structure features. It covers CPU and GPU utilization and clock speeds, memory, batch size, sequence length, FLOPs per token in billions, execution time in seconds, GPU energy from NVML in watt-hours, and number of GPUs. Asterisked entries such as Number of GPUs* and the Model Structure Features* group are new features added for PIE-P, and the model structure group includes feed-forward dimension, transformer blocks, hidden embedding size, attention heads and key-value heads.",
+   "notes": "The asterisk marks features new for PIE-P, as the caption says; it appears on the Number of GPUs* row and on the Model Structure Features* group heading.",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "Resource Utilization Features"
+      ]
+     ],
+     "rows": [
+      [
+       "CPU utilization (%)"
+      ],
+      [
+       "CPU memory utilization (%)"
+      ],
+      [
+       "GPU utilization (%)"
+      ],
+      [
+       "GPU memory utilization (%)"
+      ],
+      [
+       "CPU clock speed (GHz)"
+      ],
+      [
+       "CPU memory clock speed (GHz)"
+      ],
+      [
+       "Memory (bytes)"
+      ],
+      [
+       "GPU clock speed (GHz)"
+      ],
+      [
+       "GPU memory clock speed (GHz)"
+      ],
+      [
+       "Execution Features"
+      ],
+      [
+       "Batch size"
+      ],
+      [
+       "Sequence length"
+      ],
+      [
+       "FLOPs per token (billions)"
+      ],
+      [
+       "Execution time (s)"
+      ],
+      [
+       "GPU energy from NVML (Wh)"
+      ],
+      [
+       "Number of GPUs*"
+      ],
+      [
+       "Model Structure Features*"
+      ],
+      [
+       "Feed-forward dimension"
+      ],
+      [
+       "Transformer blocks"
+      ],
+      [
+       "Hidden embedding size"
+      ],
+      [
+       "Attention heads"
+      ],
+      [
+       "Key\u2013value heads"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 1",
+   "summary": "The diagram shows the three components of PIE-P: fine-grained energy measurement across GPU1 to GPUn, a model tree abstraction of a Vicuna decoder, and an energy prediction stage using regression. It contains no numeric values, so the units are not stated on the figure. Its main contrast is between per-module measurement and the whole-model prediction it feeds."
+  },
+  {
+   "label": "Table 1",
+   "summary": "Table 1 lists the features used by PIE-P in three groups: resource utilization, execution and model structure. Utilization values are in percent, clock speeds in GHz and memory in bytes, while execution features include time in seconds, GPU energy in watt-hours and FLOPs per token in billions. Asterisked features are the ones added for PIE-P, including the number of GPUs and the model structure group."
+  }
+ ]
+}

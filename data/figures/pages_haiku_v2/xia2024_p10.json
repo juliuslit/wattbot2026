@@ -1,0 +1,901 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "xia2024",
+ "page": 10,
+ "seconds": 42.0,
+ "usage": {
+  "input": 7829,
+  "output": 12081,
+  "cost": 0.006823399999999999,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "D. Generalization of the Analytical Model",
+ "inventory": [
+  {
+   "label": "Fig. 14",
+   "panel": "Mixtral-CS",
+   "kind": "chart_panel",
+   "caption": "Fig. 14. Estimation and validation of LLM fine-tuning throughput for different models, datasets for A40 GPU. Dots represent ground truth and lines present the estimation.",
+   "bbox": [
+    0.09,
+    0.1,
+    0.3,
+    0.37
+   ],
+   "description": "This panel plots fine-tuning throughput in queries/sec against batch size for Mixtral on the CS dataset on an A40 GPU, comparing Dense (red) and Sparse (blue) setups. Dots are measured ground truth and lines are the analytical estimate, with RMSE=0.05 printed in the panel. The sparse setup reaches about 1.65 queries/sec at batch size 8 and about 1.8 at batch size 10, while the dense setup only reaches about 0.97 at batch size 10.",
+   "notes": "RMSE=0.05 printed inside the panel. Legend above the panels: Dense red, Sparse blue. Shared x-axis label 'Batch size' appears under the bottom row.",
+   "charts": [
+    {
+     "chart_type": "scatter points with fitted lines",
+     "x_axis": {
+      "name": "Batch size",
+      "unit": "",
+      "range": "0 to 10"
+     },
+     "y_axis": {
+      "name": "Throughput (queries/sec)",
+      "unit": "queries/sec",
+      "range": "0.00 to 1.75"
+     },
+     "categories": [
+      "0",
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "series": [
+      "Dense",
+      "Sparse"
+     ],
+     "grid": [
+      {
+       "series": "Dense",
+       "category": "0",
+       "value": "0",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "2",
+       "value": "0.50",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "4",
+       "value": "0.73",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "6",
+       "value": "0.85",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "8",
+       "value": "0.93",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "10",
+       "value": "0.97",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "0",
+       "value": "0",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "2",
+       "value": "0.66",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "4",
+       "value": "1.13",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "6",
+       "value": "1.46",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "8",
+       "value": "1.65",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "10",
+       "value": "1.78",
+       "unit": "queries/sec",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 14",
+   "panel": "Mixtral-MATH",
+   "kind": "chart_panel",
+   "caption": "Fig. 14. Estimation and validation of LLM fine-tuning throughput for different models, datasets for A40 GPU. Dots represent ground truth and lines present the estimation.",
+   "bbox": [
+    0.3,
+    0.1,
+    0.49,
+    0.37
+   ],
+   "description": "This panel plots fine-tuning throughput in queries/sec against batch size for Mixtral on the MATH dataset on an A40 GPU, comparing Dense (red) and Sparse (blue) setups. Dots are measured ground truth and lines are the estimate, with RMSE=0.02 printed in the panel. Sparse throughput rises from about 0.33 at batch size 1 to about 1.01 at batch size 4, while dense stays lower, near 0.65 at batch size 5.",
+   "notes": "RMSE=0.02 printed inside the panel. Y-axis tick labels run 0.0 to 1.2 with step 0.2.",
+   "charts": [
+    {
+     "chart_type": "scatter points with fitted lines",
+     "x_axis": {
+      "name": "Batch size",
+      "unit": "",
+      "range": "0 to 5"
+     },
+     "y_axis": {
+      "name": "Throughput (queries/sec)",
+      "unit": "queries/sec",
+      "range": "0.0 to 1.2"
+     },
+     "categories": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "series": [
+      "Dense",
+      "Sparse"
+     ],
+     "grid": [
+      {
+       "series": "Dense",
+       "category": "0",
+       "value": "0",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "1",
+       "value": "0.28",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "2",
+       "value": "0.42",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "3",
+       "value": "0.52",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "4",
+       "value": "0.60",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "5",
+       "value": "0.65",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "0",
+       "value": "0",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "1",
+       "value": "0.33",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "2",
+       "value": "0.65",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "3",
+       "value": "0.82",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "4",
+       "value": "1.01",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "5",
+       "value": "1.10",
+       "unit": "queries/sec",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 14",
+   "panel": "Mamba-CS",
+   "kind": "chart_panel",
+   "caption": "Fig. 14. Estimation and validation of LLM fine-tuning throughput for different models, datasets for A40 GPU. Dots represent ground truth and lines present the estimation.",
+   "bbox": [
+    0.09,
+    0.21,
+    0.3,
+    0.37
+   ],
+   "description": "This panel plots fine-tuning throughput in queries/sec against batch size for Mamba on the CS dataset on an A40 GPU, comparing Dense (red) and Sparse (blue) setups. Dots are measured ground truth and lines are the estimate, with RMSE=0.79 printed in the panel. Sparse throughput climbs to about 15.7 queries/sec at batch size 20, while dense reaches only about 11.2 at batch size 20.",
+   "notes": "RMSE=0.79 printed inside the panel. Y-axis tick labels run 0 to 16 with step 2.",
+   "charts": [
+    {
+     "chart_type": "scatter points with fitted lines",
+     "x_axis": {
+      "name": "Batch size",
+      "unit": "",
+      "range": "0 to 20"
+     },
+     "y_axis": {
+      "name": "Throughput (queries/sec)",
+      "unit": "queries/sec",
+      "range": "0 to 16"
+     },
+     "categories": [
+      "0",
+      "5",
+      "10",
+      "15",
+      "20"
+     ],
+     "series": [
+      "Dense",
+      "Sparse"
+     ],
+     "grid": [
+      {
+       "series": "Dense",
+       "category": "0",
+       "value": "0",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "5",
+       "value": "7.8",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "10",
+       "value": "9.5",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "15",
+       "value": "10.5",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "20",
+       "value": "11.2",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "0",
+       "value": "0",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "5",
+       "value": "10.0",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "10",
+       "value": "13.0",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "15",
+       "value": "14.4",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "20",
+       "value": "15.7",
+       "unit": "queries/sec",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 14",
+   "panel": "Mamba-MATH",
+   "kind": "chart_panel",
+   "caption": "Fig. 14. Estimation and validation of LLM fine-tuning throughput for different models, datasets for A40 GPU. Dots represent ground truth and lines present the estimation.",
+   "bbox": [
+    0.3,
+    0.21,
+    0.49,
+    0.37
+   ],
+   "description": "This panel plots fine-tuning throughput in queries/sec against batch size for Mamba on the MATH dataset on an A40 GPU, comparing Dense (red) and Sparse (blue) setups. Dots are measured ground truth and lines are the estimate, with RMSE=0.42 printed in the panel. Sparse throughput reaches about 12.9 queries/sec at batch size 12, while dense reaches about 8.8, and both curves rise steeply at small batch sizes.",
+   "notes": "RMSE=0.42 printed inside the panel. Y-axis tick labels run 0 to 12 with step 2.",
+   "charts": [
+    {
+     "chart_type": "scatter points with fitted lines",
+     "x_axis": {
+      "name": "Batch size",
+      "unit": "",
+      "range": "0 to 12"
+     },
+     "y_axis": {
+      "name": "Throughput (queries/sec)",
+      "unit": "queries/sec",
+      "range": "0 to 12"
+     },
+     "categories": [
+      "0",
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "series": [
+      "Dense",
+      "Sparse"
+     ],
+     "grid": [
+      {
+       "series": "Dense",
+       "category": "0",
+       "value": "0",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "2",
+       "value": "3.9",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "4",
+       "value": "6.0",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "6",
+       "value": "7.3",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "8",
+       "value": "8.1",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "10",
+       "value": "8.5",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "12",
+       "value": "8.8",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "0",
+       "value": "0",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "2",
+       "value": "4.9",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "4",
+       "value": "7.9",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "6",
+       "value": "9.9",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "8",
+       "value": "11.1",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "10",
+       "value": "12.0",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "12",
+       "value": "12.9",
+       "unit": "queries/sec",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 15",
+   "panel": "Mixtral-CS-A100-40GB",
+   "kind": "chart_panel",
+   "caption": "Fig. 15. Estimation and validation of fine-tuning throughput for Mixtral GS for different GPUs: A100 and H100.",
+   "bbox": [
+    0.09,
+    0.39,
+    0.24,
+    0.56
+   ],
+   "description": "This panel plots fine-tuning throughput in queries/sec against batch size for Mixtral on the CS dataset on an A100 40GB GPU, comparing Dense (red) and Sparse (blue) setups. Dots are measured ground truth and lines are the estimate, with RMSE=0.03 printed in the panel. Sparse throughput reaches about 1.15 queries/sec at batch size 3, and dense reaches about 0.88 at batch size 5.",
+   "notes": "RMSE=0.03 printed inside the panel. Y-axis tick labels run 0.0 to 1.6 with step 0.2. Legend above panels: Dense red, Sparse blue.",
+   "charts": [
+    {
+     "chart_type": "scatter points with fitted lines",
+     "x_axis": {
+      "name": "Batch size",
+      "unit": "",
+      "range": "0 to 5"
+     },
+     "y_axis": {
+      "name": "Throughput (queries/sec)",
+      "unit": "queries/sec",
+      "range": "0.0 to 1.6"
+     },
+     "categories": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "series": [
+      "Dense",
+      "Sparse"
+     ],
+     "grid": [
+      {
+       "series": "Dense",
+       "category": "0",
+       "value": "0",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "1",
+       "value": "0.38",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "2",
+       "value": "0.60",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "3",
+       "value": "0.72",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "4",
+       "value": "0.80",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "5",
+       "value": "0.88",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "0",
+       "value": "0",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "1",
+       "value": "0.45",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "2",
+       "value": "0.82",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "3",
+       "value": "1.15",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "4",
+       "value": "1.25",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "5",
+       "value": "1.33",
+       "unit": "queries/sec",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 15",
+   "panel": "Mixtral-CS-A100-80GB",
+   "kind": "chart_panel",
+   "caption": "Fig. 15. Estimation and validation of fine-tuning throughput for Mixtral GS for different GPUs: A100 and H100.",
+   "bbox": [
+    0.24,
+    0.39,
+    0.37,
+    0.56
+   ],
+   "description": "This panel plots fine-tuning throughput in queries/sec against batch size for Mixtral on the CS dataset on an A100 80GB GPU, comparing Dense (red) and Sparse (blue) setups. Dots are measured ground truth and lines are the estimate, with RMSE=0.09 printed in the panel. Sparse throughput rises to about 2.9 queries/sec near batch size 20, while dense reaches about 1.57, roughly half the sparse value.",
+   "notes": "RMSE=0.09 printed inside the panel. Y-axis tick labels run 0.0 to 3.0 with step 0.5. Shared x-axis label 'Batch size' below the middle and right panels.",
+   "charts": [
+    {
+     "chart_type": "scatter points with fitted lines",
+     "x_axis": {
+      "name": "Batch size",
+      "unit": "",
+      "range": "0 to 20"
+     },
+     "y_axis": {
+      "name": "Throughput (queries/sec)",
+      "unit": "queries/sec",
+      "range": "0.0 to 3.0"
+     },
+     "categories": [
+      "0",
+      "5",
+      "10",
+      "15",
+      "20"
+     ],
+     "series": [
+      "Dense",
+      "Sparse"
+     ],
+     "grid": [
+      {
+       "series": "Dense",
+       "category": "0",
+       "value": "0",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "5",
+       "value": "0.95",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "10",
+       "value": "1.20",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "15",
+       "value": "1.40",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "20",
+       "value": "1.57",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "0",
+       "value": "0",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "5",
+       "value": "1.80",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "10",
+       "value": "2.30",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "15",
+       "value": "2.60",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "20",
+       "value": "2.90",
+       "unit": "queries/sec",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Fig. 15",
+   "panel": "Mixtral-CS-H100",
+   "kind": "chart_panel",
+   "caption": "Fig. 15. Estimation and validation of fine-tuning throughput for Mixtral GS for different GPUs: A100 and H100.",
+   "bbox": [
+    0.37,
+    0.39,
+    0.49,
+    0.56
+   ],
+   "description": "This panel plots fine-tuning throughput in queries/sec against batch size for Mixtral on the CS dataset on an H100 GPU, comparing Dense (red) and Sparse (blue) setups. Dots are measured ground truth and lines are the estimate, with RMSE=0.55 printed in the panel. Sparse throughput reaches about 4.7 queries/sec at batch size 20 with measured points up to about 4.9 at batch size 17, while dense reaches about 2.4.",
+   "notes": "RMSE=0.55 printed inside the panel. Y-axis tick labels run 0 to 5 with step 1.",
+   "charts": [
+    {
+     "chart_type": "scatter points with fitted lines",
+     "x_axis": {
+      "name": "Batch size",
+      "unit": "",
+      "range": "0 to 20"
+     },
+     "y_axis": {
+      "name": "Throughput (queries/sec)",
+      "unit": "queries/sec",
+      "range": "0 to 5"
+     },
+     "categories": [
+      "0",
+      "5",
+      "10",
+      "15",
+      "20"
+     ],
+     "series": [
+      "Dense",
+      "Sparse"
+     ],
+     "grid": [
+      {
+       "series": "Dense",
+       "category": "0",
+       "value": "0",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "5",
+       "value": "1.70",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "10",
+       "value": "1.95",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "15",
+       "value": "2.20",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Dense",
+       "category": "20",
+       "value": "2.40",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "0",
+       "value": "0",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "5",
+       "value": "2.20",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "10",
+       "value": "3.60",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "15",
+       "value": "4.30",
+       "unit": "queries/sec",
+       "source": "estimated"
+      },
+      {
+       "series": "Sparse",
+       "category": "20",
+       "value": "4.70",
+       "unit": "queries/sec",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Fig. 14",
+   "summary": "Four panels show fine-tuning throughput in queries/sec against batch size on an A40 GPU for Mixtral (Mixtral-CS and Mixtral-MATH) and Mamba (Mamba-CS and Mamba-MATH), with Dense and Sparse setups compared, dots for ground truth and lines for estimates. In every panel the Sparse curve lies above the Dense curve, and the RMSE values printed are 0.05 and 0.02 for Mixtral and 0.79 and 0.42 for Mamba. Mamba reaches the highest throughput, about 15.7 queries/sec for sparse at batch size 20, whereas Mixtral-MATH stays near 1.1 queries/sec at batch size 5."
+  },
+  {
+   "label": "Fig. 15",
+   "summary": "Three panels show Mixtral fine-tuning throughput in queries/sec against batch size on the CS dataset for A100 40GB, A100 80GB and H100 GPUs, with Dense and Sparse setups compared. Sparse throughput is consistently above Dense on every GPU, and the scale grows with hardware: about 1.3 queries/sec on A100 40GB at batch size 5, about 2.9 on A100 80GB at batch size 20, and about 4.7 on H100 at batch size 20. The RMSE values printed are 0.03, 0.09 and 0.55, so the H100 estimate has the largest error."
+  }
+ ]
+}

@@ -1,0 +1,484 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "chung2025",
+ "page": 15,
+ "seconds": 31.9,
+ "usage": {
+  "input": 7829,
+  "output": 7817,
+  "cost": 0.004691399999999999,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "B.2 Tensor Parallelism Scaling",
+ "inventory": [
+  {
+   "label": "Figure 8",
+   "panel": "",
+   "kind": "chart_panel",
+   "caption": "Figure 8: Energy consumption per generation while varying the maximum batch size for Mistral Nemo (12B). The LLM inference server's preemption mechanism is compared.",
+   "bbox": [
+    0.175,
+    0.095,
+    0.82,
+    0.272
+   ],
+   "description": "Line chart of energy consumption per generation in joules for Mistral Nemo (12B), plotted against the maximum batch size configuration, comparing the Recomputation and Swapping preemption mechanisms of an LLM inference server. A dashed line near batch size 256 marks where the server is overloaded. Recomputation starts highest at about 99 J at the smallest configuration and rises to about 77 J at 1536, while Swapping is about 59 to 71 J for most configurations and is lowest near 59 J at batch size 320. Swapping stays below Recomputation once the server is overloaded, and the Recomputation curve ends at about 77 J.",
+   "notes": "Dashed vertical line with arrow labelled 'Server is overloaded' at about batch size 256. Legend: Recomputation (green), Swapping (purple). Y-axis ticks 0 to 100 J, x-axis ticks 0, 250, 500, 750, 1000, 1250, 1500. X positions of data points were read from the geometry and are approximate; categories are the estimated configuration values.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Maximum batch size configuration",
+      "unit": "",
+      "range": "0 to 1500"
+     },
+     "y_axis": {
+      "name": "Energy consumption",
+      "unit": "J",
+      "range": "0 to 100"
+     },
+     "categories": [
+      "64",
+      "128",
+      "192",
+      "256",
+      "320",
+      "512",
+      "768",
+      "1024",
+      "1280",
+      "1536"
+     ],
+     "series": [
+      "Recomputation",
+      "Swapping"
+     ],
+     "grid": [
+      {
+       "series": "Recomputation",
+       "category": "64",
+       "value": "99",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "Recomputation",
+       "category": "128",
+       "value": "69",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "Recomputation",
+       "category": "192",
+       "value": "63",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "Recomputation",
+       "category": "256",
+       "value": "64",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "Recomputation",
+       "category": "320",
+       "value": "65",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "Recomputation",
+       "category": "512",
+       "value": "63",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "Recomputation",
+       "category": "768",
+       "value": "69",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "Recomputation",
+       "category": "1024",
+       "value": "73",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "Recomputation",
+       "category": "1280",
+       "value": "76",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "Recomputation",
+       "category": "1536",
+       "value": "77",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "Swapping",
+       "category": "64",
+       "value": "89",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "Swapping",
+       "category": "128",
+       "value": "66",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "Swapping",
+       "category": "192",
+       "value": "68",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "Swapping",
+       "category": "256",
+       "value": "62",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "Swapping",
+       "category": "320",
+       "value": "59",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "Swapping",
+       "category": "512",
+       "value": "61",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "Swapping",
+       "category": "768",
+       "value": "63",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "Swapping",
+       "category": "1024",
+       "value": "65",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "Swapping",
+       "category": "1280",
+       "value": "71",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "Swapping",
+       "category": "1536",
+       "value": "66",
+       "unit": "J",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 9",
+   "panel": "",
+   "kind": "chart_panel",
+   "caption": "Figure 9: Energy consumption per generation while varying batch size for Llama 3.1 8B. The number of NVIDIA A100 GPUs used to run the same model is scaled up.",
+   "bbox": [
+    0.175,
+    0.3,
+    0.82,
+    0.478
+   ],
+   "description": "Line chart of energy consumption per generation in joules for Llama 3.1 8B on NVIDIA A100 GPUs, plotted against batch size, with separate lines for 1 GPU, 2 GPUs, 4 GPUs and 8 GPUs. Energy falls steeply as batch size grows for the multi-GPU settings and stays nearly flat for 1 GPU and 2 GPUs. The 8 GPUs line is highest, starting above 400 J at batch size 64 and falling to about 161 J at about 1010, while 1 GPU stays between about 51 and 103 J and 2 GPUs between about 56 and 147 J. The 4 GPUs line is about 270 J at the smallest batch size and about 86 to 88 J at large batch sizes.",
+   "notes": "Legend: 1 GPU (green), 2 GPUs (purple), 4 GPUs (orange), 8 GPUs (red). The 8 GPUs line leaves the top of the plot near batch size 32 (value above 450 J, not read). The 1 GPU series ends at batch size 320 and the 2 GPUs series ends at about 760, so no cells are given for those missing points. Y-axis ticks 0 to 400 J, x-axis ticks 0, 200, 400, 600, 800, 1000. Values estimated from geometry; batch size categories approximate.",
+   "charts": [
+    {
+     "chart_type": "line",
+     "x_axis": {
+      "name": "Batch size",
+      "unit": "",
+      "range": "0 to 1000"
+     },
+     "y_axis": {
+      "name": "Energy consumption",
+      "unit": "J",
+      "range": "0 to 400"
+     },
+     "categories": [
+      "32",
+      "64",
+      "128",
+      "192",
+      "256",
+      "320",
+      "512",
+      "760",
+      "1010"
+     ],
+     "series": [
+      "1 GPU",
+      "2 GPUs",
+      "4 GPUs",
+      "8 GPUs"
+     ],
+     "grid": [
+      {
+       "series": "1 GPU",
+       "category": "32",
+       "value": "103",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "1 GPU",
+       "category": "64",
+       "value": "78",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "1 GPU",
+       "category": "128",
+       "value": "60",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "1 GPU",
+       "category": "192",
+       "value": "59",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "1 GPU",
+       "category": "256",
+       "value": "53",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "1 GPU",
+       "category": "320",
+       "value": "51",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "2 GPUs",
+       "category": "32",
+       "value": "147",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "2 GPUs",
+       "category": "64",
+       "value": "83",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "2 GPUs",
+       "category": "128",
+       "value": "65",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "2 GPUs",
+       "category": "192",
+       "value": "69",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "2 GPUs",
+       "category": "256",
+       "value": "63",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "2 GPUs",
+       "category": "320",
+       "value": "59",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "2 GPUs",
+       "category": "512",
+       "value": "56",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "2 GPUs",
+       "category": "760",
+       "value": "59",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "4 GPUs",
+       "category": "32",
+       "value": "270",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "4 GPUs",
+       "category": "64",
+       "value": "162",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "4 GPUs",
+       "category": "128",
+       "value": "117",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "4 GPUs",
+       "category": "192",
+       "value": "99",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "4 GPUs",
+       "category": "256",
+       "value": "95",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "4 GPUs",
+       "category": "320",
+       "value": "92",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "4 GPUs",
+       "category": "512",
+       "value": "88",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "4 GPUs",
+       "category": "760",
+       "value": "86",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "4 GPUs",
+       "category": "1010",
+       "value": "88",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "8 GPUs",
+       "category": "64",
+       "value": "400",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "8 GPUs",
+       "category": "128",
+       "value": "253",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "8 GPUs",
+       "category": "192",
+       "value": "222",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "8 GPUs",
+       "category": "256",
+       "value": "214",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "8 GPUs",
+       "category": "320",
+       "value": "194",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "8 GPUs",
+       "category": "512",
+       "value": "176",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "8 GPUs",
+       "category": "760",
+       "value": "167",
+       "unit": "J",
+       "source": "estimated"
+      },
+      {
+       "series": "8 GPUs",
+       "category": "1010",
+       "value": "161",
+       "unit": "J",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 8",
+   "summary": "Energy consumption per generation in joules for Mistral Nemo (12B) is compared for Recomputation and Swapping preemption as the maximum batch size configuration rises to about 1536. Recomputation starts highest at about 99 J and ends near 77 J, while Swapping stays lower, about 59 to 71 J, especially in the overloaded region past about 256. The overall trend is that energy rises for both mechanisms as overload grows, and the Swapping curve is consistently below Recomputation there."
+  },
+  {
+   "label": "Figure 9",
+   "summary": "Energy consumption per generation in joules for Llama 3.1 8B on NVIDIA A100 GPUs is plotted against batch size for 1, 2, 4 and 8 GPUs. The 8 GPU line is highest, above 400 J at batch 64 and about 161 J at large batch sizes, while the 1 GPU and 2 GPU lines stay near 50 to 150 J. The 4 GPU line falls from about 270 J to about 86 to 88 J, showing that adding GPUs raises energy at a given batch size."
+  }
+ ]
+}

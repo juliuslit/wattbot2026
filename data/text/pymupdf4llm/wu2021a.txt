@@ -1,0 +1,636 @@
+1 
+
+# Sustainable AI: Environmental Implications, Challenges and Opportunities 
+
+Carole-Jean Wu, Ramya Raghavendra, Udit Gupta, Bilge Acun, Newsha Ardalani, Kiwan Maeng, Gloria Chang, Fiona Aga Behram, James Huang, Charles Bai, Michael Gschwind, Anurag Gupta, Myle Ott, Anastasia Melnikov, Salvatore Candido, David Brooks, Geeta Chauhan, Benjamin Lee, Hsien-Hsin S. Lee, Bugra Akyildiz, Maximilian Balandat, Joe Spisak, Ravi Jain, Mike Rabbat, Kim Hazelwood 
+
+## Facebook AI 
+
+**_Abstract_ —This paper explores the environmental impact of the super-linear growth trends for AI from a holistic perspective, spanning** **_Data_ ,** **_Algorithms_ , and** **_System Hardware_ . We characterize the carbon footprint of AI computing by examining the model development cycle across industry-scale machine learning use cases and, at the same time, considering the life cycle of system hardware. Taking a step further, we capture the operational and manufacturing carbon footprint of AI computing and present an end-to-end analysis for** **_what_ and** **_how_ hardware-software design and at-scale optimization can help reduce the overall carbon footprint of AI. Based on the industry experience and lessons learned, we share the key challenges and chart out important development directions across the many dimensions of AI. We hope the key messages and insights presented in this paper can inspire the community to advance the field of AI in an environmentally-responsible manner.** 
+
+
+
+<!-- Start of picture text -->
+AI in Different Disciplines<br>250<br>Computer Science<br>200 Math<br>Machine Learning<br>150 Physics<br>100<br>50<br>0<br>2011 2013 2015 2017 2019<br>Source: arXiv.org<br>Cumulative arXiv Article Counts Thousands<br><!-- End of picture text -->
+
+Fig. 1. The growth of ML is exceeding that of many other scientific disciplines. Significant research growth in machine learning is observed in recent years as illustrated by the increasing cumulative number of papers published in machine learning with respect to other scientific disciplines based on the monthly count (y-axis measures the cumulative number of articles on arXiv). 
+
+## I. INTRODUCTION 
+
+Artificial Intelligence (AI) is one of the fastest growing domains spanning research and product development and significant investment in AI is taking place across nearly every industry, policy, and academic research. This investment in AI has also stimulated novel applications in domains such as science, medicine, finance, and education. Figure 1 analyzes the number of papers published within the scientific disciplines, illustrating the growth trend in recent years<sup>1</sup> . 
+
+AI plays an instrumental role to push the boundaries of knowledge and sparks novel, more efficient approaches to conventional tasks. AI is applied to predict protein structures radically better than previous methods. It has the potential to revolutionize biological sciences by providing in-silico methods for tasks only possible in a physical laboratory setting [1]. AI is demonstrated to achieve human-level conversation tasks, such as the Blender Bot [2], and play games at superhuman levels, such as AlphaZero [3]. AI is used to discover new electrocatalysts for efficient and scalable ways to store and utilize renewable energy [4], predicting renewable energy availability in advance to improve energy utilization [5], operating hyperscale data centers efficiently [6], growing plants using less natural resources [7], and, at the same time, being used to tackle climate changes [8], [9]. It is projected that, in the next five years, the market for AI will increase by 10 _×_ into hundreds of billions of dollars [10]. All of these investments 
+
+> 1Based on monthly counts, Figure 1 estimates the cumulative number of papers published per category on the arXiv database. 
+
+in research, development, and deployment have led to a superlinear growth in AI data, models, and infrastructure capacity. With the dramatic growth of AI, it is imperative to understand the environmental implications, challenges, and opportunities of this nascent technology. This is because technologies tend to create a self-accelerating growth cycle, putting new demands on the environment. 
+
+This work explores the environmental impact of AI from a _holistic_ perspective. More specifically, we present the challenges and opportunities to designing sustainable AI computing across the key phases of the machine learning (ML) development process — _Data_ , _Experimentation_ , _Training_ , and _Inference_ — for a variety of AI use cases at Facebook, such as vision, language, speech, recommendation and ranking. The solution space spans across our fleet of datacenters and ondevice computing. Given particular use cases, we consider the impact of AI _data_ , _algorithms_ , and _system hardware_ . Finally, we consider emissions across the life cycle of hardware systems, from manufacturing to operational use. 
+
+**AI Data Growth.** In the past decade, we have seen an exponential increase in AI training data and model capacity. Figure 2(b) illustrates that the amount of training data at Facebook for two recommendation use cases — one of the fastest growing areas of ML usage at Facebook— has increased by 2.4 _×_ and 1.9 _×_ in the last two years, reaching exabyte scale. The increase in data size has led to a 3.2 _×_ increase in data ingestion bandwidth demand. Given this increase, data storage and the ingestion pipeline accounts for a significant portion of 
+
+
+
+<!-- Start of picture text -->
+(a) 1000x Model Size Scaling (b) Data Growth Trend (d) System Growth Trend<br>4.5 x 3 x 2.9x<br>GPT English2French GPT French2English 4 DLRM1 Data<br>RecSys Search RecSys Images 3.5 DLRM2 Data Training Inference<br>45 0.035 2.523 Data Ingestion BW 2.5<br>4035 0.03 1.51 2.5x<br>30 1,000x 0.025 0.5 Time<br>25 0.02 (c) Model Growth Trend 20x 2<br>20 0.015 20 x<br>1015 0.01 15 DLRM Parameter #s 1.5<br>5 0.005 10<br>5<br>0 0<br>0.1 x 10 x 1000 x 0 1<br>Model Size (Billions of Parameters in Log Scale) Time 2019-21 Yr1-Q1 Yr1-Q2 Yr1-Q3 Yr1-Q4 Yr2-Q1 Yr2-Q2<br>Bandwidth<br>Data & Ingestion<br>BLEU Score<br>AI System Capacity<br>Absolute AUC Improvement Model Size<br><!-- End of picture text -->
+
+Fig. 2. Deep learning has witnessed an exponential growth in data, model parameters, and system resources over the recent years. (a) The 1000 _×_ model size growth has led to higher model accuracy for various ML tasks. For example, with GPT-3, to increase the model quality BLEU score from 5 to 40 requires a model 1 _,_ 000 _×_ larger in size. (b) At Facebook, the amount of data for recommendation use cases has roughly doubled between 2019 and 2021, leading to 3.2 times increase in the data ingestion bandwidth demand. (c) Facebook’s recommendation and ranking model sizes have increased by 20 times during the same time period [11]. (d) The explosive growth in AI has driven 2 _._ 9 _×_ and 2 _._ 5 _×_ capacity increases for AI training and inference, respectively. 
+
+the infrastructure and power capacity compared to ML training and end-to-end machine learning life cycles. 
+
+**AI Model Growth.** The ever-increasing data volume has also driven a super-linear trend in model size growth. Figure 2(a) depicts the 1000 _×_ model size increase for GPT3-based language translation tasks [12], [13], whereas for Baidu’s search engine, the model of 1000 _×_ larger in size improves accuracy in AUC by 0.030. Despite small, the accuracy improvement can lead to significantly higher-quality search outcomes [14]. Similarly, Figure 2(c) illustrates that between 2019 and 2021, the size of recommendation models at Facebook has increased by 20 _×_ [15], [16], [17], [11]. Despite the large increase in model sizes, the memory capacity of GPU-based AI accelerators, e.g. 32GB (NVIDIA V100, 2018) to 80GB (NVIDIA A100, 2021), has increased by _<_ 2 _×_ every 2 years. The resource requirements for strong AI scaling clearly outpaces that of system hardware. 
+
+**AI Infrastructure Growth.** The strong performance scaling demand for ML motivates a variety of _scale-out_ solutions [11], [18] by leveraging parallelism at scale with a massive collection of training accelerators. Figure 2(d) illustrates that the explosive growth in AI use cases at Facebook has driven 2 _._ 9 _×_ increase in AI training infrastructure capacity over the 1.5 years. In addition, we observe trillions of inference per day across Facebook’s data centers—more than doubling in the past 3 years. The increase in inference demands has also led to an 2 _._ 5 _×_ increase in AI inference infrastructure capacity. Last but not least, the carbon footprint of AI goes beyond its _operational_ energy consumption. The _embodied_ carbon footprint of systems is becoming a dominating factor for AI’s overall environmental impact (Section III) [19]. 
+
+**The Elephant in the Room.** Despite the positive societal benefits [20], the endless pursuit of achieving higher model quality has led to the exponential scaling of AI with significant energy and environmental footprint implications. Although recent work shows the carbon footprint of training one large ML model, such as _Meena_ [21], is equivalent to 242,231 miles driven by an average passenger vehicle [22], this is only one aspect; to fully understand the real environmental impact we must consider the AI ecosystem _holistically_ going forward — beyond looking at model training alone and by accounting 
+
+for both _operational_ and _embodied carbon footprint_ of AI. We must look at the ML pipeline end-to-end: data collection, model exploration and experimentation, model training, model optimization and run-time inference. The _frequency of training_ and _scale_ of each stage of the ML development cycle matter. From the systems perspective, the life cycle of ML software and system hardware, including manufacturing and operational use, must also be considered. 
+
+Optimizing across ML pipelines and systems life cycles endto-end is a complex and challenging task. While training large, sparsely-activated neural networks improves model scalability, achieving higher accuracy at lower operational energy footprint [21], it can incur higher embodied carbon footprint from the increase in the system resource requirement. Shifting model training and inference to data centers with carbon-free energy can reduce emissions; however, this approach may not scale to a broad set of use cases. Infrastructure for carbon-free energy is limited by factors such as geography and available materials (e.g. rare metals), and takes significant economic resources and time to build. In addition, as on-device learning becomes more ubiquitously adopted to improve data privacy, we can see more computation being shifted away from data centers to the edge, where access to renewable energy is limited. 
+
+**A Holistic Approach.** This paper is the first to take a holistic approach to characterize the environmental footprint of AI computing from _experimentation_ and _training_ to _inference_ . We characterize the carbon footprint of AI computing by examining the model development cycle across industry-scale machine learning use cases at Facebook (Section II). This is illustrated by the more than 800 _×_ operational carbon footprint reduction achieved through judicious hardware-software codesign for a Transformer-based universal language model. Taking a step further, we present an end-to-end analysis for both operational _and_ embodied carbon footprint for AI training and inference (Section III). Based on the industry experience and lessons learned, we chart out opportunities and important development directions across the dimensions of AI including — data, algorithm, systems, metrics, standards, and best practices (Section IV). We hope the key messages (Section VI) and the insights in this paper can inspire the community to advance the field of AI in an environmentally-responsible manner. 
+
+2 
+
+
+
+<!-- Start of picture text -->
+Machine Learning Model Development and Deployment Phases [Section 2.1] (a) Fleet View<br>Data<br>Data Experimentation Training Inference (b) Machine Learning Task View  Training (Offline)Training (Online/Evaluation)<br>[Section 3.1] Deployment<br>Data Efficiency Resource-Efficient Experimentation, Algorithms, and<br>[Section 4.1] Model Architectures  [Section 4.2] RM1<br>System Life Cycle [Section 2.2] 0% 20% 40% 60% 80% 100%<br>(c) Infrastructure View<br>12<br>10 [Use] Operational (renewable)<br>Deep Learning  8 [Use] Operational Scope 1,2<br>Storage – Network -- Compute Framework & Library 6 [Manufacturing] Value Chain CO2 Scope 3<br>Efficient, Environmentally-Sustainable AI System Hardware  [Section 4.3 ] 4 Carbon Removal<br>2<br>Manufacturing Transport  Product Use Recycling 0 2016 2017 2018 2019 2020<br>-2<br>Metric Tons CO2e  Millions<br><!-- End of picture text -->
+
+Fig. 3. Model Development Phases over AI System Hardware Life Cycle: (a) At Facebook, we observe a rough power capacity breakdown of **10:20:70** for AI infrastructures devoted to the three key phases — **Experimentation** , **Training** , and **Inference** ; (b) Considering the primary stages of the ML pipeline end-to-end, the energy footprint of RM1 is roughly **31:29:40** over **Data** , **Experimentation/Training** , and **Inference** ; (c) Despite the investment to neutralize the operational footprint with carbon-free energy, the overall data center electricity use continues to grow, demanding over 7.17 million MWh in 2020 [23]. 
+
+## II. MODEL DEVELOPMENT PHASES AND AI SYSTEM HARDWARE LIFE CYCLE 
+
+Figure 3 depicts the major development phases for ML — **Data Processing** , **Experimentation** , **Training** , and **Inference** (Section II-A) — over the life cycle of AI system hardware (Section II-B). Driven by distinct objectives of AI research and advanced product development, infrastructure is designed and built specifically to maximize data storage and ingestion efficiency for the phase of **Data Processing** , developer efficiency for the phase of **Experimentation** , training throughput efficiency for the phase of **Training** , and tail-latency bounded throughput efficiency for **Inference** . 
+
+## _A. Machine Learning Model Development Cycle_ 
+
+ML researchers extract features from data during the **Data Processing** phase and apply weights to individual features based on feature importance to the model optimization objective. During **Experimentation** , the researchers design, implement and evaluate the quality of proposed algorithms, model architectures, modeling techniques, and/or training methods for determining model parameters. This model exploration process is computationally-intensive. A large collection of diverse ML ideas are explored simultaneously at-scale. Thus, during this phase, we observe unique system resource requirements from the large pool of training experiments. Within Facebook’s ML research cluster, 50% (p50) of ML training experiments take up to 1.5 GPU days while 99% (p99) of the experiments complete within 24 GPU days. There are a number of large-scale, trillion parameter models which require over 500 GPUs days. 
+
+Once a ML solution is determined as promising, it moves into **Training** where the ML solution is evaluated using extensive production data — data that is _more recent_ , is _larger in quantity_ , and contains _richer features_ . The process often requires additional hyper-parameter tuning. Depending on the ML task requirement, the models can be trained/re-trained at different 
+
+frequencies. For example, models supporting Facebook’s _Search_ service were trained at an hourly cadence whereas the _Language Translation_ models were trained weekly [24]. A p50 production model training workflow takes 2.96 GPU days while a training workflow at p99 can take up to 125 GPU days. 
+
+Finally, for **Inference** , the best-performing model is deployed, producing trillions of daily predictions to serve billions of users worldwide. The total compute cycles for inference predictions are expected to exceed the corresponding training cycles for the deployed model. 
+
+## _B. Machine Learning System Life Cycle_ 
+
+Life Cycle Analysis (LCA) is a common methodology to assess the carbon emissions over the product life cycle. There are four major phases: _manufacturing_ , _transport_ , _product use_ , and _recycling_<sup>2</sup> . From the perspective of AI’s carbon footprint analysis, _manufacturing_ and _product use_ are the focus. Thus, in this work, we consider the overall carbon footprint of AI by including _manufacturing_ — carbon emissions from building infrastructures specifically for AI (i.e., _embodied carbon footprint_ ) and _product use_ — carbon emissions from the use of AI (i.e., _operational carbon footprint_ ). 
+
+While quantifying the exact breakdown between operational and embodied carbon footprint is a complex process, we estimate the significance of embodied carbon emissions using Facebook’s Greenhouse Gas (GHG) emission statistics<sup>3</sup> . _In this case, more than 50% of Facebook’s emissions owe to its value chain — Scope 3 of Facebook’s GHG emission_ . As a result, a significant embodied carbon cost is paid upfront for every system component brought into Facebook’s fleet of datacenters, where AI is the biggest growth driver. 
+
+> 2Recycling is an important domain, for which the industry is developing a circular economy model to up-cycle system components — design with recycling in mind. 
+
+> 3Facebook Sustainability Data: https://sustainability.fb.com/report/2020-sust ainability-report/. 
+
+3 
+
+Operational Carbon Footprint of Large-Scale ML Tasks 
+
+Overall Carbon Footprint of Large-Scale ML Tasks 
+
+
+
+<!-- Start of picture text -->
+1.00 Offline Training Online Training Inference<br>0.50<br>0.00<br>Facebook OSS Large-Scale ML Models<br>*Training footprint  only<br>Millions<br>CO2e (kg)<br>LM RM-1 RM-2 RM-3 RM-4 RM-5 BERT-NAS Evolved Transformer T5 Meena GShard-600B Switch Transformer GPT3<br><!-- End of picture text -->
+
+Fig. 4. The carbon footprint of the LM model is dominated by Inference whereas, for RM1 – RM5, the carbon footprint of Training versus Inference is roughly equal. The average carbon footprint for ML training tasks at Facebook is 1.8 times larger than that of Meena used in modern conversational agents and 0.3 times of GPT-3’s carbon footprint. Carbon footprint for inference tasks is included for models that are used in production. Note: the operational carbon footprint of AI does not correlate with the number of model parameters. The OSS large-scale ML tasks are based on the vanilla model architectures from [21] and may not be reflective of production use cases. 
+
+## III. AI COMPUTING’S CARBON FOOTPRINT 
+
+_A. Carbon Footprint Analysis for Industry-Scale ML Training and Deployment_ 
+
+Figure 4 illustrates the operational carbon emissions for model training and inference across the ML tasks. We analyze six representative machine learning models in production at Facebook<sup>4</sup> . **LM** refers to Facebook’s Transformer-based Universal Language Model for text translation [25]. **RM1** – **RM5** represent five unique deep learning recommendation and ranking models for various Facebook products [26], [27]. 
+
+We compare the carbon footprint of Facebook’s production ML models with seven large-scale, open-source (OSS) models: BERT-NAS, T5, Meena, GShard-600B, Switch Transformer, and GPT-3. Note, we present the operational carbon footprint of the OSS model training from [28], [21]. The operational carbon footprint results can vary based on the exact AI systems used and the carbon intensity of the energy mixture. Models with more parameters do not necessarily result in longer training time nor higher carbon emissions. Training the Switch Transformer model equipped with 1.5 trillion parameters [29] produces significantly less carbon emission than that of GPT-3 (750 billion parameters) [13]. This illustrates the carbon footprint advantage of operationally-efficient model architectures. 
+
+> 4In total, the six models account for a vast majority of compute resources for the overall inference predictions at Facebook, serving billions of users world wide. 
+
+
+
+<!-- Start of picture text -->
+1.4<br>Operational Carbon Cost (Offset with solar)<br>1.2 Operational Carbon Cost (Rest)<br>Projected Embodied Carbon Cost<br>1<br>carbon-free energy<br>0.8<br>0.6<br>0.4<br>0.2<br>0<br>LM RM-1 RM-2 RM-3 RM-4 RM-5<br>Millions<br>CO2e (kg)<br><!-- End of picture text -->
+
+Fig. 5. When considering the overall life cycle of ML models and systems in this analysis, manufacturing carbon cost is roughly 50% of the (location-based) operational carbon footprint of large-scale ML tasks (Figure 4). Taking into account carbon-free energy, such as solar, the operational energy consumption can be significantly reduced, leaving the manufacturing carbon cost as the dominating source of AI’s carbon footprint. 
+
+_Both_ **_Training_** _and_ **_Inference_** _can contribute significantly to the overall carbon footprint of machine learning tasks at Facebook. The exact breakdown between the two phases varies across ML use cases._ 
+
+The overall operational carbon footprint is categorized into _offline training_ , _online training_ , and _inference_ . Offline training encompasses both experimentation and training models with historical data. Online training is particularly relevant to recommendation models where parameters are continuously updated based on recent data. The inference footprint represents the emission from serving production traffic. The online training and inference emissions are considered over the period of offline training. For recommendation use cases, we find the carbon footprint is split evenly between training and inference. On the other hand, the carbon footprint of LM is dominated by the inference phase, using much higher inference resources (65%) as compared to training (35%). 
+
+_Both_ **_operational_** _and_ **_embodied carbon emissions_** _can contribute significantly to the overall footprint of ML tasks_ . 
+
+**Operational Carbon Footprint:** Across the life cycle of the Facebook models shown in Figure 4, the average carbon footprint is 1.8 _×_ higher than that of the open-source Meena model [30] and one-third of GPT-3’s training footprint. To quantify the emissions of Facebook’s models we measure the total energy consumed, assume location-based carbon intensities for energy mixes,<sup>5</sup> and use a data center Power Usage Effectiveness (PUE) of 1.1. In addition to model-level and hardware-level optimizations, Facebook’s renewable energy procurement [23] programs mitigates these emissions. 
+
+**Embodied Carbon Footprint:** To quantify the embodied carbon footprint of AI hardware, we use LCA (Section II-B). We assume GPU-based AI training systems have similar 
+
+> 5Renewable energy and sustainability programs of Facebook [23]. 
+
+4 
+
+
+
+<!-- Start of picture text -->
+Optimization is an Iterative Process<br>25%<br>20% Resource-Efficient<br>AI Models<br>[Figure 8]<br>15% Utilization<br>Model<br>[At-Scale Data Center Optimization;<br>Low-Precision Hardware] Platform<br>Infrastructure<br>10%<br>Hardware<br>Performance-per-Watt<br>[Domain-Specific<br>5% Acceleration]<br>Performance-per-Watt<br>[Moore’s Law]<br>0%<br>2-year time period<br>Normalized to Overall AI Infrastructure<br>Operational Power Footprint Improvement<br><!-- End of picture text -->
+
+Fig. 6. Optimization is an iterative process — we have achieved an average of 20% operational energy footprint reduction every 6 months across the machine learning hardware-software stack. 
+
+embodied footprint as the production footprint of Apple’s 28core CPU with dual AMD Radeon GPUs (2000kg CO2) [31]. For CPU-only systems, we assume half the embodied emissions. Based on the characterization of model training and inference at Facebook, we assume an average utilization of 30-60% over the 3- to 5-year lifetime for servers. Figure 5 presents the overall carbon footprint for the large scale ML tasks at Facebook, spanning both operational and embodied carbon footprint. Based on the assumptions of location-based renewable energy availability, the split between the embodied and (locationbased) operational carbon footprint is roughly 30% / 70% for the large scale ML tasks. Taking into account carbon-free energy, such as solar, the operational carbon footprint can be significantly reduced, leaving the manufacturing carbon cost as the dominating source of AI’s carbon footprint. 
+
+## _B. Carbon Footprint Optimization from Hardware-Software Co-Design_ 
+
+_Optimization is an iterative process — we reduce the power footprint across the machine learning hardware-software stack by 20% every 6 months. But at the same time, AI infrastructure continued to scale out. The net effect, with Jevon’s Paradox, is a 28.5% operational power footprint reduction over two years (Figure 8)._ 
+
+**Optimization across AI Model Development and System Stack over Time:** Figure 6 shows the operational power footprint reduction across Facebook’s AI fleet over two years. The improvement come from four areas of optimizations: _model_ (e.g., designing resource-efficient models), _platform_ (e.g., PyTorch’s support for quantization), _infrastructure_ (e.g., data center optimization and low-precision hardware), and _hardware_ (e.g., domain-specific acceleration). Each bar illustrates the operational power reduction across Facebook’s AI fleet over 6-month period from each of the optimization areas. The optimizations in aggregate provide, on average, a 20% reduction in operational power consumption every six months. 
+
+
+
+<!-- Start of picture text -->
+1,000<br>810<br>100 121<br>10 12<br>5<br>1<br>1<br>CPU Baseline CPU Data GPU FP32 GPU FP16 OptimizedFaster<br>Management TransformerTransformer<br>Caching<br>Platform-Level  GPU Accelerators Numerical Optimization<br>810 x<br>Operational Power Footprint Normalized to  Optimized Transformer on GPUs  Platform AlgorithmHardware  + +<br><!-- End of picture text -->
+
+Fig. 7. For the cross-lingual ML task (LM), the operational energy footprint can be significantly reduced by more than 800 _×_ using _platform-level caching_ , _GPUs_ , _low precision data format_ , and _additional algorithmic optimization_ . 
+
+The compounded benefits highlight the need for cross-stack optimizations. 
+
+**Optimizing the Carbon Footprint of LMs:** We dive into a specific machine learning task at Facebook: language translation using a Transformer-based architecture (LM). LM is designed based on the state-of-the-art cross-lingual understanding through self-supervision. Figure 7 analyzes the power footprint improvements over a collection of optimization steps for LM: _platform-level caching_ , _GPU acceleration_ , _low precision format on accelerator_ , and _model optimization_ . In aggregate the optimizations reduce the infrastructure resources required to serve LM at scale by over 800 _×_ . We outline the optimization benefits from each area below. 
+
+- **Platform-Level Caching.** Starting with a CPU server baseline, application-level caching improves power efficiency by 6.7 _×_ . These improvements are a result of precomputing and caching frequently accessed embeddings for language translation tasks. Using DRAM and Flash storage devices as caches, these pre-computed embeddings can be shared across applications and use cases. 
+
+- **GPU acceleration.** In addition to caching, deploying LM across GPU-based specialized AI hardware unlocks an additional 10.1 _×_ energy efficiency improvement. 
+
+- **Algorithmic optimization.** Finally, algorithmic optimizations provide an additional 12 _×_ energy efficiency reduction. Halving precision (e.g., going from 32-bit to 16-bit operations) provides a 2.4 _×_ energy efficiency improvement on GPUs. Another 5 _×_ energy efficiency gain can be achieved by using custom operators to schedule encoding steps within a single kernel of the Transformer module, such as [32]. 
+
+**Optimizing the Carbon Footprint of RMs:** The LM analysis is used as an example to highlight the optimization opportunities available with judicious cross-stack, hardware/software optimization. In addition to optimizing the carbon footprint for the language translation task, we describe additional optimization techniques tailored for ranking and 
+
+5 
+
+
+
+<!-- Start of picture text -->
+Baseline Optimized (Section 3.2)<br>1.3<br>1.2<br>1.1 [At-Scale Data Center Optimization;Utilization 28.5% improvement<br>Low-Precision Hardware]<br>1<br>Performance-per-Watt<br>0.9 [Domain-Specific<br>Acceleration]<br>0.8<br>Yr1-H1 Yr1-H2 Yr2-H1 Yr2-H2<br>Operational Power Footprint<br><!-- End of picture text -->
+
+Fig. 8. The iterative optimization process has led to 28.5% operational energy footprint reduction over the two-year time period (Section III-B). Despite the significant operational power footprint reduction, we continue to see the overall electricity demand for AI to increase over time — an example of _Jevon’s Paradox_ , where efficiency improvement stimulates additional novel AI use cases. 
+
+## recommendation use cases. 
+
+A major infrastructure challenge faced by deep learning RM training and deployment ( **RM1** – **RM5** ) is the fast-rising memory capacity and bandwidth demands (Figure 2). There are two primary sub-nets in a RM: the dense fully-connected (FC) network and the sparse embedding-based network. The FC network is constructed with multi-layer perceptions (MLPs), thus computationally-intensive. The embedding network is used to project hundreds of sparse, high-dimensional features to lowdimension vectors. It can easily contribute to over 95% of the total model size. For a number of important recommendation and ranking use cases, the embedding operation dominates the inference execution time [27], [33]. 
+
+To tackle the significant memory capacity and bandwidth requirement, we deploy model quantization for RMs [34]. Quantization offers two primary efficiency benefits: the lowprecision data representation reduces the amount of computation requirement and, at the same time, lowers the overall memory capacity need. By converting 32-bit floating-point numerical representation to 16-bit, we can reduce the overall RM2 model size by 15%. This has led to 20.7% reduction in memory bandwidth consumption. Furthermore, the memory capacity reduction enabled by quantization unblocks novel systems with lower on-chip memory. For example, for RM1, quantization has enabled RM deployment on highly powerefficient systems with smaller on-chip memory, leading to an end-to-end inference latency improvement of 2.5 times. 
+
+## _C. Machine Learning Infrastructures at Scale_ 
+
+**ML Accelerators:** GPUs are the de-facto training accelerators at Facebook, contributing to significant power capacity investment in the context of Facebook’s fleet of datacenters. However, GPUs can be severely under-utilized during both the ML Experimentation and Training phases (Figure 10) [35]. To amortize the upfront embodied carbon cost of every accelerator deployed into Facebook’s datacenters, maximizing accelerator utilization is a must. 
+
+**Efficiency of Scale:** The higher throughput performance density achieved with ML accelerators reduces the total number of processors deployed into datacenter racks. This leads to 
+
+more effective amortization of shared infrastructure overheads. Furthermore, datacenter capacity is not only limited by physical space but also power capacity — higher operational power efficiency directly reduces the inherited carbon cost from manufacturing of IT infrastructures and datacenter buildings. 
+
+**At-Scale Efficiency Optimization for Facebook Data Centers:** Servers in Facebook data center fleets are customized for internal workloads only — machine learning tasks [24] or not [36], [37]. Compared to public cloud providers, this puts Facebook at a unique position for at-scale resource management design and optimization. First, Facebookcustomizes server SKUs — compute, memcached, storage tiers and ML accelerators — to maximize performance and power efficiency. Achieving a Power Usage Effectiveness (PUE) of about 1.10, Facebook’s data centers are about 40% more efficient than small-scale, typical data centers. 
+
+Furthermore, the large-scale deployment of servers of different types provides an opportunity to build performance measurement and optimization tools to ensure high utilization of the underlying infrastructure. For data center fleets in different geographical regions where the actual server utilization exhibits a diurnal pattern, Auto-Scaling frees the over-provisioned capacity during off-peak hours, by up to 25% of the web tier’s machines [38]. By doing so, it provides opportunistic server capacity for others to use, including offline ML training. Furthermore, static power consumption plays a non-trivial role in the context of the overall data center electricity footprint. This motivates more effective processor idle state management. 
+
+**Carbon-Free Energy:** Finally, over the past years, Facebookhas invested in carbon free energy sources to neutralize its operational carbon footprint [23]. Reaching net zero emissions entails matching every unit of energy consumed by data centers with 100% renewable energy purchased by Facebook. Remaining emissions are offset with various sustainability programs, further reducing the operational carbon footprint of AI computing at Facebook. As Section IV-C will later show, _more can be done_ . 
+
+## _D. Going Beyond Efficiency Optimization_ 
+
+Despite the opportunities for optimizing energy efficiency and reducing environmental footprint at scale, there are many reasons why we must care about scaling AI in a more environmentally-sustainable manner. AI growth is multiplicative beyond current industrial use cases. Although domain-specific architectures improve the operational energy footprint of AI model training by more than 90% [21], these architectures require more system resources, leading to larger embodied carbon footprints. 
+
+While shifting model training and inference to data centers with carbon-free energy sources can reduce emissions, the solution may not scale to all AI use cases. Infrastructure for carbon free energy is limited by rare metals and materials, and takes significant economic resources and time to build. Furthermore, the carbon footprint of federated learning and optimization use cases at the edge is estimated to be similar to that of training a Transformer Big model (Figure 11). As ondevice learning becomes more ubiquitously adopted to improve 
+
+6 
+
+
+
+<!-- Start of picture text -->
+Embodied Operational (rest) Operational (offset w/ solar)<br>8<br>6<br>4<br>2<br>0<br>20% 30% 50% 75%<br>GPU Utilization<br>LM Carbon Footprint (Normalized to 75%)<br><!-- End of picture text -->
+
+Fig. 9. As accelerator utilization improves over time, both operational and embodied carbon footprints of AI improve. Carbon-free energy helps reduce the operational carbon footprint, making embodied carbon cost the dominating factor. To reduce the rising carbon footprint of AI computing at-scale, we must complement efficiency and utilization optimization with novel approaches to reduce the remaining embodied carbon footprint of AI systems. 
+
+data privacy, we expect to see more computation being shifted away from data centers to the edge, where access to renewable energy may be limited. The edge-cloud space for AI poses interesting design opportunities (Section IV-C). 
+
+_The growth of AI in all dimensions outpaces the efficiency improvement at-scale._ Figure 9 illustrates that, as GPU utilization is improved (x-axis) for LM training on GPUs, both embodied and operational carbon emissions will reduce. Increasing GPU utilization up to 80%, the overall carbon footprint decreases by 3 _×_ . Powering AI services with renewable energy sources can further reduce the overall carbon footprint by a factor of 2. Embodied carbon cost becomes the dominating source of AI’s overall carbon footprint. To curb the rising carbon footprint of AI computing at-scale (Figure 8 and Figure 9), _we must look beyond efficiency optimization and complement efficiency and utilization optimization with efforts to tackle the remaining embodied carbon footprint of AI systems._ 
+
+## IV. A SUSTAINABILITY MINDSET FOR AI 
+
+To tackle the environmental implications of AI’s exponential growth (Figure 2), the first key step requires ML practitioners and researchers to develop and adopt an _sustainability mindset_ . The solution space is wide open—while there are significant efforts looking at _AI system and infrastructure efficiency_ optimization, the _AI data, experimentation, and training algorithm efficiency_ space (Sections IV-A and IV-B) beyond system design and optimization (Section IV-C) is less well explored. We cannot optimize what cannot be measured — telemetry to track the carbon footprint of AI technologies must be adopted by the community (Section V-A). We synthesize a number of important directions to scale AI in a _sustainable_ manner and to minimize the environmental impact of AI for the next decades. 
+
+The field of AI is currently primarily driven by research that seeks to maximize model accuracy — _progress_ is often used synonymously with improved prediction quality. This endless pursuit of higher accuracy over the decade of AI research has significant implications in computational resource requirement and environmental footprint. To develop AI technologies responsibly, _we must achieve competitive model accuracy at a fixed or even reduced computational and environmental cost_ . Despite the recent calls-to-action [28], [39], [40], [41], [21], the 
+
+overall community remains under-invested in research that aims at deeply understanding and minimizing the cost of AI. We conjecture the factors that may have contributed to the current state in Appendix A. To bend the exponential growth curve of AI and its environmental footprint, we must build a future where efficiency is an evaluation criterion for publishing ML research on computationally-intensive models beyond accuracyrelated measures. 
+
+## _A. Data Utilization Efficiency_ 
+
+**Data Scaling and Sampling:** _No data is like more data_ — data scaling is the de-facto approach to increase model quality, where the primary factor for accuracy improvement is driven by the size and quality of training data, instead of algorithmic optimization. However, data scaling has significant environmental footprint implications. To keep the model training time manageable, overall system resources must be scaled with the increase in the data set size, resulting in larger embodied carbon footprint and operational carbon footprint from the data storage and ingestion pipeline and model training. Alternatively, if training system resources are kept fixed, data scaling increases training time, resulting in a larger operational energy footprint. 
+
+When designed well, however, data scaling, sampling and selection strategies can improve the competitive analysis for ML algorithms, reducing the environmental footprint of the process (Appendix A). For instance, Sachdeva et al. demonstrated that intelligent data sampling with merely 10% of data sub-samples can effectively preserve the relative ranking performance of different recommendation algorithms [42]. This ranking performance is achieved with an average of 5.8 times execution time speedup, leading to significant operating carbon footprint reduction. 
+
+**Data Perishability:** Understanding key characteristics of data is fundamental to efficient data utilization for AI applications. _Not all data is created equal_ and data collected over time loses its predictive value gradually. Understanding the rate at which data loses its predictive value has strong implications on the resulting carbon footprint. For example, natural language data sets can lose half of their predictive value in the time period of less than 7 years (the half-life time of data) [43]. The exact half-life period is a function of context. If we were able to predict the half-life time of data, we can devise effective sampling strategies to subset data at different rates based on its half-life. By doing so, the resource requirement for the data storage and ingestion pipeline can be significantly reduced [44] — lower training time (operational carbon footprint) as well as storage needs (embodied carbon footprint). 
+
+## _B. Experimentation and Training Efficiency_ 
+
+The experimentation and training phases are closely coupled (Section II). There is a natural trade-off between the investment in experimentation and the subsequent training cost (Section III). **_Neural architecture search_ (NAS) and** **_hyperparameter optimization_ (HPO)** are techniques that automate the design space exploration. Despite their capability to discover higherperforming neural networks, NAS and HPO can be extremely 
+
+7 
+
+resource-intensive, involving training many models, especially when using simple approaches. Strubell et al. show that gridsearch NAS can incur over 3000 _×_ environmental footprint overhead [28]. Utilizing much more sample-efficient NAS and HPO methods [45], [46] can translate directly into carbon footprint improvement. In addition to reducing the number of training experiments, one can also reduce the training time of each experiment. By detecting and _stopping under-performing training workflows early_ , unnecessary training cycles can be eliminated. 
+
+**_Multi-objective optimization_** explores the Pareto frontier of efficient model quality and system resource trade-offs. If used early in the model exploration process, it enables more informed decisions about _which_ model to train fully and deploy given certain infrastructure capacity. Beyond model accuracy and timing performance [47], [48], [49], [50], energy and carbon footprint can be directly incorporated into the cost function as optimization objectives to enable discovery of environmentallyfriendly models. Furthermore, when training is decoupled from NAS, sub-networks tailoring to specialized system hardware can be selected _without additional training_ [51], [52], [53], [54]. Such approaches can significantly reduce the overall training time, however, at the expense of increased embodied carbon footprint. 
+
+Developing **_resource-efficient model architectures_** fundamentally reduce the overall system capacity need of ML tasks. From the systems perspective, accelerator memory is scarce. However, DNNs, such as neural recommendation models, require significantly higher memory capacity and bandwidth [55], [33]. This motivates researchers to develop memory-efficient model architectures. For example, the TensorTrain compression technique (TT-Rec) achieves more than 100 _×_ memory capacity reduction with negligible training time and accuracy trade-off [56]. Similarly, the design space tradeoff between memory capacity requirement, training time, and model accuracy is also explored in Deep Hash Embedding (DHE) [57]. While training time increases lead to higher operational carbon footprint, in the case of TT-Rec and DHE, the memory-efficient model architectures require significantly lower memory capacity while better utilizing the computational capability of training accelerators, resulting in lower embodied carbon footprint. 
+
+Developing **_efficient training algorithms_** is a long-time objective of research in optimization and numerical methods [58]. Evaluations of optimization methods should account for _all_ experimentation efforts required to tune optimizer hyperparameters, not just the method performance after tuning [59], [60]. In addition, significant research has gone into algorithmic approaches to efficiently scale training [61], [62] by reducing communication cost via compression [63], [64], pipelining [65], and sharding [66], [67]. The advances have enabled efficient scaling to larger models and larger datasets. We expect efficient training methods to continue as an important domain. While this paper has focused on supervised learning relying labeled data, algorithmic efficiency extends to other learning paradigms including self-supervised and semi-supervised learning (Appendix C). 
+
+
+
+<!-- Start of picture text -->
+GPU Utilization<br>Probability<br><!-- End of picture text -->
+
+Fig. 10. A vast majority of model experimentation (over tens of thousands of training workflows) utilizes GPUs at only 30-50%, leaving room for utilization and efficiency improvements. 
+
+_C. Efficient, Environmentally-Sustainable AI Infrastructure and System Hardware_ 
+
+To amortize the embodied carbon footprint, model developers and system architects must _maximize the utilization of accelerator and system resources_ when in use and _prolong the lifetime of AI infrastructures_ . Existing practices such as the move to domain-specific architectures at cloud scale [68], [69], [70] reduce AI computing’s footprint by consolidating computing resources at scale and by operating the shared infrastructures more environmentally-friendly with carbon free energy<sup>6</sup> . 
+
+**Accelerator Virtualization and Multi-Tenancy Support:** Figure 10 illustrates the utilization of GPU accelerators in Facebook’s research training infrastructure. A significant portion of machine learning model experimentation utilizes GPUs at only 30-50%, leaving significant room for improvements to efficiency and overall utilization. Virtualization and workload consolidation technologies can help maximize accelerator utilization [71]. Google’s TPUs have also recently started supporting virtualization [72]. Multi-tenancy for AI accelerators is gaining traction as an effective way to improve resource utilization, thereby amortizing the upfront embodied carbon footprint of customized system hardware for AI at the expense of potential operational carbon footprint increase [73], [74], [75], [76], [77]. 
+
+**Environmental Sustainability as a Key AI System Design Principle:** Today, servers are designed to optimize performance and power efficiency. However, system design with a focus on operational energy efficiency optimization does not always produce the most environmentally-sustainable solution [78], [79], [19]. With the rising embodied carbon cost and the exponential demand growth of AI, system designers and architects must re-think fundamental system hardware design principles to minimize computing’s footprint end-to-end, considering the entire hardware and ML model development life cycle. In addition to the respective performance, power, and cost profiles, the environmental footprint characteristics of processors over the generations of CMOS technologies, DDRx and HBM memory technologies, SSD/NAND-flash/HDD storage technologies can be orders-of-magnitude different [80]. Thus, designing AI 
+
+> 6We discuss additional important directions for building environmentallysustainable systems in Appendix B, including datacenter infrastructure disaggregation; fault tolerant, resilient AI systems. 
+
+8 
+
+systems with the least environmental impact requires explicit consideration of environmental footprint characteristics at the design time. 
+
+**The Implications of General-Purpose Processors, General-Purpose Accelerators, Reconfigurable Systems, and ASICs for AI:** There is a wide variety of system hardware choices for AI from general-purpose processors (CPUs), general-purpose accelerators (GPUs or TPUs), fieldprogrammable gate arrays (FPGAs) [81], to application-specific integrated circuit (ASIC), such as Eyeriss [82]. The exact system deployment choice can be multifaceted — the cadence of ML algorithm and model architecture evolution, the diversity of ML use cases and the respective system resource requirements, and the maturity of the software stack. While ML accelerator deployment brings a step-function improvement in _operational energy efficiency_ , it may not necessarily reduce the carbon footprint of AI computing overall. This is because of the upfront embodied carbon footprint associated with the different system hardware choices. From the environmental sustainability perspective, the optimal point depends on the compounding factor of operational efficiency improvement over generations of ML algorithms/models, deployment lifetime and embodied carbon footprint of the system hardware. Thus, to design for environmental sustainability, one must strike a careful balance between _efficiency_ and _flexibility_ and, at the same time, consider environmental impact as a key design dimension for next-generation AI systems. 
+
+**Carbon-Efficient Scheduling for AI Computing At-Scale:** As the electricity consumption of hyperscale data centers continues to rise, data center operators have devoted significant investment to neutralize operational carbon footprint. By operating large-scale computing infrastructures with carbon free energy, technology companies are taking an important step to address the environmental implications of computing. _More can be done however_ . 
+
+As the renewable energy proportion in the electricity grid increases, fluctuations in energy generation will increase due to the intermittent nature of renewable energy sources (i.e. wind, solar). Elastic carbon-aware workload scheduling techniques can be used in and across datacenters to predict and exploit the intermittent energy generation patterns [83]. However such scheduling algorithms might require server over-provisioning to allow for flexibility of shifting workloads to times when carbon-free energy is available. Furthermore, any additional server capacity comes with manufacturing carbon cost which needs to be incorporated into the design space. Alternatively, energy storage (e.g. batteries, pumped hydro, flywheels, molten salt) can be used to store renewable energy during peak generation times for use during low generation times. There is an interesting design space to achieve 24/7 carbon-free AI computing. 
+
+**On-Device Learning** On-device AI is becoming more ubiquitously adopted to enable model personalization [84], [85], [86] while improving data privacy [87], [88], [89], [90], yet its impact in terms of carbon emission is often overlooked. On-device learning emits non-negligible carbon. Figure 11 illustrates that the operational carbon footprint for training a small ML task using _federated learning_ (FL) is comparable to 
+
+
+
+<!-- Start of picture text -->
+3.5 Download Upload Compute ""<br>3<br>2.5<br>2<br>1.5<br>1<br>0.5<br>0<br>Facebook Transformer-big (non-FL)<br>Hundreds<br>CO2e (kg)<br>FL-1 FL-2 TPU-Base TPU-Green P100-Base P100-Green<br><!-- End of picture text -->
+
+Fig. 11. Federated learning and optimization can result in a non-negligible amount of carbon emissions, equivalent to the carbon footprint of training _TransformerBig_ [21]. FL-1 and FL-2 represent two production FL applications. P100-Base represents the carbon footprint of _TransformerBig_ training on P100 GPU whereas TPU-base is _TransformerBig_ training on TPU. P100-Green and TPU-Green consider renewable energy at the cloud (Methodology detail in Appendix B). 
+
+that of training an orders-of-magnitude larger Transformerbased model in a centralized setting. As FL trains local models on client devices and periodically aggregates the model parameters for a global model, without collecting raw user data [87], the FL process can emit non-negligible carbon at the edge due to both computation and wireless communication. 
+
+It is important to reduce AI’s environmental footprint at the edge. With the ever-increasing demand for on-device use cases over billions of client devices, such as teaching AI to understand the physical environment from the first-person perception [91] or personalizing AI tasks, the carbon footprint for on-device AI can add up to a dire amount quickly. Also, renewable energy is far more limited for client devices compared to datacenters. Optimizing the overall energy efficiency of FL and on-device AI is an important first step [92], [93], [94], [95], [96]. Reducing embodied carbon cost for edge devices is also important, as manufacturing carbon cost accounts for 74% of the total footprint [19] of client devices. It is particularly challenging to amortize the embodied carbon footprint because client devices are often under-utilized [97]. 
+
+## V. CALL-TO-ACTION 
+
+_A. Development of Easy-to-Adopt Telemetry for Assessing AI’s Environmental Footprint_ 
+
+While the open source community has started building tools to enable automatic measurement of AI training’s environmental footprint [39], [40], [98], [99] and the ML research community requiring a broader impact statement for the submitted research manuscript, more can be done in order to incorporate efficiency and sustainability into the design process. Enabling carbon accounting methodologies and telemetry that is easy to adopt is an important step to quantify the significance of our progress in developing AI technologies in an environmentallyresponsible manner. While assessing the novelty and quality of ML solutions, it is crucial to consider sustainability metrics including _energy consumption_ and _carbon footprint_ along with measures of _model quality_ and _system performance_ . 
+
+9 
+
+**Metrics for AI Model and System Life Cycles:** Standard carbon footprint accounting methods for AI’s overall carbon footprint are at a nascent stage. We need simple, easy-toadopt metrics to make fair and useful comparisons between AI innovations. Many different aspects must be accounted for, including the life cycles of both AI models ( _Data_ , _Experimentation_ , _Training_ , _Deployment_ ) and system hardware ( _Manufacturing_ and _Use_ ) (Section II). 
+
+In addition to incorporating an efficiency measure as part of leader boards for various ML tasks, data [100], models<sup>7</sup> , training algorithms [101], environmental impact must also be considered and adopted by AI system hardware developers. For example, MLPerf [102], [103], [104] is the industry standard for ML system performance comparison. The industry has witnessed significantly higher system performance speedup, outstripping what is enabled by Moore’s Law [105], [106]. Moreover, an algorithm efficiency benchmark is under development<sup>8</sup> . The MLPerf benchmark standards can advance the field of AI in an environmentally-competitive manner by enabling the measurement of energy and/or carbon footprint. 
+
+**Carbon Impact Statements and Model Cards:** We believe it is important for all published research papers to disclose the operational _and_ embodied carbon footprint of proposed design; we are only at the beginning of this journey<sup>9</sup> . Note, while embodied carbon footprints for AI hardware may not be readily available, describing hardware platforms, the number of machines, total runtime used to produce results presented in a research manuscript is an important first step. In addition, new models must be associated with a model card that, among other aspects of data sets and models [107], describes the model’s overall carbon footprint to train and conduct inference. 
+
+## VI. KEY TAKEAWAYS 
+
+**The Growth of AI:** Deep learning has witnessed an exponential growth in training data, model parameters, and system resources over the recent years (Figure 2). The amount of data for AI has grown by 2 _._ 4 _×_ , leading to 3 _._ 2 _×_ increase in the data ingestion bandwidth demand at Facebook. Facebook’s recommendation model sizes have increased by 20 _×_ between 2019 and 2021. The explosive growth in AI use cases has driven 2 _._ 9 _×_ and 2 _._ 5 _×_ capacity increases for AI training and inference at Facebook over the recent 18 months, respectively. The environmental footprint of AI is staggering (Figure 4, Figure 5). 
+
+**A Holistic Approach:** To ensure an environmentallysustainable growth of AI, we must consider the AI ecosystem holistically going forward. We must look at the machine learning pipelines end-to-end — data collection, model exploration and experimentation, model training, optimization and runtime inference (Section II). The frequency of training and scale of each stage of the ML pipeline must be considered to understand salient bottlenecks to sustainable AI. From the system’s perspective, the life cycle of model development and 
+
+> 7Papers with code: https://paperswithcode.com/sota/image-classification-on -imagenet 
+
+> 8https://github.com/mlcommons/algorithmic-efficiency/ 
+
+> 9https://2021.naacl.org/ethics/faq/#-if-my-paper-reports-on-experiments-t hat-involve-lots-of-compute-timepower 
+
+system hardware, including _manufacturing_ and _operational use_ , must also be accounted for. 
+
+**Efficiency Optimization:** Optimization across the axes of algorithms, platforms, infrastructures, hardware can significantly reduce the operational carbon footprint for the Transformerbased universal translation model by 810 _×_ . Along with other efficiency optimization at-scale, this has translated into 25.8% operational energy footprint reduction over the two-year period. _More must be done to bend the environmental impact from the exponential growth of AI_ (Figure 8 and Figure 9). 
+
+**An Sustainability Mindset for AI:** Optimization beyond efficiency across the software and hardware stack at scale is crucial to enabling future sustainable AI systems. To develop AI technologies responsibly, we must achieve competitive model accuracy at a fixed or even reduced computational and environmental cost. We chart out potentially high-impact research and development directions across the _data_ , _algorithms and model_ , _experimentation_ and _system hardware_ , and _telemetry_ dimensions for AI at datacenters and at the edge (Section IV). 
+
+We must take a deliberate approach when developing AI research and technologies, considering the environmental impact of innovations and taking a responsible approach to technology development [108]. That is, we need AI to be green and environmentally-sustainable. 
+
+## VII. CONCLUSION 
+
+This paper is the first effort to explore the environmental impact of the super-linear trends for AI growth from a holistic perspective, spanning _data_ , _algorithms_ , and _system hardware_ . We characterize the carbon footprint of AI computing by examining the model development cycle across industry-scale ML use cases at Facebook and, at the same time, considering the life cycle of system hardware. Furthermore, we capture the operational and manufacturing carbon footprint of AI computing and present an end-to-end analysis for _what_ and _how_ hardware-software design and at-scale optimization can help reduce the overall carbon footprint of AI. We share the key challenges and chart out important directions across all dimensions of AI—data, algorithms, systems, metrics, standards, and best experimentation practices. Advancing the field of machine intelligence must not in turn make climate change worse. We must develop AI technologies with a deeper understanding of the societal and environmental implications. 
+
+## ACKNOWLEDGEMENT 
+
+We would like to thank Nikhil Gupta, Lei Tian, Weiyi Zheng, Manisha Jain, Adnan Aziz, and Adam Lerer for their feedback on many iterations of this draft, and in-depth technical discussions around building efficient infrastructure and platforms; Adina Williams, Emily Dinan, Mona Diab, Ashkan Yousefpour for the valuable discussions and insights on AI and environmental responsibility; Mark Zhou, Niket Agarwal, Jongsoo Park, Michael Anderson, Xiaodong Wang; Yatharth Saraf, Hagay Lupesco, Jigar Desai, Joelle Pineau, Ram Valliyappan, Rajesh Mosur, Ananth Sankarnarayanan and Eytan Bakshy for their leadership and vision without which this work would not have been possible. 
+
+10 
+
+## REFERENCES 
+
+- [1] J. Jumper, R. Evans, A. Pritzel, T. Green, M. Figurnov, O. Ronneberger, K. Tunyasuvunakool, R. Bates, A. Z<sup>ˇ</sup> ´ıdek, A. Potapenko, A. Bridgland, C. Meyer, S. A. A. Kohl, A. J. Ballard, A. Cowie, B. RomeraParedes, S. Nikolov, R. Jain, J. Adler, T. Back, S. Petersen, D. Reiman, E. Clancy, M. Zielinski, M. Steinegger, M. Pacholska, T. Berghammer, S. Bodenstein, D. Silver, O. Vinyals, A. W. Senior, K. Kavukcuoglu, P. Kohli, and D. Hassabis, “Highly accurate protein structure prediction with alphafold,” _Nature_ , 2021. 
+
+- [2] M. Komeili, K. Shuster, and J. Weston, “Internet-augmented dialogue generation,” _arXiv:2107.07566_ , 2021. 
+
+- [3] D. Silver, T. Hubert, J. Schrittwieser, and D. Hassabis, “AlphaZero: Shedding new light on chess, shogi, and Go,” 2018. 
+
+- [4] C. L. Zitnick, L. Chanussot, A. Das, S. Goyal, J. Heras-Domingo, C. Ho, W. Hu, T. Lavril, A. Palizhati, M. Riviere, M. Shuaibi, A. Sriram, K. Tran, B. Wood, J. Yoon, D. Parikh, and Z. Ulissi, “An introduction to electrocatalyst design using machine learning for renewable energy storage,” _arXiv preprint arXiv:2010.09435_ , 2020. 
+
+- [5] C. Elkin and S. Witherspoon, “Machine learning can boost the value of wind energy,” 2019. 
+
+- [6] R. Evans and J. Gao, “DeepMind AI Reduces Google Data Centre Cooling Bill by 40%,” 2016. 
+
+- [7] K. Sheikh, “A Growing Presence on the Farm: Robots,” February 2020. 
+
+- [8] D. Rolnick, P. L. Donti, L. H. Kaack, K. Kochanski, A. Lacoste, K. Sankaran, A. S. Ross, N. Milojevic-Dupont, N. Jaques, A. WaldmanBrown, A. Luccioni, T. Maharaj, E. D. Sherwin, S. K. Mukkavilli, K. P. Kording, C. Gomes, A. Y. Ng, D. Hassabis, J. C. Platt, F. Creutzig, J. Chayes, and Y. Bengio, “Tackling climate change with machine learning,” _arXiv:1906.05433_ , 2019. 
+
+- [9] R. Nishant, M. Kennedy, and J. Corbett, “Artificial intelligence for sustainability: Challenges, opportunities, and a research agenda,” _International Journal of Information Management_ , vol. 53, 2020. 
+
+- [10] Facts and Factors, “Global artificial intelligence market,” 2021. 
+
+- [11] D. Mudigere, Y. Hao, J. Huang, A. Tulloch, S. Sridharan, X. Liu, M. Ozdal, J. Nie, J. Park, L. Luo, J. A. Yang, L. Gao, D. Ivchenko, A. Basant, Y. Hu, J. Yang, E. K. Ardestani, X. Wang, R. Komuravelli, C. Chu, S. Yilmaz, H. Li, J. Qian, Z. Feng, Y. Ma, J. Yang, E. Wen, H. Li, L. Yang, C. Sun, W. Zhao, D. Melts, K. Dhulipala, K. R. Kishore, T. Graf, A. Eisenman, K. K. Matam, A. Gangidi, G. J. Chen, M. Krishnan, A. Nayak, K. Nair, B. Muthiah, M. khorashadi, P. Bhattacharya, P. Lapukhov, M. Naumov, L. Qiao, M. Smelyanskiy, B. Jia, and V. Rao, “Software-hardware co-design for fast and scalable training of deep learning recommendation models,” _arXiv preprint arXiv:2104.05158_ , 2021. 
+
+- [12] D. Hernandez and T. B. Brown, “Measuring the algorithmic efficiency of neural networks,” _arXiv preprint arXiv:2005.04305_ , 2020. 
+
+- [13] T. B. Brown, B. Mann, N. Ryder, M. Subbiah, J. Kaplan, P. Dhariwal, A. Neelakantan, P. Shyam, G. Sastry, A. Askell, S. Agarwal, A. HerbertVoss, G. Krueger, T. Henighan, R. Child, A. Ramesh, D. M. Ziegler, J. Wu, C. Winter, C. Hesse, M. Chen, E. Sigler, M. Litwin, S. Gray, B. Chess, J. Clark, C. Berner, S. McCandlish, A. Radford, I. Sutskever, and D. Amodei, “Language models are few-shot learners,” _arXiv preprint arXiv:2005.14165_ , 2020. 
+
+- [14] P. Nayak, “Understanding searches better than ever before,” 2019. 
+
+- [15] X. Yi, Y.-F. Chen, S. Ramesh, V. Rajashekhar, L. Hong, N. Fiedel, N. Seshadri, L. Heldt, X. Wu, and E. H. Chi, “Factorized deep retrieval and distributed tensorflow serving,” in _Proceedings of Machine Learning and Systems_ , 2018. 
+
+- [16] W. Zhao, D. Xie, R. Jia, Y. Qian, R. Ding, M. Sun, and P. Li, “Distributed hierarchical gpu parameter server for massive scale deep learning ads systems,” _arXiv preprint arXiv:2003.05622_ , 2020. 
+
+- [17] M. Lui, Y. Yetim, O. Ozkan, Z. Zhao, S.-Y. Tsai, C.-J. Wu, and M. Hempstead, “Understanding capacity-driven scale-out neural recommendation inference,” in _Proceedings of the IEEE International Symposium on Performance Analysis of Systems and Software_ , 2021. 
+
+- [18] S. Rajbhandari, O. Ruwase, J. Rasley, S. Smith, and Y. He, “Zero-infinity: Breaking the gpu memory wall for extreme scale deep learning,” _arXiv preprint arXiv:2104.07857_ , 2021. 
+
+- [19] U. Gupta, Y. Kim, S. Lee, J. Tse, H. S. Lee, G. Wei, D. Brooks, and C. Wu, “Chasing carbon: The elusive environmental footprint of computing,” in _Proceedings of the IEEE International Symposium on High-Performance Computer Architecture_ , 2021. 
+
+- [20] N. Tomasev, J. Cornebise, F. Hutter, S. Mohamed, A. Picciariello, B. Connelly, D. Belgrave, D. Ezer, F. C. van der Haert, F. Mugisha, G. Abila, H. Arai, H. Almiraat, J. Proskurnia, K. Snyder, M. OtakeMatsuura, M. Othman, T. Glasmachers, W. D. Wever, Y. Teh, M. E. Khan, R. D. Winne, T. Schaul, and C. Clopath, “Ai for social good: unlocking the opportunity for positive impact,” _Nature Communications_ , vol. 11, 2020. 
+
+- [21] D. Patterson, J. Gonzalez, Q. Le, C. Liang, L.-M. Munguia, D. Rothchild, D. So, M. Texier, and J. Dean, “Carbon emissions and large neural network training,” _arXiv preprint arXiv:2104.10350_ , 2021. 
+
+- [22] EPA, “United states environmental protection agency greenhouse gas equivalencies calculator,” 2021. 
+
+- [23] Facebook, “2020 sustainability report,” 2021. 
+
+- [24] K. Hazelwood, S. Bird, D. Brooks, S. Chintala, U. Diril, D. Dzhulgakov, M. Fawzy, B. Jia, Y. Jia, A. Kalro, J. Law, K. Lee, J. Lu, P. Noordhuis, M. Smelyanskiy, L. Xiong, and X. Wang, “Applied machine learning at facebook: A datacenter infrastructure perspective,” in _Proceedings of the IEEE International Symposium on High Performance Computer Architecture_ , 2018. 
+
+- [25] A. Conneau, K. Khandelwal, N. Goyal, V. Chaudhary, G. Wenzek, F. Guzman,´ E. Grave, M. Ott, L. Zettlemoyer, and V. Stoyanov, “Unsupervised cross-lingual representation learning at scale,” _arXiv preprint arXiv:1911.02116_ , 2020. 
+
+- [26] M. Naumov, D. Mudigere, H.-J. M. Shi, J. Huang, N. Sundaraman, J. Park, X. Wang, U. Gupta, C.-J. Wu, A. G. Azzolini, D. Dzhulgakov, A. Mallevich, I. Cherniavskii, Y. Lu, R. Krishnamoorthi, A. Yu, V. Kondratenko, S. Pereira, X. Chen, W. Chen, V. Rao, B. Jia, L. Xiong, and M. Smelyanskiy, “Deep learning recommendation model for personalization and recommendation systems,” _arXiv preprint arXiv:1906.00091_ , 2019. 
+
+- [27] U. Gupta, C.-J. Wu, X. Wang, M. Naumov, B. Reagen, D. Brooks, B. Cottel, K. Hazelwood, M. Hempstead, B. Jia, H.-H. S. Lee, A. Malevich, D. Mudigere, M. Smelyanskiy, L. Xiong, and X. Zhang, “The architectural implications of facebook’s dnn-based personalized recommendation,” in _Proceedings of the IEEE International Symposium on High Performance Computer Architecture_ , 2020. 
+
+- [28] E. Strubell, A. Ganesh, and A. McCallum, “Energy and policy considerations for deep learning in nlp,” _arXiv preprint arXiv:1906.02243_ , 2019. 
+
+- [29] W. Fedus, B. Zoph, and N. Shazeer, “Switch transformers: Scaling to trillion parameter models with simple and efficient sparsity,” _CoRR_ , vol. abs/2101.03961, 2021. 
+
+- [30] D. Adiwardana and T. Luong, “Towards a conversational agent that can chat about... anything,” 2020. 
+
+- [31] Apple, “Product environmental report Mac Pro,” 2019. 
+
+- [32] NVIDIA, “Faster Transformer,” 2021. 
+
+- [33] L. Ke, U. Gupta, B. Y. Cho, D. Brooks, V. Chandra, U. Diril, A. Firoozshahian, K. Hazelwood, B. Jia, H.-H. S. Lee, M. Li, B. Maher, D. Mudigere, M. Naumov, M. Schatz, M. Smelyanskiy, X. Wang, B. Reagen, C.-J. Wu, M. Hempstead, and X. Zhang, “Recnmp: Accelerating personalized recommendation with near-memory processing,” in _Proceedings of the ACM/IEEE Annual International Symposium on Computer Architecture_ , 2020. 
+
+- [34] Z. Deng, J. Park, P. T. P. Tang, H. Liu, J. Yang, H. Yuen, J. Huang, D. Khudia, X. Wei, E. Wen, D. Choudhary, R. Krishnamoorthi, C.-J. Wu, S. Nadathur, C. Kim, M. Naumov, S. Naghshineh, and M. Smelyanskiy, “Low-precision hardware architectures meet recommendation model inference at scale,” _IEEE Micro_ , vol. 41, no. 5, pp. 93–100, 2021. 
+
+- [35] L. Wesolowski, B. Acun, V. Andrei, A. Aziz, G. Dankel, C. Gregg, X. Meng, C. Meurillon, D. Sheahan, L. Tian, J. Yang, P. Yu, and K. Hazelwood, “Datacenter-scale analysis and optimization of gpu machine learning workloads,” _IEEE Micro_ , vol. 41, no. 5, 2021. 
+
+- [36] A. Sriraman, A. Dhanotia, and T. F. Wenisch, “Softsku: Optimizing server architectures for microservice diversity @scale,” in _Proceedings of the 46th International Symposium on Computer Architecture_ , Association for Computing Machinery, 2019. 
+
+- [37] A. Sriraman and A. Dhanotia, “Accelerometer: Understanding acceleration opportunities for data center overheads at hyperscale,” in _Proceedings of the International Conference on Architectural Support for Programming Languages and Operating Systems_ , 2020. 
+
+- [38] C. Tang, K. Yu, K. Veeraraghavan, J. Kaldor, S. Michelson, T. Kooburat, A. Anbudurai, M. Clark, K. Gogia, L. Cheng, B. Christensen, A. Gartrell, 
+
+11 
+
+   - M. Khutornenko, S. Kulkarni, M. Pawlowski, T. Pelkonen, A. Rodrigues, R. Tibrewal, V. Venkatesan, and P. Zhang, “Twine: A unified cluster management system for shared infrastructure,” in _Proceedings of the USENIX Symposium on Operating Systems Design and Implementation_ , 2020. 
+
+- [39] A. Lacoste, A. Luccioni, V. Schmidt, and T. Dandres, “Quantifying the carbon emissions of machine learning,” _Workshop on Tackling Climate Change with Machine Learning at NeurIPS 2019_ , 2019. 
+
+- [40] P. Henderson, J. Hu, J. Romoff, E. Brunskill, D. Jurafsky, and J. Pineau, “Towards the systematic reporting of the energy and carbon footprints of machine learning,” _CoRR_ , vol. abs/2002.05651, 2020. 
+
+- [41] E. M. Bender, T. Gebru, A. McMillan-Major, and S. Shmitchell, “On the dangers of stochastic parrots: Can language models be too big?,” in _Proceedings of the ACM Conference on Fairness, Accountability, and Transparency_ , 2021. 
+
+- [42] N. Sachdeva, C.-J. Wu, and J. McAuley, “Svp-cf: Selection via proxy for collaborative filtering data,” _arXiv preprint arXiv:2107.04984_ , 2021. 
+
+- [43] E. Valavi, J. Hestness, N. Ardalani, and M. Iansiti, _Time and the Value of Data_ . Working papers, Harvard Business School, 2020. 
+
+- [44] M. Zhao, N. Agarwal, A. Basant, B. Gedik, S. Pan, M. Ozdal, R. Komuravelli, J. Pan, T. Bao, H. Lu, S. Narayanan, J. Langman, K. Wilfong, H. Rastogi, C. Wu, C. Kozyrakis, and P. Pol, “Understanding and co-designing the data ingestion pipeline for industry-scale recsys training,” _CoRR_ , vol. abs/2108.09373, 2021. 
+
+- [45] R. Turner, D. Eriksson, M. McCourt, J. Kiili, E. Laaksonen, Z. Xu, and I. Guyon, “Bayesian optimization is superior to random search for machine learning hyperparameter tuning: Analysis of the black-box optimization challenge 2020,” _CoRR_ , vol. abs/2104.10201, 2021. 
+
+- [46] P. Ren, Y. Xiao, X. Chang, P.-y. Huang, Z. Li, X. Chen, and X. Wang, “A comprehensive survey of neural architecture search: Challenges and solutions,” _ACM Comput. Surv._ , vol. 54, no. 4, 2021. 
+
+- [47] Q. Song, D. Cheng, H. Zhou, J. Yang, Y. Tian, and X. Hu, “Towards automated neural interaction discovery for click-through rate prediction,” _Proceedings of the 26th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining_ , 2020. 
+
+- [48] M. R. Joglekar, C. Li, M. Chen, T. Xu, X. Wang, J. K. Adams, P. Khaitan, J. Liu, and Q. V. Le, “Neural input search for large scale recommendation models,” in _Proceedings of the ACM SIGKDD International Conference on Knowledge Discovery and Data Mining_ , 2020. 
+
+- [49] M. Tan and Q. V. Le, “Efficientnet: Rethinking model scaling for convolutional neural networks,” _arXiv preprint arXiv:1905.11946_ , 2020. 
+
+- [50] D. Eriksson, P. I. Chuang, S. Daulton, P. Xia, A. Shrivastava, A. Babu, S. Zhao, A. Aly, G. Venkatesh, and M. Balandat, “Latency-aware neural architecture search with multi-objective bayesian optimization,” _CoRR_ , vol. abs/2106.11890, 2021. 
+
+- [51] H. Cai, C. Gan, T. Wang, Z. Zhang, and S. Han, “Once-for-all: Train one network and specialize it for efficient deployment,” _arXiv preprint arXiv:1908.09791_ , 2020. 
+
+- [52] D. Stamoulis, R. Ding, D. Wang, D. Lymberopoulos, B. Priyantha, J. Liu, and D. Marculescu, “Single-path nas: Designing hardware-efficient convnets in less than 4 hours,” _arXiv preprint arXiv:1904.02877_ , 2019. 
+
+- [53] W. Chen, X. Gong, and Z. Wang, “Neural architecture search on imagenet in four gpu hours: A theoretically inspired perspective,” _arXiv preprint arXiv:2102.11535_ , 2021. 
+
+- [54] J. Mellor, J. Turner, A. Storkey, and E. J. Crowley, “Neural architecture search without training,” _arXiv preprint arXiv:2006.04647_ , 2021. 
+
+- [55] B. Acun, M. Murphy, X. Wang, J. Nie, C. Wu, and K. Hazelwood, “Understanding training efficiency of deep learning recommendation models at scale,” in _Proceedings of the IEEE International Symposium on High-Performance Computer Architecture_ , 2021. 
+
+- [56] C. Yin, B. Acun, X. Liu, and C.-J. Wu, “TT-Rec: Tensor train compression for deep learning recommendation models,” in _Proceedings of the Conference on Machine Learning and Systems_ , 2021. 
+
+- [57] W.-C. Kang, D. Z. Cheng, T. Yao, X. Yi, T. Chen, L. Hong, and E. H. Chi, “Learning to embed categorical features without embedding tables for recommendation,” _arXiv preprint arXiv:2010.10784_ , 2021. 
+
+- [58] A. S. Nemirovskij and D. B. Yudin, _Problem complexity and method efficiency in optimization_ . Wiley-Interscience, 1983. 
+
+- [59] D. Choi, C. J. Shallue, Z. Nado, J. Lee, C. J. Maddison, and G. E. Dahl, “On empirical comparisons of optimizers for deep learning,” _arXiv preprint arXiv:1910.05446_ , 2019. 
+
+- [60] P. T. Sivaprasad, F. Mai, T. Vogels, M. Jaggi, and F. Fleuret, “Optimizer benchmarking needs to account for hyperparameter tuning,” in _Proceedings of the International Conference on Machine Learning_ , 2020. 
+
+- [61] P. Goyal, P. Dollar, R. Girshick, P. Noordhuis, L. Wesolowski, A. Kyrola,´ A. Tulloch, Y. Jia, and K. He, “Accurate, large minibatch sgd: Training imagenet in 1 hour,” _arXiv preprint arXiv:1706.02677_ , 2017. 
+
+- [62] M. Ott, S. Edunov, D. Grangier, and M. Auli, “Scaling neural machine translation,” _arXiv preprint arXiv:1806.00187_ , 2018. 
+
+- [63] D. Alistarh, D. Grubic, J. Li, R. Tomioka, and M. Vojnovic, “Qsgd: Communication-efficient sgd via gradient quantization and encoding,” in _Proceedings of the Advances in Neural Information Processing Systems_ , vol. 30, 2017. 
+
+- [64] T. Vogels, S. P. Karinireddy, and M. Jaggi, “Powersgd: Practical lowrank gradient compression for distributed optimization,” in _Proceedings of the Advances In Neural Information Processing Systems_ , vol. 32, 2019. 
+
+- [65] Y. Huang, Y. Cheng, A. Bapna, O. Firat, D. Chen, M. Chen, H. Lee, J. Ngiam, Q. V. Le, Y. Wu, _et al._ , “Gpipe: Efficient training of giant neural networks using pipeline parallelism,” in _Proceedings of the Advances in neural information processing systems_ , vol. 32, 2019. 
+
+- [66] S. Rajbhandari, J. Rasley, O. Ruwase, and Y. He, “Zero: Memory optimizations toward training trillion parameter models,” in _Proceedings of the International Conference for High Performance Computing, Networking, Storage and Analysis_ , 2020. 
+
+- [67] J. Rasley, S. Rajbhandari, O. Ruwase, and Y. He, “Deepspeed: System optimizations enable training deep learning models with over 100 billion parameters,” in _Proceedings of the ACM SIGKDD International Conference on Knowledge Discovery and Data Mining_ , 2020. 
+
+- [68] N. P. Jouppi, C. Young, N. Patil, D. Patterson, G. Agrawal, R. Bajwa, S. Bates, S. Bhatia, N. Boden, A. Borchers, R. Boyle, P.-l. Cantin, C. Chao, C. Clark, J. Coriell, M. Daley, M. Dau, J. Dean, B. Gelb, T. V. Ghaemmaghami, R. Gottipati, W. Gulland, R. Hagmann, C. R. Ho, D. Hogberg, J. Hu, R. Hundt, D. Hurt, J. Ibarz, A. Jaffey, A. Jaworski, A. Kaplan, H. Khaitan, D. Killebrew, A. Koch, N. Kumar, S. Lacy, J. Laudon, J. Law, D. Le, C. Leary, Z. Liu, K. Lucke, A. Lundin, G. MacKean, A. Maggiore, M. Mahony, K. Miller, R. Nagarajan, R. Narayanaswami, R. Ni, K. Nix, T. Norrie, M. Omernick, N. Penukonda, A. Phelps, J. Ross, M. Ross, A. Salek, E. Samadiani, C. Severn, G. Sizikov, M. Snelham, J. Souter, D. Steinberg, A. Swing, M. Tan, G. Thorson, B. Tian, H. Toma, E. Tuttle, V. Vasudevan, R. Walter, W. Wang, E. Wilcox, and D. H. Yoon, “In-datacenter performance analysis of a tensor processing unit,” in _Proceedings of the ACM/IEEE International Symposium on Computer Architecture_ , 2017. 
+
+- [69] J. Hamilton, “AWS Inferentia Machine Learning Processor,” 2018. 
+
+- [70] Azure, “New Azure HPC and partner offerings at Supercomputing 19,” 2019. 
+
+- [71] NVIDIA, “GPUs for Virtualization,” 2021. 
+
+- [72] A. Spiridonov, “New Cloud TPU VMs make training your ML models on TPUs easier than ever,” 2021. 
+
+- [73] M. Gschwind, T. Kaldewey, and D. Tam, “Optimizing the efficiency of deep learning through accelerator virtualization,” _IBM Journal of Research and Development_ , vol. 61, no. 4-5, 2017. 
+
+- [74] S. Ghodrati, B. H. Ahn, J. Kyung Kim, S. Kinzer, B. R. Yatham, N. Alla, H. Sharma, M. Alian, E. Ebrahimi, N. S. Kim, C. Young, and H. Esmaeilzadeh, “Planaria: Dynamic architecture fission for spatial multi-tenant acceleration of deep neural networks,” in _Proceedings of the IEEE/ACM International Symposium on Microarchitecture_ , 2020. 
+
+- [75] S.-C. Kao and T. Krishna, “Domain-specific genetic algorithm for multitenant dnnaccelerator scheduling,” _arXiv preprint arXiv:2104.13997_ , 2021. 
+
+- [76] M. Jeon, S. Venkataraman, A. Phanishayee, u. Qian, W. Xiao, and F. Yang, “Analysis of large-scale multi-tenant gpu clusters for dnn training workloads,” in _Proceedings of the USENIX Annual Technical Conference_ , 2019. 
+
+- [77] P. Yu and M. Chowdhury, “Salus: Fine-grained gpu sharing primitives for deep learning applications,” _arXiv preprint arXiv:1902.04610_ , 2019. 
+
+- [78] R. Jain and J. Wullert, “Challenges: Environmental design for pervasive computing systems,” in _Proceedings of the International Conference on Mobile Computing and Networking_ , 2002. 
+
+- [79] J. Chang, J. Meza, P. Ranganathan, C. Bash, and A. Shah, “Green server design: Beyond operational energy to sustainability,” in _Proceedings of_ 
+
+12 
+
+_the International Conference on Power Aware Computing and Systems_ , 2010. 
+
+- [80] M. Garcia Bardon, P. Wuytens, L.-A. Ragnarsson, G. Mirabelli, D. Jang, G. Willems, A. Mallik, A. Spessot, J. Ryckaert, and B. Parvais, “DTCO including sustainability: Power-performance-area-cost-environmental score (PPACE) analysis for logic technologies,” in _Proceedings of the IEEE International Electron Devices Meeting_ , 2020. 
+
+- [81] A. Putnam, A. M. Caulfield, E. S. Chung, D. Chiou, K. Constantinides, J. Demme, H. Esmaeilzadeh, J. Fowers, G. P. Gopal, J. Gray, M. Haselman, S. Hauck, S. Heil, A. Hormati, J.-Y. Kim, S. Lanka, J. Larus, E. Peterson, S. Pope, A. Smith, J. Thong, P. Y. Xiao, and D. Burger, “A reconfigurable fabric for accelerating large-scale datacenter services,” _IEEE Micro_ , 2015. 
+
+- [82] Y.-H. Chen, J. Emer, and V. Sze, “Eyeriss: A spatial architecture for energy-efficient dataflow for convolutional neural networks,” in _Proceedings of the ACM/IEEE International Symposium on Computer Architecture_ , 2016. 
+
+- [83] A. Radovanovic, R. Koningstein, I. Schneider, B. Chen, A. Duarte, B. Roy, D. Xiao, M. Haridasan, P. Hung, N. Care, _et al._ , “Carbon-aware computing for datacenters,” _arXiv preprint arXiv:2106.11750_ , 2021. 
+
+- [84] H. Cai, C. Gan, L. Zhu, and S. Han, “Tinytl: Reduce memory, not parameters for efficient on-device learning,” _arXiv preprint arXiv:2007.11622_ , 2020. 
+
+- [85] K. Wang, R. Mathews, C. Kiddon, H. Eichner, F. Beaufays, and D. Ramage, “Federated evaluation of on-device personalization,” _arXiv preprint arXiv:1910.10252_ , 2019. 
+
+- [86] K. Bonawitz, H. Eichner, W. Grieskamp, D. Huba, A. Ingerman, V. Ivanov, C. Kiddon, J. Konecnˇ y,` S. Mazzocchi, H. B. McMahan, _et al._ , “Towards federated learning at scale: System design,” _arXiv preprint arXiv:1902.01046_ , 2019. 
+
+- [87] A. Hard, K. Rao, R. Mathews, S. Ramaswamy, F. Beaufays, S. Augenstein, H. Eichner, C. Kiddon, and D. Ramage, “Federated learning for mobile keyboard prediction,” _arXiv preprint arXiv:1811.03604_ , 2018. 
+
+- [88] T. Yang, G. Andrew, H. Eichner, H. Sun, W. Li, N. Kong, D. Ramage, and F. Beaufays, “Applied federated learning: Improving google keyboard query suggestions,” _arXiv preprint arXiv:1812.02903_ , 2018. 
+
+- [89] S. Ramaswamy, R. Mathews, K. Rao, and F. Beaufays, “Federated learning for emoji prediction in a mobile keyboard,” _arXiv preprint arXiv:1906.04329_ , 2019. 
+
+- [90] D. Huba, J. Nguyen, K. Malik, R. Zhu, M. Rabbat, A. Yousefpour, C.-J. Wu, H. Zhan, P. Ustinov, H. Srinivas, K. Wang, A. Shoumikhin, J. Min, and M. Malek, “Papaya: Practical, private, and scalable federated learning,” _arXiv:2111.04877_ , 2021. 
+
+- [91] K. Grauman, A. Westbury, E. Byrne, Z. Chavis, A. Furnari, R. Girdhar, J. Hamburger, H. Jiang, M. Liu, X. Liu, M. Martin, T. Nagarajan, I. Radosavovic, S. K. Ramakrishnan, F. Ryan, J. Sharma, M. Wray, 
+
+   - M. Xu, E. Z. Xu, C. Zhao, S. Bansal, D. Batra, V. Cartillier, S. Crane, T. Do, M. Doulaty, A. Erapalli, C. Feichtenhofer, A. Fragomeni, Q. Fu, C. Fuegen, A. Gebreselasie, C. Gonzalez, J. Hillis, X. Huang, Y. Huang, W. Jia, W. Khoo, J. Kolar, S. Kottur, A. Kumar, F. Landini, C. Li, Y. Li, Z. Li, K. Mangalam, R. Modhugu, J. Munro, T. Murrell, T. Nishiyasu, W. Price, P. R. Puentes, M. Ramazanova, L. Sari, K. Somasundaram, A. Southerland, Y. Sugano, R. Tao, M. Vo, Y. Wang, X. Wu, T. Yagi, Y. Zhu, P. Arbelaez, D. Crandall, D. Damen, G. M. Farinella, B. Ghanem, V. K. Ithapu, C. V. Jawahar, H. Joo, K. Kitani, H. Li, R. Newcombe, A. Oliva, H. S. Park, J. M. Rehg, Y. Sato, J. Shi, M. Z. Shou, A. Torralba, L. Torresani, M. Yan, and J. Malik, “Ego4d: Around the world in 3,000 hours of egocentric video,” _arXiv:2110.07058_ , 2021. 
+
+- [92] Y. G. Kim and C.-J. Wu, “Autofl: Enabling heterogeneity-aware energy efficient federated learning,” in _Proceedings of the IEEE/ACM International Symposium on Microarchitecture_ , 2021. 
+
+- [93] Y. Kang, J. Hauswald, C. Gao, A. Rovinski, T. Mudge, J. Mars, and L. Tang, “Neurosurgeon: Collaborative intelligence between the cloud and mobile edge,” in _Proceedings of the International Conference on Architectural Support for Programming Languages and Operating Systems_ , 2017. 
+
+- [94] Y. G. Kim and C.-J. Wu, “Autoscale: Energy efficiency optimization for stochastic edge inference using reinforcement learning,” in _Proceedings of the IEEE/ACM International Symposium on Microarchitecture_ , 2020. 
+
+- [95] T.-J. Yang, Y.-H. Chen, and V. Sze, “Designing energy-efficient convolutional neural networks using energy-aware pruning,” _arXiv:1611.05128_ , 2017. 
+
+- [96] D. Stamoulis, T.-W. R. Chin, A. K. Prakash, H. Fang, S. Sajja, M. Bognar, and D. Marculescu, “Designing adaptive neural networks for energy-constrained image classification,” in _Proceedings of the International Conference on Computer-Aided Design_ , 2018. 
+
+- [97] C. Gao, A. Gutierrez, M. Rajan, R. G. Dreslinski, T. Mudge, and C.J. Wu, “A study of mobile device utilization,” in _Proceedings of the IEEE International Symposium on Performance Analysis of Systems and Software_ , 2015. 
+
+- [98] V. Schmidt, K. Goyal, A. Joshi, B. Feld, L. Conell, N. Laskaris, D. Blank, J. Wilson, S. Friedler, and S. Luccioni, “CodeCarbon: Estimate and Track Carbon Emissions from Machine Learning Computing,” 2021. 
+
+- [99] K. Lottick, S. Susai, S. A. Friedler, and J. P. Wilson, “Energy usage reports: Environmental awareness as part of algorithmic accountability,” _Workshop on Tackling Climate Change with Machine Learning at NeurIPS 2019_ , 2019. 
+
+- [100] D. Kiela, M. Bartolo, Y. Nie, D. Kaushik, A. Geiger, Z. Wu, B. Vidgen, G. Prasad, A. Singh, P. Ringshia, Z. Ma, T. Thrush, S. Riedel, Z. Waseem, P. Stenetorp, R. Jia, M. Bansal, C. Potts, and A. Williams, “Dynabench: Rethinking benchmarking in NLP,” _arXiv preprint arXiv:2104.14337_ , 2021. 
+
+- [101] D. Hernandez and T. B. Brown, “Measuring the algorithmic efficiency of neural networks,” _arXiv preprint arXiv:2005.04305_ , 2020. 
+
+- [102] P. Mattson, V. J. Reddi, C. Cheng, C. Coleman, G. Diamos, D. Kanter, P. Micikevicius, D. Patterson, G. Schmuelling, H. Tang, G.-Y. Wei, and C.-J. Wu, “Mlperf: An industry standard benchmark suite for machine learning performance,” _IEEE Micro_ , vol. 40, no. 2, pp. 8–16, 2020. 
+
+- [103] V. J. Reddi, C. Cheng, D. Kanter, P. Mattson, G. Schmuelling, and C.-J. Wu, “The vision behind mlperf: Understanding ai inference performance,” _IEEE Micro_ , vol. 41, no. 3, pp. 10–18, 2021. 
+
+- [104] V. J. Reddi, D. Kanter, P. Mattson, J. Duke, T. Nguyen, R. Chukka, K. Shiring, K.-S. Tan, M. Charlebois, W. Chou, M. El-Khamy, J. Hong, M. Buch, C. Trinh, T. Atta-fosu, F. Cakir, M. Charkhabi, X. Chen, J. Chiang, D. Dexter, W. Heo, G. Schmuelling, M. Shabani, and D. Zika, “Mlperf mobile inference benchmark,” _arXiv:2012.02328_ , 2021. 
+
+- [105] P. Mattson, C. Cheng, G. Diamos, C. Coleman, P. Micikevicius, D. Patterson, H. Tang, G.-Y. Wei, P. Bailis, V. Bittorf, D. Brooks, D. Chen, D. Dutta, U. Gupta, K. Hazelwood, A. Hock, X. Huang, D. Kang, D. Kanter, N. Kumar, J. Liao, D. Narayanan, T. Oguntebi, G. Pekhimenko, L. Pentecost, V. Janapa Reddi, T. Robie, T. St John, C.J. Wu, L. Xu, C. Young, and M. Zaharia, “Mlperf training benchmark,” in _Proceedings of Machine Learning and Systems_ , vol. 2, 2020. 
+
+- [106] V. J. Reddi, C. Cheng, D. Kanter, P. Mattson, G. Schmuelling, C.-J. Wu, B. Anderson, M. Breughe, M. Charlebois, W. Chou, R. Chukka, C. Coleman, S. Davis, P. Deng, G. Diamos, J. Duke, D. Fick, J. S. Gardner, I. Hubara, S. Idgunji, T. B. Jablin, J. Jiao, T. S. John, P. Kanwar, D. Lee, J. Liao, A. Lokhmotov, F. Massa, P. Meng, P. Micikevicius, C. Osborne, G. Pekhimenko, A. T. R. Rajan, D. Sequeira, A. Sirasao, F. Sun, H. Tang, M. Thomson, F. Wei, E. Wu, L. Xu, K. Yamada, B. Yu, G. Yuan, A. Zhong, P. Zhang, and Y. Zhou, “Mlperf inference benchmark,” in _Proceedings of the ACM/IEEE Annual International Symposium on Computer Architecture_ , 2020. 
+
+- [107] M. Mitchell, S. Wu, A. Zaldivar, P. Barnes, L. Vasserman, B. Hutchinson, E. Spitzer, I. D. Raji, and T. Gebru, “Model cards for model reporting,” _Proceedings of the Conference on Fairness, Accountability, and Transparency_ , 2019. 
+
+- [108] C.-J. Wu, S. Manne, P. Ranganathan, S. Bird, and S. Greenstein, “Socio-technological challenges and opportunities: Paths forward,” _arXiv preprint arXiv:2108.06738_ , 2021. 
+
+- [109] R. Schwartz, J. Dodge, N. A. Smith, and O. Etzioni, “Green ai,” _arXiv preprint arXiv:1907.10597_ , 2019. 
+
+- [110] K. Maeng, S. Bharuka, I. Gao, M. C. Jeffrey, V. Saraph, B.-Y. Su, C. Trippel, J. Yang, M. Rabbat, B. Lucia, and C.-J. Wu, “Cpr: Understanding and improving failure tolerant training for deep learning recommendation with partial recovery,” in _Proceedings of the Conference on Machine Learning and Systems_ , 2021. 
+
+- [111] A. Eisenman, K. K. Matam, S. Ingram, D. Mudigere, R. Krishnamoorthi, K. Nair, M. Smelyanskiy, and M. Annavaram, “Check-n-run: A checkpointing system for training deep learning recommendation models,” _arXiv preprint arXiv:2010.08679_ , 2021. 
+
+- [112] H. D. Dixit, S. Pendharkar, M. Beadon, C. Mason, T. Chakravarthy, B. Muthiah, and S. Sankar, “Silent data corruptions at scale,” _arXiv preprint arXiv:2102.11245_ , 2021. 
+
+13 
+
+- [113] P. H. Hochschild, P. Turner, J. C. Mogul, R. Govindaraju, P. Ranganathan, D. E. Culler, and A. Vahdat, “Cores that don’t count,” in _Proceedings of the Workshop on Hot Topics in Operating Systems_ , 2021. 
+
+- [114] X. Qiu, T. Parcollet, J. Fernandez-Marques, P. P. B. de Gusmao, D. J. Beutel, T. Topal, A. Mathur, and N. D. Lane, “A first look into the carbon footprint of federated learning,” _arXiv preprint arXiv:2102.07627_ , 2021. 
+
+- [115] H. Wang, B. Kim, J. Xie, and Z. Han, “How is energy consumed in smartphone deep learning apps? executing locally vs. remotely,” in _Proceedings of the IEEE Global Communications Conference_ , 2019. 
+
+- [116] C.-J. Wu, D. Brooks, K. Chen, D. Chen, S. Choudhury, M. Dukhan, K. Hazelwood, E. Isaac, Y. Jia, B. Jia, T. Leyvand, H. Lu, Y. Lu, L. Qiao, B. Reagen, J. Spisak, F. Sun, A. Tulloch, P. Vajda, X. Wang, Y. Wang, B. Wasti, Y. Wu, R. Xian, S. Yoo, and P. Zhang, “Machine learning at facebook: Understanding inference at the edge,” in _Proceedings of the IEEE International Symposium on High Performance Computer Architecture_ , 2019. 
+
+- [117] R. Bommasani, D. A. Hudson, E. Adeli, R. Altman, S. Arora, S. von Arx, M. S. Bernstein, J. Bohg, A. Bosselut, E. Brunskill, _et al._ , “On the opportunities and risks of foundation models,” _arXiv preprint arXiv:2108.07258_ , 2021. 
+
+- [118] T. Chen, S. Kornblith, M. Norouzi, and G. Hinton, “A simple framework for contrastive learning of visual representations,” in _Proceedings of the International conference on machine learning_ , pp. 1597–1607, 2020. 
+
+- [119] M. Assran, M. Caron, I. Misra, P. Bojanowski, A. Joulin, N. Ballas, and M. Rabbat, “Semi-supervised learning of visual features by nonparametrically predicting view assignments with support samples,” _arXiv preprint arXiv:2104.13963_ , 2021. 
+
+- [120] L. M. Dery, P. Michel, A. Talwalkar, and G. Neubig, “Should we be pre-training? an argument for end-task aware training as an alternative,” _arXiv preprint arXiv:2109.07437_ , 2021. 
+
+
+
+<!-- Start of picture text -->
+0.7970.010<br>0.7950.008<br>y = 0.7892x -0.004<br>0.7930.006 R² = 0.9969<br>Data Scale: 1X<br>Data Scale: 2X<br>0.7910.004 Data Scale: 4XData Scale: 8X<br>Data Scale: 16X<br>Model Scale: 2X<br>Model Scale: 4X<br>0.7890.002 Model Scale: 8X y = 0.7903x -0.002<br>Model Scale: 16X R² = 0.9986<br>Model Scale: 32X<br>Model Scale: 64X<br>0.7870    Model Scale: 128X<br>0.125 0.25 0.5 1 2 4<br>Energy/Step (J)<br>Model Error  (Lower is Better)<br><!-- End of picture text -->
+
+Fig. 12. Model quality of recommendation use cases improves as we scale up the amount of data and/or the number of model parameters (e.g., embedding cardinality or dimension), leading to higher energy and carbon footprint. Maximizing model accuracy for the specific recommendation use case comes with significant energy cost — Roughly 4 _×_ energy saving can be achieved with only 0.004 model quality degradation (green vs. yellow stars). 
+
+## APPENDIX 
+
+Despite the recent calls-to-action [28], [39], [40], [41], the overall community remains under-invested in research that aims at deeply understanding and minimizing the cost of AI. There are several factors that may have contributed to the current state of AI: 
+
+- **Lack of incentives:** Over 90% of the ML publications only focus on model accuracy improvements at the expense of efficiency [109]. Challenges<sup>10</sup> incentivize investment into efficient approaches. 
+
+- **Lack of common tools:** There is no standard telemetry in place to provide accurate, reliable energy and carbon footprint measurement. The measurement methodology is complex — factors, such as datacenter infrastructures, hardware architectures, energy sources, can perturb the final measure easily. 
+
+- **Lack of normalization factors:** Algorithmic progress in ML is often presented in some measure of model accuracy, e.g., BLEU, points, ELO, cross-entropy loss, but without considering resource requirement as a normalization factor, e.g., the number of CPU/GPU/TPU hours used, the overall energy consumption and/or carbon footprint required. 
+
+- **Platform fragmentation:** Implementation details can have a significant impact on real-world efficiency, but best practices remain elusive and platform fragmentation prevents performance and efficiency portability across model development. 
+
+## _A. Data Utilization Efficiency_ 
+
+Figure 12 depicts energy footprint reduction potential when data and model scaling is performed in tandem. The x-axis 
+
+> 10Efficient Open-Domain Question Answering (https://efficientqa.github.io/), SustaiNLP: Simple and Efficient Natural Language Processing (https://site s.google.com/view/sustainlp2020/home), and WMT: Machine Translation Efficiency Task (http://www.statmt.org/wmt21/efficiency-task.html). 
+
+14 
+
+represents the energy footprint required per training step whereas the y-axis represents model error. The **blue** solid lines capture model size scaling (through embedding hash scaling) while the training data set size is kept fixed. Each line corresponds to a different data set size, in an increasing order from top to bottom. The points within each line represent different model (embedding) sizes, in an increasing order from left to right. The **red** dashed lines capture data scaling while the model size is kept fixed. Each line corresponds to a different embedding hash size, in an increasing order from left to right. The points within each line represent different data sizes, in an increasing order from top to bottom. The dashed black line captures the performance scaling trend as we scale data and model sizes in tandem. This represents the energy-optimal scaling approach. 
+
+Scaling data sizes or model sizes independently deviates from the energy-optimal trend. We highlight two energy-optimal settings along the Pareto-frontier curve. The yellow star uses the scaling setting of _Data scaling 2×_ and _Model scaling 2×_ whereas the green star adopts the setting of _Data scaling 8×_ and _Model scaling 16×_ . The yellow star consumes roughly 4 _×_ lower energy as compared to the green star with only 0.004 model quality degradation in Normalized Entropy. Overall model quality performance has a (diminishing) power-law relationship with the corresponding energy consumption and the power of the power law is extremely small (0.002-0.004). This means achieving higher model quality through model-data scaling for recommendation use cases incurs significant energy cost. 
+
+## _B. Efficient, Environmentally-Sustainable AI Systems_ 
+
+**Disaggregating Machine Learning Pipeline Stages:** As depicted in Figure 3, the overall training throughput efficiency for large-scale ML models depends on the throughput performance of both _data ingestion and pre-processing_ and _model training_ . Disaggregating the data ingestion and pre-processing stage of the machine learning pipeline from model training is the de-facto approach for industry-scale machine learning model training. This allows training accelerator, network and storage I/O bandwidth utilization to scale independently, thereby increasing the overall model training throughput by 56% [44]. Disaggregation with well-designed check-pointing support [110], [111] improves training fault tolerance as well. By doing so, failure on nodes that are responsible for data ingestion and pre-processing can be recovered efficiently without requiring re-runs of the entire training experiment. From a sustainability perspective, disaggregating the data storage and ingestion stage from model training maximizes infrastructure efficiency by _using less system resources to achieve higher training throughput_ , resulting in lower embodied carbon footprint. By increasing fault tolerance, the operational carbon footprint is reduced at the same time. 
+
+**Fault-Tolerant AI Systems and Hardware:** One way to amortize the rising embodied carbon cost of AI infrastructures is to extend hardware lifetime. However, hardware ages — depending on the wear-out characteristics, increasingly more errors can surface over time and result in _silent data_ 
+
+_corruption_ , leading to erroneous computation, model accuracy degradation, non-deterministic ML execution, or fatal system failure. In a large fleet of processors, silent data corruption can occur frequently enough to have disruptive impact on service productivity [112], [113]. Decommissioning an AI system entirely because of hardware faults is expensive from the perspective of resource and environmental footprints. System architects can design differential reliability levels for micro architectural components on an AI system depending on the ML model execution characteristics. Alternatively, algorithmic fault tolerance can be built into deep learning programming frameworks to provide a code execution path that is cognizant of hardware wear-out characteristics. 
+
+**On-Device Learning:** Federated learning and optimization can result in a non-negligible amount of carbon emissions at the edge, similar to the carbon footprint of training _TransformerBig_ [21]. Figure 11 shows that the federated learning and optimization process emits non-negligible carbon at the edge due to both computation and wireless communication during the process. To estimate the carbon emission, we used a similar methodology to [114]. We collected the 90-day log data for federated learning production use cases at Facebook, which recorded the time spent on computation, data downloading, and data uploading per client device. We multiplied the computation time with the estimated device power and upload/download time with the estimated router power, and omitted other energy. We assumed a device power of 3W and a router power of 7.5W [115], [114]. Model training on client edge devices is inherently less energy-efficient because of the high wireless communication overheads, sub-optimal training data distribution in individual client devices [114], large degree of system heterogeneity among client edge devices, and highly-fragmented edge device architectures that make systemlevel optimization significantly more challenging [116]. Note, the wireless communication energy cost takes up a significant portion of the overall energy footprint of federated learning, making energy footprint optimization on communication important. 
+
+## _C. Efficiency and Self-Supervised Learning_ 
+
+_Self-supervised learning_ (SSL) have received much attention in the research community in recent years. SSL methods train deep neural networks without using explicit supervision in the form of human-annotated labels for each training sample. Having humans annotate data is a time-consuming, expensive, and typically noisy process. SSL methods are typically used to train _foundation models_ — models that can readily be finetuned using a small amount of labeled data on a down-stream task [117]. SSL methods have been extremely successful for pre-training large language models, becoming the de-facto standard, and they have also attracted great interest in computer vision. 
+
+When comparing supervised and self-supervised methods, there is a glaring trade-off between having labels and the amount of computational overhead involved in pre-training. For example, Chen et al. report achieving 69.3% top-1 validation accuracy with a ResNet-50 model after SSL pre-training for 
+
+15 
+
+1000 epochs on the ImageNet dataset and using the linear evaluation protocol, freezing the pre-trained feature extractor, and fine-tuning a linear classifier on top for 60 epochs using the full ImageNet dataset with all labels [118]. In contrast, the same model typically achieves at least 76.1% top-1 accuracy after 90 epochs of fully-supervised training. Thus, in this example, using labels and supervised training is worth a roughly 10 _×_ reduction in training effort, measured in terms of number of passes over the dataset. 
+
+Recent work suggests that incorporating even a small amount of labeled data can significantly bridge this gap. Assran et al. describe an approach called _Predicting view Assignments With Support samples_ (PAWS) for semi-supervised pre-training inspired by SSL [119]. With access to labels for just 10% of the training images in ImageNet, a ResNet-50 achieves 75.5% top-1 accuracy after just 200 epochs of PAWS pre-training. Running on 64 V100 GPUs, this takes roughly 16 hours. Similar observations have recently been made for language model pretraining as well [120]. 
+
+Self-supervised pre-training potentially has advantages in that a single foundation model can be trained (expensive) but then fine-tuned (inexpensive), amortizing the up front cost across many tasks [117]. Substantial additional research is needed to better understand the cost-benefit trade-offs for this paradigm. 
+
+16 
+

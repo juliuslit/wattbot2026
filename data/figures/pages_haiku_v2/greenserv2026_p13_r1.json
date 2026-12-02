@@ -1,0 +1,2878 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "greenserv2026",
+ "page": 13,
+ "seconds": 94.6,
+ "usage": {
+  "input": 7831,
+  "output": 29801,
+  "cost": 0.0156836,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "A.5 Overhead Analysis",
+ "inventory": [
+  {
+   "label": "Figure 7",
+   "panel": "\u03b5-Greedy (NC)",
+   "kind": "chart_panel",
+   "caption": "Figure 7: Sequence of models chosen by the MAB algorithms during a single run (\u03bb = 0.4).",
+   "bbox": [
+    0.087,
+    0.105,
+    0.297,
+    0.332
+   ],
+   "description": "Dot plot of the model chosen at each query index (time step 0 to 2500) by the \u03b5-Greedy (NC) multi-armed bandit, with 16 models on the vertical axis, during a single run with \u03bb = 0.4. The plot shows sparse selections spread across most models, with one long unbroken horizontal run for Llama-3.1-8b and very few selections for Yi-34b and the Gemma models. Compared with the contextual panels, selections are much sparser and concentrated on a few models. No numeric values are printed on the plot.",
+   "notes": "No numeric values printed; x-axis Query Index (Time Step) ticks 0, 500, 1000, 1500, 2000, 2500; y-axis Chosen Model. Each dot marks one query routed to that model. Grid left empty because values are positional only.",
+   "charts": [
+    {
+     "chart_type": "dot plot (scatter of chosen model per query)",
+     "x_axis": {
+      "name": "Query Index (Time Step)",
+      "unit": "query index",
+      "range": "0 to 2500"
+     },
+     "y_axis": {
+      "name": "Chosen Model",
+      "unit": "",
+      "range": "16 models, categorical"
+     },
+     "categories": [
+      "Yi-34b",
+      "Qwen2.5-7b",
+      "Qwen2.5-3b",
+      "Qwen2.5-14b",
+      "Qwen2.5-1.5b",
+      "Qwen2.5-0.5b",
+      "Phi-4-mini-4b",
+      "Phi-4-14b",
+      "Mistral-7b",
+      "Llama-3.2-3b",
+      "Llama-3.2-1b",
+      "Llama-3.1-8b",
+      "Gemma-3-4b",
+      "Gemma-3-27b",
+      "Gemma-3-1b",
+      "Gemma-3-12b"
+     ],
+     "series": [
+      "selected model"
+     ],
+     "grid": []
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 7",
+   "panel": "\u03b5-Greedy (C)",
+   "kind": "chart_panel",
+   "caption": "Figure 7: Sequence of models chosen by the MAB algorithms during a single run (\u03bb = 0.4).",
+   "bbox": [
+    0.299,
+    0.105,
+    0.476,
+    0.332
+   ],
+   "description": "Dot plot of the model chosen at each query index (time step 0 to 2500) by the contextual \u03b5-Greedy (C) bandit, with 16 models on the vertical axis, during a single run with \u03bb = 0.4. Selections are dense and spread across many rows, with a heavy band of dots for Gemma-3-12b and frequent picks of Qwen2.5-7b and Llama-3.2-1b. Long unbroken runs are rare compared with the non-contextual \u03b5-Greedy (NC) panel. No numeric values are printed on the plot.",
+   "notes": "No numeric values printed; x-axis Query Index (Time Step) ticks 0 to 2500; y-axis Chosen Model. Each dot marks one query routed to that model. Grid left empty because values are positional only.",
+   "charts": [
+    {
+     "chart_type": "dot plot (scatter of chosen model per query)",
+     "x_axis": {
+      "name": "Query Index (Time Step)",
+      "unit": "query index",
+      "range": "0 to 2500"
+     },
+     "y_axis": {
+      "name": "Chosen Model",
+      "unit": "",
+      "range": "16 models, categorical"
+     },
+     "categories": [
+      "Yi-34b",
+      "Qwen2.5-7b",
+      "Qwen2.5-3b",
+      "Qwen2.5-14b",
+      "Qwen2.5-1.5b",
+      "Qwen2.5-0.5b",
+      "Phi-4-mini-4b",
+      "Phi-4-14b",
+      "Mistral-7b",
+      "Llama-3.2-3b",
+      "Llama-3.2-1b",
+      "Llama-3.1-8b",
+      "Gemma-3-4b",
+      "Gemma-3-27b",
+      "Gemma-3-1b",
+      "Gemma-3-12b"
+     ],
+     "series": [
+      "selected model"
+     ],
+     "grid": []
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 7",
+   "panel": "LinUCB (C)",
+   "kind": "chart_panel",
+   "caption": "Figure 7: Sequence of models chosen by the MAB algorithms during a single run (\u03bb = 0.4).",
+   "bbox": [
+    0.087,
+    0.291,
+    0.297,
+    0.332
+   ],
+   "description": "Dot plot of the model chosen at each query index (time step 0 to 2500) by the contextual LinUCB bandit, with 16 models on the vertical axis, during a single run with \u03bb = 0.4. Long horizontal runs appear for Qwen2.5-7b and Phi-4-mini-4b, and the Gemma-3-12b row is dense across the run. Selections are more concentrated on a few models than in the \u03b5-Greedy (C) panel. No numeric values are printed on the plot.",
+   "notes": "No numeric values printed; x-axis Query Index (Time Step) ticks 0 to 2500; y-axis Chosen Model. Each dot marks one query routed to that model. Grid left empty because values are positional only.",
+   "charts": [
+    {
+     "chart_type": "dot plot (scatter of chosen model per query)",
+     "x_axis": {
+      "name": "Query Index (Time Step)",
+      "unit": "query index",
+      "range": "0 to 2500"
+     },
+     "y_axis": {
+      "name": "Chosen Model",
+      "unit": "",
+      "range": "16 models, categorical"
+     },
+     "categories": [
+      "Yi-34b",
+      "Qwen2.5-7b",
+      "Qwen2.5-3b",
+      "Qwen2.5-14b",
+      "Qwen2.5-1.5b",
+      "Qwen2.5-0.5b",
+      "Phi-4-mini-4b",
+      "Phi-4-14b",
+      "Mistral-7b",
+      "Llama-3.2-3b",
+      "Llama-3.2-1b",
+      "Llama-3.1-8b",
+      "Gemma-3-4b",
+      "Gemma-3-27b",
+      "Gemma-3-1b",
+      "Gemma-3-12b"
+     ],
+     "series": [
+      "selected model"
+     ],
+     "grid": []
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 7",
+   "panel": "Thompson Sampling (C)",
+   "kind": "chart_panel",
+   "caption": "Figure 7: Sequence of models chosen by the MAB algorithms during a single run (\u03bb = 0.4).",
+   "bbox": [
+    0.299,
+    0.291,
+    0.476,
+    0.332
+   ],
+   "description": "Dot plot of the model chosen at each query index (time step 0 to 2500) by the contextual Thompson Sampling (C) bandit, with 16 models on the vertical axis, during a single run with \u03bb = 0.4. Dots are scattered over many models, with a dense row of Gemma-3-12b selections at the bottom and frequent Llama-3.2-1b and Gemma-3-1b picks. Compared with LinUCB (C), selections are spread more evenly across models. No numeric values are printed on the plot.",
+   "notes": "No numeric values printed; x-axis Query Index (Time Step) ticks 0 to 2500; y-axis Chosen Model. Each dot marks one query routed to that model. Grid left empty because values are positional only.",
+   "charts": [
+    {
+     "chart_type": "dot plot (scatter of chosen model per query)",
+     "x_axis": {
+      "name": "Query Index (Time Step)",
+      "unit": "query index",
+      "range": "0 to 2500"
+     },
+     "y_axis": {
+      "name": "Chosen Model",
+      "unit": "",
+      "range": "16 models, categorical"
+     },
+     "categories": [
+      "Yi-34b",
+      "Qwen2.5-7b",
+      "Qwen2.5-3b",
+      "Qwen2.5-14b",
+      "Qwen2.5-1.5b",
+      "Qwen2.5-0.5b",
+      "Phi-4-mini-4b",
+      "Phi-4-14b",
+      "Mistral-7b",
+      "Llama-3.2-3b",
+      "Llama-3.2-1b",
+      "Llama-3.1-8b",
+      "Gemma-3-4b",
+      "Gemma-3-27b",
+      "Gemma-3-1b",
+      "Gemma-3-12b"
+     ],
+     "series": [
+      "selected model"
+     ],
+     "grid": []
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 8",
+   "panel": "First half (1-1250)",
+   "kind": "chart_panel",
+   "caption": "Figure 8: The heatmaps show the selection frequency of each model for different feature configurations across runs (n=10). The top heatmap shows selections during the first half of the experiments (1-1250), while the bottom shows the second half (1251-2500). Darker blue indicates higher selection frequency. Without contextual features (None), selections concentrate on fewer models, while adding features leads to more diverse selection patterns that become increasingly focused as the algorithm learns.",
+   "bbox": [
+    0.088,
+    0.42,
+    0.482,
+    0.818
+   ],
+   "description": "Heatmap of the selection frequency (0.0 to 0.6) of each of 16 models, by feature set used, averaged over ten runs for the first half of the experiments (queries 1-1250). With no contextual features (None), selection is concentrated on Qwen2.5-7b (0.600) and Qwen2.5-3b (0.200), while feature sets such as Cluster + Complexity or Task + Complexity spread selections across gemma-3-12b (0.174 to 0.184) and Qwen2.5-0.5b/phi-4-mini-4b (up to 0.256 for Complexity on phi-4-mini-4b). The largest cells are Task + Complexity with llama-3.2-1b at 0.199 and Task + Cluster with llama-3.2-1b at 0.179.",
+   "notes": "Colour bar labelled Selection Frequency runs from 0.0 to 0.6; every cell prints its value. Rows are feature sets, columns are Model IDs. Panel title not printed; panel identified from the caption as the first half (1-1250).",
+   "charts": [
+    {
+     "chart_type": "heatmap",
+     "x_axis": {
+      "name": "Model ID",
+      "unit": "",
+      "range": "16 models"
+     },
+     "y_axis": {
+      "name": "Feature Set Used",
+      "unit": "",
+      "range": "8 feature sets"
+     },
+     "categories": [
+      "gemma-3-12b",
+      "gemma-3-1b",
+      "gemma-3-27b",
+      "gemma-3-4b",
+      "llama-3.1-8b",
+      "llama-3.2-1b",
+      "llama-3.2-3b",
+      "mistral-7b",
+      "phi-4-14b",
+      "phi-4-mini-4b",
+      "qwen2.5-0.5b",
+      "qwen2.5-1.5b",
+      "qwen2.5-14b",
+      "qwen2.5-3b",
+      "qwen2.5-7b",
+      "yi-34b"
+     ],
+     "series": [
+      "None",
+      "Cluster",
+      "Complexity",
+      "Task",
+      "Cluster + Complexity",
+      "Task + Cluster",
+      "Task + Complexity",
+      "Full Features"
+     ],
+     "grid": [
+      {
+       "series": "None",
+       "category": "gemma-3-12b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "gemma-3-1b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "gemma-3-27b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "gemma-3-4b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "llama-3.1-8b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "llama-3.2-1b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "llama-3.2-3b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "mistral-7b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "phi-4-14b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "phi-4-mini-4b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "qwen2.5-0.5b",
+       "value": "0.050",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "qwen2.5-1.5b",
+       "value": "0.050",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "qwen2.5-14b",
+       "value": "0.200",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "qwen2.5-3b",
+       "value": "0.100",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "qwen2.5-7b",
+       "value": "0.600",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "yi-34b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "gemma-3-12b",
+       "value": "0.114",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "gemma-3-1b",
+       "value": "0.006",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "gemma-3-27b",
+       "value": "0.005",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "gemma-3-4b",
+       "value": "0.055",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "llama-3.1-8b",
+       "value": "0.095",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "llama-3.2-1b",
+       "value": "0.026",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "llama-3.2-3b",
+       "value": "0.051",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "mistral-7b",
+       "value": "0.046",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "phi-4-14b",
+       "value": "0.020",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "phi-4-mini-4b",
+       "value": "0.176",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "qwen2.5-0.5b",
+       "value": "0.004",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "qwen2.5-1.5b",
+       "value": "0.030",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "qwen2.5-14b",
+       "value": "0.082",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "qwen2.5-3b",
+       "value": "0.195",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "qwen2.5-7b",
+       "value": "0.092",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "yi-34b",
+       "value": "0.004",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "gemma-3-12b",
+       "value": "0.125",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "gemma-3-1b",
+       "value": "0.002",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "gemma-3-27b",
+       "value": "0.002",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "gemma-3-4b",
+       "value": "0.041",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "llama-3.1-8b",
+       "value": "0.140",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "llama-3.2-1b",
+       "value": "0.003",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "llama-3.2-3b",
+       "value": "0.032",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "mistral-7b",
+       "value": "0.010",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "phi-4-14b",
+       "value": "0.003",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "phi-4-mini-4b",
+       "value": "0.256",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "qwen2.5-0.5b",
+       "value": "0.002",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "qwen2.5-1.5b",
+       "value": "0.034",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "qwen2.5-14b",
+       "value": "0.090",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "qwen2.5-3b",
+       "value": "0.144",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "qwen2.5-7b",
+       "value": "0.114",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "yi-34b",
+       "value": "0.002",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "gemma-3-12b",
+       "value": "0.123",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "gemma-3-1b",
+       "value": "0.006",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "gemma-3-27b",
+       "value": "0.007",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "gemma-3-4b",
+       "value": "0.030",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "llama-3.1-8b",
+       "value": "0.112",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "llama-3.2-1b",
+       "value": "0.159",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "llama-3.2-3b",
+       "value": "0.032",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "mistral-7b",
+       "value": "0.055",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "phi-4-14b",
+       "value": "0.015",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "phi-4-mini-4b",
+       "value": "0.173",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "qwen2.5-0.5b",
+       "value": "0.017",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "qwen2.5-1.5b",
+       "value": "0.041",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "qwen2.5-14b",
+       "value": "0.114",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "qwen2.5-3b",
+       "value": "0.069",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "qwen2.5-7b",
+       "value": "0.040",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "yi-34b",
+       "value": "0.006",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "gemma-3-12b",
+       "value": "0.174",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "gemma-3-1b",
+       "value": "0.007",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "gemma-3-27b",
+       "value": "0.009",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "gemma-3-4b",
+       "value": "0.029",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "llama-3.1-8b",
+       "value": "0.089",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "llama-3.2-1b",
+       "value": "0.034",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "llama-3.2-3b",
+       "value": "0.045",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "mistral-7b",
+       "value": "0.089",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "phi-4-14b",
+       "value": "0.024",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "phi-4-mini-4b",
+       "value": "0.160",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "qwen2.5-0.5b",
+       "value": "0.008",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "qwen2.5-1.5b",
+       "value": "0.087",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "qwen2.5-14b",
+       "value": "0.033",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "qwen2.5-3b",
+       "value": "0.121",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "qwen2.5-7b",
+       "value": "0.086",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "yi-34b",
+       "value": "0.005",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "gemma-3-12b",
+       "value": "0.154",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "gemma-3-1b",
+       "value": "0.010",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "gemma-3-27b",
+       "value": "0.011",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "gemma-3-4b",
+       "value": "0.026",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "llama-3.1-8b",
+       "value": "0.095",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "llama-3.2-1b",
+       "value": "0.179",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "llama-3.2-3b",
+       "value": "0.038",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "mistral-7b",
+       "value": "0.060",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "phi-4-14b",
+       "value": "0.030",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "phi-4-mini-4b",
+       "value": "0.137",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "qwen2.5-0.5b",
+       "value": "0.013",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "qwen2.5-1.5b",
+       "value": "0.037",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "qwen2.5-14b",
+       "value": "0.073",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "qwen2.5-3b",
+       "value": "0.069",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "qwen2.5-7b",
+       "value": "0.060",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "yi-34b",
+       "value": "0.008",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "gemma-3-12b",
+       "value": "0.184",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "gemma-3-1b",
+       "value": "0.013",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "gemma-3-27b",
+       "value": "0.008",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "gemma-3-4b",
+       "value": "0.029",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "llama-3.1-8b",
+       "value": "0.063",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "llama-3.2-1b",
+       "value": "0.199",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "llama-3.2-3b",
+       "value": "0.038",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "mistral-7b",
+       "value": "0.038",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "phi-4-14b",
+       "value": "0.020",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "phi-4-mini-4b",
+       "value": "0.151",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "qwen2.5-0.5b",
+       "value": "0.008",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "qwen2.5-1.5b",
+       "value": "0.045",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "qwen2.5-14b",
+       "value": "0.070",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "qwen2.5-3b",
+       "value": "0.077",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "qwen2.5-7b",
+       "value": "0.051",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "yi-34b",
+       "value": "0.007",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "gemma-3-12b",
+       "value": "0.129",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "gemma-3-1b",
+       "value": "0.016",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "gemma-3-27b",
+       "value": "0.014",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "gemma-3-4b",
+       "value": "0.041",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "llama-3.1-8b",
+       "value": "0.090",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "llama-3.2-1b",
+       "value": "0.152",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "llama-3.2-3b",
+       "value": "0.066",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "mistral-7b",
+       "value": "0.060",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "phi-4-14b",
+       "value": "0.025",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "phi-4-mini-4b",
+       "value": "0.080",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "qwen2.5-0.5b",
+       "value": "0.020",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "qwen2.5-1.5b",
+       "value": "0.048",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "qwen2.5-14b",
+       "value": "0.087",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "qwen2.5-3b",
+       "value": "0.080",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "qwen2.5-7b",
+       "value": "0.080",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "yi-34b",
+       "value": "0.010",
+       "unit": "",
+       "source": "printed"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 8",
+   "panel": "Second half (1251-2500)",
+   "kind": "chart_panel",
+   "caption": "Figure 8: The heatmaps show the selection frequency of each model for different feature configurations across runs (n=10). The top heatmap shows selections during the first half of the experiments (1-1250), while the bottom shows the second half (1251-2500). Darker blue indicates higher selection frequency. Without contextual features (None), selections concentrate on fewer models, while adding features leads to more diverse selection patterns that become increasingly focused as the algorithm learns.",
+   "bbox": [
+    0.088,
+    0.555,
+    0.482,
+    0.818
+   ],
+   "description": "Heatmap of the selection frequency (0.0 to 0.6) of each of 16 models, by feature set used, averaged over ten runs for the second half of the experiments (queries 1251-2500). Without contextual features (None), selection stays on Qwen2.5-7b (0.600) and Qwen2.5-14b (0.200), while contextual sets concentrate on phi-4-mini-4b, with Complexity reaching 0.329, the largest cell. Task + Complexity and Task + Cluster give high values for llama-3.2-1b (0.211 and 0.204) and gemma-3-12b (0.231 and 0.197), showing more focused selection than in the first half.",
+   "notes": "Colour bar labelled Selection Frequency runs from 0.0 to 0.6; every cell prints its value. Rows are feature sets, columns are Model IDs. Panel title not printed; panel identified from the caption as the second half (1251-2500).",
+   "charts": [
+    {
+     "chart_type": "heatmap",
+     "x_axis": {
+      "name": "Model ID",
+      "unit": "",
+      "range": "16 models"
+     },
+     "y_axis": {
+      "name": "Feature Set Used",
+      "unit": "",
+      "range": "8 feature sets"
+     },
+     "categories": [
+      "gemma-3-12b",
+      "gemma-3-1b",
+      "gemma-3-27b",
+      "gemma-3-4b",
+      "llama-3.1-8b",
+      "llama-3.2-1b",
+      "llama-3.2-3b",
+      "mistral-7b",
+      "phi-4-14b",
+      "phi-4-mini-4b",
+      "qwen2.5-0.5b",
+      "qwen2.5-1.5b",
+      "qwen2.5-14b",
+      "qwen2.5-3b",
+      "qwen2.5-7b",
+      "yi-34b"
+     ],
+     "series": [
+      "None",
+      "Cluster",
+      "Complexity",
+      "Task",
+      "Cluster + Complexity",
+      "Task + Cluster",
+      "Task + Complexity",
+      "Full Features"
+     ],
+     "grid": [
+      {
+       "series": "None",
+       "category": "gemma-3-12b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "gemma-3-1b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "gemma-3-27b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "gemma-3-4b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "llama-3.1-8b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "llama-3.2-1b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "llama-3.2-3b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "mistral-7b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "phi-4-14b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "phi-4-mini-4b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "qwen2.5-0.5b",
+       "value": "0.050",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "qwen2.5-1.5b",
+       "value": "0.050",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "qwen2.5-14b",
+       "value": "0.200",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "qwen2.5-3b",
+       "value": "0.100",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "qwen2.5-7b",
+       "value": "0.600",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "None",
+       "category": "yi-34b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "gemma-3-12b",
+       "value": "0.130",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "gemma-3-1b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "gemma-3-27b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "gemma-3-4b",
+       "value": "0.048",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "llama-3.1-8b",
+       "value": "0.090",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "llama-3.2-1b",
+       "value": "0.018",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "llama-3.2-3b",
+       "value": "0.028",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "mistral-7b",
+       "value": "0.053",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "phi-4-14b",
+       "value": "0.013",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "phi-4-mini-4b",
+       "value": "0.202",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "qwen2.5-0.5b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "qwen2.5-1.5b",
+       "value": "0.014",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "qwen2.5-14b",
+       "value": "0.054",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "qwen2.5-3b",
+       "value": "0.238",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "qwen2.5-7b",
+       "value": "0.111",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster",
+       "category": "yi-34b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "gemma-3-12b",
+       "value": "0.132",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "gemma-3-1b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "gemma-3-27b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "gemma-3-4b",
+       "value": "0.023",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "llama-3.1-8b",
+       "value": "0.146",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "llama-3.2-1b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "llama-3.2-3b",
+       "value": "0.032",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "mistral-7b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "phi-4-14b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "phi-4-mini-4b",
+       "value": "0.329",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "qwen2.5-0.5b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "qwen2.5-1.5b",
+       "value": "0.034",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "qwen2.5-14b",
+       "value": "0.065",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "qwen2.5-3b",
+       "value": "0.153",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "qwen2.5-7b",
+       "value": "0.085",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Complexity",
+       "category": "yi-34b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "gemma-3-12b",
+       "value": "0.160",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "gemma-3-1b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "gemma-3-27b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "gemma-3-4b",
+       "value": "0.016",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "llama-3.1-8b",
+       "value": "0.133",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "llama-3.2-1b",
+       "value": "0.172",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "llama-3.2-3b",
+       "value": "0.016",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "mistral-7b",
+       "value": "0.056",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "phi-4-14b",
+       "value": "0.011",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "phi-4-mini-4b",
+       "value": "0.193",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "qwen2.5-0.5b",
+       "value": "0.007",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "qwen2.5-1.5b",
+       "value": "0.020",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "qwen2.5-14b",
+       "value": "0.114",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "qwen2.5-3b",
+       "value": "0.070",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "qwen2.5-7b",
+       "value": "0.032",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task",
+       "category": "yi-34b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "gemma-3-12b",
+       "value": "0.189",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "gemma-3-1b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "gemma-3-27b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "gemma-3-4b",
+       "value": "0.012",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "llama-3.1-8b",
+       "value": "0.076",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "llama-3.2-1b",
+       "value": "0.029",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "llama-3.2-3b",
+       "value": "0.041",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "mistral-7b",
+       "value": "0.078",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "phi-4-14b",
+       "value": "0.015",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "phi-4-mini-4b",
+       "value": "0.197",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "qwen2.5-0.5b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "qwen2.5-1.5b",
+       "value": "0.086",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "qwen2.5-14b",
+       "value": "0.030",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "qwen2.5-3b",
+       "value": "0.159",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "qwen2.5-7b",
+       "value": "0.086",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Cluster + Complexity",
+       "category": "yi-34b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "gemma-3-12b",
+       "value": "0.197",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "gemma-3-1b",
+       "value": "0.002",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "gemma-3-27b",
+       "value": "0.001",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "gemma-3-4b",
+       "value": "0.004",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "llama-3.1-8b",
+       "value": "0.086",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "llama-3.2-1b",
+       "value": "0.204",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "llama-3.2-3b",
+       "value": "0.033",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "mistral-7b",
+       "value": "0.059",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "phi-4-14b",
+       "value": "0.019",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "phi-4-mini-4b",
+       "value": "0.165",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "qwen2.5-0.5b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "qwen2.5-1.5b",
+       "value": "0.029",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "qwen2.5-14b",
+       "value": "0.061",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "qwen2.5-3b",
+       "value": "0.078",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "qwen2.5-7b",
+       "value": "0.061",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Cluster",
+       "category": "yi-34b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "gemma-3-12b",
+       "value": "0.231",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "gemma-3-1b",
+       "value": "0.001",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "gemma-3-27b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "gemma-3-4b",
+       "value": "0.004",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "llama-3.1-8b",
+       "value": "0.057",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "llama-3.2-1b",
+       "value": "0.211",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "llama-3.2-3b",
+       "value": "0.020",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "mistral-7b",
+       "value": "0.023",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "phi-4-14b",
+       "value": "0.010",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "phi-4-mini-4b",
+       "value": "0.210",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "qwen2.5-0.5b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "qwen2.5-1.5b",
+       "value": "0.037",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "qwen2.5-14b",
+       "value": "0.077",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "qwen2.5-3b",
+       "value": "0.076",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "qwen2.5-7b",
+       "value": "0.043",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Task + Complexity",
+       "category": "yi-34b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "gemma-3-12b",
+       "value": "0.166",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "gemma-3-1b",
+       "value": "0.001",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "gemma-3-27b",
+       "value": "0.002",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "gemma-3-4b",
+       "value": "0.028",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "llama-3.1-8b",
+       "value": "0.087",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "llama-3.2-1b",
+       "value": "0.163",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "llama-3.2-3b",
+       "value": "0.053",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "mistral-7b",
+       "value": "0.055",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "phi-4-14b",
+       "value": "0.016",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "phi-4-mini-4b",
+       "value": "0.109",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "qwen2.5-0.5b",
+       "value": "0.003",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "qwen2.5-1.5b",
+       "value": "0.032",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "qwen2.5-14b",
+       "value": "0.084",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "qwen2.5-3b",
+       "value": "0.104",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "qwen2.5-7b",
+       "value": "0.096",
+       "unit": "",
+       "source": "printed"
+      },
+      {
+       "series": "Full Features",
+       "category": "yi-34b",
+       "value": "0.000",
+       "unit": "",
+       "source": "printed"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 9",
+   "panel": "Mean Normalized Accuracy",
+   "kind": "chart_panel",
+   "caption": "Figure 9: Distribution of Mean Normalized Accuracy (top) and Total Energy Consumption (bottom) for GreenServ and baseline MAB strategies across \u03bb values.",
+   "bbox": [
+    0.52,
+    0.415,
+    0.71,
+    0.655
+   ],
+   "description": "Box plots of mean normalized accuracy (dimensionless, roughly 0.35 to 0.68) against the trade-off weight \u03bb from 0.0 to 1.0, comparing \u03b5-Greedy (NC), \u03b5-Greedy (C), Thompson Sampling (C) and GreenServ (C) over 20 runs. Medians fall from about 0.67 at \u03bb = 0.0 to about 0.55 at \u03bb = 0.8, then drop sharply to about 0.36 to 0.40 at \u03bb = 1.0. The four strategies track each other closely, with GreenServ (C) and the contextual baselines slightly higher than \u03b5-Greedy (NC) at mid-range \u03bb.",
+   "notes": "Legend below the plots: \u03b5-Greedy (NC), \u03b5-Greedy (C), Thompson Sampling (C), GreenServ (C). Y-axis ticks 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65; x-axis ticks 0.0 to 1.0 in steps of 0.1 labelled Lambda (\u03bb). Accuracy is normalized and has no unit. Grid values are estimated medians read from box positions.",
+   "charts": [
+    {
+     "chart_type": "box plot",
+     "x_axis": {
+      "name": "Lambda (\u03bb)",
+      "unit": "",
+      "range": "0.0 to 1.0"
+     },
+     "y_axis": {
+      "name": "Mean Norm. Accuracy",
+      "unit": "",
+      "range": "0.35 to 0.65"
+     },
+     "categories": [
+      "0.0",
+      "0.1",
+      "0.2",
+      "0.3",
+      "0.4",
+      "0.5",
+      "0.6",
+      "0.7",
+      "0.8",
+      "0.9",
+      "1.0"
+     ],
+     "series": [
+      "\u03b5-Greedy (NC)",
+      "\u03b5-Greedy (C)",
+      "Thompson Sampling (C)",
+      "GreenServ (C)"
+     ],
+     "grid": [
+      {
+       "series": "\u03b5-Greedy (NC)",
+       "category": "0.0",
+       "value": "0.67",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (NC)",
+       "category": "0.1",
+       "value": "0.67",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (NC)",
+       "category": "0.2",
+       "value": "0.66",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (NC)",
+       "category": "0.3",
+       "value": "0.63",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (NC)",
+       "category": "0.4",
+       "value": "0.60",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (NC)",
+       "category": "0.5",
+       "value": "0.56",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (NC)",
+       "category": "0.6",
+       "value": "0.58",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (NC)",
+       "category": "0.7",
+       "value": "0.56",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (NC)",
+       "category": "0.8",
+       "value": "0.55",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (NC)",
+       "category": "0.9",
+       "value": "0.38",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (NC)",
+       "category": "1.0",
+       "value": "0.36",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (C)",
+       "category": "0.0",
+       "value": "0.68",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (C)",
+       "category": "0.1",
+       "value": "0.67",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (C)",
+       "category": "0.2",
+       "value": "0.65",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (C)",
+       "category": "0.3",
+       "value": "0.64",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (C)",
+       "category": "0.4",
+       "value": "0.61",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (C)",
+       "category": "0.5",
+       "value": "0.60",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (C)",
+       "category": "0.6",
+       "value": "0.57",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (C)",
+       "category": "0.7",
+       "value": "0.57",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (C)",
+       "category": "0.8",
+       "value": "0.54",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (C)",
+       "category": "0.9",
+       "value": "0.42",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (C)",
+       "category": "1.0",
+       "value": "0.37",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Thompson Sampling (C)",
+       "category": "0.0",
+       "value": "0.67",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Thompson Sampling (C)",
+       "category": "0.1",
+       "value": "0.66",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Thompson Sampling (C)",
+       "category": "0.2",
+       "value": "0.64",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Thompson Sampling (C)",
+       "category": "0.3",
+       "value": "0.62",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Thompson Sampling (C)",
+       "category": "0.4",
+       "value": "0.61",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Thompson Sampling (C)",
+       "category": "0.5",
+       "value": "0.59",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Thompson Sampling (C)",
+       "category": "0.6",
+       "value": "0.57",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Thompson Sampling (C)",
+       "category": "0.7",
+       "value": "0.56",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Thompson Sampling (C)",
+       "category": "0.8",
+       "value": "0.54",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Thompson Sampling (C)",
+       "category": "0.9",
+       "value": "0.47",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Thompson Sampling (C)",
+       "category": "1.0",
+       "value": "0.38",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "GreenServ (C)",
+       "category": "0.0",
+       "value": "0.68",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "GreenServ (C)",
+       "category": "0.1",
+       "value": "0.67",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "GreenServ (C)",
+       "category": "0.2",
+       "value": "0.66",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "GreenServ (C)",
+       "category": "0.3",
+       "value": "0.63",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "GreenServ (C)",
+       "category": "0.4",
+       "value": "0.61",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "GreenServ (C)",
+       "category": "0.5",
+       "value": "0.60",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "GreenServ (C)",
+       "category": "0.6",
+       "value": "0.58",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "GreenServ (C)",
+       "category": "0.7",
+       "value": "0.56",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "GreenServ (C)",
+       "category": "0.8",
+       "value": "0.54",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "GreenServ (C)",
+       "category": "0.9",
+       "value": "0.40",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "GreenServ (C)",
+       "category": "1.0",
+       "value": "0.37",
+       "unit": "",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 9",
+   "panel": "Total Energy Consumption",
+   "kind": "chart_panel",
+   "caption": "Figure 9: Distribution of Mean Normalized Accuracy (top) and Total Energy Consumption (bottom) for GreenServ and baseline MAB strategies across \u03bb values.",
+   "bbox": [
+    0.71,
+    0.415,
+    0.9,
+    0.655
+   ],
+   "description": "Box plots of total energy consumption (unit not printed, values roughly 60 to 700) against the trade-off weight \u03bb from 0.0 to 1.0, comparing \u03b5-Greedy (NC), \u03b5-Greedy (C), Thompson Sampling (C) and GreenServ (C) over 20 runs. Energy falls steeply as \u03bb rises: the \u03b5-Greedy (NC) boxes at \u03bb = 0.0 reach about 700, while at \u03bb = 1.0 all four strategies sit near 60 to 70. GreenServ (C) shows lower median energy than \u03b5-Greedy (NC) and \u03b5-Greedy (C) across most \u03bb values from 0.1 to 0.8.",
+   "notes": "Legend below the plots: \u03b5-Greedy (NC), \u03b5-Greedy (C), Thompson Sampling (C), GreenServ (C). Y-axis ticks 100 to 700 in steps of 100 labelled Total Energy; x-axis ticks 0.0 to 1.0 labelled Lambda (\u03bb). Energy unit is not printed. Grid values are estimated medians read from box positions.",
+   "charts": [
+    {
+     "chart_type": "box plot",
+     "x_axis": {
+      "name": "Lambda (\u03bb)",
+      "unit": "",
+      "range": "0.0 to 1.0"
+     },
+     "y_axis": {
+      "name": "Total Energy",
+      "unit": "",
+      "range": "about 60 to 720"
+     },
+     "categories": [
+      "0.0",
+      "0.1",
+      "0.2",
+      "0.3",
+      "0.4",
+      "0.5",
+      "0.6",
+      "0.7",
+      "0.8",
+      "0.9",
+      "1.0"
+     ],
+     "series": [
+      "\u03b5-Greedy (NC)",
+      "\u03b5-Greedy (C)",
+      "Thompson Sampling (C)",
+      "GreenServ (C)"
+     ],
+     "grid": [
+      {
+       "series": "\u03b5-Greedy (NC)",
+       "category": "0.0",
+       "value": "550",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (NC)",
+       "category": "0.1",
+       "value": "300",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (NC)",
+       "category": "0.2",
+       "value": "250",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (NC)",
+       "category": "0.3",
+       "value": "300",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (NC)",
+       "category": "0.4",
+       "value": "200",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (NC)",
+       "category": "0.5",
+       "value": "170",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (NC)",
+       "category": "0.6",
+       "value": "150",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (NC)",
+       "category": "0.7",
+       "value": "130",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (NC)",
+       "category": "0.8",
+       "value": "120",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (NC)",
+       "category": "0.9",
+       "value": "80",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (NC)",
+       "category": "1.0",
+       "value": "70",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (C)",
+       "category": "0.0",
+       "value": "290",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (C)",
+       "category": "0.1",
+       "value": "320",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (C)",
+       "category": "0.2",
+       "value": "240",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (C)",
+       "category": "0.3",
+       "value": "230",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (C)",
+       "category": "0.4",
+       "value": "210",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (C)",
+       "category": "0.5",
+       "value": "190",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (C)",
+       "category": "0.6",
+       "value": "160",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (C)",
+       "category": "0.7",
+       "value": "130",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (C)",
+       "category": "0.8",
+       "value": "115",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (C)",
+       "category": "0.9",
+       "value": "75",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "\u03b5-Greedy (C)",
+       "category": "1.0",
+       "value": "70",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Thompson Sampling (C)",
+       "category": "0.0",
+       "value": "320",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Thompson Sampling (C)",
+       "category": "0.1",
+       "value": "270",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Thompson Sampling (C)",
+       "category": "0.2",
+       "value": "270",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Thompson Sampling (C)",
+       "category": "0.3",
+       "value": "240",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Thompson Sampling (C)",
+       "category": "0.4",
+       "value": "170",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Thompson Sampling (C)",
+       "category": "0.5",
+       "value": "150",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Thompson Sampling (C)",
+       "category": "0.6",
+       "value": "140",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Thompson Sampling (C)",
+       "category": "0.7",
+       "value": "130",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Thompson Sampling (C)",
+       "category": "0.8",
+       "value": "110",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Thompson Sampling (C)",
+       "category": "0.9",
+       "value": "80",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Thompson Sampling (C)",
+       "category": "1.0",
+       "value": "70",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "GreenServ (C)",
+       "category": "0.0",
+       "value": "260",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "GreenServ (C)",
+       "category": "0.1",
+       "value": "250",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "GreenServ (C)",
+       "category": "0.2",
+       "value": "220",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "GreenServ (C)",
+       "category": "0.3",
+       "value": "210",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "GreenServ (C)",
+       "category": "0.4",
+       "value": "180",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "GreenServ (C)",
+       "category": "0.5",
+       "value": "160",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "GreenServ (C)",
+       "category": "0.6",
+       "value": "150",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "GreenServ (C)",
+       "category": "0.7",
+       "value": "130",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "GreenServ (C)",
+       "category": "0.8",
+       "value": "115",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "GreenServ (C)",
+       "category": "0.9",
+       "value": "75",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "GreenServ (C)",
+       "category": "1.0",
+       "value": "70",
+       "unit": "",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 7",
+   "summary": "Four dot plots show the model chosen at each query index (0 to 2500) for \u03b5-Greedy (NC), \u03b5-Greedy (C), LinUCB (C) and Thompson Sampling (C) over one run with \u03bb = 0.4, with 16 models on the vertical axis and no printed numeric values. The non-contextual \u03b5-Greedy (NC) panel has sparse selections with one long run for Llama-3.1-8b, whereas the contextual panels spread selections more densely across models. LinUCB (C) concentrates on Qwen2.5-7b and Phi-4-mini-4b, while Thompson Sampling (C) spreads selections more evenly."
+  },
+  {
+   "label": "Figure 8",
+   "summary": "Two heatmaps show selection frequency (0.0 to 0.6, unitless fraction) of 16 models for eight feature sets, averaged over ten runs, with the top panel covering queries 1-1250 and the bottom panel queries 1251-2500. Without contextual features (None), selection concentrates on Qwen2.5-7b (0.600) in both halves. In the second half, contextual feature sets become more focused, with phi-4-mini-4b reaching 0.329 for Complexity and llama-3.2-1b 0.211 for Task + Complexity, compared with at most 0.256 and 0.199 in the first half."
+  },
+  {
+   "label": "Figure 9",
+   "summary": "Side-by-side box plots across \u03bb from 0.0 to 1.0 compare \u03b5-Greedy (NC), \u03b5-Greedy (C), Thompson Sampling (C) and GreenServ (C) over 20 runs: mean normalized accuracy (dimensionless) falls from about 0.67 at \u03bb = 0.0 to about 0.36 to 0.40 at \u03bb = 1.0, while total energy (unit not printed) falls from several hundred at \u03bb = 0.0 to about 60 to 70 at \u03bb = 1.0. The four strategies track each other closely on accuracy, and GreenServ (C) reaches the lowest energy values among them at most mid-range \u03bb values."
+  }
+ ]
+}

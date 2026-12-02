@@ -1,0 +1,239 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "yarally2023",
+ "page": 7,
+ "seconds": 23.2,
+ "usage": {
+  "input": 7830,
+  "output": 5824,
+  "cost": 0.003695,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "A. Hyperparameter Optimisation",
+ "inventory": [
+  {
+   "label": "Fig. 7",
+   "panel": "",
+   "kind": "chart_panel",
+   "caption": "Fig. 7: Histogram of the coefficient of variance for each run on the CIFAR-10 and FasionMNIST datasets",
+   "bbox": [
+    0.53,
+    0.43,
+    0.89,
+    0.635
+   ],
+   "description": "This histogram shows the coefficient of variance (CV, in units of 10^-2, dimensionless) of each optimisation run, with the count of optimisation rounds on the y-axis, for the CIFAR-10 and FashionMNIST datasets. The two datasets are overlaid as pink CIFAR-10 and blue FashionMNIST bars, and the darker blue overlap marks shared counts. The largest bin is 0.5 to 1 with 4 CIFAR-10 runs, and the smallest is 1.5 to 2 with 2 CIFAR-10 runs and no FashionMNIST runs. Most runs fall between 0 and 1.5 times 10^-2, consistent with the reported average CV of 0.009 and maximum of 0.018.",
+   "notes": "Coefficient of variance axis is scaled by 10^-2 (printed as \u00b710^-2). Bin edges and counts are estimated from bar heights against the y-axis gridlines; the bars overlap rather than stack.",
+   "charts": [
+    {
+     "chart_type": "overlaid histogram (bar)",
+     "x_axis": {
+      "name": "Coefficient of variance",
+      "unit": "\u00d710^-2",
+      "range": "0 to 5"
+     },
+     "y_axis": {
+      "name": "Optimisation rounds",
+      "unit": "rounds",
+      "range": "0 to 4"
+     },
+     "categories": [
+      "0 to 0.5",
+      "0.5 to 1",
+      "1 to 1.5",
+      "1.5 to 2"
+     ],
+     "series": [
+      "CIFAR-10",
+      "FashionMNIST"
+     ],
+     "grid": [
+      {
+       "series": "CIFAR-10",
+       "category": "0 to 0.5",
+       "value": "1",
+       "unit": "rounds",
+       "source": "estimated"
+      },
+      {
+       "series": "CIFAR-10",
+       "category": "0.5 to 1",
+       "value": "4",
+       "unit": "rounds",
+       "source": "estimated"
+      },
+      {
+       "series": "CIFAR-10",
+       "category": "1 to 1.5",
+       "value": "1",
+       "unit": "rounds",
+       "source": "estimated"
+      },
+      {
+       "series": "CIFAR-10",
+       "category": "1.5 to 2",
+       "value": "2",
+       "unit": "rounds",
+       "source": "estimated"
+      },
+      {
+       "series": "FashionMNIST",
+       "category": "0 to 0.5",
+       "value": "3",
+       "unit": "rounds",
+       "source": "estimated"
+      },
+      {
+       "series": "FashionMNIST",
+       "category": "0.5 to 1",
+       "value": "2",
+       "unit": "rounds",
+       "source": "estimated"
+      },
+      {
+       "series": "FashionMNIST",
+       "category": "1 to 1.5",
+       "value": "3",
+       "unit": "rounds",
+       "source": "estimated"
+      },
+      {
+       "series": "FashionMNIST",
+       "category": "1.5 to 2",
+       "value": "0",
+       "unit": "rounds",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "TABLE III",
+   "panel": "",
+   "kind": "table",
+   "caption": "TABLE III: Summary of the results for the optimisation experiment. Values are reported as x | y, where x represents the results with 5 hyperparameters (i.e. \u03b1,\u03b21,\u03b22,\u03f5,w), and y those with 3 (i.e. \u03b1,\u03b21,\u03b22). In bold are the values of the highest accuracy or lowest number of optimisation rounds among the three strategies for each network and dataset.",
+   "bbox": [
+    0.07,
+    0.655,
+    0.915,
+    0.9
+   ],
+   "description": "This table summarises the optimisation experiment, comparing Random, Grid and Bayesian search for the DensePolyNN, DenseLinearNN and SimpleCNN networks on CIFAR-10 and FashionMNIST. It reports optimum accuracy (unitless fraction) and the number of optimisation rounds needed, each as a 5-hyperparameter value | 3-hyperparameter value pair. The highest CIFAR-10 accuracy is 0.68 | 0.66 for SimpleCNN with Bayesian search, and the fewest CIFAR-10 rounds is 4 | 38 for DenseLinearNN with Bayesian search. The highest FashionMNIST accuracy is 0.8879 | 0.879 for SimpleCNN with Random search, and the most rounds is 54 for DenseLinearNN with Grid search.",
+   "notes": "Values are x | y: x uses 5 hyperparameters (\u03b1, \u03b21, \u03b22, \u03f5, w), y uses 3 (\u03b1, \u03b21, \u03b22). Bold marks the best accuracy or fewest optimisation rounds per network and dataset (bold is not preserved in this transcription). An asterisk (*) marks the two outliers that do not converge within 27 rounds, as discussed in the text.",
+   "charts": [],
+   "tables": [
+    {
+     "header": [
+      [
+       "",
+       "",
+       "CIFAR-10",
+       "",
+       "FashionMNIST",
+       ""
+      ],
+      [
+       "",
+       "",
+       "Accuracy",
+       "Optimisation rounds",
+       "Accuracy",
+       "Optimisation rounds"
+      ]
+     ],
+     "rows": [
+      [
+       "DensePolyNN",
+       "Random",
+       "0.33 | 0.32",
+       "56 | 27",
+       "0.826 | 0.83",
+       "56 | 27"
+      ],
+      [
+       "",
+       "Grid",
+       "0.37 | 0.40",
+       "42 | 55",
+       "0.81 | 0.81",
+       "40 | 19"
+      ],
+      [
+       "",
+       "Bayesian",
+       "0.40 | 0.41",
+       "27 | 11",
+       "0.833 | 0.85",
+       "29 | 46*"
+      ],
+      [
+       "DenseLinearNN",
+       "Random",
+       "0.35 | 0.38",
+       "50 | 63",
+       "0.81 | 0.84",
+       "52 | 23"
+      ],
+      [
+       "",
+       "Grid",
+       "0.40 | 0.40",
+       "53 | 35",
+       "0.81 | 0.81",
+       "30 | 54"
+      ],
+      [
+       "",
+       "Bayesian",
+       "0.37 | 0.39",
+       "4 | 38",
+       "0.84 | 0.85",
+       "18 | 47*"
+      ],
+      [
+       "SimpleCNN",
+       "Random",
+       "0.60 | 0.62",
+       "40 | 4",
+       "0.8879 | 0.879",
+       "29 | 39"
+      ],
+      [
+       "",
+       "Grid",
+       "0.58 | 0.59",
+       "17 | 55",
+       "0.86 | 0.875",
+       "14 | 20"
+      ],
+      [
+       "",
+       "Bayesian",
+       "0.68 | 0.66",
+       "16 | 26",
+       "0.8876 | 0.884",
+       "20 | 36"
+      ]
+     ]
+    }
+   ],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Fig. 7",
+   "summary": "The histogram shows, for each optimisation run, the coefficient of variance in units of 10^-2 on the x-axis and the count of optimisation rounds on the y-axis. CIFAR-10 (pink) and FashionMNIST (blue) runs are overlaid, and the 0.5 to 1 bin holds the most CIFAR-10 runs (about 4) while the 1.5 to 2 bin contains only CIFAR-10 runs (about 2). Both datasets cluster at low CV, consistent with the reported average of 0.009 and maximum of 0.018."
+  },
+  {
+   "label": "TABLE III",
+   "summary": "The table gives optimum accuracy (unitless fraction) and the number of optimisation rounds for Random, Grid and Bayesian search across DensePolyNN, DenseLinearNN and SimpleCNN on CIFAR-10 and FashionMNIST, with each cell as a 5-hyperparameter | 3-hyperparameter pair. Bayesian search gives the highest CIFAR-10 accuracy for SimpleCNN (0.68 | 0.66), while the fewest CIFAR-10 rounds come from Bayesian search on DenseLinearNN (4 | 38). On FashionMNIST, SimpleCNN with Random search reaches the highest accuracy (0.8879 | 0.879), and the rounds are very variable, from 14 to 56."
+  }
+ ]
+}

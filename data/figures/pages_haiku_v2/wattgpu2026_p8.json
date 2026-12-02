@@ -1,0 +1,423 @@
+{
+ "model": "claude-haiku-5-5",
+ "mode": "page",
+ "dpi": 200,
+ "doc": "wattgpu2026",
+ "page": 8,
+ "seconds": 25.0,
+ "usage": {
+  "input": 7830,
+  "output": 6077,
+  "cost": 0.0038215,
+  "stop": "end_turn",
+  "image": "png"
+ },
+ "section_heading": "5.3. ITL Prediction Results",
+ "inventory": [
+  {
+   "label": "Figure 2",
+   "panel": "",
+   "kind": "chart_panel",
+   "caption": "Figure 2: Power draw distribution across the 42 LLMs, per GPU and scenario. Each box represents the distribution of the per-LLM mean power draw samples averaged over iterations with the same (GPU, LLM, scenario) configuration. Error bars show \u00b11 standard deviation across samples.",
+   "bbox": [
+    0.115,
+    0.084,
+    0.842,
+    0.31
+   ],
+   "description": "Box plot of mean power draw in watts (W) across the 42 LLMs, per GPU (A100, A30, H100, H200, L4, L40S, T4, V100) and per scenario (Batch, Server). Batch boxes sit highest, with the H200 batch median near 635 W, the largest value shown. Server boxes are lower, with the smallest medians on L4 and T4 (about 50 and 40 W), and A30 server boxes stay below about 100 W.",
+   "notes": "Legend titled Scenario: Batch (blue) and Server (orange). Circles mark outliers. Caption states error bars show \u00b11 standard deviation across samples.",
+   "charts": [
+    {
+     "chart_type": "box plot (vertical, grouped by GPU and scenario)",
+     "x_axis": {
+      "name": "GPU",
+      "unit": "",
+      "range": "A100 to V100 (8 categories)"
+     },
+     "y_axis": {
+      "name": "Mean power draw (W)",
+      "unit": "W",
+      "range": "0 to 700"
+     },
+     "categories": [
+      "A100",
+      "A30",
+      "H100",
+      "H200",
+      "L4",
+      "L40S",
+      "T4",
+      "V100"
+     ],
+     "series": [
+      "Batch",
+      "Server"
+     ],
+     "grid": [
+      {
+       "series": "Batch",
+       "category": "A100",
+       "value": "365",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Batch",
+       "category": "A30",
+       "value": "160",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Batch",
+       "category": "H100",
+       "value": "360",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Batch",
+       "category": "H200",
+       "value": "635",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Batch",
+       "category": "L4",
+       "value": "70",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Batch",
+       "category": "L40S",
+       "value": "335",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Batch",
+       "category": "T4",
+       "value": "68",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Batch",
+       "category": "V100",
+       "value": "265",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Server",
+       "category": "A100",
+       "value": "80",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Server",
+       "category": "A30",
+       "value": "45",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Server",
+       "category": "H100",
+       "value": "100",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Server",
+       "category": "H200",
+       "value": "130",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Server",
+       "category": "L4",
+       "value": "50",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Server",
+       "category": "L40S",
+       "value": "130",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Server",
+       "category": "T4",
+       "value": "40",
+       "unit": "W",
+       "source": "estimated"
+      },
+      {
+       "series": "Server",
+       "category": "V100",
+       "value": "80",
+       "unit": "W",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 3",
+   "panel": "Mean power draw model",
+   "kind": "chart_panel",
+   "caption": "Figure 3: Feature importances of the trained XGBoost regressors for mean power draw and ITL. Both importances are averaged over all folds for LOGO validation. Error bars show \u00b11 standard deviation across folds.",
+   "bbox": [
+    0.118,
+    0.434,
+    0.452,
+    0.66
+   ],
+   "description": "Horizontal bar chart of XGBoost feature importance (unitless, 0 to 0.6) for the mean power draw model, with error bars for \u00b11 standard deviation across LOGO folds. Scenario is the most important feature at about 0.55, followed by GPU mem. bandwidth at about 0.15 and Bandwidth latency at about 0.14. GPU-based features dominate, while GPU transistor count and log LLM size are near zero.",
+   "notes": "Error bars are black whiskers (\u00b11 standard deviation across folds). No legend; caption applies to both panels.",
+   "charts": [
+    {
+     "chart_type": "horizontal bar",
+     "x_axis": {
+      "name": "Feature importance",
+      "unit": "",
+      "range": "0.0 to 0.6"
+     },
+     "y_axis": {
+      "name": "Feature",
+      "unit": "",
+      "range": "10 features, top to bottom"
+     },
+     "categories": [
+      "Scenario",
+      "GPU mem. bandwidth",
+      "Bandwidth latency",
+      "Boost percentage",
+      "GPU base clock (MHz)",
+      "# layers",
+      "LLM Model Type",
+      "# KV heads",
+      "Log LLM size (params)",
+      "GPU transistor count (M)"
+     ],
+     "series": [
+      "Mean power draw model"
+     ],
+     "grid": [
+      {
+       "series": "Mean power draw model",
+       "category": "Scenario",
+       "value": "0.55",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Mean power draw model",
+       "category": "GPU mem. bandwidth",
+       "value": "0.15",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Mean power draw model",
+       "category": "Bandwidth latency",
+       "value": "0.14",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Mean power draw model",
+       "category": "Boost percentage",
+       "value": "0.05",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Mean power draw model",
+       "category": "GPU base clock (MHz)",
+       "value": "0.03",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Mean power draw model",
+       "category": "# layers",
+       "value": "0.02",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Mean power draw model",
+       "category": "LLM Model Type",
+       "value": "0.01",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Mean power draw model",
+       "category": "# KV heads",
+       "value": "0.01",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Mean power draw model",
+       "category": "Log LLM size (params)",
+       "value": "0.005",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "Mean power draw model",
+       "category": "GPU transistor count (M)",
+       "value": "0.002",
+       "unit": "",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  },
+  {
+   "label": "Figure 3",
+   "panel": "ITL model",
+   "kind": "chart_panel",
+   "caption": "Figure 3: Feature importances of the trained XGBoost regressors for mean power draw and ITL. Both importances are averaged over all folds for LOGO validation. Error bars show \u00b11 standard deviation across folds.",
+   "bbox": [
+    0.5,
+    0.434,
+    0.84,
+    0.66
+   ],
+   "description": "Horizontal bar chart of XGBoost feature importance (unitless, 0 to 0.6) for the ITL model, with error bars for \u00b11 standard deviation across LOGO folds. Bandwidth latency is the most important feature at about 0.57, followed by Scenario at about 0.39. Compute latency, GPU FP16 TFLOPS and the remaining features are near zero, with GPU release year the smallest.",
+   "notes": "Error bars are black whiskers (\u00b11 standard deviation across folds). No legend; caption applies to both panels.",
+   "charts": [
+    {
+     "chart_type": "horizontal bar",
+     "x_axis": {
+      "name": "Feature importance",
+      "unit": "",
+      "range": "0.0 to 0.6"
+     },
+     "y_axis": {
+      "name": "Feature",
+      "unit": "",
+      "range": "10 features, top to bottom"
+     },
+     "categories": [
+      "Bandwidth latency",
+      "Scenario",
+      "Compute latency",
+      "GPU FP16 TFLOPS",
+      "GPU mem. bandwidth",
+      "LLM size (params)",
+      "# attention heads",
+      "# KV heads",
+      "GPU memory (GB)",
+      "GPU release year"
+     ],
+     "series": [
+      "ITL model"
+     ],
+     "grid": [
+      {
+       "series": "ITL model",
+       "category": "Bandwidth latency",
+       "value": "0.57",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "ITL model",
+       "category": "Scenario",
+       "value": "0.39",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "ITL model",
+       "category": "Compute latency",
+       "value": "0.015",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "ITL model",
+       "category": "GPU FP16 TFLOPS",
+       "value": "0.01",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "ITL model",
+       "category": "GPU mem. bandwidth",
+       "value": "0.003",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "ITL model",
+       "category": "LLM size (params)",
+       "value": "0.002",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "ITL model",
+       "category": "# attention heads",
+       "value": "0.002",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "ITL model",
+       "category": "# KV heads",
+       "value": "0.002",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "ITL model",
+       "category": "GPU memory (GB)",
+       "value": "0.001",
+       "unit": "",
+       "source": "estimated"
+      },
+      {
+       "series": "ITL model",
+       "category": "GPU release year",
+       "value": "0.001",
+       "unit": "",
+       "source": "estimated"
+      }
+     ]
+    }
+   ],
+   "tables": [],
+   "labels": []
+  }
+ ],
+ "figure_summaries": [
+  {
+   "label": "Figure 2",
+   "summary": "Box plots show mean GPU power draw in watts for 42 LLMs on eight GPUs, split into Batch and Server scenarios. Batch boxes are consistently higher than Server boxes, with the H200 batch median near 635 W as the largest value and the L4 and T4 server medians near 40 to 50 W as the smallest. Caption notes error bars show \u00b11 standard deviation across samples."
+  },
+  {
+   "label": "Figure 3",
+   "summary": "Two horizontal bar charts show XGBoost feature importance (unitless, 0 to 0.6) with \u00b11 standard deviation error bars across LOGO folds. For mean power draw, Scenario dominates at about 0.55, followed by GPU mem. bandwidth (about 0.15) and Bandwidth latency (about 0.14). For ITL, Bandwidth latency leads at about 0.57 and Scenario is second at about 0.39, while most other features are near zero."
+  }
+ ]
+}

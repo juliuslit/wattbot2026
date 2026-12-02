@@ -1,0 +1,564 @@
+# Cost-Efficient LLM Serving in the Cloud: VM Selection with KV Cache Offloading 
+
+Kihyun Kim<sup>1</sup> , Jinwoo Kim<sup>1</sup> , Hyunsun Chung<sup>1</sup> , Myung-Hoon Cha<sup>2</sup> , Hong-Yeon Kim<sup>2</sup> , Youngjae Kim<sup>1,</sup><sup>_†_</sup> 
+
+1Dept. of Computer Science and Engineering, Sogang University, Seoul, Republic of Korea 
+
+2ETRI, Daejeon, Republic of Korea 
+
+**_Abstract_ —LLM inference is essential for applications like text summarization, translation, and data analysis, but the high cost of GPU instances from Cloud Service Providers (CSPs) like AWS is a major burden. This paper proposes InferSave, a cost-efficient VM selection framework for cloudbased LLM inference. InferSave optimizes KV cache offloading based on Service Level Objectives (SLOs) and workload characteristics, estimating GPU memory needs, and recommending cost-effective VM instances. Additionally, the Compute Time Calibration Function (CTCF) improves instance selection accuracy by adjusting for discrepancies between theoretical and actual GPU performance. Experiments on AWS GPU instances show that selecting lower-cost instances without KV cache offloading improves cost efficiency by up to 73.7% for online workloads, while KV cache offloading saves up to 20.19% for offline workloads.** 
+
+**_Index Terms_ —Cloud Computing, LLM Inference Tasks, Service Level Objective (SLO) Management, KV Cache Offloading** 
+
+## I. Introduction 
+
+Large Language Models (LLMs) have become a core technology in modern Natural Language Processing (NLP), demonstrating outstanding performance in various applications such as text summarization, machine translation, and conversational AI [1]. LLMs built on Transformer-based architectures, such as GPT [2] and LLaMA [3], leverage multi-layer selfattention mechanisms and large-scale pretraining to achieve near-human-level language understanding and generation capabilities. Thanks to their superior performance, LLMs are widely used across industries, providing high accuracy and natural responses in a wide range of tasks, including text summarization, question answering, and document analysis. 
+
+However, to efficiently design an LLM inference system, it is essential to consider task-specific Service Level Objectives (SLOs). For instance, in online inference tasks, such as realtime conversational services or question answering, latency must be minimized to ensure a seamless user experience. Reducing inference latency is a key challenge in these scenarios. 
+
+On the other hand, in batch processing tasks [4, 5] such as text summarization for large datasets, log analysis, and document clustering, latency requirements are generally less strict. Instead, maximizing throughput is critical, as these tasks involve processing large volumes of input data at once. In such batch processing environments, handling large batches 
+
+> _†_ Y. Kim is the corresponding author. 
+
+can easily lead to GPU memory shortages. Due to the autoregressive nature of LLM inference, the Key-Value (KV) cache, which stores past token information, continuously grows. As a result, GPU memory usage increases sharply with sequence length and batch size. 
+
+A common technique to mitigate this issue is KV Cache Offloading, which offloads KV cache data exceeding GPU memory limits to CPU memory or disk. This enables largebatch processing without running out of memory [6, 7, 8, 9]. However, if the additional latency introduced by offloading is not properly managed, throughput can significantly degrade, potentially failing to meet the required SLOs. 
+
+**Cost Efficiency of LLM Inference in Cloud Environments:** Major cloud service providers such as AWS, GCP, and Azure offer a variety of GPU instance options with different performance levels and cost structures, providing flexibility in resource utilization [10]. However, selecting a cost-efficient GPU instance in a cloud environment is a complex task that is difficult for users to perform manually. The challenge arises because GPU instances vary significantly in price and performance (Refer to Table I), and workload characteristics require flexible KV cache offloading strategies, making optimal selection difficult. 
+
+Given this complexity, an optimized approach must integrate the following two key factors: 
+
+- GPU instance selection based on task characteristics 
+
+- Efficient KV Cache Offloading strategy 
+
+Balancing throughput targets and cost efficiency by combining these two factors remains a critical challenge that needs to be addressed. 
+
+**Limitations of Existing Research:** Previous studies on cost efficiency in cloud environments [11, 12, 13, 14, 15] have focused primarily on image processing or general machine learning workloads. As a result, they do not capture the unique characteristics of large-scale LLM inference. Moreover, recent research on cost-efficient LLM inference has largely concentrated on real-time inference scenarios [16, 17, 18, 19, 20], neglecting large-scale data processing environments where KV cache offloading could be leveraged effectively. Furthermore, these studies do not comprehensively analyze cost efficiency in relation to Service Level Objectives (SLOs). 
+
+To address these challenges, this paper proposes InferSave, a software framework that automatically selects the optimal VM instance by considering both cost and performance based on SLOs. 
+
+The InferSave framework operates as follows based on user input: First, It calculates the required GPU memory based on the specified SLO and workload size, analyzing the feasibility of KV cache offloading to determine a set of candidate instances. Next, using pre-collected performance data, it performs a modeling step to predict the performance and cost of each instance. Finally, it evaluates these predictions to recommend the most cost-efficient instance that meets the user’s SLO constraints.Through this process, the InferSave framework becomes the first solver system that automatically recommends the most economical VM instance for LLM serving in cloud environments. By integrating KV cache offloading and GPU instance characteristics, it ensures SLO compliance while optimizing costs. 
+
+The InferSave framework analyzes GPU instance performance based on user input and comprehensively considers the feasibility of KV cache offloading to automatically recommend the optimal VM instance for LLM inference in cloud environments. By leveraging InferSave, users can easily find the most cost-effective VM instance that meets their specified SLO while minimizing operational expenses. 
+
+Experimental results show that applying InferSave achieves significant cost savings compared to traditional maximum-performance-based policies, with reductions of up to 73.7% for online workloads and 20.19% for offline workloads. In addition, it is designed to be flexible across various AWS instances and cloud environments, providing a practical and efficient approach to operating LLM inference services. 
+
+## II. Background and Motivation 
+
+## _A. LLM Architecutre and Inference_ 
+
+Large-scale language models (LLMs), such as OpenAI’s GPT [2] and Meta’s LLaMA [3], are built on the Transformer [1] architecture. These models consist of a multi-layer structure incorporating Self-Attention mechanisms and FeedForward Networks, enabling their broad applicability across various natural language processing (NLP) tasks. 
+
+The LLM inference process is divided into two stages: Prefill and Decode. In the Prefill stage, the input prompt is processed in parallel to generate the initial output tokens. During this process, Query, Key, and Value vectors are computed for each token in the input prompt, capturing contextual information through token-wise interactions. Simultaneously, the computed Key and Value tensors are stored in the GPU memory as a Key-Value Cache (KV Cache) to alleviate computational overhead in subsequent operations. 
+
+The KV Cache is essential for preventing redundant computations in Self-Attention, thereby enhancing inference speed and resource efficiency. For instance, if the Prefill stage computes and stores the Key and Value tensors for the input "I am a," the Decode stage can reuse them to rapidly generate the next token, "man," without redundant computations. 
+
+In the Decode stage, new tokens are sequentially generated in an Auto-Regressive manner based on previously generated output tokens. Here, the stored KV Cache is reused to reduce the computational burden of repeated Self-Attention 
+
+operations and improve processing speed. However, the size of the KV Cache increases significantly with the input length and model size. 
+
+For example, as shown in Figure 1, in the OPT_2.7B model running on an AWS g4dn.xlarge instance with 1024 input tokens, the KV Cache consumes approximately 0.332GB at a batch size of 2. When the batch size increases to 32, the KV Cache expands to 5.312GB, which can lead to GPU memory exhaustion. This memory constraint may degrade overall system throughput and reduce resource utilization efficiency [1, 21]. 
+
+## _B. Memory Optimization for LLM Inference via KV Cache Offloading_ 
+
+During LLM inference, the increasing size of the KV Cache can lead to GPU memory exhaustion, resulting in an Out-ofMemory (OoM) issue. To address this, KV Cache Offloading techniques have been proposed [6, 7, 8, 9]. These techniques operate by offloading KV Cache data that exceeds GPU memory capacity to CPU memory or disk and retrieving it back to the GPU when needed for computation. This approach effectively alleviates the GPU memory pressure, enabling the processing of long sequences and large batch sizes. Additionally, it allows efficient inference on lower-end GPUs without requiring additional high-performance GPUs, thus reducing deployment costs. 
+
+However, latency introduced by data transfer between the GPU and external storage (e.g., CPU memory or disk) is a major limitation of KV Cache Offloading. If the transfer frequency of KV Cache data is high, the increased latency can lead to bandwidth bottlenecks, ultimately degrading inference performance. Therefore, for effective deployment of KV Cache Offloading, it is essential to optimize the process by considering LLM inference characteristics (e.g., sequence length, batch size) and user-defined Service Level Objectives (SLOs), such as maximum allowable response time. 
+
+## _C. Challenges of LLM Inference and KV Cache Offloading in the Cloud_ 
+
+Cloud service providers (CSPs) such as Amazon AWS offer a variety of GPU virtual machine (VM) instances. As shown in Table I, the price of these instances varies significantly, ranging from $0.379 (g4ad.xlarge) to $40.96 (p4de.24xlarge), depending on the type of GPU, the memory capacity, and the bandwidth of the network [22]. 
+
+Moreover, when applying KV Cache Offloading to LLM inference, the trade-off between inference performance and actual cost introduces a complex dilemma. To maximize costefficiency, users must carefully optimize their choice of VM and offloading strategy based on: (i) Model size, (ii) Sequence length, and (iii) Service Level Objectives (SLOs), such as maximum response time. 
+
+However, a systematic framework for making these decisions is currently lacking. As a result, users must experiment with multiple VM options and offloading policies manually to 
+
+TABLE I 
+
+Various Types of instances provided by AWS. 
+
+This information was available on Feburary 4, 2025 in N.Virginia region. 
+
+|Name|GPU<br>Type|On-<br>Demand ($)|GPU<br>(#)|FLOPS<br>(TFLOPS)|vCPU<br>(GiB)|GPU Mem<br>(GiB)|Mem<br>(Gbps)|Network<br>(Gbps)|
+|---|---|---|---|---|---|---|---|---|
+|g4dn.xlarge|T4|0.526|1|8.141|4|16|16|- 25|
+|g4ad.xlarge|V520 Pro|0.379|1|7.373|4|8|16|- 10|
+|g5.xlarge|A10G|1.006|1|31.52|4|24|16|- 10|
+|g5g.xlarge|T4G|0.42|1|8.141|4|16|8|- 10|
+|g6.xlarge|L4|0.805|1|30.29|4|24|16|- 10|
+|g6.4xlarge|L4|1.323|1|30.29|16|24|64|- 25|
+|g4dn.12xlarge|T4|3.912|4|8.141|48|64|192|50|
+|g4dn.metal|T4|7.824|8|8.141|96|128|384|100|
+|g4ad.16xlarge|V520 Pro|3.468|4|7.373|64|32|256|25|
+|g5.12xlarge|A10G|5.672|4|31.52|96|96|192|40|
+|g5g.16xlarge|T4G|2.744|2|8.141|64|32|128|25|
+|g6.12xlarge|L4|4.602|4|30.29|48|96|192|40|
+|g6.48xlarge|L4|13.35|8|30.29|192|196|768|100|
+|p4de.24xlarge|A100|40.96|96|19.49|96|7680|640|400|
+
+
+
+determine an optimal configuration, which adds significant overhead [6, 9]. 
+
+In this paper, we outline the key dilemmas of KV Cache Offloading for LLM inference in the cloud as follows. 
+
+- **Dual Nature of KV Cache Offloading:** KV Cache Offloading mitigates GPU memory shortage issues, allowing for the processing of larger batch sizes (e.g., greater than 16). However, it increases latency due to data transfer between CPU and GPU (e.g., up to 20% latency increase in FlexGen [6]). Specifically, when the sequence length exceeds 4096, the KV Cache size grows significantly (e.g., exceeding 3.2GB), making offloading essential. This, however, increases the likelihood of failing to meet Service Level Objectives (SLOs) such as a 100ms response time. 
+
+- **Complexity of Cloud VM Selection:** As shown in Table I, the performance and cost between instances like g4dn.xlarge ($0.526, 16 GiB GPU Memory) and p4de.24xlarge ($40.96, 7680 GiB GPU Memory) vary significantly. The optimal VM selection depends on the model requirements (e.g., memory usage, computation speed). High-performance VMs reduce the need for KV Cache Offloading, while lowerend VMs increase reliance on offloading. 
+
+- **Difficulty of SLO-Based Optimization:** Highperformance VMs (e.g., g6.48xlarge) solve the Outof-Memory (OoM) problem but may lead to GPU utilization dropping below 50% when the inference load is low, resulting in wasted costs. On the other hand, lower-end VMs (e.g., g4ad.xlarge) have lower initial costs but suffer from frequent KV Cache Offloading due to VRAM limitations, causing latency to increase by more than double [9]. This results in a dilemma of (i) resource wastage with high-cost VM selection, and (ii) performance degradation with low-cost VM selection. 
+
+- **Lack of Automated Optimization Systems:** Currently, there is a lack of guidelines for automating the selection of VMs and KV Cache Offloading in cloud environments. Users must manually test various VMs (e.g., g5 vs. g6 series) and offloading settings, which increases time and cost burdens. 
+
+This study proposes the necessity of a framework that automatically recommends optimal VM and KV Cache Offloading strategies based on SLO, and introduces a model (Solver) that can balance cost and performance. 
+
+
+
+<!-- Start of picture text -->
+6 8<br>KV Cache Size KV Cache Size<br>5<br>6<br>4<br>3 4<br>2<br>2<br>1<br>0 0<br>2 4 8 16 32 2 4 8 16 32<br>Batch Size Batch Size<br>(a) g4dn.xlarge with OPT1.3B model (b) g4dn.xlarge with OPT2.7B model<br>KV Cache Size (GB)<br><!-- End of picture text -->
+
+Fig. 1. Analysis of KV Cache size growth across different models in response to increasing batch sizes. 
+
+## _D. Existing Approaches and Their Limitations_ 
+
+Existing research aiming to optimize LLM inference in cloud environments [16, 17, 18, 19] reveals limitations in achieving cost-efficient LLM serving as they do not consider an integrated approach to KV Cache Offloading and VM selection. 
+
+Melange [16] proposes an allocation strategy that minimizes cost by mixing different GPU types (e.g., high-performance GPUs and low-cost GPUs) based on LLM service characteristics such as request size, frequency, and Service Level Objectives (SLOs, e.g., response time within 200ms). However, this method relies on profiling GPU performance and the workload pattern in advance, making it difficult to apply to new environments or models. Furthermore, it does not account for KV Cache Offloading, failing to provide optimization solutions in memory-constrained scenarios (e.g., when sequence length exceeds 4096). 
+
+Aladdin [17] suggests a framework for jointly optimizing request batches and resource scaling to meet SLOs. For instance, it adds additional GPUs to reduce latency at high request rates. However, it does not integrate the memorysaving effects of KV Cache Offloading or the trade-offs between different GPU types, which limits the flexibility in VM configuration. 
+
+SplitWise [19] and ThunderServe [18] utilize a Phase Splitting strategy, separating the Prefill (initial token generation) and Decode (subsequent token generation) stages. These approaches allocate specialized GPUs to each stage (e.g., high-speed GPUs for Prefill and memory-centric GPUs for Decode) to enhance efficiency. However, this method is only effective in environments where the two stages can be physically separated, making it difficult to apply to standard single-VM-based LLM serving. Additionally, transferring KV Cache between stages requires high-speed interconnects (e.g., NVLink, with GPU-to-GPU bandwidth above 100GB/s), which reduces practicality in cloud VMs without NVLink (e.g., AWS g4dn series). 
+
+Meanwhile, DeepVM [12], which deals with deep learning optimization in cloud environments, focuses on optimizing VM clusters for checkpoint-based distributed CNN training. For example, it reduces costs by leveraging saved states during training interruptions. However, this method is tailored for 
+
+training and is not directly applicable to real-time inference or KV Cache management in LLM serving. 
+
+## III. Problem Definition 
+
+## _A. Definition of Service Level Objective (SLO) Metrics_ 
+
+In cloud environments, large language model (LLM) inference involves a complex trade-off between memory constraints, cost, and service quality. Depending on the type of inference task, users may have different Service Level Objectives (SLOs). 
+
+In this paper, we define two types of inference tasks: Online Inference and Offline Inference. 
+
+- **Online Inference** (e.g., chatbots, voice assistants) prioritizes low response latency (e.g., within 100ms) over query throughput, as real-time responsiveness is crucial. Thus, response time is used as the primary SLO metric. 
+
+- **Offline Inference** (e.g., batch processing of large datasets) prioritizes high query throughput over response latency, making throughput the primary SLO metric. 
+
+To encompass both of these metrics under a unified framework, we define Tokens Per Second (TPS) as the SLO metric. TPS represents the number of tokens processed per second, including both input tokens ( _L_ in) and output tokens ( _L_ out). 
+
+LLM inference is typically performed in batches, where a batch consists of multiple queries ( _BS_ ). Given that the total processing time for a batch is denoted as _T_ E2E, TPS is defined as follows: 
+
+
+
+<!-- Start of picture text -->
+TPS = BS  × ( L in +  L out) (1)<br>T E2E<br><!-- End of picture text -->
+
+## _B. Definition of Cost Efficiency_ 
+
+In this study, our primary objective is to minimize user costs while ensuring that inference tasks meet their designated SLOs. To achieve this, we define a cost efficiency metric based on the previously introduced Tokens Per Second (TPS) metric. 
+
+Let _TPSSLO_ denote the target TPS required by the user to meet the SLO, and let _TPSactual_ represent the actual throughput achieved during inference. Considering that the effective processing rate cannot exceed the user-defined SLO threshold, the effective TPS is defined as: _TPSeffective_ = min( _TPSactual_ , _TPSSLO_ ) 
+
+Given this, the total time required to process a batch of queries, denoted as _Ttask_ , is calculated as: 
+
+
+
+<!-- Start of picture text -->
+Ttask = BS × ( Lin +  Lout ) (2)<br>TPSeffective ×  3600<br><!-- End of picture text -->
+
+In cloud environments, GPU usage is typically billed on an hourly basis. Therefore, we apply a ceiling function to _Ttask_ to account for the actual billable time. 
+
+Based on this, we define SLO-based cost efficiency (CE) as a metric to evaluate the cost-effectiveness of a given inference task while ensuring compliance with the SLO. Let VM Price represent the hourly cost of the virtual machine (in dollars per hour). The cost efficiency metric is then defined as: 
+
+
+
+<!-- Start of picture text -->
+CEtask = TPSeffective ×  3600 (3)<br>⌈Ttask⌉× VM Price<br><!-- End of picture text -->
+
+This metric provides a quantitative measure of how efficiently a system meets the required SLO while optimizing costs in a cloud-based inference environment. 
+
+## _C. Preliminary Results_ 
+
+As shown in Table I in Section II, cloud VM instances exhibit significant differences in both performance and cost. This variability makes it challenging for users to select the most cost-efficient instance for LLM inference tasks. To validate the complexity of this decision-making process, we evaluated the Cost Efficiency (CE) of two representative VM instances (g4dn.xlarge and g5.xlarge) under different batch sizes and SLO requirements. The experiments were conducted for both cases: with and without KV Cache offloading, assessing its impact on cost efficiency. The results of these experiments are quantitatively presented in Fig. 2. 
+
+**In a strict SLO environment (100 TPS)** , g5.xlarge demonstrated higher cost efficiency than g4dn.xlarge even at small batch sizes (Batch Size < 16). This is because g5.xlarge delivers higher performance under high-throughput requirements, allowing it to maintain superior cost efficiency over g4dn.xlarge even at smaller batch sizes. At Batch Size 16, g4dn.xlarge faced GPU memory constraints, necessitating KV Cache offloading, which further reduced its cost efficiency. In contrast, g5.xlarge had sufficient memory to operate without offloading, maintaining consistently high cost efficiency as the batch size increased. 
+
+**In a relaxed SLO environment (10 TPS)** , g4dn.xlarge exhibited higher cost efficiency than g5.xlarge at smaller batch sizes (Batch Size < 16). This is because, under relaxed SLO conditions, instance cost became a more critical factor than raw performance. At Batch Size 16, despite g4dn.xlarge requiring KV Cache offloading due to GPU memory limitations, the performance degradation caused by offloading was not a major issue under the relaxed SLO constraints. As a result, g4dn.xlarge, with its lower instance cost, achieved higher cost efficiency compared to g5.xlarge. 
+
+To sum up, cost efficiency varies significantly depending on SLO settings and GPU memory utilization strategies, demonstrating that using a high-performance GPU is not always the optimal choice. Particularly in offline inference tasks, where response time constraints are less stringent, KV Cache offloading techniques can enable cost-efficient inference even on lower-cost GPUs. These findings highlight that the optimal GPU instance selection depends on the user’s SLO requirements and the characteristics of the inference task. 
+
+## IV. Design of InferSave 
+
+## _A._ InferSave _: A Cost-Efficient VM Selection Framework_ 
+
+Selecting a cost-efficient VM instance in a cloud environment is a challenging task for users. To address this issue, we propose InferSave, a software tool designed to assist 
+
+
+
+<!-- Start of picture text -->
+2.5 Normalized Cost Efficiency (100 TPS) 1.5 Normalized Cost Efficiency (10 TPS)<br>2 g4dn.xlarge g5.xlarge g4dn.xlarge g5.xlarge<br>1<br>1.5<br>1<br>0.5<br>0.5<br>0 1 2 4 8 16 0 1 2 4 8 16<br>Normalized Cost Efficienty (Token/$) Batch Size OffloadingKV Cache Normalized Cost Efficienty (Token/$) Batch Size OffloadingKV Cache<br><!-- End of picture text -->
+
+Fig. 2. Comparison of cost efficiency per GPU instance based on SLO constraints and batch size, based on experimental results using the OPT-2.7B model on an AWS g4dn.xlarge instance with an input length of 512 tokens and an output length of 128 tokens. 
+
+TABLE II 
+
+Notation and Formulas for Model and Memory Computation 
+
+|**User Input Parameters**||
+|---|---|
+|**Variable**|**Description and Formula**|
+|_BS_|Batch size|
+|_Lin_|Input token length<br>|
+|_Lout_|Output token length|
+|_P_max|User max price willingness|
+|_TPS_SLO|User SLO Requirement|
+|**Model Parameters**||
+|**Variable**|**Description and Formula**|
+|_h_1|Hidden Size (model dimension)|
+|_h_2|Intermediate Size (projection)|
+|_nh_|Number of Attention Heads|
+|_L_|Transformer layers|
+|_C_of|KV cache offloading ratio|
+|Precisionbytes|Bytes per parameter (e.g., FP16 = 2B)|
+|Memmodel (Model Size)|Number of Model Parameters _·_Precisionbytes|
+|MemKVcache (KV Cache Size)|2_· BS ·_ (_Lin_ +_Lout_)_· nh ·_Precisionbytes _· L_<br>|
+|MemKVcache, per_layer|KV Cache per layer: <sup>MemKVcache</sup><br>_L_|
+|Memactivation(Activation Size)|2_·_ (_Lin_ +_Lout_)_· BS · h_1|
+|**Instance Specifications**||
+|**Variable**|**Description and Formula**|
+|_FLOPS_GPU|GPU’s theoretical FLOPS|
+|BWgpu_→_cpu|Bandwidth for GPU-to-CPU data transfer|
+|BWcpu_→_gpu|Bandwidth for CPU-to-GPU data transfer|
+
+
+
+users in making cost-efficient VM selections. The InferSave framework operates in the following four stages: 
+
+- 1) **Stage 1 Requirement Analysis and Parameter Extraction** : The user provides input parameters, including cost constraints, model characteristics, and performance requirements. 
+
+- 2) **Stage 2 Resource Suitability Assessment and Candidate Instance Identification** : Based on the provided parameters, the framework calculates the required memory capacity, analyzes the feasibility of KV Cache offloading, and identifies a set of suitable GPU instance candidates. 
+
+- 3) **Stage 3 Performance-Cost Prediction Modeling** : Leveraging pre-profiled performance data, the framework predicts the TPS of each candidate GPU instance and evaluates its cost efficiency. 
+
+- 4) **Stage 4 SLO-Based Optimization and Instance Selection** : The framework recommends the most cost-efficient GPU instance that satisfies the SLO constraints. 
+
+## _B. Requirement Analysis and Parameter Extraction_ 
+
+This stage involves collecting key input parameters necessary for LLM inference tasks. The most critical parameter is the maximum willingness-to-pay price ( _P_ max), which represents the maximum cost ($/hour) that the user is willing 
+
+to pay. This value serves as a fundamental constraint in the subsequent stages of the algorithm, determining the range of GPU instances that can be considered. 
+
+Additionally, the user specifies the target LLM model (e.g., OPT-2.7B, LLaMA-7B), and based on this selection, the system automatically extracts key model parameters such as model size, number of attention heads, head dimensions, feed-forward network (FFN) dimensions, and activation size. Other essential input parameters include the average input token length, average output token length, batch size, and the required SLO in terms of TPS (Tokens Per Second). 
+
+This stage plays a crucial role in transforming user requirements into quantitative parameters, establishing the foundation for resource suitability assessment and performance prediction. Ultimately, it is essential for selecting the most cost-efficient GPU instance that meets both performance objectives and budget constraints. 
+
+_C. Resource Suitability Assessment and Candidate Instance Identification_ 
+
+At this stage, the system evaluates the memory requirements for inference based on the collected user parameters and assesses the feasibility of KV Cache Offloading to identify the most suitable GPU instance candidates. First, the system calculates the total memory requirement Memtotal for the given Transformer-based LLM model and its input-output parameters. This is defined as the sum of the following three components: Memtotal = Memmodel + Memactivation + MemKVcache. Additionally, the base memory requirement is defined as: Membase = Memmodel + Memactivation. These stages follow three key criteria to evaluate GPU instance suitability and Algorithm 1. 
+
+**Case1) No Offloading Required:** If the available GPU memory is greater than or equal to the total memory requirement, i.e., GPU<sup>_i_</sup> memory _≥_ Memtotal then the instance can fully accommodate the model without KV Cache Offloading. Here, _i_ refers to the current particular running instance. In this case, the offloading coefficient is set to _C_ off<sup>_i_= 0andthe</sup> instance is added to the candidate pool. **Case2) Offloading Not Feasible:** An instance is deemed unsuitable if it meets any of the following conditions: 
+
+- If the available GPU memory is smaller than the model weights: GPU<sup>_i_</sup> memory _<_ Memmodel. 
+
+- If the KV Cache size per layer exceeds the available memory: MemKVcache, per_layer _>_ Memavail<sup>_i_.</sup> 
+
+This condition arises because attention operations are performed on the GPU, requiring KV Cache to remain in GPU memory. When the available memory is insufficient, an Out of Memory (OOM) error occurs, preventing execution. **Case3) KV Cache Offloading Required:** If an instance does not fall into either of the previous categories, KV Cache Offloading is required. In this case, the offloading coefficient is computed as: _C_ off<sup>_i_= 1 –</sup> <u>MemMemKVcache</u><sup>_i_</sup> <u>avail</u> 
+
+Finally, the selected instances are sorted in ascending order based on cost, and the results are used as input for the 
+
+**Algorithm 1:** Resource Suitability Evaluation and Instance Selection (Price Priority) 
+
+**Input: Memory Requirements:** Memmodel — Model weight memory requirement Memactivation — Activation memory requirement MemKVcache — Total KV Cache memory requirement MemKVcache, per_layer — KV Cache memory per layer **For each GPU instance** _i_ **:** GPU<sup>_i_</sup> memory<sup>—TotalGPUmemory</sup> GPU<sup>_i_</sup> price<sup>—GPUprice</sup> **User-defined maximum price:** _P_ max **Output:** GPU candidates that satisfy both price and resource conditions **1** Candidates _←∅_ // Initialize candidate set **2** Memtotal _←_ Memmodel + Memactivation + MemKVcache ; **3** Membase _←_ Memmodel + Memactivation ; 
+
+
+
+<!-- Start of picture text -->
+4 for each GPU instance i do<br>5 if GPU i price ≤ Pmax then<br>// Apply Price Filter<br>6 Mem i avail ← GPU i memory – Membase // Calculate Available<br>Memory<br>7 if GPU i memory ≥ Memtotal then<br>// Offloading Not Required<br>8 C off i ← 0 ;<br>9 Add ( i ,  C off i ) to Candidate Set ;<br>10 else<br>11 if GPU i memory < Memmodel OR MemKVcache, per_layer > Mem avail i<br>then<br>// Offloading Not Possible<br>12 Mark GPU i as Unsuitable // Exclude from<br>candidates<br>13 end<br>14 else<br>// KV Cache Offloading Required<br>15 C off i ← 1 – MemKVcacheMem i avail ;<br>16 if MemKVcache, per_layer ≤ Memavail i then<br>// Layer-Level Constraint Check<br>17 Add ( i ,  C off i ) to Candidate Set ;<br>18 end<br>19 else<br>20 Mark GPU i as Unsuitable // Exclude from<br>candidates<br>21 end<br>22 end<br>23 end<br>24 end<br>25 end<br>26 Sort Candidate Set by GPU i price in ascending order ;<br>27 return Candidate Set Candidates ;<br><!-- End of picture text -->
+
+performance-cost prediction modeling stage. This systematic approach ensures that the most cost-efficient GPU instance is selected within the user’s budget while accurately evaluating the feasibility and cost-efficiency of KV Cache Offloading. 
+
+## _D. Instance Performance Prediction_ 
+
+At this stage, the system predicts Tokens Per Second (TPS) for the candidate GPU instances identified in the previous step. This is achieved through mathematical modeling that leverages model parameters, hardware profiling information (FLOPS, bandwidth, etc.) of each candidate instance, and the offloading coefficient to quantitatively estimate the task processing time. 
+
+The total task processing time _T_ task consists of the Prefill and Decode stages and is calculated as follows [6]: 
+
+- **Prefill Stage:** This stage processes the entire input sequence. The processing time per layer ( _T_ pre) is multiplied by the number of layers ( _n_ ). 
+
+- **Decode Stage:** This stage generates each output token sequentially. The processing time per layer ( _T_ dec) is multiplied by the number of layers ( _n_ ) and the number of generated tokens ( _L_ out –1), since the first output token is already processed in the Prefill stage. 
+
+Thus, the total task processing time _T_ task is expressed as follows: 
+
+
+
+<!-- Start of picture text -->
+T task = T � pre��  · n � +  T � dec  · n · � (� L out – 1)� (4)<br>Prefill Time Decode Time<br><!-- End of picture text -->
+
+_a) Prefill Stage Processing Time:_ The Prefill stage processing time _T_ pre consists of computation time and KV Cache storage time. Since GPU computation and KV Cache offloading occur in parallel, the total delay is determined by the process with the longest execution time: 
+
+
+
+<!-- Start of picture text -->
+T pre = max � CTCF ( T compute p ),  T trans p � (5)<br><!-- End of picture text -->
+
+The computation time _T_ compute<sup>_p_inthePrefillstageisdivided</sup> into Linear Layer computation and Self-Attention computation, both of which are calculated by dividing the required floatingpoint operations (FLOPs) by the GPU’s theoretical FLOPS capacity: 
+
+
+
+<!-- Start of picture text -->
+1 + 4 L in  · h 1  · h 2) 4  · BS · L in 2 · h 1<br>T p +<br>compute = BS ·  (8 L in  · h 2<br>FLOPS GPU FLOPS GPU<br>� �� � � �� �<br>Linear Layer compute time Self-Attention compute time<br><!-- End of picture text -->
+
+The KV Cache transfer time _T_ trans<sup>_p_inthePrefillstage</sup> represents the time required to offload the generated KV Cache from GPU to CPU memory and is computed as: 
+
+
+
+<!-- Start of picture text -->
+T trans p = C off  · { 2  ·  ( L in + 1)  · h 1  ·  Precisionbytes } · BS<br>BWgpu → cpu<br><!-- End of picture text -->
+
+_b) Decode Stage Processing Time:_ The Decode stage processing time _T_ dec includes computation time and KV Cache retrieval time. If the KV Cache fully resides in the GPU, only computation time is considered. However, if offloading occurs, additional latency is introduced due to data transfer from CPU to GPU. The Decode time is therefore expressed as: 
+
+
+
+<!-- Start of picture text -->
+T dec =  CTCF ( T compute d ) +  T trans d (6)<br><!-- End of picture text -->
+
+The Decode computation time _T_ compute<sup>_d_</sup> consists of Linear Layer and Self-Attention computation, and is computed as follows: 
+
+
+
+<!-- Start of picture text -->
+1 + 4 h 1  · h 2) 2 )  · h 1<br>T compute d = BS ·  (8 h 2 + 4  · BS ·  ( L in + L out<br>FLOPS GPU FLOPS GPU<br>� �� � � �� �<br>Linear Layer compute time Self-Attention compute time<br><!-- End of picture text -->
+
+The KV Cache transfer time _T_ trans<sup>_d_</sup> in the Decode stage refers to the time required to load KV Cache stored in CPU memory back into GPU memory and is computed as: 
+
+
+
+<!-- Start of picture text -->
+T trans d = ( C off  ·  2  ·  ( L in + 1) +  L out)  · h 1  ·  Precisionbytes  · BS<br>BWcpu → gpu<br><!-- End of picture text -->
+
+
+
+<!-- Start of picture text -->
+g4dn.xlarge Given TFLOPS g5.2xlarge Given TFLOPS g6.xlarge Given TFLOPS<br>g4dn.xlarge Measured TFLOPS g5.2xlarge Measured TFLOPS g6.xlarge Measured TFLOPS<br>100<br>80<br>60<br>40<br>20<br>0<br>2 4 8 12 16 20 24 28 32<br>Batch Size<br>TFLOPS<br><!-- End of picture text -->
+
+Fig. 3. Comparison of FLOPS provided by the GPU manufacturer (NVIDIA) and the actual FLOPS utilized when calculating Prefill time on AWS GPU VMs. The results present TFLOPS measurements for three different GPU VMs using the OPT-2.7B model with an input size of 512 tokens and an output size of 128 tokens as batch size grows. 
+
+This modeling approach accounts for both cases where offloading is necessary and unnecessary, effectively considering GPU memory constraints and computational performance. By incorporating both computation latency and KV Cache offloading overhead, this approach enables a quantitative analysis of the trade-off between computation and memory access time in both Prefill and Decode stages. 
+
+Using this modeling framework, Tokens Per Second (TPS) can be estimated, allowing for the selection of the most optimal GPU instance for a given inference task. While this theoretical modeling provides a solid foundation, it is important to note that GPU manufacturers’ theoretical FLOPS values do not always accurately reflect real-world LLM inference workloads. The limitations of this approach, along with the Compute Time Calibration Function (CTCF) designed to correct these discrepancies, are discussed in Section IV-F. 
+
+## _E. Step 4: Final Instance Selection Based on SLO_ 
+
+Based on the TPS (Tokens Per Second) values computed for each GPU instance in the previous stage, this step selects the most cost-efficient instance while ensuring that the user’s Service Level Objective (SLO) is met. The selection process follows these steps: 
+
+First, instances that fail to satisfy the user-defined SLO constraint (TPS _≥_ TPSSLO) are eliminated from consideration. Next, the cost efficiency metric (Equation 3) is calculated for each remaining instance. Finally, the instance with the highest cost efficiency is selected. In the event of a tie, the instance with the higher TPS is prioritized. 
+
+The final selection result is presented to the user along with comprehensive details, including instance type, expected TPS, cost, and KV Cache offloading configuration. Additionally, the system provides alternative options and a performancecost trade-off analysis, enabling users to make an informed decision that is optimized for their specific LLM inference workload. 
+
+## _F. Compute Time Calibration Function (CTCF)_ 
+
+The theoretical FLOPS values provided by GPU manufacturers do not accurately reflect real-world performance in LLM inference workloads. Figure 3 illustrates the discrepancy 
+
+between the FLOPS values advertised by the manufacturer and those actually utilized in computation across three different GPU instances. This discrepancy arises from factors such as memory bottlenecks, reduced GPU utilization, and variations in computation patterns, which manifest differently in the Prefill and Decode stages of LLM inference. As a result, selecting a GPU instance solely based on theoretical FLOPS can lead to significant performance mismatches, causing users to incur unnecessary costs. To address this issue, it is essential to introduce a calibration method that aligns theoretical FLOPS values with actual computational performance. 
+
+- **CTCF Modeling** : This study conducted preliminary experiments across various batch sizes to analyze the relationship between LLM inference time and batch size. The results consistently showed a linear increase in inference time for both the Prefill and Decode stages. This linear trend was observed across different GPU architectures, including T4, A10G, L4, and L40s, leading to the introduction of a regression-based CTCF model. 
+
+CTCF is a linear transformation function that adjusts theoretical computation time to match actual execution time. It is defined as follows: 
+
+
+
+<!-- Start of picture text -->
+CTCF ( T compute) =  α · T compute +  β (7)<br><!-- End of picture text -->
+
+where _α_ is a scaling factor that corrects overestimation or underestimation of theoretical computation time, and _β_ is a fixed offset that compensates for systematic delays caused by GPU execution bottlenecks, memory access latency, and other hardware constraints. These parameters are optimized using the least squares method and are determined through pre-profiling experiments. 
+
+Through extensive pre-profiling, _α_ and _β_ values were computed for all AWS GPU instances across various batch sizes and stored as reference data. As shown in Table III, applying these per-instance _α_ and _β_ values significantly reduces the prediction error, bringing the adjusted execution time very close to the actual measurement. Based on this, InferSave profiles _α_ and _β_ values for all available AWS GPU instances, enabling precise FLOPS-based execution time predictions and recommending the optimal instance for users. 
+
+TABLE III 
+
+Values of _α_ , _β_ to calculate adjusted _TPrefill_ (Model: OPT 2.7B) 
+
+|**Instance Type (GPU Model)**|_α_|_β_|**avg. **|**error rate (**%**)**|
+|---|---|---|---|---|
+|g4dn.xlarge (T4)|-0.185|24.35|4.47||
+|g5.2xlarge (A10G)|-0.074|46.97|2.60||
+|g6.xlarge (L4)|-0.1238|42.52|2.23||
+
+
+
+The CTCF-based correction method effectively compensates for the inherent limitations of theoretical FLOPS values provided by GPU manufacturers, leading to more accurate LLM inference performance predictions. 
+
+## V. Implementation 
+
+We developed InferSave using Python (3.10.14). For performance modeling and KV cache offloading optimization, we utilized NumPy (1.24.3) for efficient numerical computations 
+
+and statistical analysis. Our system is built on top of FlexGen, a cutting-edge framework for LLM inference that provides robust KV cache offloading capabilities. A key advantage of InferSave is its minimal computational overhead and exceptional speed in determining optimal resource configurations. Once user parameters and SLO requirements are provided, our system quickly performs TPS predictions and cost-efficiency calculations, enabling rapid and precise GPU instance recommendations. The complete source code of InferSave, along with all associated tools and algorithms, is publicly available for download at https://github.com/lasslab/InferSave. 
+
+## VI. Evaluation 
+
+## _A. Experimental setup_ 
+
+For our evaluation, we conducted two contrasting inference tasks representative of online and offline inference scenarios to comprehensively assess the impact of offloading strategies on cost and performance across various cloud-based GPU instances. The objective of the evaluation is to quantitatively analyze the effects of offloading and the impacts it has on cost and performance efficiency, as well as to pick the optimal instance given a SLO as input. Online inferencing focuses on finding the most price-effective inference while meeting the strict SLO requirement, while offline inferencing relaxes the SLO requirement, allowing for strategies such as offloading and used lower priced instances. All experiments were performed 3 times for each instance to maintain result integrity, and the average of each result were used for analysis. **Workload Definition:** For a holistic evaluation of InferSave’s ability to select the optimal instance in a variety of scenarios, we perform two contrasting inference workloads. 
+
+- **Online Inference workload:** To model a real-time chatbot system, we use a pattern of 128 input tokens and a 512 output tokens. This simulates a common AI LLM chatbot scenario of a user asking short questions, with the chatbot providing detailed answers. The workload evaluates a total of 3000 requests. 
+
+- **Offline Inference workload:** To model a batch processing task, an input size of 1024 tokens and an output size of 128 tokens was used. This takes into account tasks such as document summarization and data wrangling. To simulate a batch processing task, the workload evaluates the performance of completing 1000 requests. 
+
+**AWS Cloud Experiment Setup** : To maintain uniform experimental conditions and reduce potential disruptions caused by fluctuating cloud workloads, all experiments were carried out on AWS in the us-east-1 (Northern Virginia) region between 9:00 AM and 10:00 PM KST, spanning the period from December 2024 to March 2025. To avoid performance variations due to regional resource contention, testing was evenly distributed across availability zones useast-1a through us-east-1f. For the GPU-VMs, we utilized g4dn.xlarge(NVIDIA T4), g5.xlarge(NVIDIA A10G), g6.xlarge(NVIDIA L4) and g6e.xlarge(NVIDIA L40s) 
+
+A detailed specification of the instances are specified in Table IV. 
+
+TABLE IV 
+
+Specifications of VM instances, including 4 GPU-VMs based on AWS specifications. 
+
+|**Instance**|**GPU-Type**|**On-Demand Price**<br>**($/hr)**|**GPU Memory**<br>**(GB)**|**FP16**<br>**(TFLOPS)**|**PCIe B/W**<br>**(GB/s)**|
+|---|---|---|---|---|---|
+|g6e.xlarge|L40s|2.699|48|91.61|12|
+|g6.xlarge|L4|1.167|24|30.29|12|
+|g5.xlarge|A10G|1.466|24|31.52|12|
+|g4dn.xlarge|T4|0.71|16|8.24|6|
+
+
+
+To validate the effectiveness of InferSave, major transformer-based LLM models such as OPT-1.3B, OPT-2.7B, OPT-6.7B were used for testing in an in-house benchmark suite. To find the optimal performance configuration, tests were conducted by varying the batch size from 1 to 64 under different conditions for single GPU processing. **Policy To Select Instance** : As stated in Section II-D, there are no clear state of the art methodologies for GPU instance selection for inferencing. Therefore, in our evaluation, we compared the following two baseline approaches with InferSave. 
+
+- **Most powerful instance(Max-Performance)** : This policy simply chooses the GPU instance that offers the most performance, and aims to lower latency and raise throughput as much as possible. However, this methodology does not take into consideration price, and therefore running costs can be raised needlessly. 
+
+- **Simple performance prediction(InferSave (without KV Cache offloading))** : This policy uses theoretical performance metrics (FLOPS, memory bandwidth) to predict performance and select an instance. However, it does not take into consideration the effects of KV Cache offloading, and may not be able to find the most optimal instance. 
+
+## _B. CTCF Validation_ 
+
+InferSave proposes the Compute Time Calibration Function (CTCF) to accurately determine the optimal instance based on user requirements. To validate the accuracy of CTCF, experiments were conducted on two GPU instances, g4dn.xlarge and g6.xlarge. The experiments utilized the OPT2.7B model, with an input token length of 512 and an output token length of 128. The model’s key computational units, including a hidden size of 2560 and an intermediate size of 2560 _×_ 4, were applied, and the total number of layers (32) was incorporated to measure computation time. For FLOPS estimation, the theoretical FLOPS values provided by GPU manufacturers were used: g4dn.xlarge with NVIDIA T4 (8.24 TFLOPS) and g6.xlarge with NVIDIA L4 (30.29 TFLOPS). 
+
+After applying CTCF, the corrected prediction times were computed and compared with actual measurements to analyze the error rate. As shown in Figure 4, the CTCF-adjusted values closely matched the actual measurements. Specifically, in the Decode stage of g4dn.xlarge, the corrected values exhibited an average error rate of 1% compared to actual measurements, while in the Prefill stage of g6.xlarge, the average error rate 
+
+
+
+<!-- Start of picture text -->
+ CTCF Adjusted TimePredicted Time Actual TimeError Rate (CTCF vs Actual) Minimum SLO SLO 400SLO 600 Total Cost (USD)Hourly Cost (USD/hour) SLO 400SLO 600<br>10 100 10 100 1400 2 . 5<br>8 80 7.5 80 12001000 2 . 0<br>800 1 . 5<br>6 60 5 60 600 1 . 0<br>400<br>4 40 2.5 40 200 0 . 5<br>0 InferSave-1st InferSave-2nd Max-Performance 0 . 0 InferSave-1st InferSave-2nd Max-Performance<br>2 20 0 20<br>Fig. 5. Comparison of average TPS and cost for different InferSave<br>0 0 −2.5 0 configurations and the baseline configuration under varying SLO constraints<br>5 10 Batch Size15 20 25 30 5 10 Batch Size15 20 25 30 for online inference workloads (Left: Average TPS, Right: Cost).<br>(a) g4dn.xlarge Prefill Stage (b) g4dn.xlarge Decode Stage TABLE VI<br>3 100 10 100 Comparison of Instance Selection Results by SLO Constraints<br>2.5 80 7.5 80 (100 TPS and 200 TPS)<br>2 60 5 60<br>1.5<br>40 2.5 40<br>1<br>0.5 20 0 20<br>0 0 −2.5 0<br>5 10 15 20 25 30 5 10 15 20 25 30<br>Batch Size Batch Size 1) Online inference workload results: Table V and Figure 5<br>(c) g6.xlarge Prefill Stage (d) g6.xlarge Decode Stage<br>Cost (USD)<br>TPrefil<br>Average tokens per second (TPS)<br>Error Rate(%)<br>TDecode<br>Error Rate(%)<br><!-- End of picture text -->
+
+Fig. 5. Comparison of average TPS and cost for different InferSave configurations and the baseline configuration under varying SLO constraints for online inference workloads (Left: Average TPS, Right: Cost). 
+
+|**SLO**|**Evaluated Policies**|**Selected Instances**|_C_**off(**%**)**|**TPS(avg.)**|**Total Price($)**|
+|---|---|---|---|---|---|
+||InferSave-1st|g4dn.xlarge|100|169.17|2.13|
+|100 TPS|InferSave-2nd|g6.xlarge|60|415.04|2.344|
+||Max-Perf., InferSave(w/o KV)|g6e.xlarge|0|1506.54|2.699|
+||InferSave-1st|g6.xlarge|60|414.28|2.334|
+|200 TPS|InferSave-2nd|g5.xlarge|60|414.01|2.932|
+||Max-Perf., InferSave(w/o KV)|g6e.xlarge|0|1505.37|2.699|
+
+
+
+_1) Online inference workload results:_ Table V and Figure 5 shows the instances selected by each policy based on the SLO requirements given for an online inference workload, as well as the performance and price comparisons. We analyze the first and second selections of InferSave’s policy within two minimum TPS requirements (400 TPS, 600 TPS), and compare it with the selection of the Max-Performance policy’s selection. Note that the results of InferSave without KV Cache offloading were the same as Max-Performance’s selection, and thus were excluded from Table V. This result was observed as the workload size used in this experiment was sufficiently small, allowing all KV Cache data to be accommodated within the GPU memory. Therefore, offloading had no impact on performance, and consequently, there was no difference in the selected instances. Additionally, for these experiments, the total runtime did not surpass an hour, leading to the hourly cost and the total cost to be the same. 
+
+Fig. 4. CTCF accuracy analysis. The results illustrate the predicted time (blue), actual time (red), and CTCF-adjusted values (green) for Prefill and Decode times as batch size increases on two different GPU VMs. Additionally, the Error Rate between the CTCF-adjusted time and actual time is presented. 
+
+was 2%. These results demonstrate that the CTCF-adjusted computation time aligns well with real-world measurements, thereby verifying that InferSave can accurately recommend the most suitable GPU instance for users. 
+
+## _C. Evaluation results_ 
+
+To evaluate the effectiveness of InferSave and our proposed methodologies, we conducted experiments on both online and offline workloads. While we have performed comprehensive experiments across various model sizes and batch sizes, we have decided to focus on the analysis of representative results using the OPT-2.7B model with a batch size of 32. This configuration was chosen as it clearly shows the performance variations of each GPU instance, and also demonstrates a good middle ground of performance and resource utilization. We set the maximum cost per hour ( _P_ max) to $3.00/hr. This value was chosen as g6e.xlarge, the most powerful instance in our experiments, has an on-demand cost of $2.699/hr, and a slightly higher cost than this allows for a fair comparison across all instances. 
+
+With an SLO requirement of 400 TPS, InferSave selected g4dn.xlarge as its first choice, and this instance offered the lowest cost of $0.71 while providing 620.17 TPS. On the other hand, Max-Performance selected g6e.xlarge, which provides the highest performance of 1506.54 TPS, but at a cost of $2.699, which is about 280% more expensive than InferSave’s top choice. A similar pattern was observed with the 600 TPS SLO constraint, with InferSave’s selection of g6.xlarge meeting the SLO at a 56.75% lower cost than g6e.xlarge. 
+
+This shows that the instances chosen by the MaxPerformance policy overshoots the given SLO requirement greatly, leading to wasted GPU utilization and higher running costs. Meanwhile, InferSave demonstrates optimal instance selection by using accurate performance prediction to select the most favorable instance for the given requirements. 
+
+TABLE V 
+
+Comparison of Instance Selection Results by SLO Constraints (400 TPS and 600 TPS) 
+
+|**SLO**|**Evaluated Policies**|**Selected Instances**|**TPS(avg.)**|**Total Cost($)**|
+|---|---|---|---|---|
+|400 TPS|InferSave-1st<br>InferSave-2nd<br>Max-Performance|g4dn.xlarge<br>g6.xlarge<br>g6e.xlarge|620.17<br>802.19<br>1506.54|0.71<br>1.167<br>2.699|
+||InferSave-1st|g6.xlarge|800.15|1.167|
+|600 TPS|InferSave-2nd<br>Max-Performance|g5.xlarge<br>g6e.xlarge|1206.12<br>1505.37|1.466<br>2.699|
+
+
+
+_2) Offline inference workload results:_ Table VI and Figure 6 shows the instance selection of each policy based on the SLO requirements given for an offline inference workload, and performance and price comparisons from the selection 
+
+
+
+<!-- Start of picture text -->
+SLO 100 Total Cost (USD) SLO 100<br>7800 Minimum SLO SLO 200 3 . 0 Hourly Cost (USD/hour) SLO 200<br>2 . 5<br>2 . 0<br>7300500 1 . 5<br>1 . 0<br>200<br>100 0 . 5<br>InferSave-1st InferSave-2ndInferSave(w/o offloading)Max-Performance & 0 . 0 InferSave-1st InferSave-2nd InferSave(w/o offloading)Max-Performance &<br>Cost (USD)<br>Average tokens per second (TPS)<br><!-- End of picture text -->
+
+Fig. 6. Comparison of average TPS and cost for different InferSave configurations and the baseline configuration under varying SLO constraints for offline inference workloads (Left: Average TPS, Right: Cost). 
+
+made by each policy. As this workload uses a large input token size, all instances excluding g6e.xlarge make use of KV Cache offloading. Without considering offloading, only one instance can be considered a top choice, and therefore, InferSave without offloading chose the same instance as the Max-Performance policy. 
+
+Given a SLO requirement of 100 TPS, InferSave selected g4dn.xlarge as its top choice, providing a throughput of about 160 TPS with the lowest total processing cost of $2.13. On the other hand, both Max-Performance and InferSave without offloading selected g6e.xlarge, which delivers a very high throughput of about 7600 TPS, but with a total cost of $2.699, an increase of about 26.7%. The selection of g6e.xlarge allows for maximum throughput with the ability to store all KV Cache in GPU memory without offloading. However, despite the high throughput and meeting the SLO, the high cost of the instance itself results in lower overall cost efficiency. 
+
+With a SLO requirement of 200 TPS, InferSave selected g5.xlarge as its top choice, as g4dn.xlarge not longer meet the performance requirements. This instance provides about 400 TPS while maintaining a total cost of $2.344. On the other hand, the Max-Performance policy still selected g6e.xlarge, providing a performance of about 7600 TPS, but the total cost increased to $2.699, resulting in about a 15% higher cost. This shows that without considering offloading, a needlessly highly performant and expensive instance can be chosen, leading to excessively high costs, and thus reducing actual cost efficiency. 
+
+_3) Overall analysis and discussion:_ By evaluating experimental results that represent both online chatbot and batch processing workloads, we were able to derive key insights for the efficient operation of LLM inference systems. 
+
+- (i) **The impact of a workload’s I/O patterns on optimal infrastructure selection:** The requirements of online conversational chatbot inference and batch processing inference differ greatly in input and output token lengths, which act as key factors in determining optimal instance and offloading strategies. 
+
+- (ii) **The significance of selectively applying KV Cache offloading:** KV Cache offloading is not a universally applicable strategy for all workloads and achieves the greatest cost reduction when selectively utilized according to workload characteristics. In particular, for offline batch processing workloads with long inputs, 
+
+cost reductions up to 28% were possible with KV Cache offloading, while maintaining SLO requirements. On the other hand, in online conversational chatbot workloads, it was often more advantageous to apply KV Cache offloading when considering both cost and performance. 
+
+- (iii) **Finding the optimal interface through InferSave:** InferSave comprehensively considers the SLO requirements and workload characteristics to find the optimal balance point in cost and performance. Instead of naively selecting the instance with the highest performance, InferSave finds the instance with the highest cost efficiency while still satisfying the SLO requirement. 
+
+These results reveal an opportunity for both cost and performance optimization by flexibly adjusting the offloading strategy and GPU instance choice to match workload patterns and SLO requirements. InferSave takes this opportunity and performs said optimizations automatically with the selection of the optimal instance by considering information from precise analysis of each workload’s characteristics. As a result, InferSave achieves optimal performance according to the given SLO while maintaining cost efficiency. 
+
+However, this work currently has limitations in that it focuses on a single GPU environment and does not address optimization strategies in multi-GPU or distributed inference environments. We plan to extend InferSave to multi-GPU and distributed cluster environments to develop optimization strategies suitable for inference of more complex workloads and large-scale models. 
+
+## VII. Conclusion 
+
+In this study, we propose InferSave, which utilizes SLObased predictions to automatically select cost-efficient VM instances in the cloud, and validate it across online and offline workloads. We identify opportunities to enhance cost efficiency and utilize cheaper, less powerful GPU instances, while maintaining the specified SLO requirements by exploiting techniques such as KV Cache offloading. Through extensive evaluation across both online and offline inference workloads, our results confirm that InferSave accurately exploits said opportunities, and achieves at most 73.7% lower running costs while maintaining SLO requirements. 
+
+This research suggests that LLM service providers can optimize cost and performance in a balanced way by selecting optimal instances based on SLO and effectively utilizing offloading strategies. InferSave offers these optimizations in a unified package in a LLM inferencing system that both lowers cost and maintains performance requirements. 
+
+## References 
+
+- [1] A. Vaswani, “Attention is all you need,” _Advances in Neural Information Processing Systems_ , 2017. 
+
+- [2] A. Radford, K. Narasimhan, T. Salimans, and I. Sutskever, “Improving language understanding by generative pretraining,” _OpenAI Preprint_ , 2018. 
+
+- [3] H. Touvron, T. Lavril, G. Izacard, X. Martinet, M.-A. Lachaux, T. Lacroix, B. Rozière, N. Goyal, E. Hambro, 
+
+   - F. Azhar, _et al._ , “Llama: Open and efficient foundation language models,” _arXiv preprint arXiv:2302.13971_ , 2023. 
+
+- [4] Anthropic, “Message batches api,” 2024. https://www. anthropic.com/news/message-batches-api, Accessed: December 30, 2024. 
+
+- [5] OpenAI, “Batch processing and rate limits,” 2024. https: //platform.openai.com/docs/guides/batch#rate-limits, Accessed: December 30, 2024. 
+
+- [6] Y. Sheng, L. Zheng, B. Yuan, Z. Li, M. Ryabinin, B. Chen, P. Liang, C. Ré, I. Stoica, and C. Zhang, “Flexgen: High-throughput generative inference of large language models with a single gpu,” in _International Conference on Machine Learning_ , pp. 31094–31116, PMLR, 2023. 
+
+- [7] Y. Xiong, H. Wu, C. Shao, Z. Wang, R. Zhang, Y. Guo, J. Zhao, K. Zhang, and Z. Pan, “Layerkv: Optimizing large language model serving with layer-wise kv cache management,” 2024. 
+
+- [8] X. Pan, E. Li, Q. Li, S. Liang, Y. Shan, K. Zhou, Y. Luo, X. Wang, and J. Zhang, “Instinfer: In-storage attention offloading for cost-effective long-context llm inference,” 2024. 
+
+- [9] R. Y. Aminabadi, S. Rajbhandari, A. A. Awan, C. Li, D. Li, E. Zheng, O. Ruwase, S. Smith, M. Zhang, J. Rasley, and Y. He, “Deepspeed- inference: Enabling efficient inference of transformer models at unprecedented scale,” in _SC22: International Conference for High Performance Computing, Networking, Storage and Analysis_ , pp. 1–15, 2022. 
+
+   - [16] T. Griggs, X. Liu, J. Yu, D. Kim, W.-L. Chiang, A. Cheung, and I. Stoica, “Mélange: Cost efficient large language model serving by exploiting gpu heterogeneity,” 2024. 
+
+   - [17] C. Nie, R. Fonseca, and Z. Liu, “Aladdin: Joint placement and scaling for slo-aware llm serving,” _arXiv preprint arXiv:2405.06856_ , 2024. 
+
+   - [18] Y. Jiang, F. Fu, X. Yao, T. Wang, B. Cui, A. Klimovic, and E. Yoneki, “Thunderserve: High-performance and cost-efficient llm serving in cloud environments,” _arXiv preprint arXiv:2502.09334_ , 2025. 
+
+   - [19] P. Patel, E. Choukse, C. Zhang, A. Shah, Í. Goiri, S. Maleki, and R. Bianchini, “Splitwise: Efficient generative llm inference using phase splitting,” in _2024 ACM/IEEE 51st Annual International Symposium on Computer Architecture (ISCA)_ , pp. 118–132, IEEE, 2024. 
+
+   - [20] Z. Wang, S. Li, Y. Zhou, X. Li, R. Gu, N. Cam-Tu, C. Tian, and S. Zhong, “Revisiting slo and goodput metrics in llm serving,” _arXiv preprint arXiv:2410.14257_ , 2024. 
+
+   - [21] R. Pope, S. Douglas, A. Chowdhery, J. Devlin, J. Bradbury, J. Heek, K. Xiao, S. Agrawal, and J. Dean, “Efficiently scaling transformer inference,” in _Proceedings of Machine Learning and Systems 5 (MLSys 2023)_ , 2023. 
+
+   - [22] AWS, “Aws amazon ec2 instance types-cloud computing instances.” 
+
+- [10] G. Cloud, “Compare aws and azure services to google cloud.” https://cloud.google.com/docs/get-started/ aws-azure-gcp-service-comparison?hl=ko, 2024. Accessed: 2024-12-26. 
+
+- [11] A. Harlap, A. Tumanov, A. Chung, G. R. Ganger, and P. B. Gibbons, “Proteus: Agile ml elasticity through tiered reliability in dynamic resource markets,” in _12nd European Conference on Computer Systems_ , EuroSys ’17, p. 589–604, 2017. 
+
+- [12] Y. Kim, K. Kim, Y. Cho, J. Kim, A. Khan, K.-D. Kang, B.-S. An, M.-H. Cha, H.-Y. Kim, and Y. Kim, “DeepVM: Integrating Spot and On-Demand VMs for Cost-Efficient Deep Learning Clusters in the Cloud,” in _IEEE/ACM International Symposium on Cluster, Cloud and Grid Computing (CCGRID)_ , 2024. 
+
+- [13] G. Fragiadakis, V. Liagkou, E. Filiopoulou, D. Fragkakis, C. Michalakelis, and M. Nikolaidou, “Cloud services cost comparison: a clustering analysis framework,” _Computing_ , vol. 105, pp. 1–28, 03 2023. 
+
+- [14] A. Andrzejak, D. Kondo, and S. Yi, “Decision model for cloud computing under sla constraints,” in _Proceedings of the IEEE International Symposium on Modeling, Analysis and Simulation of Computer and Telecommunication Systems_ , MASCOTS ’10, pp. 257–266, IEEE, 2010. 
+
+- [15] P. Kokkinos, T. A. Varvarigou, A. Kretsis, P. Soumplis, and E. A. Varvarigos, “Cost and utilization optimization of amazon ec2 instances,” in _Proceedings of the 2013 IEEE Sixth International Conference on Cloud Computing_ , pp. 518–525, IEEE, 2013. 
+
